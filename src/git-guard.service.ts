@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import type { Alignment, FrameworkConfig, MigrationPlan } from './framework.types.js';
-import { assertNoLinks, contained, digest, fileBytes, fileHash, jsonText, Refused, relativeName, targetRoot } from './filesystem.service.js';
+import { assertNoLinks, canonicalPath, contained, digest, fileBytes, fileHash, jsonText, Refused, relativeName, targetRoot } from './filesystem.service.js';
 import { directoryConfigurationFiles, resolveRepositoryConfiguration } from './configuration.service.js';
 import { mutationPlan } from './effects.service.js';
 import { planDigest } from './planning.service.js';
@@ -490,7 +490,7 @@ export function runGitHook(options: { cwd: string; hook: 'pre-commit' | 'pre-pus
   const policy = runtimePolicy(root); if (!policy.enabled) return { ok: true };
   const manifest = owned(root, policy.hooksPath); if (!manifest) throw new Refused('guard ownership/configuration is missing; restore selected setup rather than bypassing the hook');
   for (const name of names) if (fileHash(root, `${policy.hooksPath}/${name}`) !== manifest.files[name]) throw new Refused(`guard asset missing/modified: ${name}; restore the owned installation`);
-  if (options.runtimePath && path.resolve(options.runtimePath) !== contained(root, `${policy.hooksPath}/stavel.git-hook.cjs`)) throw new Refused('guard runtime is outside the selected owned installation');
+  if (options.runtimePath && canonicalPath(options.runtimePath) !== canonicalPath(contained(root, `${policy.hooksPath}/stavel.git-hook.cjs`))) throw new Refused('guard runtime is outside the selected owned installation');
   if (commandGuardAllowance(root) === true) return { ok: true, exception: 'Explicit git -c stavel.allow=true exception for this Git invocation.' };
   if (localGuardSetting(root) === 'disabled') return { ok: true, exception: 'Git guards are explicitly disabled in this checkout (hooks enable --local to restore).' };
   for (const name of policy.protectedBranches) if (git(root, ['check-ref-format', `refs/heads/${name}`], true).status !== 0) throw new Refused(`invalid exact protected branch identity: ${name}`);

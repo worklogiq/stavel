@@ -4,7 +4,7 @@ import type { FrameworkConfig, MigrationPlan } from './framework.types.js';
 import type { ConfigurationOwner, ResolvedRepositoryConfiguration } from './configuration.service.js';
 import { packagedConfigurationDefinitions, resolveRepositoryConfiguration } from './configuration.service.js';
 import { locateDistribution } from './distribution.service.js';
-import { contained, digest, fileBytes, fileHash, jsonText, posix, Refused, relativeName, targetRoot, walkFiles } from './filesystem.service.js';
+import { canonicalPath, contained, digest, fileBytes, fileHash, jsonText, posix, Refused, relativeName, targetRoot, walkFiles } from './filesystem.service.js';
 import { documentFilename, identifier } from './naming.service.js';
 import { composeWorkCreate, readWork, workOptionsForConfiguration } from './work.service.js';
 import type { WorkItem, WorkReport } from './work.service.js';
@@ -129,7 +129,7 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
   else if (options.capabilityId) selectedOwner = capabilities.find(owner => owner.id === options.capabilityId);
   else if (options.contextPath) {
     let context = options.contextPath;
-    if (path.isAbsolute(context) || path.win32.isAbsolute(context)) context = posix(path.relative(root, context));
+    if (path.isAbsolute(context) || path.win32.isAbsolute(context)) context = posix(path.relative(root, canonicalPath(context)));
     if (context === '') context = '.';
     if (context !== '.') relativeName(context);
     const matches = context === '.' ? [] : owners.filter(owner => ['feature', 'capability'].includes(owner.role) && (context === owner.path || context.startsWith(`${owner.path}/`))).sort((a, b) => b.path.length - a.path.length);

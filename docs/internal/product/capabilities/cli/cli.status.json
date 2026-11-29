@@ -185,10 +185,42 @@
       "record": "initialization/git-guard-controls.decision.md",
       "status": "completed",
       "title": "Explicit personal, one-time and repository Git-guard controls"
+    },
+    {
+      "blockers": [],
+      "history": [
+        {
+          "at": "2026-11-29T00:47:31.922Z",
+          "changes": {
+            "blockers": [],
+            "id": "ci-path-identity",
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Use PR #1 checks as the source of external matrix results; merge only the verified PR head.",
+            "phase": "closed",
+            "record": "services/filesystem/ci-paths.verification.md",
+            "status": "completed",
+            "title": "CI checkout and Windows path identity"
+          },
+          "closureEvidence": [
+            "services/filesystem/ci-paths.verification.md"
+          ],
+          "operation": "create",
+          "semanticAcceptance": "caller-reviewed"
+        }
+      ],
+      "id": "ci-path-identity",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Use PR #1 checks as the source of external matrix results; merge only the verified PR head.",
+      "phase": "closed",
+      "record": "services/filesystem/ci-paths.verification.md",
+      "status": "completed",
+      "title": "CI checkout and Windows path identity"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-11-28T05:53:30.077Z"
+  "updated": "2026-11-29T00:47:31.922Z"
 }

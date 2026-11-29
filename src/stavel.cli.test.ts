@@ -46,12 +46,20 @@ test('idea CLI refuses conflicting sources and reports setup/text gaps without b
   assert.equal(fs.existsSync(path.join(root, 'areas/cli/ideas')), false);
 });
 
-test('bare init recognizes the validated source adoption without an installer manifest or questions', () => {
-  const root = process.cwd(); const before = fs.readFileSync(path.join(root, '.git/config'));
+test('bare init recognizes validated manual adoption without an installer manifest or questions', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-manual-cli-')), root = path.join(directory, 'target');
+  const initialized = spawnSync('git', ['init', '-b', 'main', root], { encoding: 'utf8' }); assert.equal(initialized.status, 0, initialized.stderr);
+  const answers = path.join(directory, 'answers.json');
+  fs.writeFileSync(answers, JSON.stringify({ useDefaults: true, configuration: { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } }, answers: { 'project.name': 'Manual fixture', 'project.intent': 'Recognize validated manual adoption.', 'source.languages': ['typescript'], 'verification.commands': 'npm test', 'product.audience': 'Contributors', 'product.scope': 'One isolated repository', 'product.outcomes': 'Healthy setup is recognized without registration' }, alignment: { confirmed: true, instruction: 'user:fixture:manual-adoption-without-guard-selection' } }));
+  const applied = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, '--answers', answers, '--apply', '--json'], { encoding: 'utf8', timeout: 60000, maxBuffer: 8 * 1024 * 1024 }); assert.equal(applied.status, 0, applied.stderr);
+  fs.unlinkSync(path.join(root, '.stavel.json'));
+  const snapshot = (directory: string): Record<string, string> => Object.fromEntries(fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => { const filename = path.join(directory, entry.name); return entry.isDirectory() ? Object.entries(snapshot(filename)).map(([name, value]) => [`${entry.name}/${name}`, value]) : [[entry.name, fs.readFileSync(filename).toString('base64')]]; }));
+  const before = snapshot(root);
   assert.equal(fs.existsSync(path.join(root, '.stavel.json')), false);
   const result = ideaCli(root, ['init', '--non-interactive']); assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).state, 'already-initialized');
-  assert.equal(fs.existsSync(path.join(root, '.stavel.json')), false); assert.deepEqual(fs.readFileSync(path.join(root, '.git/config')), before);
+  assert.equal(JSON.parse(result.stdout).readiness.adoption, 'manual');
+  assert.equal(fs.existsSync(path.join(root, '.stavel.json')), false); assert.deepEqual(snapshot(root), before);
 });
 
 test('aligned CLI init activates real hooks that reject protected commits and destination pushes', () => {

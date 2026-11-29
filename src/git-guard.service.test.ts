@@ -22,7 +22,7 @@ function g(root: string, args: string[], options: { allowFailure?: boolean; env?
 }
 function write(root: string, name: string, value: string | Buffer | object): void { const filename = path.join(root, name); fs.mkdirSync(path.dirname(filename), { recursive: true }); fs.writeFileSync(filename, typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value, null, 2)); }
 function fixture(t: { after(callback: () => void): void }, git = true) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-git-guard-')), root = path.join(directory, 'repo'); fs.mkdirSync(root);
+  const directory = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-git-guard-'))), root = path.join(directory, 'repo'); fs.mkdirSync(root);
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   if (git) { g(root, ['init', '--initial-branch=main']); g(root, ['config', 'user.name', 'Guard fixture']); g(root, ['config', 'user.email', 'guard@example.invalid']); write(root, 'seed.txt', 'seed'); g(root, ['add', 'seed.txt']); g(root, ['commit', '-m', 'fixture seed before guard installation']); }
   write(root, 'stavel.config.json', configuration()); return { root, directory };

@@ -34,6 +34,8 @@ The CLI is an implemented Stavel capability alongside the [skill](../skill/index
 
 The services directory documents filesystem, naming, distribution, test placement and shared policy helpers once; the architecture maps every current service to those or its owning feature. Shared framework/configuration/distribution contracts remain in their accepted homes.
 
+[CI path-identity verification](services/filesystem/ci-paths.verification.md) records fresh-checkout and Windows path-alias corrections and the boundary between local checks and the PR matrix.
+
 The [guided-workflow owner](../skill/guided-workflows/index.md) coordinates shared skill/CLI workflow scope. Each initiative has one accountable status owner; do not copy its state or execution packet into every participating feature. [CLI status](cli.status.json) owns CLI work, while skill-owned initiatives remain in the skill capability's status file.
 
 Current CLI owner-local execution plans are indexed by the initiative coordination packet (archived; see historical context). CLI participates in that one accountable initiative; this index does not copy its phase/status.
