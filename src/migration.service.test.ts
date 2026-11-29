@@ -13,7 +13,7 @@ const hash = (value: Uint8Array): string => createHash('sha256').update(value).d
 const write = (root: string, name: string, value: string | Uint8Array): void => {
   const file = path.join(root, name); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, value);
 };
-const rootFixture = (): string => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-migration-contract-')), 'target');
+const rootFixture = (): string => path.join(fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-migration-contract-'))), 'target');
 const read = (root: string, name: string): Buffer | null => fs.existsSync(path.join(root, name)) ? fs.readFileSync(path.join(root, name)) : null;
 function snapshot(root: string): Record<string, string> {
   const files: Record<string, string> = {};

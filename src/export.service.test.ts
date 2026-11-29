@@ -17,7 +17,7 @@ function snapshot(root: string): Record<string, string> {
   }; visit(root); return result;
 }
 function fixture(omit: string[] = []): { sourceRoot: string; output: string } {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-export-')); const sourceRoot = path.join(directory, 'source');
+  const directory = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-export-'))); const sourceRoot = path.join(directory, 'source');
   const files: Record<string, string> = {
     'config/assets.catalog.json': JSON.stringify({ product: 'stavel', schemaVersion: 1, assets: [{ source: 'docs/internal/example.guide.md', target: 'docs/internal/example.guide.md', role: 'documentation' }], skill: { source: 'skills/stavel' } }),
     'config/default.profile.json': JSON.stringify({ schemaVersion: 1, id: 'fixture', version: 3 }),

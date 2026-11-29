@@ -3,9 +3,19 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { contained, digest, fileBytes, fileHash, jsonText, readJson, relativeName, targetRoot, validateDestinations, walkFiles, writeExclusive } from './filesystem.service.js';
+import { canonicalPath, contained, digest, fileBytes, fileHash, jsonText, readJson, relativeName, targetRoot, validateDestinations, walkFiles, writeExclusive } from './filesystem.service.js';
 
 const fixture = (): string => fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-filesystem-contract-'));
+
+test('uncreated paths retain canonical identity after creation, including aliased existing ancestors', () => {
+  const directory = fixture(), root = path.join(directory, 'future', 'project');
+  const expected = path.join(fs.realpathSync.native(directory), 'future', 'project');
+  assert.equal(targetRoot(root), expected); assert.equal(fs.existsSync(root), false);
+  fs.mkdirSync(root, { recursive: true }); assert.equal(targetRoot(root), expected);
+  const file = path.join(root, 'future.txt'); assert.equal(canonicalPath(file), path.join(expected, 'future.txt'));
+  fs.writeFileSync(file, 'same path'); assert.equal(canonicalPath(file), fs.realpathSync.native(file));
+  assert.throws(() => targetRoot(file), /not a directory/);
+});
 function write(root: string, name: string, content: string): void {
   const destination = path.join(root, name); fs.mkdirSync(path.dirname(destination), { recursive: true }); fs.writeFileSync(destination, content);
 }
@@ -22,7 +32,7 @@ test('target roots canonicalize aliases without creating missing targets and rej
   const root = fixture(); fs.mkdirSync(path.join(root, 'child'));
   assert.equal(targetRoot(path.join(root, 'child', '..')), fs.realpathSync.native(root));
   const missing = path.join(root, 'not-created', 'nested');
-  assert.equal(targetRoot(missing), path.resolve(missing)); assert.equal(fs.existsSync(missing), false);
+  assert.equal(targetRoot(missing), path.join(fs.realpathSync.native(root), 'not-created', 'nested')); assert.equal(fs.existsSync(missing), false);
   write(root, 'plain.txt', 'original');
   assert.throws(() => targetRoot(path.join(root, 'plain.txt')), /not a directory/);
   assert.equal(fs.readFileSync(path.join(root, 'plain.txt'), 'utf8'), 'original');

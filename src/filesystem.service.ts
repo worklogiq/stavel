@@ -36,12 +36,19 @@ export function assertNoLinks(absolute: string): void {
   }
 }
 
+/** Resolve existing ancestors too, so an uncreated path retains identity after creation. */
+export function canonicalPath(value: string): string {
+  const absolute = path.resolve(value); assertNoLinks(absolute);
+  let ancestor = absolute; const suffix: string[] = [];
+  while (!fs.existsSync(ancestor)) { suffix.unshift(path.basename(ancestor)); const parent = path.dirname(ancestor); if (parent === ancestor) throw new Refused(`cannot resolve filesystem ancestor: ${absolute}`); ancestor = parent; }
+  return path.join(fs.realpathSync.native(ancestor), ...suffix);
+}
+
 export function targetRoot(value: string): string {
   const expanded = value === '~' ? os.homedir() : /^~[\\/]/.test(value) ? path.join(os.homedir(), value.slice(2)) : value;
-  const absolute = path.resolve(expanded);
-  assertNoLinks(absolute);
+  const absolute = canonicalPath(expanded);
   if (fs.existsSync(absolute) && !fs.statSync(absolute).isDirectory()) throw new Refused(`target is not a directory: ${absolute}`);
-  return fs.existsSync(absolute) ? fs.realpathSync.native(absolute) : absolute;
+  return absolute;
 }
 
 export function contained(root: string, name: string): string {

@@ -1,0 +1,11 @@
+{
+  "controlsVersion": 1,
+  "files": {
+    "pre-commit": "f8b9133f7882fbf35e476a49a4fdee80b19a83536207801a4464b07ea37c9a8d",
+    "pre-push": "a4809982b4fe1ed3b767c88c5ef325a8453c5c3e178cdadbd46aa515a71188a0",
+    "stavel.git-hook.cjs": "3489005ea9238f5ad2e85af18b13fff673bb9dff1d6990db9da511a847cf2682"
+  },
+  "hooksPath": ".stavel-hooks",
+  "product": "stavel-git-guard",
+  "schemaVersion": 1
+}
