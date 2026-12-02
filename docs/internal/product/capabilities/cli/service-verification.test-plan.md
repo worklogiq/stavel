@@ -6,7 +6,7 @@ kind: test-plan
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-12-01
 -->
 
 ## Contract and evidence boundary
@@ -31,6 +31,8 @@ The owner requires tests for every service. This matrix inventories all twelve c
 | testing.service.ts | 9 direct/process cases: policy/default/scope validation, heuristic layout evidence, custom input and actual init preservation. | [contract owner](services/testing/testing.design.md) |
 
 ## Delivery acceptance
+
+Managed skill delivery adds focused [service cases](../../../../../src/managed-skills.service.test.ts) and [CLI adapter cases](../../../../../src/managed-skills.cli.test.ts). Required evidence covers complete runtime/resource/license bytes, unchanged retry, no-write planning/dry-run, stale source/destination/choice refusal, owned-file preservation, interruption/recovery/concurrency and actual CLI prompts/exits. The [managed execution packet](skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md) owns current results and host/package qualification. A recovery identity preview does not establish journal snapshot preflight, and service filesystem fixtures do not establish host loading. Historical counts below remain historical.
 
 The owner-local foundation packet (archived; see historical context) assigns FND-02/FND-03 to focused coverage gaps and FND-01 to the remaining malformed-package finding. The default-kind divergence is already fixed and verified. Add meaningful tests for each service with independent expected values, relevant invalid/refusal cases and explicit effect/preservation assertions. Use a colocated <responsibility>.service.test.ts file beside its implementation, retaining existing public API/package consumer suites beside their owners. The local [testing philosophy](../../../philosophies/stavel-testing.philosophy.md) owns placement; that filename choice does not replace behavioral evidence.
 
@@ -89,3 +91,11 @@ The 21 modules have 266 declared direct cases. Integrated API/CLI/package cases 
 ## IDEA and guard delivery increment
 
 The inventories above retain their historical counts. The current increment adds idea.service with 26 colocated cases and git-guard.service with 21, extends work to 24 cases, and adds readiness/doctor, CLI, help and artifact regression coverage beside their owners. [Current slice-to-evidence verification](../skill/guided-workflows/ideas-delivery.verification.md) records the actual final 387-test result (386 passed, one existing Windows permission skip) and 22 real commands on each Windows/Linux exported artifact. Every new service has behavioral preservation/refusal tests; no file-presence-only enforcement claim is made.
+
+## Init orchestration increment
+
+[init-orchestration.service.ts](../../../../../src/init-orchestration.service.ts) owns the reusable compound init endpoint and has [colocated real-filesystem cases](../../../../../src/init-orchestration.service.test.ts). Its selected contract comes from [INIT-00 qualification](initialization/execution/release-init-integration/init-00.verification.md), while repository readiness and managed installation retain their existing owners. Existing inventory counts above are historical, not a current total.
+
+Required coverage includes missing selection/preparation without writes; first repository-plus-skill setup; healthy manual adoption and timestamp-preserving two-domain repeats; missing/stale/edited skills; all-source/root/receipt/choice hash binding; mixed package and resealed verification-root refusals; complete standalone source aliases; same-root project children; cross-child write/write, write/read, directory-inventory and guard-private receipt/lock collisions; uncertain writers; repository/between-child/skill interruption; child-specific durable recovery and untouched-child retry; and post-application repository findings that do not trigger host writes. Run these cases against real temporary roots without modifying actual user homes. The adapter/guided suites separately own questions, in-memory session preservation, flags, output/exits and both init routes. Final integrated tests, packed-artifact trials and actual host acceptance remain separate evidence.
+
+Explicit session reset also requires sealed namespace/hash/lock validation before effects, preview/decline/partial preservation, cleanup only after both domains verify, a ready-setup reset as the sole selected effect, absent-file no-write behavior, and separate cleanup failure without reclassifying completed children as failed. Cross-resource checks must prevent cache cleanup from deleting a managed/source read dependency. The coordinator has six focused reset cases in addition to its initial 18 cases; guided/CLI owners cover actual reset flag and default low-level persistence compatibility separately.

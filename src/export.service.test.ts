@@ -90,7 +90,7 @@ test('a differing early or late output refuses the whole export preflight and pr
 });
 
 test('missing declared assets, metadata or executables refuse before creating the export', () => {
-  for (const name of ['docs/internal/example.guide.md', 'LICENSE', 'skills/stavel', 'skills/stavel/SKILL.md', 'dist/stavel.cli.cjs', 'dist/mdcomposer.cli.cjs', 'config/default.profile.json', 'config/decisions.catalog.json']) {
+  for (const name of ['docs/internal/example.guide.md', 'LICENSE', 'skills/stavel', 'skills/stavel/SKILL.md', 'dist/stavel.cli.cjs', 'dist/mdcomposer.cli.cjs', 'dist/THIRD-PARTY-NOTICES.txt', 'config/default.profile.json', 'config/decisions.catalog.json']) {
     const f = fixture([name]); const before = snapshot(f.sourceRoot);
     assert.throws(() => exportSkill(f), /missing|source package|cannot read JSON/, name);
     assert.equal(fs.existsSync(f.output), false, name);

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { clearDecisionSession, discoverScope, guidedInit, readDecisionSession, saveDecisionSession, sessionFile } from './guided.service.js';
+import { applyDecisionSessionReset, clearDecisionSession, describeDecisionSessionReset, discoverScope, guidedInit, preflightDecisionSessionReset, readDecisionSession, saveDecisionSession, sessionFile } from './guided.service.js';
 import { applyPlan } from './migration.service.js';
 import { plannedRepositoryConfiguration } from './configuration.service.js';
 import type { AnswersDocument } from './framework.types.js';
@@ -39,6 +39,56 @@ test('scope discovery selects a unique ancestor and asks when package/workspace 
   const before = snapshot(f.root); const ambiguous = discoverScope({ cwd: path.join(f.root, 'apps/web/src') });
   assert.equal(ambiguous.state, 'ambiguous'); assert.deepEqual(ambiguous.candidates.map(candidate => candidate.path), [fs.realpathSync.native(path.join(f.root, 'apps/web')), fs.realpathSync.native(f.root)]);
   const explicit = discoverScope({ cwd: path.join(f.root, 'apps/web/src'), target: f.root }); assert.equal(explicit.state, 'selected'); assert.equal(explicit.candidates[0].evidence[0], 'explicit --target'); assert.deepEqual(snapshot(f.root), before);
+});
+
+test('in-memory guided preparation gathers and aligns choices without creating session progress or target files', async () => {
+  const f = fixture(), seen: string[] = [];
+  const result = await guidedInit({ target: f.root, sourceRoot, cache: f.cache, persistSession: false, ask: terminal(true, seen) });
+  assert.equal(result.state, 'preview'); assert.ok(result.plan); assert.equal(result.session, undefined);
+  assert(seen.some(prompt => prompt.startsWith('Review these complete')));
+  assert.equal(fs.existsSync(f.root), false); assert.equal(fs.existsSync(f.cache), false);
+});
+
+test('in-memory guided decline and missing headless answers leave session and target roots absent', async () => {
+  const f = fixture();
+  const declined = await guidedInit({ target: f.root, sourceRoot, cache: f.cache, persistSession: false, ask: terminal(false) });
+  assert.equal(declined.state, 'input-required'); assert.equal(declined.plan, undefined);
+  const headless = await guidedInit({ target: f.root, sourceRoot, cache: f.cache, persistSession: false });
+  assert.equal(headless.state, 'input-required'); assert.equal(headless.plan, undefined);
+  assert.equal(fs.existsSync(f.root), false); assert.equal(fs.existsSync(f.cache), false);
+});
+
+test('in-memory preparation reads valid saved progress but neither rewrites it nor clears it for an in-memory reset', async () => {
+  const f = fixture();
+  await guidedInit({ target: f.root, sourceRoot, cache: f.cache, ask: terminal(false) });
+  const before = snapshot(f.cache), file = sessionFile(f.root, f.cache), time = fs.statSync(file).mtimeMs;
+  const seen: string[] = [];
+  const resumed = await guidedInit({ target: f.root, sourceRoot, cache: f.cache, persistSession: false, ask: async prompt => { seen.push(prompt); assert(prompt.startsWith('Review these complete')); return 'align'; } });
+  assert.equal(resumed.state, 'preview'); assert.equal(seen.length, 1);
+  assert.deepEqual(snapshot(f.cache), before); assert.equal(fs.statSync(file).mtimeMs, time);
+  const reset = await guidedInit({ target: f.root, sourceRoot, cache: f.cache, persistSession: false, resetSession: true });
+  assert.equal(reset.state, 'input-required'); assert(reset.questions.some(question => question.id === 'project.name'));
+  assert.deepEqual(snapshot(f.cache), before); assert.equal(fs.statSync(file).mtimeMs, time); assert.equal(fs.existsSync(f.root), false);
+});
+
+test('checked session reset binds only the target namespace and absent cleanup creates nothing', () => {
+  const f = fixture(), reset = describeDecisionSessionReset({ root: f.root, cache: f.cache });
+  assert.equal(reset.beforeHash, null); preflightDecisionSessionReset(reset);
+  assert.equal(applyDecisionSessionReset(reset).state, 'absent'); assert.equal(fs.existsSync(f.cache), false);
+  assert.throws(() => preflightDecisionSessionReset({ ...reset, file: path.join(f.directory, 'unrelated.json') }), /namespace/);
+  assert.throws(() => preflightDecisionSessionReset({ ...reset, unexpected: true } as typeof reset), /descriptor/);
+});
+
+test('checked session cleanup refuses changed bytes and active locks, then clears only its reviewed cache file', () => {
+  const f = fixture(), file = sessionFile(f.root, f.cache);
+  write(f.cache, path.basename(file), '{ stale or corrupt progress selected for reset'); write(f.cache, 'unrelated.json', 'Preserve another target cache.');
+  const reset = describeDecisionSessionReset({ root: f.root, cache: f.cache }), original = fs.readFileSync(file);
+  fs.writeFileSync(file, 'New user progress'); const changed = snapshot(f.cache);
+  assert.throws(() => applyDecisionSessionReset(reset), /changed since reset preview/); assert.deepEqual(snapshot(f.cache), changed);
+  fs.writeFileSync(file, original); write(f.cache, `${path.basename(file)}.lock`, 'Active or uncertain owner'); const locked = snapshot(f.cache);
+  assert.throws(() => preflightDecisionSessionReset(reset), /active or uncertain writer/); assert.deepEqual(snapshot(f.cache), locked);
+  fs.unlinkSync(`${file}.lock`); assert.equal(applyDecisionSessionReset(reset).state, 'cleared');
+  assert.equal(fs.existsSync(file), false); assert.equal(fs.existsSync(`${file}.lock`), false); assert.equal(fs.readFileSync(path.join(f.cache, 'unrelated.json'), 'utf8'), 'Preserve another target cache.');
 });
 
 test('completed greenfield init is a zero-prompt no-op before stale or corrupt cache inspection', async () => {

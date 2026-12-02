@@ -151,10 +151,672 @@
       "title": "IDEA mode for quick capture and registration",
       "tracker": "../../../_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/idea-capture.macro-execution.md",
       "workType": "proposal"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:52.188Z",
+        "fingerprint": "6e749d5733549ceb8dfdf80fc2c3773ef66a1b967bc6069c95dfba6aa3befd90",
+        "ownerId": "guided-workflows",
+        "requestId": "user:2026-11-28:workflow-ideas-research:task-workflow",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:52.188Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:52.188Z",
+              "fingerprint": "6e749d5733549ceb8dfdf80fc2c3773ef66a1b967bc6069c95dfba6aa3befd90",
+              "ownerId": "guided-workflows",
+              "requestId": "user:2026-11-28:workflow-ideas-research:task-workflow",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "guided-workflows/ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
+            "sourceIdea": "guided-workflows/ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
+            "status": "planned",
+            "title": "TASK workflow for actionable work alongside IDEA",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112",
+      "implementationStatus": "not-started",
+      "mode": "IDEA",
+      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+      "phase": "exploration",
+      "record": "guided-workflows/ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
+      "sourceIdea": "guided-workflows/ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
+      "status": "planned",
+      "title": "TASK workflow for actionable work alongside IDEA",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:53.050Z",
+        "fingerprint": "c0a8ad9295f25de6f174eed796d4e5f223d268e14b5dd445ac63d9eba12db42a",
+        "ownerId": "guided-workflows",
+        "requestId": "user:2026-11-28:workflow-ideas-research:tracker-policy",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:53.050Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:53.050Z",
+              "fingerprint": "c0a8ad9295f25de6f174eed796d4e5f223d268e14b5dd445ac63d9eba12db42a",
+              "ownerId": "guided-workflows",
+              "requestId": "user:2026-11-28:workflow-ideas-research:tracker-policy",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "guided-workflows/ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
+            "sourceIdea": "guided-workflows/ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
+            "status": "planned",
+            "title": "Optional issue tracking with editable IDEA and TASK templates",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f",
+      "implementationStatus": "not-started",
+      "mode": "IDEA",
+      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+      "phase": "exploration",
+      "record": "guided-workflows/ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
+      "sourceIdea": "guided-workflows/ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
+      "status": "planned",
+      "title": "Optional issue tracking with editable IDEA and TASK templates",
+      "workType": "idea"
+    },
+    {
+      "blockers": [
+        "Final onb-04/onb-05 acceptance retains actual managed-host/init feature qualification; current provisional package proof does not replace those gates."
+      ],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:54.222Z",
+        "fingerprint": "daff7bfbad211e85a8daaf33fedb0dc45108187d291298be220d19e66721cd39",
+        "ownerId": "guided-workflows",
+        "requestId": "user:2026-11-28:workflow-ideas-research:public-docs",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:54.222Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:54.222Z",
+              "fingerprint": "daff7bfbad211e85a8daaf33fedb0dc45108187d291298be220d19e66721cd39",
+              "ownerId": "guided-workflows",
+              "requestId": "user:2026-11-28:workflow-ideas-research:public-docs",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "guided-workflows/ideas/idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37.recon.md",
+            "sourceIdea": "guided-workflows/ideas/idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37.recon.md",
+            "status": "planned",
+            "title": "Sparse quick-start README and contributor entrypoint with public documentation",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-01T02:11:26.571Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "not-started",
+            "mode": "DESIGN",
+            "nextAction": "Review the public-onboarding draft and remaining release choices; implement the minimum public guides against delivered behavior.",
+            "phase": "design",
+            "record": "guided-workflows/public-onboarding.design.md",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T03:17:37.445Z",
+          "changes": {
+            "mode": "PLAN",
+            "nextAction": "The onboarding packet separates independent current-feature docs/diagram/timeout work from final managed-installer/init guide integration. Await an EXECUTE instruction for a ready selected slice.",
+            "phase": "planning",
+            "record": "guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md",
+            "tracker": "guided-workflows/execution/release-onboarding/release-onboarding.macro-execution.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:12:12.979Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Current-feature docs and portable adopter navigation are implemented with focused actual-command evidence. Complete integrated suite/review, then add qualified managed-install/init guidance after upstream evidence.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:39:20.698Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Current-feature README, CONTRIBUTING, public guides and portable adopter navigation are complete. Final managed/init quick-start acceptance remains onb-04/05 after qualified upstream init delivery.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T03:27:26.677Z",
+          "changes": {
+            "blockers": [
+              "Final onb-04/onb-05 acceptance retains actual managed-host/init feature qualification; current provisional package proof does not replace those gates."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Sparse README, CONTRIBUTING, public guides and portable adopter navigation are delivered; current packed command examples and mapped first/repeat setup pass. Complete onb-04 real feature/host qualification and onb-05 final public-guide acceptance after their actual prerequisites.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37",
+      "implementationStatus": "partial",
+      "mode": "EXECUTE",
+      "nextAction": "Sparse README, CONTRIBUTING, public guides and portable adopter navigation are delivered; current packed command examples and mapped first/repeat setup pass. Complete onb-04 real feature/host qualification and onb-05 final public-guide acceptance after their actual prerequisites.",
+      "phase": "verification",
+      "record": "guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md",
+      "sourceIdea": "guided-workflows/ideas/idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37.recon.md",
+      "status": "active",
+      "title": "Sparse quick-start README and contributor entrypoint with public documentation",
+      "tracker": "guided-workflows/execution/release-onboarding/release-onboarding.macro-execution.md",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:55.419Z",
+        "fingerprint": "254c3af325fa53cb399345f5fd817d08a6a3f5c0e7ae6f57199a4da11dd9977a",
+        "ownerId": "guided-workflows",
+        "requestId": "user:2026-11-28:workflow-ideas-research:workflow-mermaid",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:55.419Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:55.419Z",
+              "fingerprint": "254c3af325fa53cb399345f5fd817d08a6a3f5c0e7ae6f57199a4da11dd9977a",
+              "ownerId": "guided-workflows",
+              "requestId": "user:2026-11-28:workflow-ideas-research:workflow-mermaid",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "guided-workflows/ideas/idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44.recon.md",
+            "sourceIdea": "guided-workflows/ideas/idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44.recon.md",
+            "status": "planned",
+            "title": "README Mermaid diagram for the recommended workflow",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-01T02:05:58.743Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "README Mermaid source is added and independently reviewed; verify actual rendering and include it in final public onboarding acceptance. TASK remains proposed and CLOSE is the REVIEW outcome.",
+            "phase": "verification",
+            "record": "guided-workflows/public-onboarding.design.md",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:12:25.108Z",
+          "changes": {
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Exact README Mermaid parsed/rendered locally and visually reviewed. Carry actual GitHub rendering into final release verification; TASK remains proposed and CLOSE is the REVIEW outcome.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "guided-workflows/execution/release-onboarding/onb-02.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        }
+      ],
+      "id": "idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Exact README Mermaid parsed/rendered locally and visually reviewed. Carry actual GitHub rendering into final release verification; TASK remains proposed and CLOSE is the REVIEW outcome.",
+      "phase": "closed",
+      "record": "guided-workflows/public-onboarding.design.md",
+      "sourceIdea": "guided-workflows/ideas/idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44.recon.md",
+      "status": "completed",
+      "title": "README Mermaid diagram for the recommended workflow",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:58.168Z",
+        "fingerprint": "c4bcb796c69676372e955bb2c4af0f94f2f1c5a2e4b5a04dddccbccf9703b84e",
+        "ownerId": "guided-workflows",
+        "requestId": "user:2026-11-28:workflow-ideas-research:issue-metadata",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:58.168Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:58.168Z",
+              "fingerprint": "c4bcb796c69676372e955bb2c4af0f94f2f1c5a2e4b5a04dddccbccf9703b84e",
+              "ownerId": "guided-workflows",
+              "requestId": "user:2026-11-28:workflow-ideas-research:issue-metadata",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "guided-workflows/ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
+            "sourceIdea": "guided-workflows/ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
+            "status": "planned",
+            "title": "Configurable issue and task links in Markdown metadata",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09",
+      "implementationStatus": "not-started",
+      "mode": "IDEA",
+      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+      "phase": "exploration",
+      "record": "guided-workflows/ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
+      "sourceIdea": "guided-workflows/ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
+      "status": "planned",
+      "title": "Configurable issue and task links in Markdown metadata",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-11-29T00:56:00.874Z",
+        "fingerprint": "70ce3ba1678b79efef65077427472ed7636ae81184121d83941afaa49963a3b7",
+        "ownerId": "guided-workflows",
+        "requestId": "user:2026-11-28:workflow-ideas-research:idea-taxonomy",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:56:00.874Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:56:00.874Z",
+              "fingerprint": "70ce3ba1678b79efef65077427472ed7636ae81184121d83941afaa49963a3b7",
+              "ownerId": "guided-workflows",
+              "requestId": "user:2026-11-28:workflow-ideas-research:idea-taxonomy",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "guided-workflows/ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+            "sourceIdea": "guided-workflows/ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+            "status": "planned",
+            "title": "First-class owner-local ideas directories in the documentation taxonomy",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5",
+      "implementationStatus": "not-started",
+      "mode": "IDEA",
+      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+      "phase": "exploration",
+      "record": "guided-workflows/ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+      "sourceIdea": "guided-workflows/ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+      "status": "planned",
+      "title": "First-class owner-local ideas directories in the documentation taxonomy",
+      "workType": "idea"
+    },
+    {
+      "blockers": [
+        "Actual host acceptance remains incomplete: native Codex loaded the selected project skill/reference but Node refused with Windows parent-lstat EPERM; Claude Code is unavailable in the checked environments. Managed user-scope loading and default same-name resolution remain unverified."
+      ],
+      "capture": {
+        "capturedAt": "2026-11-30T20:44:02.051Z",
+        "fingerprint": "a2337503f7c24106f77ac8bd5219125a2a27629004d9821b8a7a5f68a79b9797",
+        "ownerId": "guided-workflows",
+        "requestId": "user:2026-11-30:global-cli-and-multi-agent-skill-availability",
+        "schemaVersion": 1,
+        "source": "user:2026-11-30:global-cli-and-multi-agent-skill-availability"
+      },
+      "history": [
+        {
+          "at": "2026-11-30T20:44:02.051Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-30T20:44:02.051Z",
+              "fingerprint": "a2337503f7c24106f77ac8bd5219125a2a27629004d9821b8a7a5f68a79b9797",
+              "ownerId": "guided-workflows",
+              "requestId": "user:2026-11-30:global-cli-and-multi-agent-skill-availability",
+              "schemaVersion": 1,
+              "source": "user:2026-11-30:global-cli-and-multi-agent-skill-availability"
+            },
+            "id": "idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "guided-workflows/ideas/idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544.recon.md",
+            "sourceIdea": "guided-workflows/ideas/idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544.recon.md",
+            "status": "planned",
+            "title": "Global npm CLI and discoverable portable skill across AI agents",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-01T02:11:28.043Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "not-started",
+            "mode": "DESIGN",
+            "nextAction": "Select the drafted first-release requirements, distribution and managed-skill designs; resolve version, supported hosts/platforms and setup guarantee before implementation.",
+            "phase": "design",
+            "record": "guided-workflows/global-installation-and-skill-availability.recon.md",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T03:17:35.902Z",
+          "changes": {
+            "mode": "PLAN",
+            "nextAction": "Resolve skill-01 material support/effect choices using the selected draft design; dependent managed-skill implementation waits for actual baseline selection/integration and separate EXECUTE authority.",
+            "phase": "planning",
+            "record": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+            "tracker": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:12:12.260Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Baseline is selected: Codex and Claude Code, user scope default, explicit project scope/update, no npm hook. Integrate checked managed core and CLI, then prove actual host/runtime behavior.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:39:19.964Z",
+          "changes": {
+            "blockers": [
+              "Actual selected-host invocation and managed user-scope host loading are unverified; Claude Code is unavailable here."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Managed core is complete; actual CLI/full-bundle/offline global/project trials pass. Finish host invocation and same-name resolution acceptance before completing the host endpoint and downstream gates.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T03:27:26.304Z",
+          "changes": {
+            "blockers": [
+              "Actual host acceptance remains incomplete: native Codex loaded the selected project skill/reference but Node refused with Windows parent-lstat EPERM; Claude Code is unavailable in the checked environments. Managed user-scope loading and default same-name resolution remain unverified."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Managed core, CLI setup/update/removal, current offline global/local npm installation, generated command shim and two-repository packed init are qualified. Finish actual managed user-scope host loading, default same-name resolution and successful selected-host bundled runtime invocation before closing skill-03/05.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544",
+      "implementationStatus": "partial",
+      "mode": "EXECUTE",
+      "nextAction": "Managed core, CLI setup/update/removal, current offline global/local npm installation, generated command shim and two-repository packed init are qualified. Finish actual managed user-scope host loading, default same-name resolution and successful selected-host bundled runtime invocation before closing skill-03/05.",
+      "phase": "verification",
+      "record": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+      "sourceIdea": "guided-workflows/ideas/idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544.recon.md",
+      "status": "active",
+      "title": "Global npm CLI and discoverable portable skill across AI agents",
+      "tracker": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
+      "workType": "idea"
+    },
+    {
+      "blockers": [
+        "Claude Code authentication/invocation remains unqualified. Codex managed-project discovery and bundled runtime are observed, including normal verifiedNode24 and scopedNode20 launch alternative; actual default managed-user loading and automatic same-name precedence remain unqualified without changing the existing legacy user skill.",
+        "npm whoami returned ENEEDAUTH; scope creation/publishing rights and final concrete artifact/version/channel publication approval remain unestablished."
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T02:01:29.234Z",
+          "changes": {
+            "blockers": [],
+            "id": "first-npm-release",
+            "implementationStatus": "not-started",
+            "mode": "DESIGN",
+            "nextAction": "Review the draft first-release requirements/designs, resolve version and supported host/setup choices, then PLAN selected implementation and release verification. README Mermaid inclusion is explicitly requested; publication remains separately authorized.",
+            "phase": "design",
+            "record": "../../contracts/framework/first-npm-release.requirements.md",
+            "source": "user:2026-11-30:first-npm-release-documentation",
+            "status": "active",
+            "title": "First npm release scope, installation, onboarding and acceptance",
+            "workType": "initiative"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-01T02:05:59.747Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "nextAction": "Verify selected status/README diagram delivery and review the six draft release documents. Select remaining version, hosts and setup/update policies before PLAN; publication remains separately authorized."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T02:25:45.714Z",
+          "changes": {
+            "blockers": [
+              "Integrated npm test has one hook-init subprocess timeout; the isolated case passed, but the full release gate is not green. See first-npm-release-preparation.verification.md."
+            ],
+            "nextAction": "Review/select the six draft release documents and remaining version, host/setup/update/dependency choices; resolve the recorded full-suite hook-init timeout before release acceptance. Status is delivered; README diagram source awaits actual rendering verification."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T03:17:35.384Z",
+          "changes": {
+            "blockers": [
+              "Managed-skill host/scope/setup/refresh baseline and actual upstream implementation evidence remain unselected/unavailable. Prior hook-init timeout is unexplained despite the new passing full suite."
+            ],
+            "mode": "PLAN",
+            "nextAction": "Review four owner-local packets and 18 planned slices. A new full suite passed (400 passed, one skipped), but retain the prior intermittent hook-init finding for onb-03 diagnosis. Next EXECUTE can target independent onboarding/diagram/timeout scope; installer choices and upstream evidence gates remain explicit.",
+            "phase": "planning",
+            "tracker": "guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:12:11.888Z",
+          "changes": {
+            "blockers": [
+              "Historical hook-init timeout remains unexplained despite isolated and measured parallel passes. Actual supported-host invocation evidence and final release version/channel/access remain outstanding."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Integrate managed installer and CLI, verify actual host loading, then qualify init and final onboarding. Independent onboarding/diagram/timeout diagnosis and artifact preflight are underway.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:39:19.597Z",
+          "changes": {
+            "blockers": [
+              "Selected-host invocation and managed user-scope discovery are unverified; Claude Code is absent from the checked environment.",
+              "The historical guard-init timeout remains unexplained despite measured pressure trials and passing suites.",
+              "Release version/channel, measured support matrix, dependency arrangement and publishing method/access remain unqualified."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Five slices are complete: current-feature onboarding, local Mermaid rendering, selected skill baseline, managed core and release preflight. Finish actual host/timing qualification, then dependent init/final guides and candidate validation.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T02:08:40.267Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Continue INIT-02 over the completed API/CLI qualification, verify refresh/removal, and correct measured redundant Git inspection. Original host/final-candidate/publication acceptance remains open; it no longer blocks independent code delivery.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T03:08:05.960Z",
+          "changes": {
+            "blockers": [
+              "Actual selected-host bundled runtime acceptance remains incomplete: native Codex loaded the project skill but its Node command refused with Windows EPERM; Claude Code is absent from checked environments. Managed user-scope loading and automatic same-name precedence remain unverified.",
+              "Release version/channel, full supported CI/host matrix, dependency arrangement and publishing method/access remain unqualified. Publication still requires explicit concrete authority."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Init coordinator/CLI, explicit managed refresh/removal and measured guard timing correction are implemented; complete independent composition and provisional packed CLI qualification, then finish genuine selected-host acceptance and final release policy/candidate gates.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T03:27:25.195Z",
+          "changes": {
+            "blockers": [
+              "Actual host acceptance remains incomplete: native Codex loaded the selected project skill/reference but Node refused with Windows parent-lstat EPERM; Claude Code is unavailable in the checked environments. Managed user-scope loading and default same-name resolution remain unverified.",
+              "Final release version/channel, full supported CI/host matrix, dependency arrangement and publishing method/access remain unqualified. No remote CI matrix, final candidate or publication authority is inferred."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Implementation and independent assurance are qualified, including current packed global/local setup in two repositories with saved two-host user policy and custom documentation mapping. Finish real selected-host acceptance, original final feature/public-guide gates, release policies and exact final candidate verification; publication remains separately authorized.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T22:23:33.771Z",
+          "changes": {
+            "blockers": [
+              "Actual host invocation/user-scope/default precedence remains unqualified; native Codex previously read project resources but Node failed at Windows parent lstat, and Claude Code has not been invoked.",
+              "Authenticated npm identity/scope publishing rights, reviewed final source revision, remote CI evidence and concrete final publication approval are not yet established."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Current release audit fixed caller-asset fallback and required notice preflight, and finalized managed/registry/PowerShell UTF8 public guidance. Freeze and verify this new source on all declared local Node/OS cells, prepare the exact candidate, then explain/test Codex Windows startup versus installed npm runtime paths. Initial candidate inputs are0.1.0 and the retained reviewed bundled snapshot.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T23:05:03.346Z",
+          "changes": {
+            "blockers": [
+              "Claude Code authentication/invocation remains unqualified. Codex managed-project discovery and bundled runtime are observed, including normal verifiedNode24 and scopedNode20 launch alternative; actual default managed-user loading and automatic same-name precedence remain unqualified without changing the existing legacy user skill.",
+              "npm whoami returned ENEEDAUTH; scope creation/publishing rights and final concrete artifact/version/channel publication approval remain unestablished."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Implementation and public setup guidance are complete; eight local Windows/Linux Node20/22/24/26 cells pass all CI-equivalent steps. Final LF/preserved-proof source and validated Codex guidance now need final Node24/package qualification, reviewed task-branch commit and exact-revision hosted CI. Candidate remains0.1.0 with the reviewed bundled snapshot; npm publication is separately authorized.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "first-npm-release",
+      "implementationStatus": "partial",
+      "mode": "EXECUTE",
+      "nextAction": "Implementation and public setup guidance are complete; eight local Windows/Linux Node20/22/24/26 cells pass all CI-equivalent steps. Final LF/preserved-proof source and validated Codex guidance now need final Node24/package qualification, reviewed task-branch commit and exact-revision hosted CI. Candidate remains0.1.0 with the reviewed bundled snapshot; npm publication is separately authorized.",
+      "phase": "verification",
+      "record": "../../contracts/framework/first-npm-release.requirements.md",
+      "source": "user:2026-11-30:first-npm-release-documentation",
+      "status": "active",
+      "title": "First npm release scope, installation, onboarding and acceptance",
+      "tracker": "guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md",
+      "workType": "initiative"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-11-27T23:13:31.817Z"
+  "updated": "2026-12-02T23:05:03.346Z"
 }

@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-12-01
 -->
 
 ## What Stavel is
@@ -23,15 +23,15 @@ Stavel's intended outcome is a traceable path from the user's problem and accept
 
 ## Current capabilities
 
-The [skill](capabilities/skill/index.md) is the agent-facing capability. Its current [guided-workflows feature](capabilities/skill/guided-workflows/index.md) owns conversational and lifecycle design with one cross-capability execution packet.
+The [skill](capabilities/skill/index.md) is the agent-facing capability. Its [guided-workflows feature](capabilities/skill/guided-workflows/index.md) owns conversational setup, lifecycle orchestration and source-backed delivery handoff. Capability-owned records identify current work; execution packets retain their own slice results and evidence.
 
-The [CLI](capabilities/cli/index.md) is the implemented tooling capability. Inspection, aligned planning/initialization, migration/recovery, structural checking, Markdown tooling and skill export have their own feature designs. Shared service contracts explain filesystem, naming, distribution and rule-support boundaries. Planned doctor and work-management features are explicitly labeled.
+The [CLI](capabilities/cli/index.md) is the implemented tooling capability. Inspection, aligned planning/initialization, migration/recovery, structural checking, Markdown tooling and skill export have their own feature owners. Doctor supplies bounded diagnosis/repair; work commands manage pointer-indexed capability records, status presents a read-only summary, and IDEA captures source-preserving thoughts. Shared service contracts explain filesystem, naming, distribution and rule-support boundaries. The public [CLI contract](../../public/framework-cli.contract.md) defines actual interfaces and limitations.
 
 These instructions guide agent behavior; they do not guarantee that an agent follows every requirement. Mechanical checks establish selected structural properties, while design suitability, required mechanisms and application behavior need appropriate review and behavioral evidence.
 
 ## Direction under design
 
-The [guided-workflow packet](./capabilities/skill/guided-workflows/index.md#guided-workflows-draft-packet) develops conversational setup and diagnosis, richer design packets, scoped customization, explicit lifecycle orchestration, story-linked execution and closure. It also defines configurable capability/contract homes and product-overview bootstrap expectations. These are planned additions; the packet does not establish that the proposed guided commands or resolver have shipped.
+Current [release planning](./capabilities/skill/guided-workflows/index.md) separates delivered behavior from proposed managed host-skill installation/refresh and the remaining first-publication work. The earlier guided-workflow draft is historical preparation; current feature owners and actual verification determine delivered scope. File presence, an accepted design or old planned prose does not establish runtime support.
 
 Substantial features follow the selected design-review boundary before implementation commitment. Work is divided into coherent delivery increments linked to stories and canonical acceptance. Active execution packets stay with their owner and move to a mirrored archive after accurate closure, while current product/design/contract documents remain maintained.
 

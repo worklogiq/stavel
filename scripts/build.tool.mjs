@@ -9,6 +9,23 @@ const markdownDependency = { name: 'markdown-commonjs', setup(builder) {
   builder.onResolve({ filter: /^@worklogiq\/mdcomposer$/ }, () => ({ path: require.resolve('@worklogiq/mdcomposer') }));
 } };
 
+// Resolve and read all required legal inputs before creating or changing output.
+const markdownDist = path.dirname(require.resolve('@worklogiq/mdcomposer'));
+const requiredNotice = file => {
+  if (!existsSync(file)) throw new Error(`Required bundled notice input is missing: ${file}`);
+  const text = readFileSync(file, 'utf8');
+  if (!text.trim()) throw new Error(`Required bundled notice input is empty: ${file}`);
+  return text;
+};
+const markdownNotices = requiredNotice(path.join(markdownDist, 'THIRD-PARTY-NOTICES.txt'));
+const typescriptRoot = path.dirname(require.resolve('typescript/package.json'));
+const typescriptLicense = requiredNotice(path.join(typescriptRoot, 'LICENSE.txt'));
+const typescriptNotices = requiredNotice(path.join(typescriptRoot, 'ThirdPartyNoticeText.txt'));
+const notices = 'Stavel bundles third-party software. Original licenses follow.\n\n'
+  + markdownNotices
+  + '\n\nTypeScript (Microsoft Corporation), Apache License 2.0\n\n' + typescriptLicense
+  + '\n\nTypeScript third-party notices\n\n' + typescriptNotices;
+
 mkdirSync('dist', { recursive: true });
 const entries = [
   ['src/index.ts', 'dist/index'],
@@ -28,13 +45,5 @@ await build({ entryPoints: ['src/stavel.cli.ts'], outfile: 'dist/stavel.cli.cjs'
 await build({ entryPoints: ['src/git-hook.cli.ts'], outfile: 'dist/stavel.git-hook.cjs',
   bundle: true, minify: true, platform: 'node', target: 'node20.19', format: 'cjs', plugins: [markdownDependency], define: { 'import.meta.url': 'undefined' } });
 execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.json'], { stdio: 'inherit' });
-const markdownDist = path.dirname(require.resolve('@worklogiq/mdcomposer'));
 copyFileSync(path.join(markdownDist, 'mdcomposer.cli.cjs'), 'dist/mdcomposer.cli.cjs');
-const markdownNotices = path.join(markdownDist, 'THIRD-PARTY-NOTICES.txt');
-const typescriptLicense = require.resolve('typescript/LICENSE.txt');
-const typescriptNotices = require.resolve('typescript/ThirdPartyNoticeText.txt');
-const notices = 'Stavel bundles third-party software. Original licenses follow.\n\n'
-  + (existsSync(markdownNotices) ? readFileSync(markdownNotices, 'utf8') : '')
-  + '\n\nTypeScript (Microsoft Corporation), Apache License 2.0\n\n' + readFileSync(typescriptLicense, 'utf8')
-  + '\n\nTypeScript third-party notices\n\n' + readFileSync(typescriptNotices, 'utf8');
 writeFileSync('dist/THIRD-PARTY-NOTICES.txt', notices, 'utf8');

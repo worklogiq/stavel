@@ -217,10 +217,409 @@
       "record": "services/filesystem/ci-paths.verification.md",
       "status": "completed",
       "title": "CI checkout and Windows path identity"
+    },
+    {
+      "blockers": [
+        "Actual selected-host acceptance remains incomplete under skill-03; skill-05 final delivery evidence retains it."
+      ],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:50.686Z",
+        "fingerprint": "6012105abcc808a925b3734aed115ff606f75857dbabbb1bf46be8882c596544",
+        "ownerId": "cli",
+        "requestId": "user:2026-11-28:workflow-ideas-research:skill-refresh",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:50.686Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:50.686Z",
+              "fingerprint": "6012105abcc808a925b3734aed115ff606f75857dbabbb1bf46be8882c596544",
+              "ownerId": "cli",
+              "requestId": "user:2026-11-28:workflow-ideas-research:skill-refresh",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "ideas/idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06.recon.md",
+            "sourceIdea": "ideas/idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06.recon.md",
+            "status": "planned",
+            "title": "Refresh managed skill information when Stavel is upgraded",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-01T02:11:24.966Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "not-started",
+            "mode": "DESIGN",
+            "nextAction": "Review the draft managed install/refresh mechanism; select host/scope, update policy and ownership/recovery details before implementation.",
+            "phase": "design",
+            "record": "skill-export/managed-skill-installation.design.md",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T03:17:36.417Z",
+          "changes": {
+            "mode": "PLAN",
+            "nextAction": "Follow the managed-skill packet: select the baseline, then deliver checked core, adapters and preserving refresh/removal before actual host/package evidence. No implementation starts in PLAN.",
+            "phase": "planning",
+            "record": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+            "tracker": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:12:12.623Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Integrate managed ownership receipts, explicit refresh/removal and CLI refusal/recovery; verify against isolated packed artifacts. Never silently overwrite edited or foreign skills.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:39:20.332Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Explicit refresh/removal mechanisms, receipts, conflicts, residual reporting and process-death recovery are implemented and tested in the shared core/CLI. Finish skill-03 host acceptance before opening the dependent skill-04/05 qualification endpoints.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T02:08:41.477Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "skill-04 is now in progress after actual completed core/CLI qualification. Finish targeted upward-version, retained-runtime/npm-uninstall and preserving recovery proof; keep skill-03 host acceptance required by skill-05.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T03:08:06.711Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "skill-04 explicit refresh/removal is implemented and qualified by version/receipt/recovery, actual isolated npm uninstall/retained runtime and read-only trials plus Windows/Linux full suites. Finish actual selected-host acceptance under skill-03 and final delivery evidence under skill-05; no implicit npm hook or baseline upgrade.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T03:27:25.934Z",
+          "changes": {
+            "blockers": [
+              "Actual selected-host acceptance remains incomplete under skill-03; skill-05 final delivery evidence retains it."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "skill-04 explicit refresh/removal is complete, including actual retained runtime/npm uninstall, receipt recovery, read-only diagnosis, final platform suites and independent review. Finish actual selected-host acceptance under skill-03 and final delivery qualification under skill-05.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06",
+      "implementationStatus": "partial",
+      "mode": "EXECUTE",
+      "nextAction": "skill-04 explicit refresh/removal is complete, including actual retained runtime/npm uninstall, receipt recovery, read-only diagnosis, final platform suites and independent review. Finish actual selected-host acceptance under skill-03 and final delivery qualification under skill-05.",
+      "phase": "verification",
+      "record": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+      "sourceIdea": "ideas/idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06.recon.md",
+      "status": "active",
+      "title": "Refresh managed skill information when Stavel is upgraded",
+      "tracker": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
+      "workType": "idea"
+    },
+    {
+      "blockers": [
+        "Original INIT-01 selected-host acceptance is incomplete; final INIT-04 preserves that acceptance gate."
+      ],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:51.490Z",
+        "fingerprint": "adf7119f5a7bf66ff7ae82d516a65edd374c6959e5b9aa20a20fc46e0f2c8fe3",
+        "ownerId": "cli",
+        "requestId": "user:2026-11-28:workflow-ideas-research:init-skill",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:51.490Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:51.490Z",
+              "fingerprint": "adf7119f5a7bf66ff7ae82d516a65edd374c6959e5b9aa20a20fc46e0f2c8fe3",
+              "ownerId": "cli",
+              "requestId": "user:2026-11-28:workflow-ideas-research:init-skill",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-install-the-selected-host-skill-during-init-c07a28878428",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "ideas/idea-install-the-selected-host-skill-during-init-c07a28878428.recon.md",
+            "sourceIdea": "ideas/idea-install-the-selected-host-skill-during-init-c07a28878428.recon.md",
+            "status": "planned",
+            "title": "Install the selected host skill during init",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-01T02:11:23.113Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "not-started",
+            "mode": "DESIGN",
+            "nextAction": "Review the draft first-release init/skill readiness contract alongside managed installation, then select the bounded implementation scope.",
+            "phase": "design",
+            "record": "initialization/first-release-initialization.design.md",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T03:17:36.926Z",
+          "changes": {
+            "mode": "PLAN",
+            "nextAction": "INIT-01 must qualify the real completed/integrated managed-skill endpoint and selected orchestration contract before dependent init code. Local ready eligibility does not satisfy the external gate.",
+            "phase": "planning",
+            "record": "initialization/execution/release-init-integration/release-init-integration.execution-plan.md",
+            "tracker": "initialization/execution/release-init-integration/release-init-integration.macro-execution.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T15:39:21.064Z",
+          "changes": {
+            "blockers": [
+              "The completed managed host endpoint and skill-05 release evidence required by INIT-01 are unavailable."
+            ],
+            "implementationStatus": "not-started",
+            "mode": "EXECUTE",
+            "nextAction": "INIT-01 inspected both actual init routes and selected shared interfaces, but its upstream gate remains incomplete. Finish managed host/release qualification before INIT-02 implementation; current init still does not ensure selected skills.",
+            "phase": "verification",
+            "status": "blocked"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T02:08:40.876Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "INIT-00 is complete and INIT-02 is in progress under the reviewed scheduling amendment. Implement both init routes and preserving all-child preflight/recovery. Original INIT-01 host acceptance still gates final INIT-04 qualification.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T03:08:06.339Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "INIT-02 coordinator and both CLI routes pass complete Windows/Linux suites and independent review. Complete INIT-03 adversarial composition; retain original INIT-01 host acceptance and INIT-04 final packed qualification gates. No further basic preservation implementation is deferred.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-02T03:27:25.565Z",
+          "changes": {
+            "blockers": [
+              "Original INIT-01 selected-host acceptance is incomplete; final INIT-04 preserves that acceptance gate."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "INIT-02 implementation and INIT-03 adversarial assurance are complete; actual current packed first/repeat setup, custom mapped repository and shared selected user policy pass. Finish original INIT-01 actual host acceptance before final INIT-04 feature-artifact qualification.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "idea-install-the-selected-host-skill-during-init-c07a28878428",
+      "implementationStatus": "partial",
+      "mode": "EXECUTE",
+      "nextAction": "INIT-02 implementation and INIT-03 adversarial assurance are complete; actual current packed first/repeat setup, custom mapped repository and shared selected user policy pass. Finish original INIT-01 actual host acceptance before final INIT-04 feature-artifact qualification.",
+      "phase": "verification",
+      "record": "initialization/execution/release-init-integration/release-init-integration.execution-plan.md",
+      "sourceIdea": "ideas/idea-install-the-selected-host-skill-during-init-c07a28878428.recon.md",
+      "status": "active",
+      "title": "Install the selected host skill during init",
+      "tracker": "initialization/execution/release-init-integration/release-init-integration.macro-execution.md",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:56.843Z",
+        "fingerprint": "340ebd0a4b3f3af52d55dee9eb64b0066f544ba510bff99773a14bef62f90c1e",
+        "ownerId": "cli",
+        "requestId": "user:2026-11-28:workflow-ideas-research:status-summary",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:56.843Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:56.843Z",
+              "fingerprint": "340ebd0a4b3f3af52d55dee9eb64b0066f544ba510bff99773a14bef62f90c1e",
+              "ownerId": "cli",
+              "requestId": "user:2026-11-28:workflow-ideas-research:status-summary",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "ideas/idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2.recon.md",
+            "sourceIdea": "ideas/idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2.recon.md",
+            "status": "planned",
+            "title": "Concise source-backed status for in-flight work",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-01T02:03:40.707Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "not-started",
+            "mode": "DESIGN",
+            "nextAction": "Implement the user-selected read-only stavel status command over the existing work reader; verify human/JSON output, source errors and no-write behavior.",
+            "phase": "design",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T02:05:20.033Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Verify the implemented read-only status summary with focused and full tests, real human/JSON queries and failure/no-write cases; reconcile help and source evidence before closure.",
+            "phase": "implementation",
+            "record": "work-management/work-management.design.md",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-01T02:25:45.165Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Use stavel status for readable repository work summaries or --json for complete records/provenance. Release preparation retains the unrelated full-suite hook-init timeout finding.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../../contracts/framework/first-npm-release-preparation.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        }
+      ],
+      "id": "idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Use stavel status for readable repository work summaries or --json for complete records/provenance. Release preparation retains the unrelated full-suite hook-init timeout finding.",
+      "phase": "closed",
+      "record": "work-management/work-management.design.md",
+      "sourceIdea": "ideas/idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2.recon.md",
+      "status": "completed",
+      "title": "Concise source-backed status for in-flight work",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-11-29T00:55:59.622Z",
+        "fingerprint": "b6caffe1fe6410abb9befa846d527ecda645ac936703cbe7d93071f66e1ae836",
+        "ownerId": "cli",
+        "requestId": "user:2026-11-28:workflow-ideas-research:lifecycle-guard",
+        "schemaVersion": 1,
+        "source": "user:2026-11-28:workflow-ideas-research"
+      },
+      "history": [
+        {
+          "at": "2026-11-29T00:55:59.622Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-11-29T00:55:59.622Z",
+              "fingerprint": "b6caffe1fe6410abb9befa846d527ecda645ac936703cbe7d93071f66e1ae836",
+              "ownerId": "cli",
+              "requestId": "user:2026-11-28:workflow-ideas-research:lifecycle-guard",
+              "schemaVersion": 1,
+              "source": "user:2026-11-28:workflow-ideas-research"
+            },
+            "id": "idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+            "sourceIdea": "ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+            "status": "planned",
+            "title": "Review lifecycle metadata and checklist consistency before commit",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556",
+      "implementationStatus": "not-started",
+      "mode": "IDEA",
+      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+      "phase": "exploration",
+      "record": "ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+      "sourceIdea": "ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+      "status": "planned",
+      "title": "Review lifecycle metadata and checklist consistency before commit",
+      "workType": "idea"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-11-29T00:47:31.922Z"
+  "updated": "2026-12-02T03:27:25.934Z"
 }

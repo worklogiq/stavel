@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { applyPlan, rollbackMigration } from './migration.service.js';
-import { setLocalGitGuards, planRepositoryGitGuards, activateGitGuards, augmentGitGuardPlan, gitProtectionPolicy, inspectGitGuards, planGitGuardInstallation, recoverGitGuardInstallation, runGitHook, verifyGitGuardActivation } from './git-guard.service.js';
+import { setLocalGitGuards, planRepositoryGitGuards, activateGitGuards, augmentGitGuardPlan, gitProtectionPolicy, inspectGitGuards, planGitGuardInstallation, preflightGitGuardActivation, recoverGitGuardInstallation, runGitHook, verifyGitGuardActivation } from './git-guard.service.js';
 import { mutationPlan } from './effects.service.js';
 import type { FrameworkConfig } from './framework.types.js';
 
@@ -160,6 +160,39 @@ test('nonGit stages only selected assets and retains pending activation without 
 test('stale config/foreign Git lock refuse without activating or removing locks', t => {
   const { root } = fixture(t); const selected = planGitGuardInstallation({ root, bundlePath, alignment }); g(root, ['config', 'fixture.changed', 'user-edit']); const before = snapshot(root); assert.throws(() => applyPlan(selected.assets), /config changed|stale/); assert.deepEqual(snapshot(root), before);
   const fresh = planGitGuardInstallation({ root, bundlePath, alignment }); write(root, '.git/config.lock', 'foreign writer'); const locked = snapshot(root); assert.throws(() => applyPlan(fresh.assets), /config.lock|foreign|incomplete/); assert.equal(fs.readFileSync(path.join(root, '.git/config.lock'), 'utf8'), 'foreign writer'); assert.equal(g(root, ['config', '--get', 'core.hooksPath'], { allowFailure: true }).status, 1); assert.ok(Object.keys(locked).length);
+});
+
+test('a successful guard preflight does not hide later local config or foreign hook changes', t => {
+  for (const change of ['config', 'foreign-hook'] as const) {
+    const { root } = fixture(t), originalConfig = fs.readFileSync(path.join(root, '.git/config'));
+    const selected = install(root); write(root, '.git/config', originalConfig);
+    preflightGitGuardActivation(selected.activation!);
+    if (change === 'config') g(root, ['config', 'fixture.afterPreflight', 'preserve user choice']);
+    else write(root, '.git/hooks/pre-commit', '#!/bin/sh\n# Foreign integration added after preflight\n');
+    const changed = snapshot(root);
+    assert.throws(() => activateGitGuards(selected.activation!), change === 'config' ? /config changed after guard preview/ : /custom files|foreign/);
+    assert.deepEqual(snapshot(root), changed);
+    assert.equal(fs.existsSync(path.join(root, '.stavel/runtime/writer.lock')), false);
+  }
+});
+
+test('activation rechecks foreign integration after acquiring its writer lock', t => {
+  const { root } = fixture(t), originalConfig = fs.readFileSync(path.join(root, '.git/config'));
+  const selected = install(root); write(root, '.git/config', originalConfig);
+  const before = snapshot(root), foreign = '#!/bin/sh\n# Foreign integration appeared at the activation boundary\n';
+  const writer = path.join(root, '.stavel/runtime/writer.lock'), foreignHook = path.join(root, '.git/hooks/pre-commit');
+  const originalWrite = fs.writeFileSync; let injected = false;
+  const writes = t.mock.method(fs, 'writeFileSync', (...args: Parameters<typeof fs.writeFileSync>) => {
+    const result = originalWrite(...args);
+    if (!injected && String(args[0]) === writer) { injected = true; originalWrite(foreignHook, foreign); }
+    return result;
+  });
+  assert.throws(() => activateGitGuards(selected.activation!), /custom files|foreign/);
+  writes.mock.restore();
+  assert.equal(injected, true, 'foreign integration must arrive after the owned writer lock is acquired');
+  assert.deepEqual(snapshot(root), { ...before, '.git/hooks/pre-commit': Buffer.from(foreign).toString('base64') });
+  assert.equal(fs.existsSync(path.join(root, '.git/config.lock')), false);
+  assert.equal(fs.existsSync(writer), false);
 });
 
 test('injected activation interruption retains private journal and resumes; rollback restores config before removing owned assets', t => {

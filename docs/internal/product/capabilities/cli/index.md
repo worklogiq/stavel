@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-11-30
 -->
 
 The CLI is an implemented Stavel capability alongside the [skill](../skill/index.md). It exposes deterministic inspection, planning, aligned application, checks, Markdown tooling and skill export. Agent workflows consume the same operations where supported.
@@ -27,10 +27,16 @@ The CLI is an implemented Stavel capability alongside the [skill](../skill/index
 | [Portable skill export](skill-export/skill-export.design.md) | export-skill |
 | [CLI help and capability discovery](help/help.design.md) | help; --help; -h |
 | [Diagnosis and reviewed repair](doctor/doctor.design.md) | doctor; bounded preview/repair |
-| [Work records, queries and schema upgrades](work-management/work-management.design.md) | work list/create/update/migrate/apply/recover |
+| [Work records, queries and schema upgrades](work-management/work-management.design.md) | status; work list/create/update/migrate/apply/recover |
 | [IDEA capture](idea-capture/idea-capture.design.md) | idea; aligned capture, preview and stable retry |
 
 ## Shared services and delivery
+
+The selected release planning scope has owner-local [managed-skill delivery](skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md) and [init integration](initialization/execution/release-init-integration/release-init-integration.execution-plan.md) packets. The [single coordination plan](../skill/guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md) describes future evidence gates; packet presence does not imply implementation readiness or closure.
+
+First-release proposals have local owners for [managed skill installation/refresh](skill-export/managed-skill-installation.design.md) and [initialization/skill readiness](initialization/first-release-initialization.design.md), coordinated by the [draft release requirements](../../contracts/framework/first-npm-release.requirements.md). Existing feature contracts stay authoritative until a scoped amendment is selected.
+
+The [workflow and onboarding ideas research](../skill/guided-workflows/workflow-ideas.recon.md) links new CLI-owned installation, refresh, status and lifecycle-review proposals alongside related skill workflow ideas.
 
 The services directory documents filesystem, naming, distribution, test placement and shared policy helpers once; the architecture maps every current service to those or its owning feature. Shared framework/configuration/distribution contracts remain in their accepted homes.
 

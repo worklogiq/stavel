@@ -54,10 +54,14 @@ test('mapped taxonomy and selected optional tooling require their concrete confi
 });
 
 test('init dry-run creates no files; actual init seeds an editable template and ask policy', () => {
-  const f = fixture(); const input = path.join(f.directory, 'answers.json'); fs.writeFileSync(input, JSON.stringify(f.answers));
-  const args = [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', f.root, '--name', 'Story fixture', '--answers', input, '--source-root', sourceRoot];
-  const preview = spawnSync(process.execPath, [...args, '--dry-run'], { encoding: 'utf8' }); assert.equal(preview.status, 0, preview.stderr); assert.equal(fs.existsSync(f.root), false);
-  const applied = spawnSync(process.execPath, args, { encoding: 'utf8' }); assert.equal(applied.status, 0, applied.stderr);
+  const f = fixture(); const input = path.join(f.directory, 'answers.json');
+  const record = structuredClone(f.answers); record.configuration = { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } };
+  Object.assign(record.answers, { 'product.audience': 'Repository contributors', 'product.scope': 'Story template initialization', 'product.outcomes': 'Editable stories and preserved policy' });
+  fs.writeFileSync(input, JSON.stringify(record));
+  const args = [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', f.root, '--name', 'Story fixture', '--answers', input, '--source-root', sourceRoot, '--configuration-home', 'root', '--agent', 'codex', '--user-home', path.join(f.directory, 'isolated skills home')];
+  const childOptions = { encoding: 'utf8' as const, timeout: 180000, maxBuffer: 32 * 1024 * 1024 };
+  const preview = spawnSync(process.execPath, [...args, '--dry-run'], childOptions); assert.equal(preview.status, 0, preview.stderr); assert.equal(fs.existsSync(f.root), false);
+  const applied = spawnSync(process.execPath, args, childOptions); assert.equal(applied.status, 0, applied.stderr);
   assert.ok(fs.readFileSync(path.join(f.root, templateName), 'utf8').includes('## Acceptance'));
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(f.root, 'stavel.config.json'), 'utf8')).workflow.stories, { generation: 'ask', template: templateName });
   assert.equal(Object.hasOwn(JSON.parse(fs.readFileSync(path.join(f.root, '.stavel.json'), 'utf8')).files, templateName), false, 'repository template is not an immutable upstream asset');

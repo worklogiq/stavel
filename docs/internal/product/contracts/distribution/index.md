@@ -6,7 +6,13 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-11-30
 -->
 
 The [dependency snapshot contract](dependency-snapshots.contract.md) owns current pre-publication package dependencies and the deferred registry-release boundary. [Capabilities](../../capabilities/index.md) consume that common delivery contract.
+
+The draft [npm release design](npm-release.design.md) specifies candidate artifacts, dependency decisions, checks, publication preflight and registry verification under the [first-release requirements](../framework/first-npm-release.requirements.md). It does not authorize publication.
+
+The [initial release input selection](initial-release-inputs.decision.md) fixes 0.1.0 and the existing bundled dependency snapshot for candidate preparation. Actual host/CI/artifact acceptance and separate publication authority remain required.
+
+The [candidate/release execution packet](execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md) separates local preparation, real upstream evidence qualification, exact candidate acceptance and separately authorized publication. All slice states begin planned.

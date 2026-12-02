@@ -62,6 +62,8 @@ export interface FileTransition { path: string; beforePath?: string; before: str
 export interface MigrationJournal {
   schemaVersion: 1; plan: MigrationPlan; state: 'applying' | 'complete' | 'rolling-back' | 'rolled-back';
   files: FileTransition[]; completedPaths: string[]; createdDirectories: string[];
+  /** Opaque adapter recovery data, persisted and checksummed before planned effects. */
+  recoveryContext?: Record<string, unknown>;
 }
 export interface CreatePlanOptions {
   root: string; name: string; track?: Track; mode?: 'bootstrap' | 'adopt' | 'migrate';

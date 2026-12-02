@@ -7,6 +7,54 @@ import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 
+test('build refuses missing or empty bundled notice inputs before changing distribution output', () => {
+  const actualBuild = fs.readFileSync('scripts/build.tool.mjs');
+  const requireSource = createRequire(path.resolve('package.json'));
+  const esbuildRoot = path.dirname(requireSource.resolve('esbuild/package.json'));
+  const noticeFiles = [
+    'node_modules/@worklogiq/mdcomposer/dist/THIRD-PARTY-NOTICES.txt',
+    'node_modules/typescript/LICENSE.txt',
+    'node_modules/typescript/ThirdPartyNoticeText.txt',
+  ];
+  for (const missing of noticeFiles) for (const condition of ['missing', 'empty']) for (const priorOutput of [false, true]) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-build-notices-'));
+    const write = (name: string, text: string | Buffer): void => {
+      fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+      fs.writeFileSync(path.join(root, name), text);
+    };
+    try {
+      write('package.json', '{"type":"module"}\n');
+      write('scripts/build.tool.mjs', actualBuild);
+      fs.mkdirSync(path.join(root, 'node_modules'));
+      fs.symlinkSync(esbuildRoot, path.join(root, 'node_modules/esbuild'), process.platform === 'win32' ? 'junction' : 'dir');
+      write('node_modules/@worklogiq/mdcomposer/package.json', '{"main":"dist/index.cjs"}\n');
+      write('node_modules/@worklogiq/mdcomposer/dist/index.cjs', 'module.exports = {};\n');
+      write('node_modules/typescript/package.json', '{"name":"typescript"}\n');
+      for (const name of noticeFiles) write(name, 'Fixture notice text\n');
+      if (condition === 'missing') fs.unlinkSync(path.join(root, missing));
+      else write(missing, ' \r\n\t');
+      if (priorOutput) write('dist/retained/user-owned.txt', Buffer.from([0, 255, 17, 10]));
+      const snapshot = (): unknown => {
+        if (!fs.existsSync(path.join(root, 'dist'))) return null;
+        const collect = (directory: string): unknown[] => fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).map(entry => {
+          const file = path.join(directory, entry.name), stat = fs.statSync(file);
+          return { name: path.relative(root, file), mtime: stat.mtimeMs, content: entry.isDirectory() ? collect(file) : fs.readFileSync(file).toString('hex') };
+        });
+        return { mtime: fs.statSync(path.join(root, 'dist')).mtimeMs, entries: collect(path.join(root, 'dist')) };
+      };
+      const before = snapshot();
+      const result = spawnSync(process.execPath, ['scripts/build.tool.mjs'], { cwd: root, encoding: 'utf8', timeout: 30000 });
+      const context = `${missing}, ${condition}, priorOutput=${priorOutput}\n${result.stdout}\n${result.stderr}`;
+      assert.notEqual(result.status, 0, context);
+      assert.match(result.stderr, /Required bundled notice input is (?:missing|empty):/, context);
+      assert.match(result.stderr, new RegExp(path.basename(missing).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), context);
+      assert.deepEqual(snapshot(), before, context);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
 test('both public library formats execute optional source rules from bundled artifacts', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-package-'));
   fs.mkdirSync(path.join(root, 'src'));

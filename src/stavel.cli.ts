@@ -11,24 +11,25 @@ import { checkRepository } from './checking.service.js';
 import { exportSkill } from './export.service.js';
 import { jsonText, readJson, Refused, targetRoot } from './filesystem.service.js';
 import type { AnswersDocument, MigrationPlan, Track } from './framework.types.js';
-import { discoverScope, guidedInit } from './guided.service.js';
+import { discoverScope } from './guided.service.js';
 import { diagnoseRepository, previewRepairs } from './doctor.service.js';
 import { annotateEffects, bindPlanInputs } from './effects.service.js';
 import { resolveRepositoryConfiguration, packagedConfigurationDefinitions, plannedRepositoryConfiguration } from './configuration.service.js';
 import { locateDistribution } from './distribution.service.js';
 import { effectiveHelp } from './help.service.js';
 import { loadArtifactCatalog, artifactBaselineDefinitions, previewArtifacts } from './artifact.service.js';
-import { readWork, workOptionsForConfiguration, bindWorkPlanInputs, planWorkCreate, planWorkUpdate, planWorkMigration, applyWorkPlan, recoverWork } from './work.service.js';
-import type { WorkPlan, WorkCreateInput, WorkUpdateInput } from './work.service.js';
+import { readWork, summarizeWork, workOptionsForConfiguration, bindWorkPlanInputs, planWorkCreate, planWorkUpdate, planWorkMigration, applyWorkPlan, recoverWork } from './work.service.js';
+import type { WorkPlan, WorkCreateInput, WorkUpdateInput, WorkReport, WorkSummary } from './work.service.js';
 import { planExecutionPacket, planPacketMigration, readExecutionPacket, planPacketArchive, planVibeCheckpoint, planSliceTransition } from './lifecycle.service.js';
 import { planIdeaCapture } from './idea.service.js';
 import { setLocalGitGuards, planRepositoryGitGuards, augmentGitGuardPlan, inspectGitGuards, recoverGitGuardInstallation } from './git-guard.service.js';
-import { initializationReadiness } from './initialization.service.js';
+import { runManagedSkillsCli } from './managed-skills.cli.js';
+import { runInitCli } from './init.cli.js';
 
 const help = `Usage: stavel <command> [options]
 
 Guided commands (detect project root; explicit --target always wins):
-  init                     Ask questions, align choices, preview and offer setup.
+  init                     Align repository setup and ensure selected host skills.
   idea "short thought"     Capture and register an idea; --capability resolves its owner.
   hooks inspect|resume|rollback  Inspect local guard setup or recover its activation.
   hooks enable|disable --local|--repo  Select checkout-only or committed protection.
@@ -36,6 +37,7 @@ Guided commands (detect project root; explicit --target always wins):
   doctor                   Report findings, then offer a repair preview.
   help --json [--target PATH] Explain available CLI and agent capabilities.
   config explain           Explain effective configuration and provenance.
+  status                   Summarize open initiatives and ideas; --json includes source records.
   work list|create|update|migrate|apply|recover   Manage pointer-indexed work.
   artifacts list|plan       Inspect templates or preview owner-aware documents.
   packet plan|migrate|read|update|close|archive|vibe    Manage delivery records.
@@ -63,6 +65,10 @@ Applying an aligned plan:
 
 Packaging:
   export-skill --output PATH [--dry-run]
+  skills inspect|install|ensure|update|remove|resume|rollback
+    --agent codex,claude-code [--scope user|project] [--user-home PATH]
+    [--target PATH] [--save-selection] [--preview|--dry-run] [--json]
+  skills --help            Standalone setup, sealed plans and explicit recovery.
 
 Agent workflows (through the skill; these are not CLI execution subcommands):
   EXPERIMENT   Standalone experiments, proofs of concept and bounded learning.
@@ -86,6 +92,7 @@ Options:
   --source-root PATH       Explicit package asset root (normally auto-detected).
   --framework-path REL     Relocate adopted internal framework docs within target.
   --scope ID_OR_PATH       Select declared capability/source policy for read/workflow commands.
+  --skill-scope user|project  Select init skill placement (user by default).
   --upgrade-baseline       Explicit aligned migrate operation to selected package defaults.
   --configuration-home root|directory   Select the supported policy representation.
   --answers FILE           JSON answers plus alignment.confirmed=true and the actual instruction reference.
@@ -106,18 +113,45 @@ function humanPreview(plan: MigrationPlan): string {
   return `Preview ${plan.id.slice(0, 12)} for ${plan.root}\n${plan.operations.length} file operations; no changes applied. Use --json for the full serialized plan.\n${activation}\n${plan.operations.map(operation => `${operation.kind.padEnd(6)} ${operation.path} (${operation.reason})`).join('\n')}\n`;
 }
 
+function humanStatus(report: WorkReport, summary?: WorkSummary): string {
+  const line = (value: string): string => value.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
+  const output = [`Stavel status: ${report.state}`, `Repository: ${line(report.target)}`, `Registry: ${line(report.registryFile)}`];
+  if (summary) {
+    const { counts } = summary;
+    output.push(`${counts.total} total; ${counts.open} open (${counts.initiatives} initiatives, ${counts.ideas} ideas); ${counts.completed} completed; ${counts.cancelled} cancelled.`);
+    if (!counts.total) output.push('No work items are registered.');
+    else if (!counts.open) output.push('No open work.');
+    for (const [title, items] of [['Initiatives', summary.initiatives], ['Ideas', summary.ideas]] as const) {
+      if (!items.length) continue;
+      output.push('', `${title} (${items.length})`);
+      for (const item of items) {
+        output.push(`  ${item.capabilityId}/${item.id}: ${line(item.title)}`,
+          `    Status: ${line(item.status)} | Phase: ${line(item.phase)} | Mode: ${line(item.mode)} | Implementation: ${line(item.implementationStatus)}`,
+          `    Next: ${line(item.nextAction)}`);
+        if (item.blockers.length) output.push(`    Blockers: ${item.blockers.map(line).join('; ')}`);
+        output.push(`    Record: ${line(item.record)}`);
+        if (item.tracker) output.push(`    Tracker: ${line(item.tracker)}`);
+        output.push(`    Source: ${line(item.sourceFile)}`);
+      }
+    }
+    output.push('', 'Declared work state; completion is not independently verified. Use --json for all records and source hashes.');
+  }
+  if (report.issues.length) output.push('', ...report.issues.map(issue => `Finding: ${line(issue)}`));
+  return output.join('\n') + '\n';
+}
+
 interface Parsed { command: string; subcommand?: string; ideaText?: string; values: Record<string, string>; flags: Set<string> }
 function parse(argv: string[]): Parsed {
   const tokens = [...argv];
   const command = tokens.shift() ?? 'help';
   const ideaText = command === 'idea' && tokens[0] && !tokens[0].startsWith('-') ? tokens.shift() : undefined;
-  const subcommand = ['migrate', 'work', 'config', 'artifacts', 'packet', 'hooks'].includes(command) && tokens[0] && !tokens[0].startsWith('-') ? tokens.shift() : undefined;
+  const subcommand = ['migrate', 'work', 'config', 'artifacts', 'packet', 'hooks', 'skills'].includes(command) && tokens[0] && !tokens[0].startsWith('-') ? tokens.shift() : undefined;
   const values: Record<string, string> = {};
   const flags = new Set<string>();
-  const options = new Set(['target', 'name', 'track', 'mode', 'answers', 'plan', 'journal', 'output', 'framework-path', 'source-root', 'input', 'instruction', 'performed-by', 'configuration-home', 'registry', 'scope', 'capability', 'status-file', 'title', 'owner', 'request-id']);
+  const options = new Set(['target', 'name', 'track', 'mode', 'answers', 'plan', 'journal', 'output', 'framework-path', 'source-root', 'input', 'instruction', 'performed-by', 'configuration-home', 'registry', 'scope', 'capability', 'status-file', 'title', 'owner', 'request-id', 'agent', 'user-home', 'skill-scope']);
   while (tokens.length) {
     const token = tokens.shift()!;
-    if (['--help', '-h', '--dry-run', '--json', '--non-interactive', '--preview', '--apply', '--repair', '--reset-session', '--upgrade-baseline', '--local', '--repo'].includes(token)) { flags.add(token.replace(/^--?/, '')); continue; }
+    if (['--help', '-h', '--dry-run', '--json', '--non-interactive', '--preview', '--apply', '--repair', '--reset-session', '--upgrade-baseline', '--local', '--repo', '--save-selection', '--allow-downgrade'].includes(token)) { flags.add(token.replace(/^--?/, '')); continue; }
     if (!token.startsWith('--')) throw new Refused(`unexpected argument: ${token}`);
     const [name, ...equals] = token.slice(2).split('=');
     if (!options.has(name)) throw new Refused(`unknown option: --${name}`);
@@ -148,6 +182,11 @@ export async function runCli(argv: string[], io: { out?: (text: string) => void;
     }
     const parsed = parse(argv);
     const { values, flags } = parsed;
+    if (parsed.command === 'init' && (flags.has('help') || flags.has('h'))) return await runInitCli({ values, flags, out, error });
+    if (parsed.command === 'skills') {
+      const ask = flags.has('json') || flags.has('non-interactive') ? undefined : io.ask ?? (process.stdin.isTTY ? async (prompt: string): Promise<string> => { const terminal = createInterface({ input: process.stdin, output: process.stderr }); try { return await terminal.question(prompt + '\n> '); } finally { terminal.close(); } } : undefined);
+      return await runManagedSkillsCli({ subcommand: parsed.subcommand, values, flags, out, error, ask });
+    }
     if (['help', '--help', '-h'].includes(parsed.command) || flags.has('help') || flags.has('h')) {
       if (flags.has('json') || values.target || values.scope) {
         const context = values.target || values.scope ? discoverScope({ target: values.target }) : undefined;
@@ -170,6 +209,22 @@ export async function runCli(argv: string[], io: { out?: (text: string) => void;
     if (flags.has('apply') && flags.has('preview')) throw new Refused('--apply conflicts with --preview');
     const track = (values.track ?? 'existing') as Track;
     if (!['greenfield', 'existing', 'research'].includes(track)) throw new Refused(`invalid track: ${track}`);
+    if (parsed.command === 'status') {
+      for (const flag of flags) if (!['json', 'non-interactive', 'preview', 'dry-run'].includes(flag)) throw new Refused(`status is read-only; --${flag} is not supported`);
+      for (const name of Object.keys(values)) if (!['target', 'source-root', 'scope', 'registry'].includes(name)) throw new Refused(`status does not support --${name}`);
+      const scope = discoverScope({ target: values.target });
+      if (scope.state === 'ambiguous') {
+        const result = { state: 'input-required', questions: [{ id: 'scope', prompt: 'Select a project root using --target.', candidates: scope.candidates }] };
+        out(flags.has('json') ? jsonText(result) : `Project scope is ambiguous. Use --target to select a repository:\n${scope.candidates.map(candidate => `  ${candidate.path}`).join('\n')}\n`);
+        return 2;
+      }
+      const distribution = locateDistribution(sourceRoot);
+      const resolution = resolveRepositoryConfiguration({ root: scope.root!, packagedBaseline: distribution.config, packagedDefinitions: packagedConfigurationDefinitions(distribution), scope: values.scope });
+      const report = readWork({ ...workOptionsForConfiguration(scope.root!, resolution.config), ...(values.registry ? { registryFile: values.registry } : {}) });
+      const summary = report.state === 'missing' || report.state === 'invalid' ? undefined : summarizeWork(report);
+      out(flags.has('json') ? jsonText({ ...report, ...(summary ? { summary } : {}), ...(values.scope ? { scope: values.scope } : {}), configurationSources: Object.entries(resolution.inputs).map(([path, sha256]) => ({ path, sha256 })) }) : humanStatus(report, summary));
+      return summary ? 0 : 1;
+    }
     const answers = values.answers ? readJson<AnswersDocument>(path.resolve(values.answers)) : undefined;
     const ask = flags.has('json') || flags.has('non-interactive') ? undefined : io.ask ?? (process.stdin.isTTY ? async (prompt: string): Promise<string> => { const terminal = createInterface({ input: process.stdin, output: process.stderr }); try { return await terminal.question(prompt + '\n> '); } finally { terminal.close(); } } : undefined);
     const authorKind = values['performed-by'] === 'agent' ? 'agent-assisted' as const : 'deterministic' as const;
@@ -179,6 +234,7 @@ export async function runCli(argv: string[], io: { out?: (text: string) => void;
       for (const warning of result.execution?.warnings ?? []) error(`Warning: ${warning}\n`);
       return result;
     };
+    if (parsed.command === 'init') return await runInitCli({ values, flags, answers, out, error, ask, reviewRepositoryPlan: reportProvenance });
     const selectedScope = async (): Promise<string | undefined> => {
       const scope = discoverScope({ target: values.target });
       if (scope.state === 'selected') return scope.root;
@@ -246,22 +302,6 @@ export async function runCli(argv: string[], io: { out?: (text: string) => void;
       out(jsonText({ ...summary, state: 'captured', result: effect })); return 0;
     }
     if (values.scope && ['init', 'bootstrap', 'adopt', 'plan', 'migrate'].includes(parsed.command)) throw new Refused('--scope selects workflow/check views; adoption writes repository policy and require a project --target instead');
-    if (parsed.command === 'init' && (!answers || !values.name)) {
-      const result = await guidedInit({ target: values.target, sourceRoot, name: values.name, track: values.track as Track | undefined, answers, ask, resetSession: flags.has('reset-session'), frameworkPath: values['framework-path'], configurationHome: values['configuration-home'] as 'root' | 'directory' | undefined, mode: values.mode as 'bootstrap' | 'adopt' | 'migrate' | undefined, upgradeBaseline: flags.has('upgrade-baseline'), ...(values.instruction ? { alignment: { confirmed: true, instruction: values.instruction } } : {}) });
-      if (result.state === 'already-initialized') { out(jsonText(result)); return 0; }
-      if (!result.plan) { out(jsonText(result)); return 2; }
-      const plan = reportProvenance(result.plan);
-      if (flags.has('dry-run')) { out(jsonText({ state: 'preview', root: result.root, plan, preflight: applyPlan(plan, { dryRun: true }) })); return 0; }
-      if (ask) error(humanPreview(plan));
-      const applied = flags.has('apply') || ask && !flags.has('preview') && (await ask('Apply this exact preview? Type apply to continue; any other response leaves the repository unchanged.')).trim() === 'apply';
-      if (!applied) { out(jsonText(ask ? { state: 'preview', root: result.root, plannedOperations: plan.operations.length, plannedGitActivation: Boolean(plan.gitGuardActivation), changed: 0 } : { state: 'preview', root: result.root, plan })); return 0; }
-      const appliedResult = applyPlan(plan);
-      const verification = await checkRepository({ root: result.root!, sourceRoot });
-      const readiness = initializationReadiness({ root: result.root!, sourceRoot });
-      const complete = verification.ok && readiness.state === 'ready';
-      out(jsonText({ state: complete ? 'applied' : 'applied-with-findings', root: result.root, ...(!ask ? { plan } : {}), result: appliedResult, verification, readiness }));
-      return complete ? 0 : 1;
-    }
     if (parsed.command === 'doctor') {
       const selected = await selectedScope(); if (!selected) return 2;
       const report = await diagnoseRepository({ root: selected, sourceRoot, scope: values.scope });
@@ -322,15 +362,14 @@ export async function runCli(argv: string[], io: { out?: (text: string) => void;
     const command = parsed.command === 'migrate' ? parsed.subcommand ?? 'plan' : parsed.command;
     if (command === 'inspect') out(jsonText(inspectRepository({ root, track, sourceRoot, scope: values.scope })));
     else if (command === 'questions') out(jsonText(getQuestions({ root, track, sourceRoot, answers, scope: values.scope })));
-    else if (command === 'plan' || command === 'init' || command === 'bootstrap' || command === 'adopt') {
+    else if (command === 'plan' || command === 'bootstrap' || command === 'adopt') {
       if (!answers) throw new Refused('--answers FILE with complete aligned decisions is required; run inspect and questions first');
       const mode = parsed.command === 'migrate' ? 'migrate' : command === 'bootstrap' ? 'bootstrap' : command === 'adopt' ? 'adopt' : (values.mode ?? (track === 'greenfield' ? 'bootstrap' : 'adopt'));
       if (!['bootstrap', 'adopt', 'migrate'].includes(mode)) throw new Refused(`invalid mode: ${mode}`);
       const basePlan = createPlan({ root, name: required('name'), track, mode: mode as 'bootstrap' | 'adopt' | 'migrate', answers, sourceRoot, frameworkPath: values['framework-path'], configurationHome: values['configuration-home'] as 'root' | 'directory' | undefined, upgradeBaseline: flags.has('upgrade-baseline') });
       const distribution = locateDistribution(sourceRoot);
       const plan = reportProvenance(augmentGitGuardPlan(basePlan, { config: plannedRepositoryConfiguration(basePlan, distribution.config), sourceRoot, upgradeRuntime: flags.has('upgrade-baseline') }).plan);
-      if (command === 'init' && !flags.has('preview')) out(jsonText(applyPlan(plan, { dryRun: flags.has('dry-run') })));
-      else out(jsonText(plan));
+      out(jsonText(plan));
     } else if (command === 'apply') {
       const plan = readJson<MigrationPlan>(path.resolve(required('plan')));
       if (values.target && targetRoot(values.target) !== targetRoot(plan.root)) throw new Refused('--target conflicts with the plan repository');

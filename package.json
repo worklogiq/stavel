@@ -46,7 +46,8 @@
     "skills",
     "LICENSE",
     "VERSION",
-    "README.md"
+    "README.md",
+    "CONTRIBUTING.md"
   ],
   "scripts": {
     "build": "node scripts/build.tool.mjs",

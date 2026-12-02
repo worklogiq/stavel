@@ -6,7 +6,7 @@ kind: design
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-12-01
 -->
 
 ## Authority and conventions
@@ -15,7 +15,7 @@ The owner on 2026-11-26 explicitly identified the CLI as a separate capability, 
 
 ## Adapter and services
 
-The command adapter in [stavel.cli.ts](../../../../../src/stavel.cli.ts) parses arguments, maps command actions, renders output/errors/exits and delegates reusable work. Current init orchestration and docs process launching live there. Grow those boundaries deliberately; do not duplicate validation in skill/terminal adapters or force orchestration tests to mock away real effects.
+The command adapter in [stavel.cli.ts](../../../../../src/stavel.cli.ts) parses arguments, maps command actions, renders output/errors/exits and delegates reusable work. The init adapter prepares questions and reviewed repository effects; the reusable init coordinator owns compound validation, ordered child application and partial outcomes. Docs process launching remains in the command adapter. Do not duplicate validation in skill/terminal adapters or force orchestration tests to mock away real effects.
 
 Locally, .service.ts denotes a functional module with a cohesive operational responsibility and exported functions. It does not mean a remote service, class or microservice. Preserve this existing convention while documenting each boundary. A new generic helper must have a real role rather than receiving the suffix automatically. This is the rationale adopted now; the original author's unrecorded rationale is not asserted as historical fact.
 
@@ -29,6 +29,8 @@ Feature docs map observable behaviors; shared services can support multiple feat
 | [src/decisions.service.ts](../../../../../src/decisions.service.ts) | [inspection](inspection/inspection.design.md) |
 | [src/distribution.service.ts](../../../../../src/distribution.service.ts) | [services](services/distribution/distribution.design.md) |
 | [src/export.service.ts](../../../../../src/export.service.ts) | [skill-export](skill-export/skill-export.design.md) |
+| [src/managed-skills.service.ts](../../../../../src/managed-skills.service.ts) | [managed skill delivery](skill-export/managed-skill-installation.design.md), with the [selected baseline](skill-export/managed-skill-baseline.decision.md) |
+| [src/init-orchestration.service.ts](../../../../../src/init-orchestration.service.ts) | [initialization](initialization/initialization.design.md), with the [qualified implementation boundary](initialization/execution/release-init-integration/init-00.verification.md) |
 | [src/filesystem.service.ts](../../../../../src/filesystem.service.ts) | [services](services/filesystem/filesystem.design.md) |
 | [src/markdown.service.ts](../../../../../src/markdown.service.ts) | [markdown](markdown/markdown.design.md) |
 | [src/migration.service.ts](../../../../../src/migration.service.ts) | [migration](migration/migration.design.md) |
@@ -43,6 +45,14 @@ Feature docs map observable behaviors; shared services can support multiple feat
 The capability documentation correction did not refactor implementation boundaries. The subsequent authorized test-placement task moved existing suites beside their actual owners and added the testing service with colocated tests. Documentation ownership does not require changing public imports or making every implementation file a product feature. New services must add their contract/test owner; feature growth can justify a new owner directory without copying shared definitions.
 
 ## Effects, compatibility and verification
+
+Managed skill delivery has a reusable service for complete export assembly, inspection, checked installation/update/removal and receipt-bound recovery. The dedicated [managed CLI adapter](../../../../../src/managed-skills.cli.ts) owns prompts, arguments, rendering and exits; the top-level CLI routes to it. User and project roots are separate explicit scopes. The service uses the existing migration journal for snapshots and file-wise activation under one root; this does not promise atomic directory replacement or cross-root atomicity. Actual host discovery and model invocation are separate acceptance evidence from manifest integrity.
+
+The [init coordinator](../../../../../src/init-orchestration.service.ts) consumes a prepared checked repository child or actual ready no-op, derives shared readiness, and always builds a managed install child, including a hash-bound no-op for ready selected skills. Its sealed envelope binds the selected complete source/runtime identity, repository assets root, roots and child inputs. Both children preflight before either writes. Cross-child write/write and write/read checks include ancestor paths, selected destination inventories, package sources and known guard/journal effects. Selected foreign writer/Git config locks refuse before application. The order is repository then skills, with revalidation at each boundary and shared repository/skill verification afterward. Existing repository pins remain their owner's choices; init does not refresh a stale skill or upgrade repository baselines implicitly.
+
+The coordinator returns completed, failed and untouched child states with their own journal/recovery identities. Partial file counts remain unknown rather than falsely zero when a retained interrupted journal prevents an exact count. Recovery stays with the existing migration/guard and managed owners; a fresh retry rechecks completed setup and prepares untouched work without replaying adoption. No compound atomicity or automatic sibling rollback is introduced. The qualified implementation endpoint remains separate from original INIT-01 host acceptance and final release verification.
+
+An explicit reset-session selection adds a sealed descriptor derived by the guided session owner from the actual root/cache namespace and current file hash. Its lock/hash and cross-child resource checks preflight before either child writes. Only after both domains verify does the guided owner's checked cleanup clear that one file; no preview, decline, unresolved choice or partial child outcome clears it. An absent file is a no-op. Cleanup failure is a separate result/finding that retains completed repository/skill states. Default reusable guided-session persistence remains compatible; the CLI prepares questions in memory and never implicitly saves progress through this reset mechanism.
 
 The [CLI contract](../../../../public/framework-cli.contract.md) owns shipped commands, outputs and effects. Persistence/configuration and portable distribution definitions remain shared contract topics. Preserve existing automation and both public library formats when refactoring. Planned feature docs explicitly identify unimplemented behavior.
 

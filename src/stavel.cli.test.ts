@@ -4,6 +4,17 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { applyManagedSkills, planManagedSkills } from './managed-skills.service.js';
+
+let selectedInitHome: string | undefined;
+function initSkillArguments(): string[] {
+  if (!selectedInitHome) {
+    selectedInitHome = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-cli-init-selected-home-')));
+    applyManagedSkills(planManagedSkills({ sourceRoot: process.cwd(), userHome: selectedInitHome, hosts: ['codex'], operation: 'install', saveChoices: true, alignment: { confirmed: true, instruction: 'user:fixture:prepare-isolated-matching-skill-before-repository-init-assertions' } }));
+  }
+  return ['--user-home', selectedInitHome, '--agent', 'codex'];
+}
+test.after(() => { if (selectedInitHome) fs.rmSync(selectedInitHome, { recursive: true, force: true }); });
 
 function ideaCliFixture(): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-idea-cli-'));
@@ -13,7 +24,72 @@ function ideaCliFixture(): string {
   fs.writeFileSync(path.join(root, 'areas/cli/cli.status.json'), JSON.stringify({ schemaVersion: 2, capabilityId: 'cli', title: 'CLI', owner: 'fixture-maintainer', updated: '2026-11-27', items: [] }));
   return root;
 }
-const ideaCli = (root: string, args: string[]) => spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), ...args, '--target', root, '--json'], { encoding: 'utf8', timeout: 30000 });
+const ideaCli = (root: string, args: string[]) => spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), ...args, ...(args[0] === 'init' ? initSkillArguments() : []), '--target', root, '--json'], { encoding: 'utf8', timeout: 30000 });
+
+function statusSnapshot(root: string): Record<string, string> {
+  return Object.fromEntries(fs.readdirSync(root, { withFileTypes: true }).flatMap(entry => {
+    const file = path.join(root, entry.name);
+    return entry.isDirectory() ? [[`${entry.name}/`, 'directory'], ...Object.entries(statusSnapshot(file)).map(([name, value]) => [`${entry.name}/${name}`, value])] : [[entry.name, fs.readFileSync(file).toString('base64')]];
+  }));
+}
+const statusCli = (root: string, args: string[] = []) => spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'status', '--target', root, ...args], { encoding: 'utf8', timeout: 30000 });
+
+test('status CLI reads human and JSON summaries without prompts, scripts or filesystem effects', t => {
+  const root = ideaCliFixture(); t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(root, 'areas/cli/design.md'), '# Actual design\n');
+  fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ scripts: { status: 'node -e "require(\'fs\').writeFileSync(\'executed.txt\',\'bad\')"' } }));
+  const base = { title: 'Deliver readable status', status: 'active', phase: 'implementation', mode: 'EXECUTE', implementationStatus: 'partial', record: 'design.md', tracker: 'design.md#delivery', nextAction: 'Verify the packed command', blockers: ['Await review'], history: [] };
+  fs.writeFileSync(path.join(root, 'areas/cli/cli.status.json'), JSON.stringify({ schemaVersion: 2, capabilityId: 'cli', title: 'CLI', owner: 'fixture-maintainer', updated: '2026-11-30', items: [
+    { ...base, id: 'status' }, { ...base, id: 'remember', title: 'Remember a future improvement', status: 'planned', mode: 'IDEA', phase: 'exploration', workType: 'idea' }, { ...base, id: 'finished', status: 'completed' },
+  ] }));
+  const before = statusSnapshot(root);
+  const human = statusCli(root, ['--non-interactive']); assert.equal(human.status, 0, human.stderr);
+  assert.match(human.stdout, /3 total; 2 open \(1 initiatives, 1 ideas\); 1 completed/);
+  assert.match(human.stdout, /Initiatives \(1\)[\s\S]*cli\/status: Deliver readable status/);
+  assert.match(human.stdout, /Status: active \| Phase: implementation \| Mode: EXECUTE \| Implementation: partial/);
+  assert.match(human.stdout, /Next: Verify the packed command/); assert.match(human.stdout, /Blockers: Await review/);
+  assert.match(human.stdout, /Record: areas\/cli\/design.md/); assert.match(human.stdout, /Tracker: areas\/cli\/design.md#delivery/);
+  assert.match(human.stdout, /Ideas \(1\)[\s\S]*cli\/remember/); assert.doesNotMatch(human.stdout, /cli\/finished/);
+  const json = statusCli(root, ['--json']); assert.equal(json.status, 0, json.stderr);
+  const result = JSON.parse(json.stdout); assert.equal(result.state, 'ready'); assert.equal(result.items.length, 3);
+  assert.equal(result.summary.counts.open, 2); assert.equal(result.summary.initiatives[0].id, 'status');
+  assert(result.sources.some((source: { path: string; sha256: string }) => source.path === 'areas/cli/design.md' && /^[a-f0-9]{64}$/.test(source.sha256)));
+  assert(result.configurationSources.some((source: { path: string; sha256: string }) => source.path === 'stavel.config.json' && /^[a-f0-9]{64}$/.test(source.sha256)));
+  assert.deepEqual(statusSnapshot(root), before);
+  const refused = statusCli(root, ['--apply']); assert.equal(refused.status, 1); assert.match(refused.stderr, /read-only/); assert.deepEqual(statusSnapshot(root), before);
+});
+
+test('status CLI distinguishes empty, missing and invalid work and respects mapped scoped configuration', t => {
+  const root = ideaCliFixture(); t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const empty = statusCli(root); assert.equal(empty.status, 0, empty.stderr); assert.match(empty.stdout, /No work items are registered/);
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'stavel.config.json'), 'utf8'));
+  config.workflow.scopes = [{ id: 'scoped', path: 'areas/cli', configuration: { schemaVersion: 1, workflow: { work: { registryFile: 'scoped-work.json' } } } }];
+  fs.writeFileSync(path.join(root, 'stavel.config.json'), JSON.stringify(config));
+  fs.writeFileSync(path.join(root, 'scoped-work.json'), JSON.stringify({ schemaVersion: 2, capabilities: [] }));
+  const before = statusSnapshot(root);
+  const scoped = statusCli(root, ['--scope', 'scoped', '--json', '--dry-run']); assert.equal(scoped.status, 0, scoped.stderr);
+  assert.equal(JSON.parse(scoped.stdout).registryFile, 'scoped-work.json'); assert.equal(JSON.parse(scoped.stdout).scope, 'scoped');
+  assert.deepEqual(statusSnapshot(root), before);
+  fs.unlinkSync(path.join(root, 'work.json')); const missingBefore = statusSnapshot(root);
+  const missing = statusCli(root, ['--json']); assert.equal(missing.status, 1, missing.stderr); assert.equal(JSON.parse(missing.stdout).state, 'missing'); assert.equal(JSON.parse(missing.stdout).summary, undefined);
+  assert.deepEqual(statusSnapshot(root), missingBefore);
+  fs.writeFileSync(path.join(root, 'work.json'), '{ invalid'); const invalidBefore = statusSnapshot(root);
+  const invalid = statusCli(root, ['--json']); assert.equal(invalid.status, 1); assert.equal(JSON.parse(invalid.stdout).state, 'invalid'); assert.match(JSON.parse(invalid.stdout).issues.join(' '), /invalid JSON/);
+  assert.deepEqual(statusSnapshot(root), invalidBefore);
+  const absent = path.join(root, 'absent'); const unadopted = statusCli(absent, ['--non-interactive']); assert.equal(unadopted.status, 1); assert.match(unadopted.stdout, /Stavel status: missing/); assert.equal(fs.existsSync(absent), false);
+});
+
+test('status never waits on ambiguous automatic scope and preserves all candidates', t => {
+  const root = ideaCliFixture(); t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, '.git')); fs.mkdirSync(path.join(root, 'apps/web'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'apps/web/package.json'), JSON.stringify({ name: 'web' })); const before = statusSnapshot(root);
+  for (const args of [[], ['--json'], ['--non-interactive']]) {
+    const result = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'status', ...args], { cwd: path.join(root, 'apps/web'), encoding: 'utf8', timeout: 30000 });
+    assert.equal(result.status, 2, result.stderr);
+    if (args.includes('--json')) assert.equal(JSON.parse(result.stdout).questions[0].id, 'scope'); else assert.match(result.stdout, /scope is ambiguous.*--target/);
+  }
+  assert.deepEqual(statusSnapshot(root), before);
+});
 
 test('idea CLI preview/capture/retry uses the same owner and work identity without a questionnaire', () => {
   const root = ideaCliFixture();
@@ -51,7 +127,7 @@ test('bare init recognizes validated manual adoption without an installer manife
   const initialized = spawnSync('git', ['init', '-b', 'main', root], { encoding: 'utf8' }); assert.equal(initialized.status, 0, initialized.stderr);
   const answers = path.join(directory, 'answers.json');
   fs.writeFileSync(answers, JSON.stringify({ useDefaults: true, configuration: { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } }, answers: { 'project.name': 'Manual fixture', 'project.intent': 'Recognize validated manual adoption.', 'source.languages': ['typescript'], 'verification.commands': 'npm test', 'product.audience': 'Contributors', 'product.scope': 'One isolated repository', 'product.outcomes': 'Healthy setup is recognized without registration' }, alignment: { confirmed: true, instruction: 'user:fixture:manual-adoption-without-guard-selection' } }));
-  const applied = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, '--answers', answers, '--apply', '--json'], { encoding: 'utf8', timeout: 60000, maxBuffer: 8 * 1024 * 1024 }); assert.equal(applied.status, 0, applied.stderr);
+  const applied = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, ...initSkillArguments(), '--answers', answers, '--apply', '--json'], { encoding: 'utf8', timeout: 60000, maxBuffer: 8 * 1024 * 1024 }); assert.equal(applied.status, 0, applied.stderr);
   fs.unlinkSync(path.join(root, '.stavel.json'));
   const snapshot = (directory: string): Record<string, string> => Object.fromEntries(fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => { const filename = path.join(directory, entry.name); return entry.isDirectory() ? Object.entries(snapshot(filename)).map(([name, value]) => [`${entry.name}/${name}`, value]) : [[entry.name, fs.readFileSync(filename).toString('base64')]]; }));
   const before = snapshot(root);
@@ -62,7 +138,7 @@ test('bare init recognizes validated manual adoption without an installer manife
   assert.equal(fs.existsSync(path.join(root, '.stavel.json')), false); assert.deepEqual(snapshot(root), before);
 });
 
-test('aligned CLI init activates real hooks that reject protected commits and destination pushes', () => {
+test('aligned CLI init activates real hooks that reject protected commits and destination pushes', t => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-guard-cli-'));
   const root = path.join(directory, 'target'), remote = path.join(directory, 'remote.git');
   const git = (args: string[], cwd = root) => spawnSync('git', args, { cwd, encoding: 'utf8', timeout: 30000 });
@@ -71,8 +147,13 @@ test('aligned CLI init activates real hooks that reject protected commits and de
   assert.equal(git(['config', 'user.email', 'fixture@example.invalid']).status, 0);
   const answers = path.join(directory, 'answers.json');
   fs.writeFileSync(answers, JSON.stringify({ useDefaults: true, answers: { 'project.name': 'Guard fixture', 'project.intent': 'Verify actual configured guard effects.', 'source.languages': ['typescript'], 'verification.commands': 'npm test', 'product.audience': 'Contributors', 'product.scope': 'Temporary repository', 'product.outcomes': 'Protected writes are prevented' }, alignment: { confirmed: true, instruction: 'user:fixture:aligned-guard-setup' } }));
-  const init = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, '--answers', answers, '--apply', '--json'], { cwd: directory, encoding: 'utf8', timeout: 45000, maxBuffer: 8 * 1024 * 1024 });
-  assert.equal(init.status, 0, init.stderr + init.stdout.slice(-1200)); assert.equal(JSON.parse(init.stdout).state, 'applied');
+  const selectedSkills = initSkillArguments(); // Full selected skill installation is outside the existing timed guard-init assertion.
+  const initTimeoutMs = 45000, initStarted = process.hrtime.bigint();
+  const init = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, ...selectedSkills, '--answers', answers, '--apply', '--json'], { cwd: directory, encoding: 'utf8', timeout: initTimeoutMs, maxBuffer: 8 * 1024 * 1024 });
+  const initError = init.error as NodeJS.ErrnoException | undefined;
+  const initDiagnostic = JSON.stringify({ phase: 'aligned-hook-init', elapsedMs: Number(process.hrtime.bigint() - initStarted) / 1e6, timeoutMs: initTimeoutMs, status: init.status, signal: init.signal, error: initError ? { name: initError.name, message: initError.message, code: initError.code, errno: initError.errno, syscall: initError.syscall } : null, fixture: root });
+  t.diagnostic(initDiagnostic);
+  assert.equal(init.status, 0, `${initDiagnostic}\n${init.stderr ?? ''}${init.stdout?.slice(-1200) ?? ''}`); assert.equal(JSON.parse(init.stdout).state, 'applied');
   assert.equal(git(['config', '--local', '--get', 'core.hooksPath']).stdout.trim(), '.stavel-hooks');
   const repeated = ideaCli(root, ['init', '--non-interactive']); assert.equal(repeated.status, 0, repeated.stderr); assert.equal(JSON.parse(repeated.stdout).state, 'already-initialized');
   fs.writeFileSync(path.join(root, 'example.txt'), 'A fixture change\n'); assert.equal(git(['add', 'example.txt']).status, 0);
@@ -131,7 +212,7 @@ test('guided headless init reports all required input as one JSON result and cre
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-headless-'));
   const cli = path.resolve('dist/stavel.cli.cjs');
   for (const flags of [['--json'], ['--non-interactive']]) {
-    const child = spawnSync(process.execPath, [cli, 'init', ...flags], { cwd: root, encoding: 'utf8', timeout: 15000 });
+    const child = spawnSync(process.execPath, [cli, 'init', ...flags, ...initSkillArguments()], { cwd: root, encoding: 'utf8', timeout: 15000 });
     assert.equal(child.status, 2, child.stderr); const result = JSON.parse(child.stdout);
     assert.equal(result.state, 'input-required'); assert.ok(result.questions.length > 1);
     assert.ok(result.questions.some((item: { id: string }) => item.id === 'project.name'));
@@ -178,10 +259,11 @@ test('work CLI exposes pointer-owned status with read-only missing state and exp
 test('legacy aligned init honors preview even when explicit name and answers select compatibility adapter', () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-legacy-preview-')), root = path.join(directory, 'target');
   const answerFile = path.join(directory, 'answers.json');
-  fs.writeFileSync(answerFile, JSON.stringify({ useDefaults: true, answers: { 'project.name': 'Preview fixture', 'project.intent': 'Test preview preservation.', 'source.languages': ['typescript'], 'verification.commands': 'npm test' }, alignment: { confirmed: true, instruction: 'user:fixture:preview-only' } }));
-  const result = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, '--name', 'Preview fixture', '--track', 'greenfield', '--answers', answerFile, '--preview', '--json'], { cwd: directory, encoding: 'utf8', timeout: 15000 });
+  fs.writeFileSync(answerFile, JSON.stringify({ useDefaults: true, answers: { 'project.name': 'Preview fixture', 'project.intent': 'Test preview preservation.', 'source.languages': ['typescript'], 'verification.commands': 'npm test', 'product.audience': 'Fixture contributors', 'product.scope': 'An isolated repository', 'product.outcomes': 'A preserving compound preview' }, alignment: { confirmed: true, instruction: 'user:fixture:preview-only' } }));
+  const result = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, ...initSkillArguments(), '--name', 'Preview fixture', '--track', 'greenfield', '--answers', answerFile, '--preview', '--json'], { cwd: directory, encoding: 'utf8', timeout: 15000, maxBuffer: 8 * 1024 * 1024 });
   assert.equal(result.status, 0, result.stderr); const preview = JSON.parse(result.stdout);
   assert.equal(preview.product, 'stavel'); assert.ok(preview.operations.length > 0); assert.equal(fs.existsSync(root), false);
+  assert.equal(preview.plan.kind, 'stavel-init-plan'); assert.equal(preview.plan.skills.plan.operations.length, 0);
 });
 test('explicit capability scope selects the same effective override in configuration and contextual help without writes', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-cli-scope-'));

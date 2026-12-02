@@ -4,12 +4,28 @@ import { fileURLToPath } from 'node:url';
 import type { AssetCatalog, Distribution, FrameworkConfig, Question } from './framework.types.js';
 import { contained, readJson, Refused, targetRoot } from './filesystem.service.js';
 
+function runtimeAssetRoot(moduleDirectory: string): string {
+  const parent = path.resolve(moduleDirectory, '..');
+  // Shipped runtimes have fixed layouts. An incomplete selected installation
+  // must not borrow assets from its caller or another enclosing installation.
+  if (path.basename(moduleDirectory) === 'scripts') return path.join(parent, 'assets', 'framework');
+  if (path.basename(moduleDirectory) === 'dist' || path.basename(moduleDirectory) === 'src') return parent;
+  // Bundled development consumers (including the test runner) retain the
+  // checkout's nearest package owner rather than depending on their cwd.
+  for (let candidate = moduleDirectory; ; candidate = path.dirname(candidate)) {
+    const packageFile = contained(candidate, 'package.json');
+    if (fs.existsSync(packageFile)) {
+      if (readJson<{ name?: string }>(packageFile).name === '@worklogiq/stavel') return candidate;
+      throw new Refused('runtime has no matching Stavel asset owner; provide sourceRoot for an explicit complete distribution');
+    }
+    if (path.dirname(candidate) === candidate) break;
+  }
+  throw new Refused('runtime has no Stavel asset owner; use the full package or provide sourceRoot');
+}
+
 export function locateDistribution(sourceRoot?: string): Distribution {
   const moduleDirectory = typeof __dirname === 'string' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
-  const candidates = sourceRoot ? [sourceRoot] : [
-    path.resolve(moduleDirectory, '..', 'assets', 'framework'), path.resolve(moduleDirectory, '..'),
-    path.resolve(moduleDirectory, '..', '..'), path.resolve(path.dirname(process.argv[1] ?? '.'), '..', 'assets', 'framework'), process.cwd(),
-  ];
+  const candidates = [sourceRoot ?? runtimeAssetRoot(moduleDirectory)];
   for (const candidate of candidates) {
     const root = targetRoot(candidate);
     const catalogFile = contained(root, 'config/assets.catalog.json');

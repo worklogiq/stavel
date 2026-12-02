@@ -309,6 +309,7 @@ test('selected check amendments alter mechanical findings and unsupported checks
 test('source export uses portable package defaults rather than source-local repository policy', () => {
   const f = fixture(); const source = path.join(f.directory, 'source'); const output = path.join(f.directory, 'export');
   write(source, 'config/assets.catalog.json', { product: 'stavel', schemaVersion: 1, assets: [] }); write(source, 'config/default.profile.json', { schemaVersion: 1, id: 'portable', version: 1 }); write(source, 'config/decisions.catalog.json', { schemaVersion: 1, questions: [] }); write(source, 'skills/stavel/SKILL.md', '# Portable skill\n'); write(source, 'LICENSE', 'Fixture license\n'); write(source, 'dist/stavel.cli.cjs', 'fixture runtime\n'); write(source, 'dist/mdcomposer.cli.cjs', 'fixture markdown\n');
+  write(source, 'dist/THIRD-PARTY-NOTICES.txt', 'Fixture bundled dependency notices\n');
   seed(source, baseline()); write(source, 'stavel.config.json', { schemaVersion: 1, localSecret: 'must not export' }); exportSkill({ sourceRoot: source, output });
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(output, 'assets/framework/config/default.profile.json'), 'utf8')), { schemaVersion: 1, id: 'portable', version: 1 });
   assert.equal(Object.keys(snapshot(output)).some(name => name.includes('.stavel-config') || name === 'stavel.config.json'), false);

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { applyWorkPlan, bindWorkPlanInputs, composeWorkCreate, planWorkCreate, planWorkMigration, planWorkUpdate, readWork, recoverWork, workOptionsForConfiguration, type WorkItem, type WorkOptions, type WorkPlan } from './work.service.js';
+import { applyWorkPlan, bindWorkPlanInputs, composeWorkCreate, planWorkCreate, planWorkMigration, planWorkUpdate, readWork, recoverWork, summarizeWork, workOptionsForConfiguration, type WorkItem, type WorkOptions, type WorkPlan } from './work.service.js';
 
 const now = '2026-11-26T12:00:00.000Z';
 const registry = 'docs/work-index.json';
@@ -39,6 +39,65 @@ function interrupted(options: WorkOptions): WorkPlan {
   assert.ok(fs.existsSync(path.join(options.target, capFile))); assert.ok(!fs.existsSync(path.join(options.target, registry)));
   return plan;
 }
+
+test('status summary groups open ideas and initiatives from declared state with owner-relative source links', t => {
+  const options = fixture(t);
+  put(options.target, registry, { schemaVersion: 2, capabilities: [{ id: 'cli', statusFile }] });
+  put(options.target, capFile, { schemaVersion: 2, capabilityId: 'cli', title: 'CLI', owner: 'maintainer', updated: now, items: [
+    item({ id: 'z-active', tracker: 'design.md#delivery', blockers: ['Review required'] }),
+    item({ id: 'a-idea', status: 'planned', mode: 'IDEA', phase: 'exploration', workType: 'idea' }),
+    item({ id: 'a-blocked', status: 'blocked', implementationStatus: 'partial' }),
+    item({ id: 'done', status: 'completed', phase: 'closed' }),
+    item({ id: 'abandoned', status: 'cancelled' }),
+  ] });
+  const before = snapshot(options.target), report = readWork(options), summary = summarizeWork(report);
+  assert.deepEqual(summary.counts, { total: 5, open: 3, initiatives: 2, ideas: 1, completed: 1, cancelled: 1 });
+  assert.deepEqual(summary.byStatus, { active: 1, blocked: 1, cancelled: 1, completed: 1, planned: 1 });
+  assert.deepEqual(summary.initiatives.map(entry => entry.id), ['a-blocked', 'z-active']);
+  assert.equal(summary.ideas[0]!.id, 'a-idea');
+  assert.equal(summary.initiatives[1]!.record, 'docs/capabilities/cli/design.md');
+  assert.equal(summary.initiatives[1]!.tracker, 'docs/capabilities/cli/design.md#delivery');
+  assert.equal(summary.initiatives[1]!.sourceFile, capFile);
+  assert.equal(summary.initiatives[0]!.implementationStatus, 'partial');
+  assert.equal(summary.initiatives[0]!.nextAction, 'Review the actual design');
+  summary.initiatives[1]!.blockers.push('Summary-only note');
+  assert.deepEqual(report.items[0]!.item.blockers, ['Review required']);
+  assert.deepEqual(snapshot(options.target), before);
+});
+
+test('status summary retains custom declared statuses and readable legacy records without inferring completion', t => {
+  const options = fixture(t); options.statuses = ['team-done'];
+  put(options.target, registry, { schemaVersion: 1, capabilities: [{ id: 'cli', statusFile }] });
+  put(options.target, capFile, { schemaVersion: 1, capabilityId: 'cli', title: 'CLI', owner: 'maintainer', updated: now, items: [item({ status: 'team-done', phase: 'closed', mode: 'REVIEW', implementationStatus: 'complete' })] });
+  const before = snapshot(options.target), report = readWork(options), summary = summarizeWork(report);
+  assert.equal(report.state, 'migration-needed');
+  assert.equal(summary.counts.open, 1); assert.equal(summary.counts.completed, 0);
+  assert.equal(summary.initiatives[0]!.status, 'team-done');
+  assert.deepEqual(snapshot(options.target), before);
+});
+
+test('status links reuse native owning-record resolution and preserve fragments verbatim', t => {
+  const options = fixture(t);
+  const localReference = path.join('..', 'shared', 'design.md');
+  put(options.target, 'docs/capabilities/shared/design.md', '# Shared actual design\n');
+  put(options.target, registry, { schemaVersion: 2, capabilities: [{ id: 'cli', statusFile }] });
+  put(options.target, capFile, { schemaVersion: 2, capabilityId: 'cli', title: 'CLI', owner: 'maintainer', updated: now, items: [item({ record: `${localReference}#part/../other`, tracker: `${localReference}#delivery` })] });
+  const before = snapshot(options.target), report = readWork(options);
+  assert.equal(report.state, 'ready');
+  assert.equal(summarizeWork(report).initiatives[0]!.record, 'docs/capabilities/shared/design.md#part/../other');
+  assert.equal(summarizeWork(report).initiatives[0]!.tracker, 'docs/capabilities/shared/design.md#delivery');
+  assert.deepEqual(snapshot(options.target), before);
+});
+
+test('status summary distinguishes valid empty work from missing or invalid owner sources', t => {
+  const options = fixture(t); const before = snapshot(options.target);
+  assert.throws(() => summarizeWork(readWork(options)), /cannot summarize missing/);
+  assert.deepEqual(snapshot(options.target), before);
+  put(options.target, registry, { schemaVersion: 2, capabilities: [] });
+  assert.deepEqual(summarizeWork(readWork(options)).counts, { total: 0, open: 0, initiatives: 0, ideas: 0, completed: 0, cancelled: 0 });
+  put(options.target, registry, { schemaVersion: 2, capabilities: [{ id: 'cli', statusFile }] });
+  assert.throws(() => summarizeWork(readWork(options)), /cannot summarize invalid.*unavailable/);
+});
 
 test('query distinguishes absent registry, supported empty records, and actual work with immutable provenance', t => {
   const options = fixture(t); const before = snapshot(options.target);

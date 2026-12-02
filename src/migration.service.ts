@@ -90,7 +90,16 @@ function saveJournal(root: string, journalName: string, journal: MigrationJourna
   finally { if (fs.existsSync(temporary)) fs.unlinkSync(temporary); }
 }
 
-function snapshotHash(journal: Journal): string { return digest(jsonText({ planId: journal.plan.id, files: journal.files, directoryInputs: journal.directoryInputs })); }
+function snapshotHash(journal: Journal): string { return digest(jsonText({ planId: journal.plan.id, files: journal.files, directoryInputs: journal.directoryInputs, ...(journal.recoveryContext === undefined ? {} : { recoveryContext: journal.recoveryContext }) })); }
+function recoveryContext(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Refused('migration recovery context must be a JSON object');
+  try {
+    const normalized: unknown = JSON.parse(jsonText(value));
+    if (!normalized || typeof normalized !== 'object' || Array.isArray(normalized)) throw new Error('not an object');
+    return normalized as Record<string, unknown>;
+  }
+  catch { throw new Refused('migration recovery context must be serializable JSON'); }
+}
 function directoryInputs(root: string, files: FileTransition[]): Record<string, boolean> {
   const result: Record<string, boolean> = {};
   for (const file of files) for (const filename of [file.path, ...(file.beforePath ? [file.beforePath] : [])]) {
@@ -139,6 +148,10 @@ function readJournal(rootValue: string, name: string): { root: string; name: str
     while (directory !== '.') { ancestors.add(directory); directory = path.posix.dirname(directory); }
   }
   if ((journal.directoryInputs === undefined) !== (journal.snapshotSha256 === undefined)) throw new Refused('incomplete migration journal directory snapshot');
+  if (journal.recoveryContext !== undefined) {
+    recoveryContext(journal.recoveryContext);
+    if (journal.snapshotSha256 === undefined) throw new Refused('migration recovery context requires a checksummed snapshot');
+  }
   if (journal.directoryInputs !== undefined) {
     if (!journal.directoryInputs || typeof journal.directoryInputs !== 'object' || Array.isArray(journal.directoryInputs) || Object.keys(journal.directoryInputs).length !== ancestors.size || Object.entries(journal.directoryInputs).some(([directory, existed]) => !ancestors.has(directory) || typeof existed !== 'boolean') || snapshotHash(journal) !== journal.snapshotSha256) throw new Refused('migration journal directory/snapshot checksum mismatch');
   }
@@ -198,7 +211,14 @@ function applyTransition(root: string, file: FileTransition, target: 'before' | 
   saveJournal(root, journalName, journal);
 }
 
-export function applyPlan(plan: MigrationPlan, options: { dryRun?: boolean; journalPath?: string; failAfterOperations?: number } = {}): { ok: true; changed: number; journal?: string; gitGuards?: ReturnType<typeof activateGitGuards> } {
+/** Read-only adapter recovery data; this validates journal identity and snapshots, not current transitions. */
+export function readMigrationRecoveryContext(options: { root: string; journal: string }): { plan: MigrationPlan; recoveryContext: Record<string, unknown> | undefined } {
+  const { journal } = readJournal(options.root, options.journal);
+  return structuredClone({ plan: journal.plan, recoveryContext: journal.recoveryContext });
+}
+
+export function applyPlan(plan: MigrationPlan, options: { dryRun?: boolean; journalPath?: string; failAfterOperations?: number; recoveryContext?: Record<string, unknown> } = {}): { ok: true; changed: number; journal?: string; gitGuards?: ReturnType<typeof activateGitGuards> } {
+  const context = options.recoveryContext === undefined ? undefined : recoveryContext(options.recoveryContext);
   preflightPlan(plan);
   const root = targetRoot(plan.root);
   const journalName = relativeName(options.journalPath ?? `.stavel/journals/${plan.id}.json`);
@@ -212,7 +232,7 @@ export function applyPlan(plan: MigrationPlan, options: { dryRun?: boolean; jour
   try {
     preflightPlan(plan);
     const files = transitionsFor(plan);
-    journal = { schemaVersion: 1, plan, state: 'applying', files, completedPaths: [], createdDirectories: [], directoryInputs: directoryInputs(root, files) };
+    journal = { schemaVersion: 1, plan, state: 'applying', files, completedPaths: [], createdDirectories: [], directoryInputs: directoryInputs(root, files), ...(context === undefined ? {} : { recoveryContext: context }) };
     journal.snapshotSha256 = snapshotHash(journal);
     fs.mkdirSync(root, { recursive: true }); saveJournal(root, journalName, journal);
   } catch (error) {

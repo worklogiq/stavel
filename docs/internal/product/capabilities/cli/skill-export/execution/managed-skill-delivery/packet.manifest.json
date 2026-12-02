@@ -1,0 +1,74 @@
+{
+  "designs": [
+    {
+      "path": "docs/internal/product/capabilities/cli/skill-export/managed-skill-installation.design.md",
+      "sha256": "5ac24cdd8cb9b11f7e224f49a06d40f6c84e4ef8d3db8ec1047a133aad77d211"
+    },
+    {
+      "path": "docs/internal/product/contracts/framework/first-npm-release.requirements.md",
+      "sha256": "8449b99c8145eb2300c82d766253901d39a76a256c4fd1a6f7c01ce802e6591b"
+    },
+    {
+      "path": "docs/internal/product/contracts/framework/first-npm-release.test-plan.md",
+      "sha256": "852fac17d8ccfe18340230f9c1900ca2766c34edb30d1c935207ee61a665179d"
+    },
+    {
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/global-installation-and-skill-availability.recon.md",
+      "sha256": "f3f7077f8afb9129c712e1da78e3935d0612a8e4751368c0be3e944d47047f88"
+    }
+  ],
+  "id": "managed-skill-delivery",
+  "macro": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
+  "ownerPath": "docs/internal/product/capabilities/cli/skill-export",
+  "plan": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+  "prerequisiteEvidence": {
+    "release-init-integration/INIT-00": {
+      "path": "docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/init-00.execution-slice.md",
+      "sha256": "74fe9ea624dd79945313823b8398ee29c1351bf130673433830b71ef732c4179"
+    }
+  },
+  "review": {
+    "kind": "design-selection",
+    "sha256": "5ac24cdd8cb9b11f7e224f49a06d40f6c84e4ef8d3db8ec1047a133aad77d211",
+    "source": "docs/internal/product/capabilities/cli/skill-export/managed-skill-installation.design.md"
+  },
+  "schemaVersion": 1,
+  "slices": [
+    {
+      "dependencies": [],
+      "id": "skill-01-baseline",
+      "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-01-baseline.execution-slice.md"
+    },
+    {
+      "dependencies": [
+        "skill-01-baseline"
+      ],
+      "id": "skill-02-managed-core",
+      "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-02-managed-core.execution-slice.md"
+    },
+    {
+      "dependencies": [
+        "skill-02-managed-core"
+      ],
+      "id": "skill-03-host-entrypoints",
+      "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-03-host-entrypoints.execution-slice.md"
+    },
+    {
+      "dependencies": [
+        "skill-02-managed-core",
+        "release-init-integration/INIT-00"
+      ],
+      "id": "skill-04-refresh-removal",
+      "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-04-refresh-removal.execution-slice.md"
+    },
+    {
+      "dependencies": [
+        "skill-04-refresh-removal",
+        "skill-03-host-entrypoints"
+      ],
+      "id": "skill-05-release-evidence",
+      "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-05-release-evidence.execution-slice.md"
+    }
+  ],
+  "stories": []
+}

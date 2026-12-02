@@ -8,6 +8,8 @@ export * from './planning.service.js';
 export * from './migration.service.js';
 export * from './checking.service.js';
 export * from './export.service.js';
+export * from './managed-skills.service.js';
+export * from './init-orchestration.service.js';
 export * from './testing.service.js';
 export * from './configuration.service.js';
 export { checkPolicy, validateDocumentFilename } from './rules/policy.service.js';

@@ -108,7 +108,7 @@ export function inspectGitGuards(options: { root: string; config?: FrameworkConf
   const report: GitGuardInspection = { root, policy, state: policy.state === 'absent' ? 'not-selected' : policy.state === 'disabled' ? 'disabled' : 'incomplete', ready: false, active: false, repairable: false, issues: [], inputs: { ...selected?.inputs }, git: { state: 'non-git' }, assets: [] };
   report.git = gitFacts(root);
   if (report.git.state === 'ordinary') { const local = localGuardSetting(root), commandAllow = commandGuardAllowance(root); report.controls = { local, effectiveEnabled: policy.enabled && local !== 'disabled' && commandAllow !== true, ...(commandAllow !== undefined ? { commandAllow } : {}) }; }
-  if (!policy.enabled) { report.git = gitFacts(root); return report; }
+  if (!policy.enabled) return report;
   const issue = (code: string, message: string, repairable = false) => report.issues.push({ code, message, repairable });
   const available = bundle(options); if (available.path) report.bundlePath = available.path;
   let ownership: OwnedManifest | undefined;
@@ -130,7 +130,6 @@ export function inspectGitGuards(options: { root: string; config?: FrameworkConf
     if (!ownership && !entries.length && runtime) issue('missing-ownership', 'Selected guard ownership metadata has not been installed.', true);
     const node = spawnSync('node', ['--version'], { encoding: 'utf8', windowsHide: true, shell: false });
     if (node.status !== 0 || node.error) issue('missing-node', 'Node is unavailable on PATH; Git adapters will fail closed until it is restored.');
-    report.git = gitFacts(root);
     if (report.git.state === 'non-git') { report.state = 'pending-git'; issue('git-pending', 'Protection activation is pending Git setup; Stavel does not run git init.'); }
     else if (report.git.state !== 'ordinary') { report.state = 'unsupported'; issue('unsupported-git-layout', `Guard activation does not support ${report.git.state} repositories/shared configuration yet.`); }
     else {
@@ -260,10 +259,11 @@ function readReceipt(activation: GitGuardActivation): Receipt | undefined {
 }
 export function preflightGitGuardActivation(activation: GitGuardActivation): void {
   validateGitGuardActivation(activation);
-  const facts = gitFacts(activation.root); if (facts.state !== 'ordinary') throw new Refused(`guard activation unsupported: ${facts.state}`);
+  // Each preflight obtains its own current inspection; facts are not cached across effect boundaries.
+  const report = inspectGitGuards({ root: activation.root, config: { schemaVersion: 1, workflow: { gitProtection: { enabled: true, protectedBranches: ['main'], hooksPath: activation.hooksPath } } } });
+  if (report.git.state !== 'ordinary') throw new Refused(`guard activation unsupported: ${report.git.state}`);
   const current = fileHash(activation.root, '.git/config'), receipt = readReceipt(activation);
   if (current !== activation.beforeConfigHash && (!receipt || current !== digest(Buffer.from(receipt.afterConfig, 'base64')))) throw new Refused('local Git config changed after guard preview; refuse stale activation');
-  const report = inspectGitGuards({ root: activation.root, config: { schemaVersion: 1, workflow: { gitProtection: { enabled: true, protectedBranches: ['main'], hooksPath: activation.hooksPath } } } });
   const conflict = report.issues.find(issue => /^(?:foreign-|inspection-refused)/.test(issue.code)); if (conflict) throw new Refused(conflict.message);
 }
 function verifyActivationContents(activation: GitGuardActivation): boolean {

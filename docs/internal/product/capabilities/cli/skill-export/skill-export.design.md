@@ -6,7 +6,7 @@ kind: design
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-12-01
 -->
 
 ## Scope and current evidence
@@ -14,6 +14,8 @@ updated: 2026-11-26
 Interface: export-skill. This feature owns the responsibility below. Existing behavior is observed from the linked source and tests; future changes require their actual accepted contract.
 
 Resolve the source distribution; collect only explicit portable assets, skill source, license, bundled executables/notices and versioned manifests. Preflight differing output before writing and preserve reused identical bytes.
+
+The pure assembly is shared with [managed skill delivery](managed-skill-installation.design.md), whose [selected baseline](managed-skill-baseline.decision.md) and [execution evidence](execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md) own explicit host installation, receipts and recovery. The managed path can reuse a verified complete standalone bundle; export-skill itself retains its source-package requirement and differing-output refusal. These are separate effects and acceptance boundaries.
 
 ## Decisions, constraints and rationale
 

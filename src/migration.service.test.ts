@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
-import { applyPlan, preflightPlan, resumeMigration, rollbackMigration, verifyPlan } from './migration.service.js';
+import { applyPlan, preflightPlan, readMigrationRecoveryContext, resumeMigration, rollbackMigration, verifyPlan } from './migration.service.js';
 import { planDigest, validatePlan } from './planning.service.js';
 import type { MigrationPlan, OperationKind } from './framework.types.js';
 
@@ -47,6 +47,40 @@ test('preflight and dry-run preserve a nonexistent target; an empty plan creates
   preflightPlan(plan); assert.equal(fs.existsSync(root), false);
   assert.deepEqual(applyPlan(plan, { dryRun: true }), { ok: true, changed: 1 }); assert.equal(fs.existsSync(root), false);
   assert.deepEqual(applyPlan(fixturePlan(root, [])), { ok: true, changed: 0 }); assert.equal(fs.existsSync(root), false);
+});
+
+test('adapter recovery context is durable before effects, read-only to load and checksum-bound', () => {
+  const root = rootFixture();
+  const plan = fixturePlan(root, [{ kind: 'create', path: 'result.txt', value: 'expected' }]);
+  const context = { kind: 'adapter-fixture', schemaVersion: 1, request: { selected: ['one'] } };
+  assert.deepEqual(applyPlan(plan, { dryRun: true, recoveryContext: context }), { ok: true, changed: 1 });
+  assert.equal(fs.existsSync(root), false);
+  assert.throws(() => applyPlan(plan, { failAfterOperations: 0, recoveryContext: context }), /earlier writes may remain/);
+  assert.equal(read(root, 'result.txt'), null, 'context is saved before the first planned file');
+  const journalName = `.stavel/journals/${plan.id}.json`;
+  const before = snapshot(root);
+  assert.deepEqual(readMigrationRecoveryContext({ root, journal: journalName }), { plan, recoveryContext: context });
+  assert.deepEqual(snapshot(root), before, 'loading recovery context creates no files or locks');
+  const journal = JSON.parse(read(root, journalName)!.toString());
+  journal.recoveryContext.request.selected = ['tampered'];
+  write(root, journalName, JSON.stringify(journal));
+  const tampered = snapshot(root);
+  assert.throws(() => readMigrationRecoveryContext({ root, journal: journalName }), /checksum/);
+  assert.throws(() => resumeMigration({ root, journal: journalName }), /checksum/);
+  assert.deepEqual(snapshot(root), tampered);
+  write(root, journalName, Buffer.from(before[journalName], 'base64'));
+  assert.equal(resumeMigration({ root, journal: journalName }).state, 'complete');
+  assert.equal(read(root, 'result.txt')!.toString(), 'expected');
+});
+
+test('legacy journals have no implicit adapter recovery context and invalid context never writes', () => {
+  const root = rootFixture();
+  const plan = fixturePlan(root, [{ kind: 'create', path: 'result.txt', value: 'expected' }]);
+  assert.throws(() => applyPlan(plan, { recoveryContext: [] as unknown as Record<string, unknown> }), /JSON object/);
+  assert.equal(fs.existsSync(root), false);
+  const applied = applyPlan(plan);
+  assert.equal(readMigrationRecoveryContext({ root, journal: applied.journal! }).recoveryContext, undefined);
+  assert.equal(rollbackMigration({ root, journal: applied.journal! }).state, 'rolled-back');
 });
 
 test('mixed byte transitions verify, report a changed result precisely and roll back originals', () => {

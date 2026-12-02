@@ -26,7 +26,12 @@ test('general help works without target adoption and does not read even explicit
   assert.equal(result.modes.length, 9);
   assert(result.modes.some(mode => mode.name === 'IDEA' && mode.availability === 'available'));
   assert(result.commands.some(command => command.name === 'idea'));
+  assert(result.commands.some(command => command.name === 'status' && command.availability === 'available' && command.examples.includes('stavel status --target .')));
   assert(result.commands.some(command => command.id === 'command.init' && command.availability === 'available'));
+  assert.match(result.commands.find(command => command.name === 'init')!.summary, /selected or saved host skills/);
+  assert(result.commands.find(command => command.name === 'init')!.examples.includes('stavel init --agent codex --preview'));
+  assert.deepEqual(result.commands.find(command => command.name === 'skills')!.subcommands, ['inspect', 'install', 'ensure', 'update', 'remove', 'resume', 'rollback']);
+  assert(result.commands.find(command => command.name === 'skills')!.examples.some(example => example.includes('--save-selection')));
   assert.deepEqual(fs.readdirSync(root), ['stavel.config.json']);
 });
 

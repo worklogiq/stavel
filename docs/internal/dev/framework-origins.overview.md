@@ -6,7 +6,7 @@ kind: "overview"
 state: "accepted"
 audience: "internal"
 owner: "repository-maintainer"
-updated: "2026-11-26"
+updated: "2026-12-01"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -71,3 +71,8 @@ The owner's subsequent mode correction separates DESIGN documentation, PLAN exec
 IDEA capture and local commit/push guards originate from the owner's 2026-11-27 instructions after a protected-branch workflow violation. They are new Stavel mechanisms, not a further MenuLogiq extraction. The portable IDEA prompt, guard guide and standalone runner are explicit catalog members. Filled idea/design/execution records remain local; the runtime invokes no model or target application commands.
 
 The owner's accepted execution answers add pinned repository policy, topic overrides, stable artifact/section/question amendments, guided sessions, pointer-owned work, reviewed repairs and packet lifecycle operations. Generic design fields were compared with MenuLogiq templates for backend responsibilities, architecture, accessibility, authorization, observability and documentation/help. The portable assets contain generic prompts and no MenuLogiq tenant/business/provider/host or frontend-library conventions. mdcomposer remains the separate canonical Markdown engine. The new [provenance guide](change-provenance.guide.md) and [commit conventions](commit-conventions.guide.md) originate from explicit owner instructions. Source config, filled designs/status and trial evidence remain outside portable skill membership; runtime state stays outside committed policy.
+
+
+## Publisher onboarding and portable navigation
+
+The owner's first-release execution instruction adds source/package onboarding and contribution guides. Those publisher-specific routes are not adopter policy. The explicit catalog now maps the generic [portable public navigation](portable-public-guides.overview.md) to the adopter's public index, while the source/package public index retains installation and contribution navigation. Catalog-relative links are rewritten through the selected adopter taxonomy; standalone skill exports retain the generic source owner and its complete portable references. No source CONTRIBUTING.md, filled local profile, release draft or execution evidence becomes an adopter asset.

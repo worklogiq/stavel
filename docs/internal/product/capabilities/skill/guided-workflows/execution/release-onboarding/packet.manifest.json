@@ -1,0 +1,60 @@
+{
+  "designs": [
+    {
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/public-onboarding.design.md",
+      "sha256": "d1fc6d3a263318cb3918329e45d40b7efdcaa98b395ae24e6f8ecd478082e38f"
+    },
+    {
+      "path": "docs/internal/product/contracts/framework/first-npm-release.requirements.md",
+      "sha256": "8449b99c8145eb2300c82d766253901d39a76a256c4fd1a6f7c01ce802e6591b"
+    },
+    {
+      "path": "docs/internal/product/contracts/framework/first-npm-release.test-plan.md",
+      "sha256": "852fac17d8ccfe18340230f9c1900ca2766c34edb30d1c935207ee61a665179d"
+    }
+  ],
+  "id": "release-onboarding",
+  "macro": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.macro-execution.md",
+  "ownerPath": "docs/internal/product/capabilities/skill/guided-workflows",
+  "plan": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md",
+  "prerequisiteEvidence": {},
+  "review": {
+    "kind": "design-selection",
+    "sha256": "d1fc6d3a263318cb3918329e45d40b7efdcaa98b395ae24e6f8ecd478082e38f",
+    "source": "docs/internal/product/capabilities/skill/guided-workflows/public-onboarding.design.md"
+  },
+  "schemaVersion": 1,
+  "slices": [
+    {
+      "dependencies": [],
+      "id": "onb-01",
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-01.execution-slice.md"
+    },
+    {
+      "dependencies": [],
+      "id": "onb-02",
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-02.execution-slice.md"
+    },
+    {
+      "dependencies": [],
+      "id": "onb-03",
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-03.execution-slice.md"
+    },
+    {
+      "dependencies": [],
+      "id": "onb-04",
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-04.execution-slice.md"
+    },
+    {
+      "dependencies": [
+        "onb-01",
+        "onb-02",
+        "onb-03",
+        "onb-04"
+      ],
+      "id": "onb-05",
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-05.execution-slice.md"
+    }
+  ],
+  "stories": []
+}

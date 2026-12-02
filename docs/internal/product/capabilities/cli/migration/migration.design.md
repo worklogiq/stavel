@@ -6,7 +6,7 @@ kind: design
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-12-01
 -->
 
 ## Scope and current evidence
@@ -18,6 +18,8 @@ Preflight plan identity, paths, input hashes and destinations; apply explicit tr
 ## Decisions, constraints and rationale
 
 A dry-run creates no target files or journal. Stale plans, symlink/junction traversal, collisions and intervening edits refuse rather than overwrite. Journals support recovery; their existence alone does not prove crash durability or a transaction.
+
+Adapters may supply opaque JSON recovery context. The applicator stores it with the initial snapshots under the existing writer lock, before any planned file transition, and includes it in the snapshot checksum. A read-only accessor validates the journal and returns its plan/context; adapters still validate their own schema, identity and allowed effects. Managed skills use this to retain the outer sealed request without duplicating its child plan, so process termination does not require an earlier preview to recover. Legacy journals without context retain their existing checksum and recovery behavior. A power loss before initial journal creation is outside this claim; no destination transition has started at that boundary.
 
 ## Verification and gaps
 

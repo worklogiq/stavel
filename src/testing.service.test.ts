@@ -93,10 +93,11 @@ test('scoped recommendation evidence excludes unrelated project tests and does n
   const result = recommendTestingLayout({ scope: 'apps/web', files }); assert.equal(result.evidence.layout, 'none'); assert.equal(result.state, 'input-required'); assert.deepEqual(files, before);
 });
 
-const answers = (placement: string): AnswersDocument => ({ useDefaults: true, alignment: { confirmed: true, instruction: 'Fixture user accepts the presented conventions and selected test placement.' }, answers: {
+const answers = (placement: string): AnswersDocument => ({ useDefaults: true, configuration: { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } }, alignment: { confirmed: true, instruction: 'Fixture user accepts the presented conventions and selected test placement.' }, answers: {
   'project.name': 'Placement fixture', 'project.intent': 'Verify aligned test policy without moving user files.',
   'source.languages': ['typescript'], 'verification.commands': 'npm test', 'observability.expectations': 'Local fixture diagnostics.',
   'verification.testPlacement': placement,
+  'product.audience': 'Repository contributors', 'product.scope': 'Test placement configuration', 'product.outcomes': 'Persist selected policy without moving existing tests',
 } });
 
 test('questions expose placement and require the actual custom detail before initialization', () => {
@@ -116,8 +117,8 @@ test('actual init previews then persists selected placement without relocating e
   const original = '// Existing user test remains here until a separate migration is authorized.\n';
   fs.writeFileSync(path.join(root, 'tests/existing.test.ts'), original);
   const input = path.join(scratch, 'answers.json'); fs.writeFileSync(input, JSON.stringify(answers('colocated')));
-  const args = [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, '--name', 'Placement fixture', '--track', 'existing', '--answers', input, '--source-root', process.cwd()];
-  const run = (extra: string[]) => spawnSync(process.execPath, [...args, ...extra], { encoding: 'utf8' });
+  const args = [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, '--name', 'Placement fixture', '--track', 'existing', '--answers', input, '--source-root', process.cwd(), '--configuration-home', 'root', '--agent', 'codex', '--user-home', path.join(scratch, 'isolated skills home')];
+  const run = (extra: string[]) => spawnSync(process.execPath, [...args, ...extra], { encoding: 'utf8', timeout: 180000, maxBuffer: 32 * 1024 * 1024 });
   const preview = run(['--dry-run']); assert.equal(preview.status, 0, preview.stderr);
   assert.deepEqual(fs.readdirSync(root), ['tests']);
   const applied = run([]); assert.equal(applied.status, 0, applied.stderr);
@@ -130,9 +131,9 @@ test('accepted profile defaults preserve explicit configuration when the optiona
   const root = path.join(scratch, 'target');
   const record = answers('profile-default'); delete record.answers['verification.testPlacement'];
   const testing = { placement: 'custom', fallback: 'ask', roots: ['checks'], patterns: ['**/*.spec.ts'] } as const;
-  record.configuration = { schemaVersion: 1, testing: { ...testing, roots: [...testing.roots], patterns: [...testing.patterns] } };
+  record.configuration = { schemaVersion: 1, workflow: { gitProtection: { enabled: false } }, testing: { ...testing, roots: [...testing.roots], patterns: [...testing.patterns] } };
   const input = path.join(scratch, 'answers.json'); fs.writeFileSync(input, JSON.stringify(record));
-  const child = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, '--name', 'Placement fixture', '--track', 'existing', '--answers', input, '--source-root', process.cwd()], { encoding: 'utf8' });
+  const child = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, '--name', 'Placement fixture', '--track', 'existing', '--answers', input, '--source-root', process.cwd(), '--configuration-home', 'root', '--agent', 'codex', '--user-home', path.join(scratch, 'isolated skills home')], { encoding: 'utf8', timeout: 180000, maxBuffer: 32 * 1024 * 1024 });
   assert.equal(child.status, 0, child.stderr);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'stavel.config.json'), 'utf8')).testing, testing);
 });

@@ -6,7 +6,7 @@ kind: "contract"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-26"
+updated: "2026-12-01"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -59,7 +59,7 @@ Generated local context and newly synthesized document metadata use the resolved
 
 The default profile's testing section records placement=follow-repository and fallback=language-convention. The optional verification.testPlacement question offers repository-following, profile-default, language-convention, colocated, separate or custom policies; profile-default retains configured settings. Custom placement requires verification.testLayout roots/patterns. Explicit configuration.testing can also carry scoped layouts. The [placement guide](test-placement.guide.md) owns validation, examples, evidence/alignment and migration boundaries.
 
-Current inspection reports heuristic layout evidence; current aligned planning/init validates and persists the policy without generating or moving test code. Language/toolchain recommendations need applicable primary evidence and real alignment; absent consensus is a question, not a fabricated default. Bare interactive init and automated placement enforcement remain separate future work. Existing answer records remain valid without the optional question.
+Current inspection reports heuristic layout evidence; current aligned planning/init validates and persists the policy without generating or moving test code. Bare guided init is implemented: it gathers unresolved decisions and recognizes validated healthy installed/manual setup before restarting onboarding. Language/toolchain recommendations need applicable primary evidence and real alignment; absent consensus is a question, not a fabricated default. Automated placement enforcement remains separate future work. Existing answer records remain valid without the optional question.
 
 ## Story generation policy and template
 

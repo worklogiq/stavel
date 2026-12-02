@@ -405,7 +405,7 @@
       "role": "documentation"
     },
     {
-      "source": "docs/public/index.md",
+      "source": "docs/internal/dev/portable-public-guides.overview.md",
       "target": "docs/public/index.md",
       "role": "documentation"
     },

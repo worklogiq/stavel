@@ -6,7 +6,7 @@ kind: "requirements"
 state: "accepted"
 audience: "internal"
 owner: "repository-maintainer"
-updated: "2026-11-25"
+updated: "2026-12-01"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -24,7 +24,9 @@ Status: accepted for the initial framework implementation under the repository o
 | CF-08 | Adoption respects source/distribution boundaries | Application artifacts remain unchanged unless rebuilding them is explicitly in scope; source-tree adoption remains distinct |
 | CF-09 | Preserve task authorization and branch boundaries | Tools may inspect Git and apply explicitly aligned, owned local hook/configuration effects with preserving recovery; they do not automatically initialize Git, commit, push, merge or change global/system configuration. Contributions use the project's authorized branch and review process. See the [execution amendment](../../capabilities/skill/guided-workflows/ideas-execution.decision.md). |
 
-Non-goals: enforce model behavior, validate scientific claims, modify application runtime, choose an application architecture, or install an agent skill automatically.
+Non-goals: enforce model behavior, validate scientific claims, modify application runtime, choose an application architecture, or install/update agent skills without explicitly selected scope and policy.
+
+The owner's December 1 execution instruction and three explicit policy answers select [managed skill setup and init ensuring](../../capabilities/cli/skill-export/managed-skill-baseline.decision.md): Claude Code/Codex initially, user scope by default with explicit project scope, explicit managed updates, and no npm install hook. This scoped amendment preserves CF-05/07/08/09 and does not authorize silent repair, unrelated Git/global settings, real host replacement during tests or publication.
 
 
 ## Stavel 0.1 requirements

@@ -6,20 +6,103 @@ kind: "guide"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-25"
+updated: "2026-12-02"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
 The agent skill routes bootstrap, adoption, migration, scoped implementation and evidence review. It reads the adopted project's instructions and canonical owners first. It neither grants authorization nor replaces accepted repository policy.
 
-From a built checkout:
+## Managed setup before adoption
+
+Use the installed CLI, or replace stavel below with `node /path/to/stavel/dist/stavel.cli.cjs` from a built checkout:
+
+~~~sh
+stavel skills inspect --agent codex,claude-code
+stavel skills install --agent codex,claude-code --save-selection --preview --json > /path/to/skills-plan.json
+stavel skills install --plan /path/to/skills-plan.json
+stavel skills inspect
+~~~
+
+Windows PowerShell 5.1 writes UTF-16LE with `>`, while retained JSON plans require UTF-8 (a UTF-8 BOM is supported). For these preview/update examples, use an existing output directory and save with:
+
+~~~powershell
+stavel skills install --agent codex --preview --json | Set-Content -Encoding utf8 -LiteralPath C:\temp\skills-plan.json
+stavel skills install --plan C:\temp\skills-plan.json --dry-run --json
+~~~
+
+Select codex, claude-code or both. User scope is the default and does not require repository adoption. `--agent` selects only this invocation; `--save-selection` explicitly remembers the choice for later operations. Without explicit or saved hosts, inspect returns input-required (exit 2); interactive mutation asks, while JSON/noninteractive mutation also exits 2. Preview and dry-run never save choices or install files. Other mutation commands apply by default.
+
+The managed destinations relative to the selected user home are `.agents/skills/stavel` and `.claude/skills/stavel`. Saved policy is `.stavel/skills.config.json`; ownership receipts are `.stavel/skills/HOST.receipt.json`. `--user-home PATH` selects an alternate user anchor for an isolated installation. It does not change where a running host looks for skills.
+
+For deliberate project-local placement:
+
+~~~sh
+stavel skills install --scope project --target /path/to/project --agent claude-code --save-selection
+stavel skills inspect --scope project --target /path/to/project
+~~~
+
+Project scope cannot be combined with `--user-home`. It stores relative project identity and does not adopt the repository, install npm dependencies or download an agent. Combined repository setup instead uses `stavel init --target PATH --agent codex --save-selection`, with `--skill-scope project` when desired. Init ensures missing selected skills and preserves ready ones; it reports stale/modified/foreign installations rather than overwriting them.
+
+## Explicit updates and preserving removal
+
+After installing the chosen CLI package version, use that runtime to update the matching selected skills:
+
+~~~sh
+stavel skills ensure
+stavel skills update --preview --json > /path/to/skills-update.json
+stavel skills update --plan /path/to/skills-update.json
+stavel skills remove --agent codex --preview
+~~~
+
+Ensure installs missing bundles and refuses stale bytes. Explicit update detects changed export content even at the same package version; it preserves unrelated additions and refuses edited owned files or new-asset collisions. An older selected package requires the update-only `--allow-downgrade` choice. For project scope, include its `--scope project --target PATH` options when preparing a new operation.
+
+Remove applies only when explicitly invoked without preview/dry-run. It removes unchanged owned files and reports retained edits/additions. A manual export, unknown receipt or unrelated same-name skill is not silently adopted as managed ownership. Preserve the installation and ownership evidence. For a manual folder without a managed receipt, deliberately move the complete folder aside before a fresh managed install if that is your chosen migration. Diagnose unknown receipts and active journals instead of deleting them to suppress a refusal. No force-overwrite or automatic legacy takeover is provided.
+
+No npm install/update/uninstall hook installs or removes skills. Uninstalling the npm CLI leaves separately managed complete skills and their matching bundled runtimes available while Node remains installed. Removing a skill can remove that bundled runtime; use another compatible CLI if recovery is needed.
+
+## Recovery and verification
+
+Retain the original sealed plan and reported journal after a partial failure. Managed recovery can also load the exact wrapper retained in a newer journal, using an explicit anchor:
+
+~~~sh
+stavel skills resume --user-home /path/to/selected-home --journal .stavel/journals/CHILD_PLAN_ID.json
+stavel skills rollback --scope project --target /path/to/project --journal .stavel/journals/CHILD_PLAN_ID.json
+~~~
+
+Choose the recovery direction appropriate to that recorded operation and replace the journal placeholder with the actual reported path. Older journals need the retained `--plan FILE`. Recovery preview checks identity only; actual transition and intervening-edit checks occur during recovery. Use the [CLI contract](framework-cli.contract.md#managed-local-skills) for exact failure output and recovery limits. Repository initialization can have a completed repository child and an interrupted skill child; recover the named owner rather than blindly rerunning a generic migration.
+
+Managed inspect establishes byte/receipt readiness, not host discovery or successful model invocation. Use the host's supported reload and skill-selection mechanism, check for duplicate personal/project/plugin copies, and verify a representative request in that host. Other plugin/enterprise copies and their precedence are unverified. A complete reference and runnable bundled tool are necessary evidence, but do not certify the host follows the workflow.
+
+## Windows Codex runtime startup
+
+A native Windows trial with Node 20.19.6 and Codex CLI 0.171.0-alpha.13.2 hit `EPERM` while Node inspected a profile ancestor, before Stavel ran. A trivial script and the npm-installed profile CLI/shim failed; one real outside-profile prefix worked. The tested default `C:\nvm4w\nodejs` linked into the profile, so publication or an outside-looking path alone was not a demonstrated fix.
+
+The preferred measured alternative for that setup is an explicit Node 24.23.0 invocation. It ran the same trivial script and complete managed profile-path bundle without the symlink flag; bundled rules returned exit 0 and 15 IDs:
+
+~~~powershell
+& '<selected Node 24.23.0>/node.exe' '<selected complete skill>/scripts/stavel.cli.cjs' rules list
+~~~
+
+The tested Node 20.19.6 runtime also succeeded with this per-command fallback, using the exact selected complete skill:
+
+~~~powershell
+node --preserve-symlinks-main '<selected complete skill>/scripts/stavel.cli.cjs' rules list
+~~~
+
+The [Node 20 flag](https://nodejs.org/download/release/v20.19.6/docs/api/cli.html#--preserve-symlinks-main) changes main-module path resolution, not permissions. Preserve the [Codex Windows sandbox](https://learn.chatgpt.com/docs/windows/windows-sandbox). Both results are version/path-specific, not a universal Node 20/24 or NVM fix. Neither route required global NODE_OPTIONS, an automatic runtime switch or ACL changes.
+
+Actual project-skill discovery, SKILL/EXECUTE reads and bundled execution passed. The staged managed user copy was not discovered through child HOME/USERPROFILE overrides; the real legacy user copy remained separate. Project evidence does not qualify managed-user loading, other hosts or general same-name precedence.
+
+## Manual complete export
+
+For an unmanaged installation or another host with compatible skill support, export the complete folder and choose that host's supported location yourself:
 
 ~~~sh
 node dist/stavel.cli.cjs export-skill --output /path/to/skills/stavel --dry-run
 node dist/stavel.cli.cjs export-skill --output /path/to/skills/stavel
 ~~~
 
-Place the complete exported folder in the host's supported skill directory. The source SKILL.md is an export input; copying it alone does not supply the runnable tools or references. The export includes canonical portable documents, questions/defaults, profile examples and tools, without another checkout or an implicit network installation.
+The source SKILL.md is an export input; copying it alone does not supply the runnable tools or references. The export includes canonical portable documents, questions/defaults, profile examples and tools, without another checkout or an implicit network installation. Manual export has no managed ownership receipt or automatic refresh, and refuses differing destination content. Only Codex and Claude Code currently have managed adapters; this route does not claim integration with every agent.
 
 Use the packaged script through node scripts/stavel.cli.cjs. Installing a skill and adopting its framework into a project are separate choices. The framework asks applicable naming, taxonomy, tooling and project questions through native Q&A when available or grouped conversation otherwise. It gathers all answers and obtains alignment before generating target files.
 

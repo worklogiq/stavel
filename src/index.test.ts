@@ -164,11 +164,11 @@ test('export dry-run does not create output; conflict preflight preserves it', (
 });
 
 test('exported CLI works after relocation without source checkout or Python', () => {
-  const f = fixture(); const output = path.join(f.directory, 'skill-source'); exportSkill({ output, sourceRoot: f.sourceRoot });
+  const f = fixture(); const output = path.join(f.directory, 'skill-source'); exportSkill({ output, sourceRoot: projectRoot });
   const relocated = path.join(f.directory, 'relocated', 'stavel'); fs.mkdirSync(path.dirname(relocated)); fs.renameSync(output, relocated);
-  const answersPath = path.join(f.directory, 'answers.json'); write(f.directory, 'answers.json', jsonText({ ...f.answers, answers: { ...f.answers.answers, 'project.name': 'Relocated' } }));
+  const answersPath = path.join(f.directory, 'answers.json'); write(f.directory, 'answers.json', jsonText({ ...f.answers, configuration: { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } }, answers: { ...f.answers.answers, 'project.name': 'Relocated', 'source.languages': ['typescript'], 'verification.commands': 'npm test', 'product.audience': 'Framework consumers', 'product.scope': 'One relocated standalone installation', 'product.outcomes': 'Initialize, check and run bundled Markdown tools without the source checkout' } }));
   const cli = path.join(relocated, 'scripts/stavel.cli.cjs');
-  const result = spawnSync(process.execPath, [cli, 'init', '--target', f.root, '--name', 'Relocated', '--track', 'research', '--answers', answersPath], { cwd: f.directory, encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [cli, 'init', '--target', f.root, '--name', 'Relocated', '--track', 'research', '--answers', answersPath, '--agent', 'codex', '--user-home', path.join(f.directory, 'isolated skills home')], { cwd: f.directory, encoding: 'utf8', timeout: 180000, maxBuffer: 32 * 1024 * 1024 });
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const check = spawnSync(process.execPath, [cli, 'check', '--target', f.root], { cwd: f.directory, encoding: 'utf8' }); assert.equal(check.status, 0, check.stdout + check.stderr);
   const docsHelp = spawnSync(process.execPath, [cli, 'docs', '--help'], { cwd: f.directory, encoding: 'utf8' }); assert.equal(docsHelp.status, 0, docsHelp.stdout + docsHelp.stderr); assert.match(docsHelp.stdout, /mdcomposer/);
