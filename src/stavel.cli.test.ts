@@ -122,17 +122,24 @@ test('idea CLI refuses conflicting sources and reports setup/text gaps without b
   assert.equal(fs.existsSync(path.join(root, 'areas/cli/ideas')), false);
 });
 
-test('bare init recognizes validated manual adoption without an installer manifest or questions', () => {
+test('bare init recognizes validated manual adoption without an installer manifest or questions', t => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-manual-cli-')), root = path.join(directory, 'target');
   const initialized = spawnSync('git', ['init', '-b', 'main', root], { encoding: 'utf8' }); assert.equal(initialized.status, 0, initialized.stderr);
   const answers = path.join(directory, 'answers.json');
   fs.writeFileSync(answers, JSON.stringify({ useDefaults: true, configuration: { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } }, answers: { 'project.name': 'Manual fixture', 'project.intent': 'Recognize validated manual adoption.', 'source.languages': ['typescript'], 'verification.commands': 'npm test', 'product.audience': 'Contributors', 'product.scope': 'One isolated repository', 'product.outcomes': 'Healthy setup is recognized without registration' }, alignment: { confirmed: true, instruction: 'user:fixture:manual-adoption-without-guard-selection' } }));
-  const applied = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, ...initSkillArguments(), '--answers', answers, '--apply', '--json'], { encoding: 'utf8', timeout: 60000, maxBuffer: 8 * 1024 * 1024 }); assert.equal(applied.status, 0, applied.stderr);
+  const selected = initSkillArguments(), applyStarted = performance.now();
+  const applied = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', root, ...selected, '--answers', answers, '--apply', '--json'], { encoding: 'utf8', timeout: 60000, maxBuffer: 8 * 1024 * 1024 });
+  const diagnostic = (phase: string, child: typeof applied, elapsedMs: number, timeoutMs: number) => JSON.stringify({ phase, elapsedMs, timeoutMs, status: child.status, signal: child.signal, error: child.error ? { message: child.error.message, code: (child.error as NodeJS.ErrnoException).code } : null, stdoutBytes: Buffer.byteLength(child.stdout ?? ''), stderrBytes: Buffer.byteLength(child.stderr ?? ''), fixture: root });
+  const applyDiagnostic = diagnostic('manual-init-apply', applied, performance.now() - applyStarted, 60000);
+  t.diagnostic(applyDiagnostic); assert.equal(applied.status, 0, `${applyDiagnostic}\n${applied.stderr}`);
   fs.unlinkSync(path.join(root, '.stavel.json'));
   const snapshot = (directory: string): Record<string, string> => Object.fromEntries(fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => { const filename = path.join(directory, entry.name); return entry.isDirectory() ? Object.entries(snapshot(filename)).map(([name, value]) => [`${entry.name}/${name}`, value]) : [[entry.name, fs.readFileSync(filename).toString('base64')]]; }));
   const before = snapshot(root);
   assert.equal(fs.existsSync(path.join(root, '.stavel.json')), false);
-  const result = ideaCli(root, ['init', '--non-interactive']); assert.equal(result.status, 0, result.stderr);
+  const repeatedSelection = initSkillArguments(), repeatStarted = performance.now();
+  const result = spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'init', '--non-interactive', ...repeatedSelection, '--target', root, '--json'], { encoding: 'utf8', timeout: 30000 });
+  const repeatDiagnostic = diagnostic('manual-init-repeat', result, performance.now() - repeatStarted, 30000);
+  t.diagnostic(repeatDiagnostic); assert.equal(result.status, 0, `${repeatDiagnostic}\n${result.stderr}`);
   assert.equal(JSON.parse(result.stdout).state, 'already-initialized');
   assert.equal(JSON.parse(result.stdout).readiness.adoption, 'manual');
   assert.equal(fs.existsSync(path.join(root, '.stavel.json')), false); assert.deepEqual(snapshot(root), before);

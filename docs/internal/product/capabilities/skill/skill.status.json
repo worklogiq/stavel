@@ -647,8 +647,10 @@
     },
     {
       "blockers": [
-        "Claude Code authentication/invocation remains unqualified. Codex managed-project discovery and bundled runtime are observed, including normal verifiedNode24 and scopedNode20 launch alternative; actual default managed-user loading and automatic same-name precedence remain unqualified without changing the existing legacy user skill.",
-        "npm whoami returned ENEEDAUTH; scope creation/publishing rights and final concrete artifact/version/channel publication approval remain unestablished."
+        "Exact-revision hosted CI currently failed Windows20/22 initialization checks. Measured full-bundle apply writes8.03GB journals,42.26% byte-identical repeated checkpoints; bounded correction and affected final verification are in progress, not accepted.",
+        "Claude Code authentication/invocation, actual default managed-user loading and automatic same-name precedence remain unqualified. Exact provisional Codex project discovery/read/runtime passed under verifiedNode24; existing legacy real-user skill is preserved.",
+        "GitHub-specific README rendering is unobserved because the browser access host is unavailable; exact diagram local rendering passed.",
+        "npm whoami returned ENEEDAUTH; first-package scope rights and concrete final artifact/version/channel publication approval remain unestablished."
       ],
       "history": [
         {
@@ -800,12 +802,29 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-02T23:32:40.690Z",
+          "changes": {
+            "blockers": [
+              "Exact-revision hosted CI currently failed Windows20/22 initialization checks. Measured full-bundle apply writes8.03GB journals,42.26% byte-identical repeated checkpoints; bounded correction and affected final verification are in progress, not accepted.",
+              "Claude Code authentication/invocation, actual default managed-user loading and automatic same-name precedence remain unqualified. Exact provisional Codex project discovery/read/runtime passed under verifiedNode24; existing legacy real-user skill is preserved.",
+              "GitHub-specific README rendering is unobserved because the browser access host is unavailable; exact diagram local rendering passed.",
+              "npm whoami returned ENEEDAUTH; first-package scope rights and concrete final artifact/version/channel publication approval remain unestablished."
+            ],
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Preserve provisional artifact b4a31f67 and exact Codex/project/package proofs from source8e0fb425. Hosted run46992594401 finished six cells successful, Windows20/22 failed init timing checks. Deliver and independently verify the bounded redundant-journal checkpoint correction without extending limits, then qualify a new exact source/artifact and hosted matrix. Initial release inputs remain0.1.0 and the reviewed bundled snapshot.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
         }
       ],
       "id": "first-npm-release",
       "implementationStatus": "partial",
       "mode": "EXECUTE",
-      "nextAction": "Implementation and public setup guidance are complete; eight local Windows/Linux Node20/22/24/26 cells pass all CI-equivalent steps. Final LF/preserved-proof source and validated Codex guidance now need final Node24/package qualification, reviewed task-branch commit and exact-revision hosted CI. Candidate remains0.1.0 with the reviewed bundled snapshot; npm publication is separately authorized.",
+      "nextAction": "Preserve provisional artifact b4a31f67 and exact Codex/project/package proofs from source8e0fb425. Hosted run46992594401 finished six cells successful, Windows20/22 failed init timing checks. Deliver and independently verify the bounded redundant-journal checkpoint correction without extending limits, then qualify a new exact source/artifact and hosted matrix. Initial release inputs remain0.1.0 and the reviewed bundled snapshot.",
       "phase": "verification",
       "record": "../../contracts/framework/first-npm-release.requirements.md",
       "source": "user:2026-11-30:first-npm-release-documentation",
@@ -818,5 +837,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-02T23:05:03.346Z"
+  "updated": "2026-12-02T23:32:40.690Z"
 }

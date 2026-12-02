@@ -81,9 +81,16 @@ function exactFilename(root: string, name: string): boolean {
   return fs.existsSync(path.dirname(absolute)) && fs.readdirSync(path.dirname(absolute)).includes(path.basename(absolute));
 }
 
-function saveJournal(root: string, journalName: string, journal: MigrationJournal): void {
+function journalDestination(root: string, journalName: string): string {
   const destination = contained(root, journalName);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
+  assertNoLinks(destination);
+  if (fs.existsSync(destination) && !fs.lstatSync(destination).isFile()) throw new Refused('migration journal destination is not a regular file');
+  return destination;
+}
+
+function saveJournal(root: string, journalName: string, journal: MigrationJournal): void {
+  const destination = journalDestination(root, journalName);
   const temporary = `${destination}.tmp-${crypto.randomBytes(6).toString('hex')}`;
   assertNoLinks(temporary);
   try { fs.writeFileSync(temporary, jsonText(journal), { flag: 'wx' }); fs.renameSync(temporary, destination); }
@@ -175,7 +182,8 @@ function preflightJournal(root: string, journal: MigrationJournal): void {
   }
 }
 
-function ensureDirectories(root: string, filename: string, journal: MigrationJournal): void {
+function ensureDirectories(root: string, filename: string, journal: MigrationJournal): boolean {
+  const before = journal.createdDirectories.length;
   const pieces = filename.split('/');
   let directory = '';
   for (const piece of pieces.slice(0, -1)) {
@@ -183,6 +191,7 @@ function ensureDirectories(root: string, filename: string, journal: MigrationJou
     const absolute = contained(root, directory);
     if (!fs.existsSync(absolute)) { fs.mkdirSync(absolute); journal.createdDirectories.push(directory); }
   }
+  return journal.createdDirectories.length !== before;
 }
 
 function applyTransition(root: string, file: FileTransition, target: 'before' | 'after', journal: MigrationJournal, journalName: string): void {
@@ -195,8 +204,10 @@ function applyTransition(root: string, file: FileTransition, target: 'before' | 
   if (desired === null) {
     if (fs.existsSync(destination)) fs.unlinkSync(destination);
   } else {
-    ensureDirectories(root, writtenName, journal);
-    saveJournal(root, journalName, journal);
+    const directoriesChanged = ensureDirectories(root, writtenName, journal);
+    // The prior checkpoint already holds this exact state unless creating
+    // parents changed it. Keep its path checks even when avoiding a full rewrite.
+    if (directoriesChanged || !fs.existsSync(journalDestination(root, journalName))) saveJournal(root, journalName, journal);
     const temporaryName = `${writtenName}.stavel-${crypto.randomBytes(6).toString('hex')}.tmp`;
     const temporary = contained(root, temporaryName);
     fs.writeFileSync(temporary, Buffer.from(desired, 'base64'), { flag: 'wx' });

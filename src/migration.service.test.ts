@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { applyPlan, preflightPlan, readMigrationRecoveryContext, resumeMigration, rollbackMigration, verifyPlan } from './migration.service.js';
 import { planDigest, validatePlan } from './planning.service.js';
 import type { MigrationPlan, OperationKind } from './framework.types.js';
@@ -40,6 +40,21 @@ function fixturePlan(root: string, changes: Change[], untouched: string[] = []):
   for (const name of untouched) inputs[name] = beforeHash(name);
   const plan: MigrationPlan = { product: 'stavel', schemaVersion: 2, id: '', root, frameworkVersion: '0.1.0', profileVersion: 'default@1', mode: 'migrate', track: 'existing', projectName: 'Contract fixture', alignment: { confirmed: true, instruction: 'Fixture owner authorizes exactly the described byte transitions.' }, decisions: {}, inputs, operations, diagnostics: [], createdAt: '2026-11-26T00:00:00.000Z' };
   plan.id = planDigest(plan); return plan;
+}
+
+if (process.env.STAVEL_MIGRATION_PAYLOAD_CRASH_INPUT) {
+  const input = JSON.parse(fs.readFileSync(process.env.STAVEL_MIGRATION_PAYLOAD_CRASH_INPUT, 'utf8')) as { plan: MigrationPlan; payload: string };
+  const rename = fs.renameSync;
+  fs.renameSync = ((...args: Parameters<typeof fs.renameSync>) => {
+    const result = rename(...args);
+    if (String(args[1]) === path.join(input.plan.root, input.payload)) {
+      console.log(JSON.stringify({ event: 'payload-renamed-before-post-checkpoint', pid: process.pid, planId: input.plan.id }));
+      process.exit(73);
+    }
+    return result;
+  }) as typeof fs.renameSync;
+  applyPlan(input.plan);
+  process.exit(0);
 }
 
 test('preflight and dry-run preserve a nonexistent target; an empty plan creates no journal', () => {
@@ -202,4 +217,117 @@ test('older supported journals restore bytes while retaining directories whose o
   const oldJournal = JSON.parse(read(root, result.journal!)!.toString()); delete oldJournal.directoryInputs; delete oldJournal.snapshotSha256;
   write(root, result.journal!, JSON.stringify(oldJournal)); assert.equal(rollbackMigration({ root, journal: result.journal! }).state, 'rolled-back');
   assert.equal(read(root, 'nested/result.txt'), null); assert.equal(fs.existsSync(path.join(root, 'nested')), true);
+});
+
+test('interruption before or after a payload retains the preceding checkpoint for exact resume and rollback', t => {
+  for (const boundary of ['before-payload', 'after-payload']) for (const direction of ['resume', 'rollback']) {
+    const root = rootFixture(); t.after(() => fs.rmSync(path.dirname(root), { recursive: true, force: true }));
+    write(root, 'existing/a.txt', 'original a'); write(root, 'existing/b.txt', 'original b'); write(root, 'existing/user.txt', 'retain user content');
+    const plan = fixturePlan(root, [{ kind: 'update', path: 'existing/a.txt', value: 'planned a' }, { kind: 'update', path: 'existing/b.txt', value: 'planned b' }], ['existing/user.txt']);
+    const journal = `.stavel/journals/${plan.id}.json`, payload = path.join(root, 'existing/b.txt');
+    const writeFile = fs.writeFileSync, rename = fs.renameSync; let observed: Buffer | undefined;
+    fs.writeFileSync = ((...args: Parameters<typeof fs.writeFileSync>) => {
+      if (boundary === 'before-payload' && String(args[0]).startsWith(payload + '.stavel-')) { observed = read(root, journal)!; throw new Error('fixture stopped before payload write'); }
+      return writeFile(...args);
+    }) as typeof fs.writeFileSync;
+    fs.renameSync = ((...args: Parameters<typeof fs.renameSync>) => {
+      const result = rename(...args);
+      if (boundary === 'after-payload' && String(args[1]) === payload) { observed = read(root, journal)!; throw new Error('fixture stopped after payload rename'); }
+      return result;
+    }) as typeof fs.renameSync;
+    try { assert.throws(() => applyPlan(plan), /fixture stopped/); } finally { fs.writeFileSync = writeFile; fs.renameSync = rename; }
+    assert.ok(observed); assert.deepEqual(read(root, journal), observed);
+    assert.deepEqual(JSON.parse(observed.toString()).completedPaths, ['existing/a.txt']);
+    assert.deepEqual(JSON.parse(observed.toString()).createdDirectories, []);
+    assert.equal(read(root, 'existing/b.txt')!.toString(), boundary === 'after-payload' ? 'planned b' : 'original b');
+    assert.deepEqual(readMigrationRecoveryContext({ root, journal }).plan, plan);
+    const completedMtime = fs.statSync(path.join(root, 'existing/a.txt')).mtimeMs;
+    if (direction === 'resume') {
+      assert.equal(resumeMigration({ root, journal }).state, 'complete');
+      assert.equal(fs.statSync(path.join(root, 'existing/a.txt')).mtimeMs, completedMtime);
+      assert.equal(verifyPlan(plan).ok, true);
+    } else {
+      assert.equal(rollbackMigration({ root, journal }).state, 'rolled-back');
+      assert.equal(read(root, 'existing/a.txt')!.toString(), 'original a'); assert.equal(read(root, 'existing/b.txt')!.toString(), 'original b');
+    }
+    assert.equal(read(root, 'existing/user.txt')!.toString(), 'retain user content');
+  }
+});
+
+test('a real child exit after payload rename retains a dead-writer checkpoint for parent resume and rollback', t => {
+  for (const direction of ['resume', 'rollback']) {
+    const root = rootFixture(); t.after(() => fs.rmSync(path.dirname(root), { recursive: true, force: true }));
+    write(root, 'existing/a.txt', 'original a'); write(root, 'existing/b.txt', 'original b'); write(root, 'existing/user.txt', 'retain user content');
+    const plan = fixturePlan(root, [{ kind: 'update', path: 'existing/a.txt', value: 'planned a' }, { kind: 'update', path: 'existing/b.txt', value: 'planned b' }], ['existing/user.txt']);
+    const input = path.join(path.dirname(root), 'child-input.json'); fs.writeFileSync(input, JSON.stringify({ plan, payload: 'existing/b.txt' }));
+    const child = spawnSync(process.execPath, [process.argv[1]], { env: { ...process.env, STAVEL_MIGRATION_PAYLOAD_CRASH_INPUT: input }, encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024 });
+    const diagnostic = JSON.stringify({ phase: 'migration-child-death', direction, status: child.status, signal: child.signal, error: child.error?.message, stdout: child.stdout, stderr: child.stderr });
+    t.diagnostic(diagnostic); assert.equal(child.status, 73, diagnostic); assert.ok(child.pid); assert.notEqual(child.pid, process.pid);
+    const journal = `.stavel/journals/${plan.id}.json`, retained = read(root, journal)!;
+    assert.deepEqual(JSON.parse(retained.toString()).completedPaths, ['existing/a.txt']);
+    assert.equal(JSON.parse(read(root, '.stavel/runtime/writer.lock')!.toString()).pid, child.pid);
+    assert.equal(read(root, 'existing/a.txt')!.toString(), 'planned a'); assert.equal(read(root, 'existing/b.txt')!.toString(), 'planned b');
+    assert.deepEqual(readMigrationRecoveryContext({ root, journal }).plan, plan); assert.deepEqual(read(root, journal), retained);
+    const aMtime = fs.statSync(path.join(root, 'existing/a.txt')).mtimeMs, bMtime = fs.statSync(path.join(root, 'existing/b.txt')).mtimeMs;
+    if (direction === 'resume') {
+      assert.equal(resumeMigration({ root, journal }).state, 'complete'); assert.equal(verifyPlan(plan).ok, true);
+      assert.equal(fs.statSync(path.join(root, 'existing/a.txt')).mtimeMs, aMtime); assert.equal(fs.statSync(path.join(root, 'existing/b.txt')).mtimeMs, bMtime);
+    } else {
+      assert.equal(rollbackMigration({ root, journal }).state, 'rolled-back');
+      assert.equal(read(root, 'existing/a.txt')!.toString(), 'original a'); assert.equal(read(root, 'existing/b.txt')!.toString(), 'original b');
+    }
+    assert.equal(read(root, '.stavel/runtime/writer.lock'), null); assert.equal(read(root, 'existing/user.txt')!.toString(), 'retain user content');
+  }
+});
+
+test('new payload parents are durable before the first payload write can fail', t => {
+  const root = rootFixture(); t.after(() => fs.rmSync(path.dirname(root), { recursive: true, force: true }));
+  const plan = fixturePlan(root, [{ kind: 'create', path: 'new/nested/result.txt', value: 'planned' }]), journal = `.stavel/journals/${plan.id}.json`;
+  const writeFile = fs.writeFileSync; let recordedParents: string[] | undefined;
+  fs.writeFileSync = ((...args: Parameters<typeof fs.writeFileSync>) => {
+    if (String(args[0]).startsWith(path.join(root, 'new/nested/result.txt') + '.stavel-')) { recordedParents = JSON.parse(read(root, journal)!.toString()).createdDirectories; throw new Error('fixture payload write denied'); }
+    return writeFile(...args);
+  }) as typeof fs.writeFileSync;
+  try { assert.throws(() => applyPlan(plan), /payload write denied/); } finally { fs.writeFileSync = writeFile; }
+  assert.deepEqual(recordedParents, ['new', 'new/nested']); assert.equal(read(root, 'new/nested/result.txt'), null);
+  assert.deepEqual(readMigrationRecoveryContext({ root, journal }).plan, plan);
+  assert.equal(rollbackMigration({ root, journal }).state, 'rolled-back'); assert.equal(fs.existsSync(path.join(root, 'new')), false);
+});
+
+test('a missing prior checkpoint is restored before the next payload effect', t => {
+  const root = rootFixture(); t.after(() => fs.rmSync(path.dirname(root), { recursive: true, force: true }));
+  write(root, 'existing/a.txt', 'original a'); write(root, 'existing/b.txt', 'original b');
+  const plan = fixturePlan(root, [{ kind: 'update', path: 'existing/a.txt', value: 'planned a' }, { kind: 'update', path: 'existing/b.txt', value: 'planned b' }]), journal = `.stavel/journals/${plan.id}.json`, absolute = path.join(root, journal);
+  const rename = fs.renameSync, writeFile = fs.writeFileSync; let removed = false, restoredBeforePayload = false;
+  fs.renameSync = ((...args: Parameters<typeof fs.renameSync>) => { const result = rename(...args); if (!removed && String(args[1]) === absolute && JSON.parse(read(root, journal)!.toString()).completedPaths.includes('existing/a.txt')) { fs.unlinkSync(absolute); removed = true; } return result; }) as typeof fs.renameSync;
+  fs.writeFileSync = ((...args: Parameters<typeof fs.writeFileSync>) => {
+    if (String(args[0]).startsWith(path.join(root, 'existing/b.txt') + '.stavel-')) { restoredBeforePayload = fs.existsSync(absolute); throw new Error('fixture stopped after restored checkpoint'); }
+    return writeFile(...args);
+  }) as typeof fs.writeFileSync;
+  try { assert.throws(() => applyPlan(plan), /restored checkpoint/); } finally { fs.renameSync = rename; fs.writeFileSync = writeFile; }
+  assert.equal(removed, true); assert.equal(restoredBeforePayload, true); assert.equal(read(root, 'existing/b.txt')!.toString(), 'original b');
+  assert.deepEqual(readMigrationRecoveryContext({ root, journal }).plan, plan); assert.equal(resumeMigration({ root, journal }).state, 'complete');
+});
+
+test('a journal replaced by a directory refuses before the next payload effect', t => {
+  const root = rootFixture(); t.after(() => fs.rmSync(path.dirname(root), { recursive: true, force: true }));
+  write(root, 'existing/a.txt', 'original a'); write(root, 'existing/b.txt', 'original b');
+  const plan = fixturePlan(root, [{ kind: 'update', path: 'existing/a.txt', value: 'planned a' }, { kind: 'update', path: 'existing/b.txt', value: 'planned b' }]), journal = `.stavel/journals/${plan.id}.json`, absolute = path.join(root, journal);
+  const rename = fs.renameSync; let replaced: Buffer | undefined;
+  fs.renameSync = ((...args: Parameters<typeof fs.renameSync>) => { const result = rename(...args); if (!replaced && String(args[1]) === absolute && JSON.parse(read(root, journal)!.toString()).completedPaths.includes('existing/a.txt')) { replaced = read(root, journal)!; fs.unlinkSync(absolute); fs.mkdirSync(absolute); } return result; }) as typeof fs.renameSync;
+  try { assert.throws(() => applyPlan(plan), /journal destination is not a regular file/); } finally { fs.renameSync = rename; }
+  assert.ok(replaced); assert.equal(fs.statSync(absolute).isDirectory(), true); assert.equal(read(root, 'existing/b.txt')!.toString(), 'original b');
+  fs.rmdirSync(absolute); fs.writeFileSync(absolute, replaced); assert.equal(rollbackMigration({ root, journal }).state, 'rolled-back');
+});
+
+test('a journal parent junction introduced after a checkpoint refuses before the next payload effect', t => {
+  const root = rootFixture(), parent = path.dirname(root), outside = path.join(parent, 'outside'); t.after(() => fs.rmSync(parent, { recursive: true, force: true }));
+  write(root, 'existing/a.txt', 'original a'); write(root, 'existing/b.txt', 'original b'); write(outside, 'marker.txt', 'retain outside content');
+  const outsideBefore = snapshot(outside), outsideMtime = fs.statSync(outside).mtimeMs;
+  const plan = fixturePlan(root, [{ kind: 'update', path: 'existing/a.txt', value: 'planned a' }, { kind: 'update', path: 'existing/b.txt', value: 'planned b' }]), journal = `.stavel/journals/${plan.id}.json`, absolute = path.join(root, journal), directory = path.dirname(absolute), retained = path.join(parent, 'retained-journals');
+  const rename = fs.renameSync; let linked = false;
+  fs.renameSync = ((...args: Parameters<typeof fs.renameSync>) => { const result = rename(...args); if (!linked && String(args[1]) === absolute && JSON.parse(read(root, journal)!.toString()).completedPaths.includes('existing/a.txt')) { rename(directory, retained); fs.symlinkSync(outside, directory, process.platform === 'win32' ? 'junction' : 'dir'); linked = true; } return result; }) as typeof fs.renameSync;
+  try { assert.throws(() => applyPlan(plan), /symlink|junction/); } finally { fs.renameSync = rename; }
+  assert.equal(linked, true); assert.equal(read(root, 'existing/b.txt')!.toString(), 'original b'); assert.deepEqual(snapshot(outside), outsideBefore); assert.equal(fs.statSync(outside).mtimeMs, outsideMtime);
+  fs.unlinkSync(directory); rename(retained, directory); assert.equal(resumeMigration({ root, journal }).state, 'complete'); assert.deepEqual(snapshot(outside), outsideBefore);
 });

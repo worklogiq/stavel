@@ -60,8 +60,15 @@ test('init dry-run creates no files; actual init seeds an editable template and 
   fs.writeFileSync(input, JSON.stringify(record));
   const args = [path.resolve('dist/stavel.cli.cjs'), 'init', '--target', f.root, '--name', 'Story fixture', '--answers', input, '--source-root', sourceRoot, '--configuration-home', 'root', '--agent', 'codex', '--user-home', path.join(f.directory, 'isolated skills home')];
   const childOptions = { encoding: 'utf8' as const, timeout: 180000, maxBuffer: 32 * 1024 * 1024 };
-  const preview = spawnSync(process.execPath, [...args, '--dry-run'], childOptions); assert.equal(preview.status, 0, preview.stderr); assert.equal(fs.existsSync(f.root), false);
-  const applied = spawnSync(process.execPath, args, childOptions); assert.equal(applied.status, 0, applied.stderr);
+  const invoke = (phase: 'preview' | 'apply') => {
+    const start = performance.now(), child = spawnSync(process.execPath, [...args, ...(phase === 'preview' ? ['--dry-run'] : [])], childOptions);
+    const diagnostic = JSON.stringify({ phase: `story-init-${phase}`, elapsedMs: performance.now() - start, timeoutMs: childOptions.timeout, maxBuffer: childOptions.maxBuffer, status: child.status, signal: child.signal, error: child.error ? { message: child.error.message, code: (child.error as NodeJS.ErrnoException).code } : null, stdoutBytes: Buffer.byteLength(child.stdout ?? ''), stderrBytes: Buffer.byteLength(child.stderr ?? ''), fixture: f.directory });
+    console.log(diagnostic);
+    assert.equal(child.status, 0, `${diagnostic}\n${child.stderr}`);
+    return child;
+  };
+  invoke('preview'); assert.equal(fs.existsSync(f.root), false);
+  invoke('apply');
   assert.ok(fs.readFileSync(path.join(f.root, templateName), 'utf8').includes('## Acceptance'));
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(f.root, 'stavel.config.json'), 'utf8')).workflow.stories, { generation: 'ask', template: templateName });
   assert.equal(Object.hasOwn(JSON.parse(fs.readFileSync(path.join(f.root, '.stavel.json'), 'utf8')).files, templateName), false, 'repository template is not an immutable upstream asset');
