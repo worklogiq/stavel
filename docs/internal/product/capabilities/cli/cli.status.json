@@ -220,7 +220,7 @@
     },
     {
       "blockers": [
-        "Actual selected-host acceptance remains incomplete under skill-03; skill-05 final delivery evidence retains it."
+        "Actual selected user/Claude host acceptance remains incomplete under skill-03; skill-05 retains that gate."
       ],
       "capture": {
         "capturedAt": "2026-11-29T00:55:50.686Z",
@@ -339,12 +339,36 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-02T23:59:43.136Z",
+          "changes": {
+            "blockers": [
+              "Actual selected user/Claude host acceptance remains incomplete under skill-03; skill-05 retains that gate."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "skill-04 refresh/removal and recovery code is delivered; exact b4a-to-e28 same-version explicit update,stale/edited refusals, previews/dryruns and preserving removal pass, alongside corrected8-cell CI and independent reviews. Finish skill-03 actual user/Claude host acceptance before skill-05 final delivery closure.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T00:00:09.199Z",
+          "changes": {
+            "blockers": [
+              "Actual selected user/Claude host acceptance remains incomplete under skill-03; skill-05 retains that gate."
+            ],
+            "nextAction": "skill-04 refresh/removal and recovery code is delivered; exact b4a-to-e28 same-version explicit update, stale/edited refusals, previews/dryruns and preserving removal pass, alongside corrected eight-cell CI and independent reviews. Finish skill-03 actual user/Claude host acceptance before skill-05 final delivery closure."
+          },
+          "operation": "update"
         }
       ],
       "id": "idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06",
       "implementationStatus": "partial",
-      "mode": "EXECUTE",
-      "nextAction": "skill-04 explicit refresh/removal is complete, including actual retained runtime/npm uninstall, receipt recovery, read-only diagnosis, final platform suites and independent review. Finish actual selected-host acceptance under skill-03 and final delivery qualification under skill-05.",
+      "mode": "REVIEW",
+      "nextAction": "skill-04 refresh/removal and recovery code is delivered; exact b4a-to-e28 same-version explicit update, stale/edited refusals, previews/dryruns and preserving removal pass, alongside corrected eight-cell CI and independent reviews. Finish skill-03 actual user/Claude host acceptance before skill-05 final delivery closure.",
       "phase": "verification",
       "record": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
       "sourceIdea": "ideas/idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06.recon.md",
@@ -355,7 +379,7 @@
     },
     {
       "blockers": [
-        "Original INIT-01 selected-host acceptance is incomplete; final INIT-04 preserves that acceptance gate."
+        "Original INIT-01 actual selected user-host acceptance remains incomplete; exact project Codex evidence does not qualify managed-user/Claude loading or automatic same-name selection."
       ],
       "capture": {
         "capturedAt": "2026-11-29T00:55:51.490Z",
@@ -466,12 +490,26 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-02T23:59:42.770Z",
+          "changes": {
+            "blockers": [
+              "Original INIT-01 actual selected user-host acceptance remains incomplete; exact project Codex evidence does not qualify managed-user/Claude loading or automatic same-name selection."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "INIT-02/03 code and preserving assurance are delivered; corrected exact e28 first/repeat setup in two unrelated/mapped repositories with one saved two-host user policy passes. All8 hosted jobs now pass with original bounds. Finish original INIT-01 real-user/Claude host acceptance before final INIT-04 qualification.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
         }
       ],
       "id": "idea-install-the-selected-host-skill-during-init-c07a28878428",
       "implementationStatus": "partial",
-      "mode": "EXECUTE",
-      "nextAction": "INIT-02 implementation and INIT-03 adversarial assurance are complete; actual current packed first/repeat setup, custom mapped repository and shared selected user policy pass. Finish original INIT-01 actual host acceptance before final INIT-04 feature-artifact qualification.",
+      "mode": "REVIEW",
+      "nextAction": "INIT-02/03 code and preserving assurance are delivered; corrected exact e28 first/repeat setup in two unrelated/mapped repositories with one saved two-host user policy passes. All8 hosted jobs now pass with original bounds. Finish original INIT-01 real-user/Claude host acceptance before final INIT-04 qualification.",
       "phase": "verification",
       "record": "initialization/execution/release-init-integration/release-init-integration.execution-plan.md",
       "sourceIdea": "ideas/idea-install-the-selected-host-skill-during-init-c07a28878428.recon.md",
@@ -621,5 +659,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-12-02T03:27:25.934Z"
+  "updated": "2026-12-03T00:00:09.199Z"
 }

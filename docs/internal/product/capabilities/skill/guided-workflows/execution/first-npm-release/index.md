@@ -10,7 +10,7 @@ owner: repository-maintainer
 updated: 2026-12-02
 -->
 
-The [release candidate preparation](release-candidate-preparation.verification.md) is the latest execution scope: finish public setup guidance, required notice preflight and installed-runtime source integrity, then freeze and qualify a new candidate before interpreting the remaining host error. Earlier complete records remain historical evidence for their exact source bytes.
+The [verified candidate handoff](release-candidate-handoff.verification.md) is the latest execution evidence: corrected source bae59302 passes all eight hosted jobs and exact-package/Codex-project checks; actual user/Claude qualification, registry authority and publication remain open. The [release candidate preparation](release-candidate-preparation.verification.md) retains implementation history and the original hosted failure. Earlier complete records remain evidence for their exact source bytes.
 
 The [coordination plan](first-npm-release.execution-plan.md) links four owner-local machine packets: 18 original slices plus the reviewed INIT-00 implementation qualification, now 19. The owner subsequently authorized EXECUTE with subagents and selected the managed-skill baseline. The [initial execution evidence](first-npm-release-execution.verification.md) preserves the earlier delivered code/docs and stopping boundary. Capability status and canonical slice blocks remain lifecycle owners; publication requires its separate concrete authority.
 

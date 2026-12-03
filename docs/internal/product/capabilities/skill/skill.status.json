@@ -250,7 +250,7 @@
     },
     {
       "blockers": [
-        "Final onb-04/onb-05 acceptance retains actual managed-host/init feature qualification; current provisional package proof does not replace those gates."
+        "Final onb-04/05 acceptance retains actual managed-user/Claude and init host qualification; successful exact package/Codex-project checks do not manufacture those prerequisites. Actual GitHub visual rendering remains unobserved after browser policy refusal."
       ],
       "capture": {
         "capturedAt": "2026-11-29T00:55:54.222Z",
@@ -345,12 +345,36 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-02T23:59:42.401Z",
+          "changes": {
+            "blockers": [
+              "Final onb-04/05 acceptance retains actual managed-user/Claude and init host qualification; successful exact package/Codex-project checks do not manufacture those prerequisites. Actual GitHub visual rendering remains unobserved after browser policy refusal."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "Sparse README,CONTRIBUTING, public guides, readable status and locally rendered Mermaid are delivered. Exact e28 packaged first/repeat/mapped/status/update examples and corrected8-cell CI pass. Complete real-host prerequisites for onb-04/05 and actual GitHub visual observation; source-backed candidate handoff records remaining gates.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T00:00:08.471Z",
+          "changes": {
+            "blockers": [
+              "Final onb-04/05 acceptance retains actual managed-user/Claude and init host qualification; successful exact package/Codex-project checks do not manufacture those prerequisites. Actual GitHub visual rendering remains unobserved after browser policy refusal."
+            ],
+            "nextAction": "Sparse README, CONTRIBUTING, public guides, readable status and locally rendered Mermaid are delivered. Exact e28 packaged first/repeat/mapped/status/update examples and corrected eight-cell CI pass. Complete real-host prerequisites for onb-04/05 and actual GitHub visual observation; source-backed candidate handoff records remaining gates."
+          },
+          "operation": "update"
         }
       ],
       "id": "idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37",
       "implementationStatus": "partial",
-      "mode": "EXECUTE",
-      "nextAction": "Sparse README, CONTRIBUTING, public guides and portable adopter navigation are delivered; current packed command examples and mapped first/repeat setup pass. Complete onb-04 real feature/host qualification and onb-05 final public-guide acceptance after their actual prerequisites.",
+      "mode": "REVIEW",
+      "nextAction": "Sparse README, CONTRIBUTING, public guides, readable status and locally rendered Mermaid are delivered. Exact e28 packaged first/repeat/mapped/status/update examples and corrected eight-cell CI pass. Complete real-host prerequisites for onb-04/05 and actual GitHub visual observation; source-backed candidate handoff records remaining gates.",
       "phase": "verification",
       "record": "guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md",
       "sourceIdea": "guided-workflows/ideas/idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37.recon.md",
@@ -533,7 +557,7 @@
     },
     {
       "blockers": [
-        "Actual host acceptance remains incomplete: native Codex loaded the selected project skill/reference but Node refused with Windows parent-lstat EPERM; Claude Code is unavailable in the checked environments. Managed user-scope loading and default same-name resolution remain unverified."
+        "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact candidate Codex project discovery/read/runtime passed with verified Node 24. The real 88-file legacy skill is preserved; the concrete backup/install proposal awaits explicit user approval."
       ],
       "capture": {
         "capturedAt": "2026-11-30T20:44:02.051Z",
@@ -631,12 +655,36 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-02T23:59:42.025Z",
+          "changes": {
+            "blockers": [
+              "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact candidate Codex project discovery/read/runtime passed with verifiedNode24. The real88-file legacy skill is preserved; the concrete backup/install proposal awaits explicit user approval."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "Exact e28 candidate global/local install, actual shims/API, two-repository saved-user setup, safe refresh/removal and final Codex project invocation pass; all8 corrected-source hosted jobs pass. Complete actual default managed-user/Claude loading and bounded same-name host qualification before skill-03/05 closure.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T00:00:08.082Z",
+          "changes": {
+            "blockers": [
+              "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact candidate Codex project discovery/read/runtime passed with verified Node 24. The real 88-file legacy skill is preserved; the concrete backup/install proposal awaits explicit user approval."
+            ],
+            "nextAction": "Exact e28 candidate global/local install, actual shims/API, two-repository saved-user setup, safe refresh/removal and final Codex project invocation pass; all eight corrected-source hosted jobs pass. Complete actual default managed-user/Claude loading and bounded same-name host qualification before skill-03/05 closure."
+          },
+          "operation": "update"
         }
       ],
       "id": "idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544",
       "implementationStatus": "partial",
-      "mode": "EXECUTE",
-      "nextAction": "Managed core, CLI setup/update/removal, current offline global/local npm installation, generated command shim and two-repository packed init are qualified. Finish actual managed user-scope host loading, default same-name resolution and successful selected-host bundled runtime invocation before closing skill-03/05.",
+      "mode": "REVIEW",
+      "nextAction": "Exact e28 candidate global/local install, actual shims/API, two-repository saved-user setup, safe refresh/removal and final Codex project invocation pass; all eight corrected-source hosted jobs pass. Complete actual default managed-user/Claude loading and bounded same-name host qualification before skill-03/05 closure.",
       "phase": "verification",
       "record": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
       "sourceIdea": "guided-workflows/ideas/idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544.recon.md",
@@ -647,10 +695,9 @@
     },
     {
       "blockers": [
-        "Exact-revision hosted CI currently failed Windows20/22 initialization checks. Measured full-bundle apply writes8.03GB journals,42.26% byte-identical repeated checkpoints; bounded correction and affected final verification are in progress, not accepted.",
-        "Claude Code authentication/invocation, actual default managed-user loading and automatic same-name precedence remain unqualified. Exact provisional Codex project discovery/read/runtime passed under verifiedNode24; existing legacy real-user skill is preserved.",
-        "GitHub-specific README rendering is unobserved because the browser access host is unavailable; exact diagram local rendering passed.",
-        "npm whoami returned ENEEDAUTH; first-package scope rights and concrete final artifact/version/channel publication approval remain unestablished."
+        "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact candidate Codex project discovery/read/runtime passed with verified Node 24. The real 88-file legacy skill is preserved; the concrete backup/install proposal awaits explicit user approval.",
+        "GitHub-specific README rendering remains unobserved; automatic approval review stopped native browser UI because the current URL could not be verified. Exact local rendering passed.",
+        "Public-registry npm whoami recheck at 2026-12-02T23:57:12Z returned ENEEDAUTH. First-package @worklogiq creation rights and concrete final artifact/version/channel publication approval remain required. Actual registry installation follows authorized publication."
       ],
       "history": [
         {
@@ -819,12 +866,40 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-02T23:59:41.654Z",
+          "changes": {
+            "blockers": [
+              "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact candidate Codex project discovery/read/runtime passed with verifiedNode24. The real88-file legacy skill is preserved; the concrete backup/install proposal awaits explicit user approval.",
+              "GitHub-specific README rendering remains unobserved; automatic approval review stopped native browser UI because the currentURL could not be verified. Exact local rendering passed.",
+              "Public-registry npm whoami recheck2026-12-02T23:57:12Z returnedENEEDAUTH. First-package @worklogiq creation rights and concrete final artifact/version/channel publication approval remain required. Actual registry installation follows authorized publication."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "Implementation is delivered. Exact candidate e28cffc9 from sourcebae59302 passes all8 hosted Windows/Linux Node20/22/24/26 jobs (490tests/cell),27 actual packed smoke commands and native Codex project invocation. Complete pending real-user/Claude and GitHub visual checks, verify npm identity/scope rights, then request concrete publication authority for this frozen0.1.0/public/latest archive. See release-candidate-handoff.verification.md; reporting updates are separate from the frozen artifact.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T00:00:07.697Z",
+          "changes": {
+            "blockers": [
+              "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact candidate Codex project discovery/read/runtime passed with verified Node 24. The real 88-file legacy skill is preserved; the concrete backup/install proposal awaits explicit user approval.",
+              "GitHub-specific README rendering remains unobserved; automatic approval review stopped native browser UI because the current URL could not be verified. Exact local rendering passed.",
+              "Public-registry npm whoami recheck at 2026-12-02T23:57:12Z returned ENEEDAUTH. First-package @worklogiq creation rights and concrete final artifact/version/channel publication approval remain required. Actual registry installation follows authorized publication."
+            ],
+            "nextAction": "Implementation is delivered. Exact candidate e28cffc9 from source bae59302 passes all eight hosted Windows/Linux Node 20/22/24/26 jobs (490 tests per cell),27 actual packed smoke commands and native Codex project invocation. Complete pending real-user/Claude and GitHub visual checks, verify npm identity/scope rights, then request concrete publication authority for this frozen 0.1.0/public/latest archive. See release-candidate-handoff.verification.md; reporting updates are separate from the frozen artifact."
+          },
+          "operation": "update"
         }
       ],
       "id": "first-npm-release",
       "implementationStatus": "partial",
-      "mode": "EXECUTE",
-      "nextAction": "Preserve provisional artifact b4a31f67 and exact Codex/project/package proofs from source8e0fb425. Hosted run46992594401 finished six cells successful, Windows20/22 failed init timing checks. Deliver and independently verify the bounded redundant-journal checkpoint correction without extending limits, then qualify a new exact source/artifact and hosted matrix. Initial release inputs remain0.1.0 and the reviewed bundled snapshot.",
+      "mode": "REVIEW",
+      "nextAction": "Implementation is delivered. Exact candidate e28cffc9 from source bae59302 passes all eight hosted Windows/Linux Node 20/22/24/26 jobs (490 tests per cell),27 actual packed smoke commands and native Codex project invocation. Complete pending real-user/Claude and GitHub visual checks, verify npm identity/scope rights, then request concrete publication authority for this frozen 0.1.0/public/latest archive. See release-candidate-handoff.verification.md; reporting updates are separate from the frozen artifact.",
       "phase": "verification",
       "record": "../../contracts/framework/first-npm-release.requirements.md",
       "source": "user:2026-11-30:first-npm-release-documentation",
@@ -837,5 +912,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-02T23:32:40.690Z"
+  "updated": "2026-12-03T00:00:08.471Z"
 }
