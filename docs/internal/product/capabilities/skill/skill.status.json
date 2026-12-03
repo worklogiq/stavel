@@ -695,9 +695,8 @@
     },
     {
       "blockers": [
-        "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact candidate Codex project discovery/read/runtime passed with verified Node 24. The real 88-file legacy skill is preserved; the concrete backup/install proposal awaits explicit user approval.",
-        "GitHub-specific README rendering remains unobserved; automatic approval review stopped native browser UI because the current URL could not be verified. Exact local rendering passed.",
-        "Public-registry npm whoami recheck at 2026-12-02T23:57:12Z returned ENEEDAUTH. First-package @worklogiq creation rights and concrete final artifact/version/channel publication approval remain required. Actual registry installation follows authorized publication."
+        "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact published bytes bind the passing Codex project proof, but the real 88-file legacy skill remains preserved and its backup/install proposal still awaits explicit approval.",
+        "GitHub-specific README rendering remains unobserved; automatic approval review stopped the earlier browser visual check because its URL could not be verified. Exact local rendering passed."
       ],
       "history": [
         {
@@ -894,12 +893,27 @@
             "nextAction": "Implementation is delivered. Exact candidate e28cffc9 from source bae59302 passes all eight hosted Windows/Linux Node 20/22/24/26 jobs (490 tests per cell),27 actual packed smoke commands and native Codex project invocation. Complete pending real-user/Claude and GitHub visual checks, verify npm identity/scope rights, then request concrete publication authority for this frozen 0.1.0/public/latest archive. See release-candidate-handoff.verification.md; reporting updates are separate from the frozen artifact."
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-03T01:58:46.942Z",
+          "changes": {
+            "blockers": [
+              "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact published bytes bind the passing Codex project proof, but the real 88-file legacy skill remains preserved and its backup/install proposal still awaits explicit approval.",
+              "GitHub-specific README rendering remains unobserved; automatic approval review stopped the earlier browser visual check because its URL could not be verified. Exact local rendering passed."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "The owner-authorized @worklogiq/stavel 0.1.0 publication is complete: latest points to 0.1.0, anonymously downloaded registry bytes match verified artifact e28cffc9 from source bae59302, and all twelve clean registry global/local/shim/API/export checks pass. See npm-publication.verification.md. Finish the separately pending real-user/Claude, bounded name-selection and GitHub visual observations; publication does not manufacture those acceptance results.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
         }
       ],
       "id": "first-npm-release",
       "implementationStatus": "partial",
       "mode": "REVIEW",
-      "nextAction": "Implementation is delivered. Exact candidate e28cffc9 from source bae59302 passes all eight hosted Windows/Linux Node 20/22/24/26 jobs (490 tests per cell),27 actual packed smoke commands and native Codex project invocation. Complete pending real-user/Claude and GitHub visual checks, verify npm identity/scope rights, then request concrete publication authority for this frozen 0.1.0/public/latest archive. See release-candidate-handoff.verification.md; reporting updates are separate from the frozen artifact.",
+      "nextAction": "The owner-authorized @worklogiq/stavel 0.1.0 publication is complete: latest points to 0.1.0, anonymously downloaded registry bytes match verified artifact e28cffc9 from source bae59302, and all twelve clean registry global/local/shim/API/export checks pass. See npm-publication.verification.md. Finish the separately pending real-user/Claude, bounded name-selection and GitHub visual observations; publication does not manufacture those acceptance results.",
       "phase": "verification",
       "record": "../../contracts/framework/first-npm-release.requirements.md",
       "source": "user:2026-11-30:first-npm-release-documentation",
@@ -912,5 +926,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-03T00:00:08.471Z"
+  "updated": "2026-12-03T01:58:46.942Z"
 }

@@ -10,7 +10,7 @@ owner: repository-maintainer
 updated: 2026-12-02
 -->
 
-The [verified candidate handoff](release-candidate-handoff.verification.md) is the latest execution evidence: corrected source bae59302 passes all eight hosted jobs and exact-package/Codex-project checks; actual user/Claude qualification, registry authority and publication remain open. The [release candidate preparation](release-candidate-preparation.verification.md) retains implementation history and the original hosted failure. Earlier complete records remain evidence for their exact source bytes.
+The [npm publication record](npm-publication.verification.md) is the latest execution evidence: the owner authorized publication of the verified 0.1.0 candidate, and the public registry tarball, latest tag and clean anonymous global/local installations are verified. Actual user/Claude and other documented host observations remain open. The [candidate handoff](release-candidate-handoff.verification.md) binds the immutable source/CI/artifact identities; [candidate preparation](release-candidate-preparation.verification.md) retains implementation history and the original hosted failure.
 
 The [coordination plan](first-npm-release.execution-plan.md) links four owner-local machine packets: 18 original slices plus the reviewed INIT-00 implementation qualification, now 19. The owner subsequently authorized EXECUTE with subagents and selected the managed-skill baseline. The [initial execution evidence](first-npm-release-execution.verification.md) preserves the earlier delivered code/docs and stopping boundary. Capability status and canonical slice blocks remain lifecycle owners; publication requires its separate concrete authority.
 
