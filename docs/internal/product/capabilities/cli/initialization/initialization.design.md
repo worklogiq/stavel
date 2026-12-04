@@ -32,6 +32,8 @@ The [repeat-initialization recon](repeat-initialization.recon.md) records the ow
 
 ## Captured ideas
 
+The 2026-12-03 VIBE iteration extends preserving partial-setup previews beyond guards. Missing manifest-owned assets can be restored only when an allowlisted packaged source has the exact installed SHA-256 bytes. Target relocation does not prevent identity-based restoration. Existing amended files, missing editable templates, unavailable custom owner records and unknown work inventories are preserved as concrete gaps; the tool does not invent their previous contents. A supported work-schema migration can share the preview. Readiness inputs are checked again before preview and bound into the migration plan; dry-run, apply and rollback retain the existing journal contract. Guided init offers this scope only when every reported gap is repairable, and still requires explicit alignment/application. Doctor uses the same exact-source matching for restoration.
+
 - [Idea 001](commit-safety-hooks.recon.md) now has a [selected commit-safety hook design](commit-safety-hooks.design.md). Selected initialization now installs owned pre-commit/pre-push assets and activates local configuration after checked file application. Foreign hook integrations are preserved; [guard usage](../../../../dev/git-guards.guide.md) owns configuration and recovery instructions.
 
 ## Historical context (archived)

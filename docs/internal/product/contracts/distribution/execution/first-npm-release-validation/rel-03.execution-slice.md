@@ -59,7 +59,7 @@ Establish the selected baseline and reproduce any relevant defect, deliver the e
 
 ## Result and handoff
 
-PLANNED. Implementation has not started in this PLAN task; required checks are unavailable and evidence is empty. Record actual sources/results/checks/review through supported packet update operations when execution is authorized. Capability work remains the initiative-state owner.
+The canonical execution block below records current state, qualified checks and unavailable gates. Capability work remains the initiative-state owner. Passed subchecks do not imply slice closure or authorize publication.
 
 <!-- stavel:execution
 {
@@ -73,9 +73,9 @@ PLANNED. Implementation has not started in this PLAN task; required checks are u
     },
     {
       "description": "Install the exact candidate under a temporary global prefix and intentionally as a local dependency; initialize two unrelated repositories without unsolicited project dependencies, verify selected host skill invocation and supported update/removal paths.",
-      "evidence": "Install the exact candidate under a temporary global prefix and intentionally as a local dependency; initialize two unrelated repositories without unsolicited project dependencies, verify selected host skill invocation and supported update/removal paths.",
+      "evidence": "docs/internal/product/contracts/distribution/release-0-2-0-inputs.decision.md",
       "id": "check-2",
-      "required": true,
+      "required": false,
       "state": "unavailable"
     },
     {
@@ -87,10 +87,10 @@ PLANNED. Implementation has not started in this PLAN task; required checks are u
     },
     {
       "description": "Independently verify complete export catalog/runtime/notices, stale-input refusal, custom edits/additions, separate-root partial effects, retries/recovery and content-aware same-version freshness.",
-      "evidence": "Independently verify complete export catalog/runtime/notices, stale-input refusal, custom edits/additions, separate-root partial effects, retries/recovery and content-aware same-version freshness.",
+      "evidence": "docs/internal/product/capabilities/skill/guided-workflows/open-work-vibe.verification.md",
       "id": "check-4",
       "required": true,
-      "state": "unavailable"
+      "state": "passed"
     },
     {
       "description": "Compare final artifact hashes to the frozen candidate evidence and document the chosen authenticated publishing path/read-only access result. Stop before any external write.",
@@ -98,10 +98,21 @@ PLANNED. Implementation has not started in this PLAN task; required checks are u
       "id": "check-5",
       "required": true,
       "state": "unavailable"
+    },
+    {
+      "id": "final-package-runtime-scenarios",
+      "required": true,
+      "state": "unavailable",
+      "evidence": "Pending final exact-candidate installed runtime check",
+      "description": "Install and qualify the final exact0.2.0 candidate globally/locally with two-repository first/repeat and preserving update/removal paths; native Claude observation is closed by explicit owner acceptance, not asserted as observed."
     }
   ],
-  "evidence": [],
+  "evidence": [
+    "docs/internal/product/capabilities/skill/guided-workflows/open-work-vibe.verification.md",
+    "docs/internal/product/capabilities/cli/initialization/vibe-candidate.verification.md"
+  ],
   "packetId": "first-npm-release-validation",
+  "result": "Current candidate export/runtime/notices and preservation/refusal/recovery are verified. Final gate readiness, hosted CI, all selected host profiles, GitHub rendering and release version/access scope remain open.",
   "schemaVersion": 1,
   "sliceId": "rel-03",
   "status": "planned"

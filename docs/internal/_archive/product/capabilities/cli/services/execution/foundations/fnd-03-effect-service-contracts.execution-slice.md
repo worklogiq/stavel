@@ -29,14 +29,14 @@ Design inputs: No new design gate for this bounded existing-contract scope. Revi
 
 Relevant current source/contracts (new module names remain routine choices within resolved interfaces):
 
-- [src/checking.service.ts](../../../../../../../../../src/checking.service.ts)
-- [src/decisions.service.ts](../../../../../../../../../src/decisions.service.ts)
-- [src/planning.service.ts](../../../../../../../../../src/planning.service.ts)
-- [src/migration.service.ts](../../../../../../../../../src/migration.service.ts)
-- [src/export.service.ts](../../../../../../../../../src/export.service.ts)
+- [src/checking.service.ts](../../../../../../../../../src/checking/checking.service.ts)
+- [src/decisions.service.ts](../../../../../../../../../src/inspection/decisions.service.ts)
+- [src/planning.service.ts](../../../../../../../../../src/planning/planning.service.ts)
+- [src/migration.service.ts](../../../../../../../../../src/migration/migration.service.ts)
+- [src/export.service.ts](../../../../../../../../../src/export/export.service.ts)
 - [src/rules/policy.service.ts](../../../../../../../../../src/rules/policy.service.ts)
-- [src/testing.service.ts](../../../../../../../../../src/testing.service.ts)
-- [src/stavel.cli.test.ts](../../../../../../../../../src/stavel.cli.test.ts)
+- [src/testing.service.ts](../../../../../../../../../src/testing/testing.service.ts)
+- [src/stavel.cli.test.ts](../../../../../../../../../src/cli/stavel.cli.test.ts)
 
 Non-goals: No new future command promises, relaxed assertions to match bugs or artificial tests for type-only files/barrels.
 
@@ -158,11 +158,27 @@ Completion is based on the [component proof](./foundations.verification.md), [in
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "foundations",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Verified package inspection and source/export refusal behavior, with direct colocated tests for every foundational service.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
@@ -170,7 +186,7 @@ Completion is based on the [component proof](./foundations.verification.md), [in
   "sourceHashes": {
     "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/foundations.verification.md": "b1d95c5deec6ff423518664670a9dcc041785a10346903012a6331a495330c59",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
   },
   "status": "complete"
 }

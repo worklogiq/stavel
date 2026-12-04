@@ -106,10 +106,19 @@ The source SKILL.md is an export input; copying it alone does not supply the run
 
 Use the packaged script through node scripts/stavel.cli.cjs. Installing a skill and adopting its framework into a project are separate choices. The framework asks applicable naming, taxonomy, tooling and project questions through native Q&A when available or grouped conversation otherwise. It gathers all answers and obtains alignment before generating target files.
 
-Example requests:
+## Invoke the installed skill
+
+In Claude Code, type `/stavel` followed by the request, for example `/stavel EXPLORE this repository's adoption choices`. The installed `stavel/SKILL.md` provides the native skill command; a separate `.claude/commands/stavel.md` is unnecessary. See [Claude Code's skill invocation documentation](https://code.claude.com/docs/en/skills).
+
+In Codex, use `$stavel`, or select `@stavel` in clients that expose skill mentions. The exported Codex default prompt uses `$stavel`. These are agent-input forms; run `stavel <command>` in a terminal for the deterministic CLI. Invocation syntax does not establish which same-name copy a host selected; inspect the chosen skill path when qualifying an installation.
+
+Example Codex requests:
 
 - Use $stavel to adopt this workflow while preserving our existing instruction files and document owners.
 - Use $stavel to migrate this repository to the presented default taxonomy after resolving the project decisions.
 - Use $stavel to review this implementation against its required mechanism and actual evidence.
 
 The skill loads references progressively. Ordinary coding does not require installation, and adopting documents does not reconfigure internal application workers. See the [CLI contract](framework-cli.contract.md). Validate actual exported behavior after relocation; frontmatter or structural validation alone does not establish behavioral effectiveness.
+
+
+A verified empty directory tree at the selected skill destination is installable, including empty directories retained after clean managed removal. Installation does not delete those directories first. Any remaining file, including hidden or ignored content, keeps a receiptless tree foreign; symbolic links and junctions refuse. Use explicit managed removal/update/recovery rather than deleting ownership evidence by hand.

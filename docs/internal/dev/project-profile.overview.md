@@ -6,7 +6,7 @@ kind: "overview"
 state: "accepted"
 audience: "internal"
 owner: "repository-maintainer"
-updated: "2026-11-26"
+updated: "2026-12-04"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -14,7 +14,7 @@ acceptance: "user:2026-11-25:framework-v02-implementation"
 
 The [product overview](../product/product.overview.md) owns the product-level explanation, audience and scope. This profile maps local authority, conventions and commands.
 
-Project: Stavel. Maintainer and acceptance authority: repository owner. Goal: preserve accepted intent across AI-assisted sessions with useful reusable tooling. Package version: 0.1.0. Default profile: default@1.
+Project: Stavel. Maintainer and acceptance authority: repository owner. Goal: preserve accepted intent across AI-assisted sessions with useful reusable tooling. Package version: 0.2.0 (release preparation; not published). Default profile: default@1.
 
 The owner's 2026-11-26 instruction selected a clean Stavel 0.1.0 restart on main. It retains the MenuLogiq-derived documentation taxonomy, independent documentation/source naming, Node tooling, question-led aligned adoption, generic migration, historical context, tool extraction and subagent delivery. It removes predecessor aliases and automatic legacy imports. See the [restart decision](../decisions/stavel-restart.decision.md).
 
@@ -23,6 +23,8 @@ The owner's 2026-11-26 instruction selected a clean Stavel 0.1.0 restart on main
 The [constitution](../process/development-constitution.policy.md), [philosophies](../philosophies/index.md), [documentation policy](../process/documentation-taxonomy.policy.md), [default-conventions decision](../process/default-conventions.decision.md) and versioned configuration own portable behavior. Package [requirements](../product/contracts/framework/framework.requirements.md) and [design](../product/contracts/framework/framework.design.md) own release acceptance. [CLI behavior](../../public/framework-cli.contract.md) and actual command help own executable usage.
 
 The [work registry](../work-index.json) references capability-owned status files for current work state, phase and next action. It does not duplicate status. The implemented work CLI reads/manages versioned source records; query summaries remain transient.
+
+Captured ideas share [docs/internal/ideas](../ideas/index.md), under the [shared-home decision](../decisions/shared-ideas-home.decision.md). Their capability-owned status and stable capture identities remain authoritative.
 
 This filled profile and package acceptance documents are local to Stavel and excluded from adopter assets.
 
@@ -34,7 +36,7 @@ Use supported Node LTS, npm install, npm run build, npm test and npm run check. 
 
 The owner's 2026-11-26 [documentation-home decision](../decisions/product-documentation-home.decision.md) selects [product](../product/index.md) as this repository's capability home. The current source documents use explicit capabilities and contracts branches. Skill and CLI are sibling current capabilities. The skill/guided-workflows feature owns the cross-capability separate-slice delivery directory; common framework and distribution contract topics have their own canonical homes. Configurable adopter defaults and neutral role keys are delivered under GW-24; current execution verification records the supported runtime scope. Current source slice/manifest records and execution verification own actual delivery readiness. The owner's later explicit test-placement task additionally produced bounded source/configuration changes with verification (archived; see historical context); it does not authorize unrelated feature execution.
 
-Use main as the default branch and reviewable task branches for subsequent changes; do not commit/push to main or merge without authorization. The current restart task authorizes the initial Stavel main history and its completion commits. Publication is distinct from source delivery or releasing a consumer application; npm publication and its release pipeline remain deferred. Keep the portable export sourced from explicit asset catalog entries and include every executable dependency needed after relocation.
+Use main as the default branch and reviewable task branches for subsequent changes; do not commit/push to main or merge without authorization. The current restart task authorizes the initial Stavel main history and its completion commits. Publication is distinct from source delivery or releasing a consumer application. Historical npm0.1.0 publication is complete under its immutable publication evidence; the owner has selected 0.2.0 for the next candidate under the [release-input decision](../product/contracts/distribution/release-0-2-0-inputs.decision.md). Preparation does not authorize publication. Keep the portable export sourced from explicit asset catalog entries and include every executable dependency needed after relocation.
 
 Deferred publication work is bounded by the [dependency snapshot contract](../product/contracts/distribution/dependency-snapshots.contract.md). Accepted requirements are distinct from completion evidence.
 
@@ -47,6 +49,12 @@ Every service requires identifiable meaningful behavioral tests and relevant fai
 ## Hash-bound records in Git
 
 The default text policy remains LF. The local .gitattributes exceptions preserve exact bytes for the pinned baseline snapshot, product-mirror archived evidence and the currently pinned guided-workflows design. Whitespace checks recognize preserved CRLF while still checking trailing spaces. The authorized 2026-11-27 pre-commit review found that automatic normalization would otherwise invalidate recorded design, review, dependency and execution-proof hashes. This repair's rule selection involved nondeterministic agent judgment; staged-byte validation verifies the concrete preservation result. Do not regenerate historical hashes to disguise line-ending conversion. These local exceptions are not portable adopter defaults.
+
+## Local source readability direction
+
+The owner's 2026-12-03 EXPLORE instruction selects human-readable progression, normal whitespace, fewer concepts per file and cohesive source-module directories for Stavel. In this TypeScript checkout, the intended examples are `src/planning/` and `src/effects/`, with meaningful collaborators, module-owned `*.types.ts` contracts and focused colocated tests. This direction does not impose those TypeScript filenames on adopters.
+
+The [code-quality philosophy](../philosophies/code-quality.philosophy.md) owns the portable principle. The [readability and optional linting exploration](../product/capabilities/cli/checking/readable-code-and-optional-linting.recon.md) preserves the original measurements, dependency cycles and proposals; that historical documentation pass did not implement the refactor or lint command. The subsequent authorized VIBE implementation is described by the [current linting and structure design](../product/capabilities/cli/checking/linting.design.md): planning/effects collaborators, compatibility exports and optional lint/ratchet tooling. Existing shared definitions in src/framework.types.ts and public src/index.ts exports remain authoritative; do not duplicate contracts to achieve the new layout. Actual integrated verification, rather than the original exploration, establishes delivery readiness.
 
 ## Local test placement
 
@@ -66,3 +74,20 @@ The completed [Stavel restart record](../_archive/delivery/stavel-restart.execut
 
 - [verification](../_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/test-placement.verification.md)
 - [eight execution contracts and amendments](../_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/execution-acceptance.decision.md)
+
+
+## Local formatting and ratcheted source checks
+
+Source: user:2026-12-03:lint-config-ratchet-prettier. Stavel chooses pinned Prettier 3.10.2 for this repository only, configured in [.prettierrc.json](../../../.prettierrc.json). Run npm run format and npm run format:check; npm run check includes formatting before framework/lint checks. The explicit scope is source, test/tooling code and editable local lint settings. [.prettierignore](../../../.prettierignore) excludes documentation, archives, pinned configuration and generated bytes. The source formatter selection/configuration is not exported as an adopter default.
+
+[stavel.lint.json](../../../stavel.lint.json) is the single editable home for enabled source tools, combo-kebab suffixes, file/glob overrides, exclusions and embedded numeric debt. MenuLogiq supplies 88 default terminals; cli, rule, tool and fixture are explicit local additions. Source naming and document naming remain separate. Current local limits are 500 physical lines and 120 columns; these tools and the ratchet can be disabled explicitly through their own enabled settings.
+
+Ordinary npm run lint/check never updates allowances. After reducing debt, preview npm run lint:tighten -- --instruction SOURCE, then apply the reviewed result with --apply and run npm run format to format the resulting settings. Do not refresh/widen allowances or exclusions to silence findings. The initial formatted inventory and [local adoption evidence](../product/capabilities/cli/checking/lint-adoption.verification.md) preserve observed debt and the lifecycle/guard decompositions. Remaining large files are tracked debt, not a readability endorsement.
+
+## Local source ownership and type contracts
+
+Source: user:2026-12-03:types-and-directory-followup. New production modules belong under the existing meaningful src/<owner>/ directory; create a new owner directory for a distinct responsibility rather than adding another flat service at src. Root source is reserved for src/index.ts, its public API integration tests and the established shared framework.types.ts boundary. Implementations, collaborators and focused tests stay together in the owning directory. Transitional root forwarding services are retired after consumers and source links migrate.
+
+Define stable domain interfaces and operation input/options/result records once in the owner's *.types.ts file. Implementations import those contracts directly with import type; consumers reuse the same owner instead of redefining matching shapes or reaching through a service to find its types. Framework-wide shared contracts retain their existing canonical boundary. Tiny callback shapes, inferred local values and private temporary maps do not require artificial named records. The package's index exports remain deliberate and compatible; extracting an internal alias does not automatically make it a new public export.
+
+The [source structure follow-up](../product/capabilities/cli/checking/structure-followup.verification.md) owns the current directory/type inventory, statement/export/test preservation and remaining debt. This is Stavel's local TypeScript policy; adopters retain their selected language and layout conventions.

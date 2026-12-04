@@ -12,7 +12,7 @@ acceptance: "user:2026-12-01:execute-release-packets-and-selected-skill-policy"
 
 ## Actual selection and scope
 
-The owner instructed execution of the prepared release packets with subagents, then answered all three host questions: Claude Code and Codex first; user-level installation by default with explicit project scope optional; explicit managed updates with init/inspect detecting stale content; and standalone setup plus init ensuring selected skills, with no npm install hook initially. These answers select the corresponding policy in the [managed installation design](managed-skill-installation.design.md) and satisfy the material product choices of [skill-01](execution/managed-skill-delivery/skill-01-baseline.execution-slice.md).
+The owner instructed execution of the prepared release packets with subagents, then answered all three host questions: Claude Code and Codex first; user-level installation by default with explicit project scope optional; explicit managed updates with init/inspect detecting stale content; and standalone setup plus init ensuring selected skills, with no npm install hook initially. These answers select the corresponding policy in the [managed installation design](managed-skill-installation.design.md) and satisfy the material product choices of skill-01 (archived; see historical context).
 
 The selected code-delivery scope includes reusable install/inspect/update/remove/recovery operations, a real CLI, both init routes and the existing preservation/acceptance obligations. It does not install or replace the user's current real host skills merely to verify implementation, publish npm/plugins, commit/merge, download agent binaries as a product side effect or select a package version/tag. Actual host/platform support remains bounded by the verification achieved; untested surfaces must be labeled.
 
@@ -42,3 +42,7 @@ The accepted package non-goal concerning automatic agent installation is narrowe
 The execution baseline is the actual task branch/working tree with its preceding status and packet changes, not a claimed merge. Independent review must compare implementation and tests against this decision and the pinned design properties. Complete skill-01 only after the decision/contract checks are reviewed; skill-02 and later require actual local predecessor completion, not this file's presence alone.
 
 Release version/stability, authenticated publishing, final support matrix and actual host invocation receipts remain release gates. Cloud/plugin/all-agent parity and general non-guard reconstruction remain outside this initial implementation.
+
+## Historical context (archived)
+
+- [skill-01](../../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-01-baseline.execution-slice.md)

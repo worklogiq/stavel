@@ -187,16 +187,51 @@
             "workType": "idea"
           },
           "operation": "create"
+        },
+        {
+          "at": "2026-12-03T02:44:09.778Z",
+          "changes": {
+            "record": "../../../ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
+            "sourceIdea": "../../../ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:22.239Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.188Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
         }
       ],
       "id": "idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112",
-      "implementationStatus": "not-started",
-      "mode": "IDEA",
-      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
-      "phase": "exploration",
-      "record": "guided-workflows/ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
-      "sourceIdea": "guided-workflows/ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
-      "status": "planned",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+      "phase": "closed",
+      "record": "../../../ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
+      "sourceIdea": "../../../ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
+      "status": "completed",
       "title": "TASK workflow for actionable work alongside IDEA",
       "workType": "idea"
     },
@@ -235,23 +270,56 @@
             "workType": "idea"
           },
           "operation": "create"
+        },
+        {
+          "at": "2026-12-03T02:44:09.897Z",
+          "changes": {
+            "record": "../../../ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
+            "sourceIdea": "../../../ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:22.349Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.287Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
         }
       ],
       "id": "idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f",
-      "implementationStatus": "not-started",
-      "mode": "IDEA",
-      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
-      "phase": "exploration",
-      "record": "guided-workflows/ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
-      "sourceIdea": "guided-workflows/ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
-      "status": "planned",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+      "phase": "closed",
+      "record": "../../../ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
+      "sourceIdea": "../../../ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
+      "status": "completed",
       "title": "Optional issue tracking with editable IDEA and TASK templates",
       "workType": "idea"
     },
     {
-      "blockers": [
-        "Final onb-04/05 acceptance retains actual managed-user/Claude and init host qualification; successful exact package/Codex-project checks do not manufacture those prerequisites. Actual GitHub visual rendering remains unobserved after browser policy refusal."
-      ],
+      "blockers": [],
       "capture": {
         "capturedAt": "2026-11-29T00:55:54.222Z",
         "fingerprint": "daff7bfbad211e85a8daaf33fedb0dc45108187d291298be220d19e66721cd39",
@@ -369,18 +437,105 @@
             "nextAction": "Sparse README, CONTRIBUTING, public guides, readable status and locally rendered Mermaid are delivered. Exact e28 packaged first/repeat/mapped/status/update examples and corrected eight-cell CI pass. Complete real-host prerequisites for onb-04/05 and actual GitHub visual observation; source-backed candidate handoff records remaining gates."
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-03T02:44:10.016Z",
+          "changes": {
+            "sourceIdea": "../../../ideas/idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:16:33.295Z",
+          "changes": {
+            "blockers": [
+              "Upstream invocation/resource/runtime/name-selection and combined-init host acceptance remain incomplete. Actual GitHub-specific visual rendering remains unobserved."
+            ],
+            "nextAction": "Public guides, diagram and package examples are delivered; invocation guidance now distinguishes Claude /stavel and Codex $stavel or a selected @stavel mention. Credit Claude install/discovery feedback. Finish upstream host/init qualification for onb-04/05 and actual GitHub diagram observation."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:55:42.797Z",
+          "changes": {
+            "blockers": [
+              "Final INIT-04-dependent onboarding/guide qualification remains incomplete; actual GitHub-specific diagram rendering remains unobserved."
+            ],
+            "nextAction": "Invocation guidance now documents Claude /stavel and Codex $stavel or a selected @stavel mention. Managed delivery is closed/archived and INIT-01 is qualified. Finish INIT-04-dependent onb-04/05 checks and actual GitHub diagram observation; retain current Node20 timing limits."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:22.453Z",
+          "changes": {
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.382Z",
+          "changes": {
+            "blockers": [
+              "INIT-04 is not fully closed.",
+              "Current README has local render proof but no actual GitHub rendering observation."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "Finish genuine INIT-04 qualification and observe the current diagram on GitHub after authorized source publication. Current CLI examples, local rendering and bounded Codex profile are verified.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-04T20:52:46.778Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Public docs and implemented TASK diagram label are reconciled for0.2.0. Fresh packed examples/links pass; owner accepts rendering and closing host observation pending personal verification/reopen. Release CI/publication remains separately tracked.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../../contracts/distribution/release-0-2-0-feature.verification.md",
+            "../../contracts/distribution/release-0-2-0-inputs.decision.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-04T20:52:47.723Z",
+          "operation": "archive-reference-rebase",
+          "packetId": "release-onboarding",
+          "references": [
+            {
+              "field": "record",
+              "from": "guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md",
+              "sourceSha256": "124a43b57c930b22828c1a5dd8ee8a28021a6185354ee7e6b2a05b6ddf992b79",
+              "to": "../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md"
+            },
+            {
+              "field": "tracker",
+              "from": "guided-workflows/execution/release-onboarding/release-onboarding.macro-execution.md",
+              "sourceSha256": "8d48f0d10db1633af9c8ced429a3e4dcdfbabbf7c63d32d98cd2f2db63c4ce55",
+              "to": "../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.macro-execution.md"
+            }
+          ]
         }
       ],
       "id": "idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37",
-      "implementationStatus": "partial",
+      "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "Sparse README, CONTRIBUTING, public guides, readable status and locally rendered Mermaid are delivered. Exact e28 packaged first/repeat/mapped/status/update examples and corrected eight-cell CI pass. Complete real-host prerequisites for onb-04/05 and actual GitHub visual observation; source-backed candidate handoff records remaining gates.",
-      "phase": "verification",
-      "record": "guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md",
-      "sourceIdea": "guided-workflows/ideas/idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37.recon.md",
-      "status": "active",
+      "nextAction": "Public docs and implemented TASK diagram label are reconciled for0.2.0. Fresh packed examples/links pass; owner accepts rendering and closing host observation pending personal verification/reopen. Release CI/publication remains separately tracked.",
+      "phase": "closed",
+      "record": "../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md",
+      "sourceIdea": "../../../ideas/idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37.recon.md",
+      "status": "completed",
       "title": "Sparse quick-start README and contributor entrypoint with public documentation",
-      "tracker": "guided-workflows/execution/release-onboarding/release-onboarding.macro-execution.md",
+      "tracker": "../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.macro-execution.md",
       "workType": "idea"
     },
     {
@@ -446,6 +601,13 @@
           ],
           "operation": "update",
           "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-03T02:44:10.144Z",
+          "changes": {
+            "sourceIdea": "../../../ideas/idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44.recon.md"
+          },
+          "operation": "update"
         }
       ],
       "id": "idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44",
@@ -454,7 +616,7 @@
       "nextAction": "Exact README Mermaid parsed/rendered locally and visually reviewed. Carry actual GitHub rendering into final release verification; TASK remains proposed and CLOSE is the REVIEW outcome.",
       "phase": "closed",
       "record": "guided-workflows/public-onboarding.design.md",
-      "sourceIdea": "guided-workflows/ideas/idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44.recon.md",
+      "sourceIdea": "../../../ideas/idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44.recon.md",
       "status": "completed",
       "title": "README Mermaid diagram for the recommended workflow",
       "workType": "idea"
@@ -494,16 +656,65 @@
             "workType": "idea"
           },
           "operation": "create"
+        },
+        {
+          "at": "2026-12-03T02:44:10.260Z",
+          "changes": {
+            "record": "../../../ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
+            "sourceIdea": "../../../ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:22.562Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.473Z",
+          "changes": {
+            "blockers": [
+              "The original metadata requirement ends at \"configurable so that\"; its missing condition is unknown."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "Ask the owner for the missing configurability condition. Provider-neutral references, caller-selected fields and preserving amendments are implemented and verified.",
+            "phase": "design",
+            "status": "blocked"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T20:45:27.588Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Existing external metadata behavior is delivered. The owner follow-up defines lint/tool configuration requirements, tracked with readable-code-and-optional-linting; no further metadata condition is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../cli/checking/lint-adoption.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
         }
       ],
       "id": "idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09",
-      "implementationStatus": "not-started",
-      "mode": "IDEA",
-      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
-      "phase": "exploration",
-      "record": "guided-workflows/ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
-      "sourceIdea": "guided-workflows/ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
-      "status": "planned",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Existing external metadata behavior is delivered. The owner follow-up defines lint/tool configuration requirements, tracked with readable-code-and-optional-linting; no further metadata condition is inferred.",
+      "phase": "closed",
+      "record": "../../../ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
+      "sourceIdea": "../../../ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
+      "status": "completed",
       "title": "Configurable issue and task links in Markdown metadata",
       "workType": "idea"
     },
@@ -542,23 +753,100 @@
             "workType": "idea"
           },
           "operation": "create"
+        },
+        {
+          "at": "2026-12-03T02:44:10.378Z",
+          "changes": {
+            "record": "../../../ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+            "sourceIdea": "../../../ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T02:47:33.782Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "Verify shared capture/default mapping, preserved migration identities, and the complete test/check run; then close the selected shared-home implementation.",
+            "phase": "verification",
+            "record": "../../../decisions/shared-ideas-home.decision.md",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T03:14:58.405Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Include the source change in the next explicitly authorized release. Obtain a clean full-suite/hosted run before publication: three existing Node20 CLI cases timed out in the parallel run and passed unchanged in isolation.",
+            "phase": "closed",
+            "record": "../../../decisions/shared-ideas-home.decision.md",
+            "status": "completed",
+            "title": "Shared internal ideas directory for Stavel and new adopters"
+          },
+          "closureEvidence": [
+            "../../../decisions/shared-ideas-home.decision.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-03T05:06:26.025Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "IDEA",
+            "nextAction": "Explore/design the owner-requested adoption taxonomy customization flow: default, augmented or mapped choices; effective taxonomy recap; persistent overrides; consistent generation/navigation/checks. Shared ideas-home source implementation is complete; new customization flow is not started. Retain the separate release verification/publication obligations recorded in the shared-home decision.",
+            "phase": "exploration",
+            "record": "../../../ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+            "status": "planned",
+            "title": "Document taxonomy customization during adoption and shared ideas home"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:22.666Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.563Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
         }
       ],
       "id": "idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5",
-      "implementationStatus": "not-started",
-      "mode": "IDEA",
-      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
-      "phase": "exploration",
-      "record": "guided-workflows/ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
-      "sourceIdea": "guided-workflows/ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
-      "status": "planned",
-      "title": "First-class owner-local ideas directories in the documentation taxonomy",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+      "phase": "closed",
+      "record": "../../../ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+      "sourceIdea": "../../../ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+      "status": "completed",
+      "title": "Document taxonomy customization during adoption and shared ideas home",
       "workType": "idea"
     },
     {
-      "blockers": [
-        "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact candidate Codex project discovery/read/runtime passed with verified Node 24. The real 88-file legacy skill is preserved; the concrete backup/install proposal awaits explicit user approval."
-      ],
+      "blockers": [],
       "capture": {
         "capturedAt": "2026-11-30T20:44:02.051Z",
         "fingerprint": "a2337503f7c24106f77ac8bd5219125a2a27629004d9821b8a7a5f68a79b9797",
@@ -679,24 +967,76 @@
             "nextAction": "Exact e28 candidate global/local install, actual shims/API, two-repository saved-user setup, safe refresh/removal and final Codex project invocation pass; all eight corrected-source hosted jobs pass. Complete actual default managed-user/Claude loading and bounded same-name host qualification before skill-03/05 closure."
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-03T02:44:10.507Z",
+          "changes": {
+            "sourceIdea": "../../../ideas/idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:16:30.534Z",
+          "changes": {
+            "blockers": [
+              "Positive Claude installation/discovery is now recorded. Explicit Claude invocation/resource/runtime and bounded same-name behavior, plus remaining managed-user Codex qualification, are not established by that report. Preserve the legacy installation until separately authorized migration."
+            ],
+            "nextAction": "First-adopter feedback confirms published 0.1.0 Claude Code user-scope install/readiness and immediate discovery without restart. Retain exact candidate/native Codex project proofs. Finish explicit Claude skill invocation/resource/bundled-runtime attribution, remaining Codex managed-user qualification and bounded same-name checks before skill-03/05 closure; see skill-03-adopter-feedback.verification.md."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:51:32.207Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Managed-skill packet closed for the observed published Claude user-scope and exact native Codex project profiles. Include invocation guidance in the next authorized source release; retain documented unmeasured host/precedence limits and separate init/onboarding/release checks.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../cli/skill-export/execution/managed-skill-delivery/skill-05-closure.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-03T05:51:35.517Z",
+          "operation": "archive-reference-rebase",
+          "packetId": "managed-skill-delivery",
+          "references": [
+            {
+              "field": "record",
+              "from": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+              "sourceSha256": "17d890fc6fb7e593bdcb9c80c699dd09fd33ac083d907b15825479586f5f18ce",
+              "to": "../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md"
+            },
+            {
+              "field": "tracker",
+              "from": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
+              "sourceSha256": "5a712247cd3c351d116ccd801078d84b267471c0bb85c47faac82d689f77fb9e",
+              "to": "../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md"
+            }
+          ]
         }
       ],
       "id": "idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544",
-      "implementationStatus": "partial",
+      "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "Exact e28 candidate global/local install, actual shims/API, two-repository saved-user setup, safe refresh/removal and final Codex project invocation pass; all eight corrected-source hosted jobs pass. Complete actual default managed-user/Claude loading and bounded same-name host qualification before skill-03/05 closure.",
-      "phase": "verification",
-      "record": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
-      "sourceIdea": "guided-workflows/ideas/idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544.recon.md",
-      "status": "active",
+      "nextAction": "Managed-skill packet closed for the observed published Claude user-scope and exact native Codex project profiles. Include invocation guidance in the next authorized source release; retain documented unmeasured host/precedence limits and separate init/onboarding/release checks.",
+      "phase": "closed",
+      "record": "../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+      "sourceIdea": "../../../ideas/idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544.recon.md",
+      "status": "completed",
       "title": "Global npm CLI and discoverable portable skill across AI agents",
-      "tracker": "../cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
+      "tracker": "../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
       "workType": "idea"
     },
     {
       "blockers": [
-        "Actual default managed-user loading, Claude Code invocation and automatic same-name selection remain unqualified. Exact published bytes bind the passing Codex project proof, but the real 88-file legacy skill remains preserved and its backup/install proposal still awaits explicit approval.",
-        "GitHub-specific README rendering remains unobserved; automatic approval review stopped the earlier browser visual check because its URL could not be verified. Exact local rendering passed."
+        "Final exact-candidate task-branch commit and fresh hosted CI are pending.",
+        "npm authentication and later explicit publication approval are required before registry upload."
       ],
       "history": [
         {
@@ -908,23 +1248,209 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:16:34.223Z",
+          "changes": {
+            "blockers": [
+              "The first-adopter report confirms Claude installation/discovery, but does not explicitly identify selected-skill invocation, bundled-reference/runtime use or same-name resolution. Remaining Codex managed-user qualification is separate.",
+              "GitHub-specific README rendering and downstream host/init/onboarding closure checks remain unqualified."
+            ],
+            "nextAction": "Published @worklogiq/stavel 0.1.0 and registry-byte/install checks remain complete. Credit real-adopter Claude user-scope install/readiness/discovery without restart. Reconcile remaining explicit host invocation/resource/runtime, managed-user/name-selection, combined-init and GitHub visual checks before closing/archiving the four execution packets; publication is not blocked retroactively."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:55:43.445Z",
+          "changes": {
+            "blockers": [
+              "Combined-init final acceptance and downstream onboarding/release checks remain open; the large-target init/doctor scan failure is separately tracked.",
+              "GitHub-specific diagram rendering remains unobserved. Current Node20 full/isolated init timeout findings remain unresolved; Node24 package-harness correction and passing executable-case results are recorded separately."
+            ],
+            "nextAction": "Historical 0.1.0 publication/registry identity remains complete. Managed-skill delivery is now closed/archived using owner-confirmed Claude invocation/reference/runtime/sole-copy evidence and existing exact Codex/package proofs. INIT-01 is complete; finish INIT-04, onb-04/05 and remaining distribution gate checks, keeping current Node20 timing and GitHub visual limitations explicit. No new publication is authorized."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:22.778Z",
+          "changes": {
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.655Z",
+          "changes": {
+            "blockers": [
+              "INIT-04 and final onboarding acceptance remain open.",
+              "No stable committed candidate/next version or current publication authority is selected."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "Select the next version/source revision and current release authority after fresh Claude/GitHub acceptance. Historical npm0.1.0 publication remains complete; this tested working-tree candidate is not a new publication.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-04T20:54:34.009Z",
+          "changes": {
+            "blockers": [
+              "Final exact-candidate task-branch commit and fresh hosted CI are pending.",
+              "npm authentication and later explicit publication approval are required before registry upload."
+            ],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Freeze reviewed0.2.0 source/candidate, run fresh Windows/Linux Node20/22/24/26 CI and final artifact checks. Claude observation and Mermaid items are owner-accepted/closed; do not re-open them as release blockers. Publication remains a later explicit action.",
+            "phase": "verification",
+            "record": "../../contracts/distribution/release-0-2-0-preparation.verification.md",
+            "status": "active",
+            "title": "Stavel0.2.0 release preparation and publication"
+          },
+          "operation": "update"
         }
       ],
       "id": "first-npm-release",
-      "implementationStatus": "partial",
+      "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "The owner-authorized @worklogiq/stavel 0.1.0 publication is complete: latest points to 0.1.0, anonymously downloaded registry bytes match verified artifact e28cffc9 from source bae59302, and all twelve clean registry global/local/shim/API/export checks pass. See npm-publication.verification.md. Finish the separately pending real-user/Claude, bounded name-selection and GitHub visual observations; publication does not manufacture those acceptance results.",
+      "nextAction": "Freeze reviewed0.2.0 source/candidate, run fresh Windows/Linux Node20/22/24/26 CI and final artifact checks. Claude observation and Mermaid items are owner-accepted/closed; do not re-open them as release blockers. Publication remains a later explicit action.",
       "phase": "verification",
-      "record": "../../contracts/framework/first-npm-release.requirements.md",
+      "record": "../../contracts/distribution/release-0-2-0-preparation.verification.md",
       "source": "user:2026-11-30:first-npm-release-documentation",
       "status": "active",
-      "title": "First npm release scope, installation, onboarding and acceptance",
+      "title": "Stavel0.2.0 release preparation and publication",
       "tracker": "guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md",
       "workType": "initiative"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-03T15:16:15.415Z",
+        "fingerprint": "5af47991b63cc394c640359a23a05f53e896b9be64abbf976dd16b4ccaa6ee08",
+        "ownerId": "guided-workflows",
+        "requestId": "philosophy-mode-2026-12-03",
+        "schemaVersion": 1,
+        "source": "user:2026-12-03:idea-philosophy-mode"
+      },
+      "history": [
+        {
+          "at": "2026-12-03T15:16:15.415Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-03T15:16:15.415Z",
+              "fingerprint": "5af47991b63cc394c640359a23a05f53e896b9be64abbf976dd16b4ccaa6ee08",
+              "ownerId": "guided-workflows",
+              "requestId": "philosophy-mode-2026-12-03",
+              "schemaVersion": 1,
+              "source": "user:2026-12-03:idea-philosophy-mode"
+            },
+            "id": "idea-philosophy-mode-for-philosophy-documents-and-ind-bf2d2b972f9c",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "../../../ideas/idea-philosophy-mode-for-philosophy-documents-and-ind-bf2d2b972f9c.recon.md",
+            "sourceIdea": "../../../ideas/idea-philosophy-mode-for-philosophy-documents-and-ind-bf2d2b972f9c.recon.md",
+            "status": "planned",
+            "title": "PHILOSOPHY mode for philosophy documents and indexes",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-03T18:32:22.882Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.742Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        }
+      ],
+      "id": "idea-philosophy-mode-for-philosophy-documents-and-ind-bf2d2b972f9c",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+      "phase": "closed",
+      "record": "../../../ideas/idea-philosophy-mode-for-philosophy-documents-and-ind-bf2d2b972f9c.recon.md",
+      "sourceIdea": "../../../ideas/idea-philosophy-mode-for-philosophy-documents-and-ind-bf2d2b972f9c.recon.md",
+      "status": "completed",
+      "title": "PHILOSOPHY mode for philosophy documents and indexes",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-03T20:40:16.837Z",
+        "fingerprint": "50f76ba47b87dc36523d4cc87c9e121cb3b062ce6876c267c7f6c0e99082f8a1",
+        "ownerId": "guided-workflows",
+        "requestId": "user:2026-12-03:language-framework-philosophy-packs",
+        "schemaVersion": 1,
+        "source": "user:2026-12-03:language-framework-philosophy-packs"
+      },
+      "history": [
+        {
+          "at": "2026-12-03T20:40:16.837Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-03T20:40:16.837Z",
+              "fingerprint": "50f76ba47b87dc36523d4cc87c9e121cb3b062ce6876c267c7f6c0e99082f8a1",
+              "ownerId": "guided-workflows",
+              "requestId": "user:2026-12-03:language-framework-philosophy-packs",
+              "schemaVersion": 1,
+              "source": "user:2026-12-03:language-framework-philosophy-packs"
+            },
+            "id": "idea-optional-best-practice-philosophy-packs-for-lang-0f5feed5fb8a",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "../../../ideas/idea-optional-best-practice-philosophy-packs-for-lang-0f5feed5fb8a.recon.md",
+            "sourceIdea": "../../../ideas/idea-optional-best-practice-philosophy-packs-for-lang-0f5feed5fb8a.recon.md",
+            "status": "planned",
+            "title": "Optional best-practice philosophy packs for languages and frameworks",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-optional-best-practice-philosophy-packs-for-lang-0f5feed5fb8a",
+      "implementationStatus": "not-started",
+      "mode": "IDEA",
+      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+      "phase": "exploration",
+      "record": "../../../ideas/idea-optional-best-practice-philosophy-packs-for-lang-0f5feed5fb8a.recon.md",
+      "sourceIdea": "../../../ideas/idea-optional-best-practice-philosophy-packs-for-lang-0f5feed5fb8a.recon.md",
+      "status": "planned",
+      "title": "Optional best-practice philosophy packs for languages and frameworks",
+      "workType": "idea"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-03T01:58:46.942Z"
+  "updated": "2026-12-04T20:54:34.009Z"
 }

@@ -29,4 +29,4 @@ Existing tests exercise stale inputs, plan integrity, partial resume/rollback, e
 
 S-06/S-10 reuse this engine where suitable. New repairs/status migrations need their own supported-version and interruption acceptance.
 
-[source boundary](../../../../../../src/migration.service.ts) | [CLI architecture](../cli.design.md) | [public CLI contract](../../../../../public/framework-cli.contract.md) | [initiative requirements](../../skill/guided-workflows/guided-workflows.requirements.md)
+[source boundary](../../../../../../src/migration/migration.service.ts) | [CLI architecture](../cli.design.md) | [public CLI contract](../../../../../public/framework-cli.contract.md) | [initiative requirements](../../skill/guided-workflows/guided-workflows.requirements.md)

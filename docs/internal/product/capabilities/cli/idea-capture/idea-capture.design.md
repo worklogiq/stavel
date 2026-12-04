@@ -21,3 +21,6 @@ Acceptance: actual subprocess tests cover simple capture, structured input, infe
 ## Execution selection
 
 The owner subsequently selected this design through the explicit 2026-11-27 EXECUTE instruction. Earlier unimplemented/DESIGN-only statements describe that original baseline, not current execution status. Actual results belong to the execution packet and capability status record.
+
+
+TASK and optional external references extend this capture owner under the [actionable-capture design](actionable-capture.design.md); IDEA literal capture and original identity remain preserved.

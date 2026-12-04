@@ -57,7 +57,7 @@ Establish the selected baseline and reproduce any relevant defect, deliver the e
 
 ## Result and handoff
 
-PLANNED. Implementation has not started in this PLAN task; required checks are unavailable and evidence is empty. Record actual sources/results/checks/review through supported packet update operations when execution is authorized. Capability work remains the initiative-state owner.
+The canonical execution block below records current state, qualified checks and unavailable gates. Capability work remains the initiative-state owner. Passed subchecks do not imply slice closure or authorize publication.
 
 <!-- stavel:execution
 {
@@ -91,8 +91,12 @@ PLANNED. Implementation has not started in this PLAN task; required checks are u
       "state": "unavailable"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    "docs/internal/product/capabilities/skill/guided-workflows/open-work-vibe.verification.md",
+    "docs/internal/product/capabilities/cli/initialization/vibe-candidate.verification.md"
+  ],
   "packetId": "first-npm-release-validation",
+  "result": "Historical npm0.1.0 publication remains complete under its immutable publication verification. This different provisional0.1.0 working-tree tarball is not published and cannot replace registry0.1.0; new exact version/tag/digest/source authority is required.",
   "schemaVersion": 1,
   "sliceId": "rel-04",
   "status": "planned"

@@ -62,9 +62,9 @@ The [work-status design](../../../contracts/configuration/work-status.design.md)
 
 ## Observed system
 
-The current [CLI](../../../../../../src/stavel.cli.ts) already falls back to the current directory when --target is absent. However, init still requires --answers and --name, does not conduct terminal Q&A, and applies its plan without an integrated post-application check. Doctor is not a current command. The requested experience therefore needs orchestration and scope discovery, not just making --target optional.
+The current [CLI](../../../../../../src/cli/stavel.cli.ts) already falls back to the current directory when --target is absent. However, init still requires --answers and --name, does not conduct terminal Q&A, and applies its plan without an integrated post-application check. Doctor is not a current command. The requested experience therefore needs orchestration and scope discovery, not just making --target optional.
 
-[Inspection and questions](../../../../../../src/decisions.service.ts), [planning](../../../../../../src/planning.service.ts), [application and recovery](../../../../../../src/migration.service.ts), and [checking](../../../../../../src/checking.service.ts) are already separate. Reuse those boundaries and the question catalog; avoid separate terminal and agent implementations of decisions or file mutation.
+[Inspection and questions](../../../../../../src/inspection/decisions.service.ts), [planning](../../../../../../src/planning/planning.service.ts), [application and recovery](../../../../../../src/migration/migration.service.ts), and [checking](../../../../../../src/checking/checking.service.ts) are already separate. Reuse those boundaries and the question catalog; avoid separate terminal and agent implementations of decisions or file mutation.
 
 The baseline philosophy review passed 67 tests and structural check with zero diagnostics, but additional probes demonstrated gaps:
 

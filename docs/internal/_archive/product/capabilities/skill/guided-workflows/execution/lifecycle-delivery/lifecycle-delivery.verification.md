@@ -11,7 +11,7 @@ updated: 2026-11-26
 
 ## Scope and acceptance boundary
 
-The authorized EXECUTE pass implemented and independently reviewed the bounded library mechanisms in [lifecycle.service.ts](../../../../../../../../../src/lifecycle.service.ts), with [colocated contract tests](../../../../../../../../../src/lifecycle.service.test.ts). This evidence does not accept unfinished dependencies, CLI/skill adapters, fresh agent behavior or initiative closure. The integration owner reconciles those proofs before declaring the LFC slices complete. No commit, publication or host-skill replacement was performed.
+The authorized EXECUTE pass implemented and independently reviewed the bounded library mechanisms in [lifecycle.service.ts](../../../../../../../../../src/lifecycle/lifecycle.service.ts), with [colocated contract tests](../../../../../../../../../src/lifecycle/lifecycle.service.test.ts). This evidence does not accept unfinished dependencies, CLI/skill adapters, fresh agent behavior or initiative closure. The integration owner reconciles those proofs before declaring the LFC slices complete. No commit, publication or host-skill replacement was performed.
 
 The initial focused run had 12 cases: 6 passed and 6 failed. Reproductions exposed a story link rebased from the wrong source location, empty/unsafe manifests, malformed or fabricated completion records, unpinned external prerequisites, a missing semantic-review source accepted as completion evidence and reference-style archive links left active. A subsequent archive case reproduced invalidated proof hashes when canonical design/review links were mechanically moved to historical context. Each failure was corrected before the final focused run.
 

@@ -21,13 +21,13 @@ The [accepted baseline](../../../../cli/skill-export/managed-skill-baseline.deci
 
 | Endpoint | Evidence and actual boundary |
 | --- | --- |
-| Sparse README, CONTRIBUTING and public guides | [Current-feature onboarding](../release-onboarding/onb-01.verification.md): real commands/adoption, 58 initial packed links/anchors, offline global install and relocated standalone adoption. Expanded publisher navigation uses a separate catalog source for portable adopter navigation. |
-| Recommended workflow diagram | [Diagram verification](../release-onboarding/onb-02.verification.md): exact source rendered to SVG/PNG and visually reviewed independently. TASK remains proposed; actual GitHub rendering is retained for final acceptance. |
-| Managed core/API | [Core verification](../../../../cli/skill-export/execution/managed-skill-delivery/skill-02.verification.md): complete bundles, receipts, stale/conflict refusal, explicit refresh, preserving removal and checked recovery. |
-| Managed command adapter | [CLI verification](../../../../cli/skill-export/execution/managed-skill-delivery/managed-skills-cli.verification.md): install/ensure/inspect/update/remove/resume/rollback, explicit selections, no-write previews, root/scope checks, headless exits and real SIGKILL recovery without a saved preview. |
-| Actual Codex discovery | [Host observations](../../../../cli/skill-export/execution/managed-skill-delivery/skill-03-host-observations.verification.md): managed project and existing user entry both discovered; invocation and effective same-name winner remain unverified. Claude Code was absent. |
+| Sparse README, CONTRIBUTING and public guides | Current-feature onboarding (archived; see historical context): real commands/adoption, 58 initial packed links/anchors, offline global install and relocated standalone adoption. Expanded publisher navigation uses a separate catalog source for portable adopter navigation. |
+| Recommended workflow diagram | Diagram verification (archived; see historical context): exact source rendered to SVG/PNG and visually reviewed independently. TASK remains proposed; actual GitHub rendering is retained for final acceptance. |
+| Managed core/API | Core verification (archived; see historical context): complete bundles, receipts, stale/conflict refusal, explicit refresh, preserving removal and checked recovery. |
+| Managed command adapter | CLI verification (archived; see historical context): install/ensure/inspect/update/remove/resume/rollback, explicit selections, no-write previews, root/scope checks, headless exits and real SIGKILL recovery without a saved preview. |
+| Actual Codex discovery | Host observations (archived; see historical context): managed project and existing user entry both discovered; invocation and effective same-name winner remain unverified. Claude Code was absent. |
 | Release procedure and provisional archive | [Preflight verification](../../../../../contracts/distribution/execution/first-npm-release-validation/rel-01.verification.md): exact 387-file inventory and 19 isolated global/local/API/refusal/export checks; no authentication or publication claim. |
-| Init prerequisite evaluation | [Incomplete gate](../../../../cli/initialization/execution/release-init-integration/init-01.verification.md): both actual init routes mapped, separate child-root/preflight/recovery proposal recorded, and required upstream evidence still unavailable. No init feature code was changed. |
+| Init prerequisite evaluation | Incomplete gate (archived; see historical context): both actual init routes mapped, separate child-root/preflight/recovery proposal recorded, and required upstream evidence still unavailable. No init feature code was changed. |
 
 The complete managed feature trial installed both full bundles in an isolated user home in 125.897 seconds, verified their matching bundled runtime/reference, installed explicit project scope without adoption/dependencies, and exercised an offline global npm install with scripts disabled. Its provisional tarball SHA-256 is 750cbf0bd21862bafe84f24a0a04b3ec4bf97721052028352841cb0a5ef4c6c5, independently rehashed by integration. A later human inspection wording change required a new build, so this is feature evidence rather than the final release candidate. The earlier 60-second harness cutoff and successful 28.722-second rollback remain contrary evidence; no production timeout was extended.
 
@@ -61,7 +61,7 @@ Supported packet/work operations reconciled the handoff, and the actual package 
 
 The work registry reports 18 items: 7 completed and 11 open (2 initiatives and 9 ideas), preserving original capture identities. The Mermaid idea is complete for its local-render endpoint; the broader documentation/global-skill/refresh ideas remain partial and the init idea records its actual blocked gate. The mechanical ready entries onb-04 and rel-02 remain semantically unqualified by their external prerequisites. Local readiness is not authority to bypass those gates. Audit receipt: .stavel/runtime/final-release-execution-audit.json.
 
-The [timing investigation](../release-onboarding/onb-03.verification.md) remains PARTIAL. Isolation and 4/8/16-copy trials passed; the 16-copy init durations reached 41.835–42.980 seconds under the unchanged 45-second bound. Load sensitivity is measured, but the original timeout has not been reproduced or conclusively explained. Passing integrated suites do not erase that finding or satisfy onb-03's cause/correction endpoint.
+The timing investigation (archived; see historical context) remains PARTIAL. Isolation and 4/8/16-copy trials passed; the 16-copy init durations reached 41.835–42.980 seconds under the unchanged 45-second bound. Load sensitivity is measured, but the original timeout has not been reproduced or conclusively explained. Passing integrated suites do not erase that finding or satisfy onb-03's cause/correction endpoint.
 
 Actual Claude Code invocation, managed user-scope host discovery and attributable Codex invocation/resource/runtime use remain unverified. Host acceptance keeps skill-03 incomplete and prevents qualification of dependent managed/init/final-onboarding gates. Shared refresh/removal mechanisms are implemented, while their later packet endpoint remains unscheduled behind that gate. The init guarantee is still pending implementation; neither existing init route currently ensures selected skills.
 
@@ -70,3 +70,15 @@ Finish those source-backed prerequisites before INIT-02 through INIT-04, onb-04/
 ## Subsequent continuation
 
 The user asked why execution stopped. The [continued execution record](continued-execution.verification.md) supersedes the stopping boundary above while preserving these actual earlier results and counts. Reviewed scheduling amendments retained every host/release check while permitting independent init and refresh delivery. The [full current platform verification](continued-platforms.verification.md) covers the implemented init coordinator/CLI and measured guard correction; current canonical packet blocks and capability records own the resulting state. The earlier five-complete inventory, unimplemented-init statement and unresolved current timeout status describe this historical handoff, not the subsequent endpoint.
+
+## Historical context (archived)
+
+- [Core verification](../../../../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-02.verification.md)
+- [CLI verification](../../../../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skills-cli.verification.md)
+- [Host observations](../../../../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-03-host-observations.verification.md)
+
+- [Incomplete gate](../../../../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/init-01.verification.md)
+
+- [Current-feature onboarding](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-01.verification.md)
+- [Diagram verification](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-02.verification.md)
+- [timing investigation](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-03.verification.md)

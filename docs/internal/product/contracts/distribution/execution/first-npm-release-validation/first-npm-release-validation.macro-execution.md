@@ -21,7 +21,7 @@ Derived from canonical slice execution blocks.
 | Slice | Status |
 | --- | --- |
 | [rel-01](rel-01.execution-slice.md) | complete |
-| [rel-02](rel-02.execution-slice.md) | planned |
+| [rel-02](rel-02.execution-slice.md) | in-progress |
 | [rel-03](rel-03.execution-slice.md) | planned |
 | [rel-04](rel-04.execution-slice.md) | planned |
 <!-- /stavel:generated execution-tracker -->

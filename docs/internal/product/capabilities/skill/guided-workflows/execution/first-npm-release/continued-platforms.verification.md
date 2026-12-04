@@ -64,9 +64,9 @@ The Linux unreadable-package case ran rather than inheriting the Windows skip. T
 
 ## Guard timing mechanism and preserved boundaries
 
-The [continued hook-init investigation](../release-onboarding/onb-03-resume.verification.md) retains the historical failure, current ETIMEDOUT reproductions, pre-correction four-worker failures, call stacks, scoped duplicate-probe correction and post-correction four-case pass. Earlier failures remain evidence; passing these final suites does not erase them or recover the exact historical mixed-suite process schedule/load.
+The continued hook-init investigation (archived; see historical context) retains the historical failure, current ETIMEDOUT reproductions, pre-correction four-worker failures, call stacks, scoped duplicate-probe correction and post-correction four-case pass. Earlier failures remain evidence; passing these final suites does not erase them or recover the exact historical mixed-suite process schedule/load.
 
-The integration owner reviewed the bounded [guard correction](../../../../../../../../src/git-guard.service.ts) and its two new behavioral regressions. One current facts observation is used within each inspection/preflight; fresh observations remain at separate mutation/lock/final-verification boundaries. The tests prove refusal and preservation when config/foreign hooks change after preflight and when foreign integration appears immediately after acquiring the writer lock.
+The integration owner reviewed the bounded [guard correction](../../../../../../../../src/git-guard/git-guard.service.ts) and its two new behavioral regressions. One current facts observation is used within each inspection/preflight; fresh observations remain at separate mutation/lock/final-verification boundaries. The tests prove refusal and preservation when config/foreign hooks change after preflight and when foreign integration appears immediately after acquiring the writer lock.
 
 The later selected [test-file budget](../../../../../../../../scripts/test.tool.mjs) is Math.max(1, Math.min(4, availableParallelism() - 1)). It retains every discovered file, explicit internal concurrency scenario, assertion and timeout. Four workers were the largest validated post-correction pressure level; a post-correction 23-worker trial was not run or claimed to fail. The cap is a selected resource budget alongside the measured correction, not a claim that a cap alone solved the original defect.
 
@@ -90,3 +90,7 @@ Full local receipts were copied back to the Windows workspace before releasing t
 Node 24 used its spec reporter; summary.json parses the actual 480/478/0/2 summary while retaining the original full log and raw helper receipt. No missing TAP-format lines were interpreted as an empty or successful suite.
 
 This record covers two local platform runs. The eight remote CI matrix cells were not run here; local Windows/Node20 and Linux/Node24 results are not remote CI proof. No live Claude Code/Codex discovery or invocation, frozen release tarball, registry installation, publishing access, publication, Git tag, commit, push, merge or deployment is established. Feature-owner review and packet/work transitions remain the integration owner's responsibility. This scoped evidence record is complete and remains immutable after handoff.
+
+## Historical context (archived)
+
+- [continued hook-init investigation](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-03-resume.verification.md)

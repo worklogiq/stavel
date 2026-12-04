@@ -19,6 +19,8 @@ Inspect instructions, structure, tool evidence and bounded Git history; expand/v
 
 Inspection/questions read without adopting the target. Existing policy and actual user instructions can settle choices; detected patterns and commit subjects do not establish acceptance. The current malformed-package JSON catch is a known diagnostic gap, not intended silent success.
 
+The [guided taxonomy and reconciliation design](adoption-taxonomy.design.md) records default/augmented/mapped customization, effective recaps, discoverable conditional follow-ups and explicit reconciliation of free-text policy with structured commit settings.
+
 ## Verification and gaps
 
 Existing framework tests cover read-only discovery, applicable decisions, actual alignment, malformed answer choices, source-language scope, identity and mapped owners. Add focused inspection/decision tests, including malformed versus absent package data and no writes.
@@ -27,4 +29,4 @@ Existing framework tests cover read-only discovery, applicable decisions, actual
 
 S-01 fixes the reproduced diagnostic gap; S-04 adds shared scope/Q&A. GW-34 adds proactive capability/feature ownership discovery.
 
-[source boundary](../../../../../../src/decisions.service.ts) | [CLI architecture](../cli.design.md) | [public CLI contract](../../../../../public/framework-cli.contract.md) | [initiative requirements](../../skill/guided-workflows/guided-workflows.requirements.md)
+[source boundary](../../../../../../src/inspection/decisions.service.ts) | [CLI architecture](../cli.design.md) | [public CLI contract](../../../../../public/framework-cli.contract.md) | [initiative requirements](../../skill/guided-workflows/guided-workflows.requirements.md)

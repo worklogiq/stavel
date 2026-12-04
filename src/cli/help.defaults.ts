@@ -1,0 +1,98 @@
+export const help =
+  'Usage: stavel <command> [options]\n\nGuided commands (detect ' +
+  'project root; explicit --target always wins):\n  init              ' +
+  '       Align repository setup and ensure selected host skills.\n  ' +
+  'lint [baseline]          Run enabled tools or preview explicit ' +
+  'debt capture (--tighten).\n  tracking prepare|references|reconcile ' +
+  '--input FILE  Prepare optional issues or reference metadata.\n  ' +
+  'task promote --input FILE [--apply]  Promote one idea, preserving ' +
+  'identity and source.\n  task --input FILE        Capture an ' +
+  'actionable outcome and acceptance criteria.\n  idea "short ' +
+  'thought"     Capture and register an idea; --capability resolves ' +
+  'its owner.\n  hooks inspect|resume|rollback  Inspect local guard ' +
+  'setup or recover its activation.\n  hooks enable|disable ' +
+  '--local|--repo  Select checkout-only or committed protection.\n  ' +
+  'git -c stavel.allow=true commit|push ...  Explicit exception for ' +
+  'that invocation.\n  doctor                   Report findings, then ' +
+  'offer a repair preview.\n  help --json [--target PATH] Explain ' +
+  'available CLI and agent capabilities.\n  config explain           ' +
+  'Explain effective configuration and provenance.\n  status          ' +
+  '         Summarize open initiatives and ideas; --json includes ' +
+  'source records.\n  work list|create|update|migrate|apply|recover   ' +
+  'Manage pointer-indexed work.\n  artifacts list|plan       Inspect ' +
+  'templates or preview owner-aware documents.\n  packet ' +
+  'plan|migrate|read|update|close|archive|vibe    Manage delivery ' +
+  'records.\n  Use --input FILE for structured work/artifact/packet ' +
+  'input, --apply to apply\n  a concrete preview, --preview or ' +
+  '--dry-run to inspect without target writes.\n  --json and ' +
+  '--non-interactive never wait; unresolved input exits 2.\n  ' +
+  '--performed-by agent --instruction SOURCE warns about ' +
+  'nondeterministic\n  AI-authored migrations/repairs. A ' +
+  'deterministic applicator does not prove\n  that an AI-authored ' +
+  'transformation is deterministic or correct.\n\nRead-only discovery ' +
+  'and planning:\n  inspect --target PATH [--track ' +
+  'greenfield|existing|research]\n  questions --target PATH ' +
+  '[--answers FILE] [--track TRACK]\n  plan --target PATH --name NAME ' +
+  '--track TRACK --mode bootstrap|adopt|migrate --answers FILE\n  ' +
+  'check --target PATH [--framework-path RELATIVE] [--managed-only]\n ' +
+  ' verify --plan FILE\n\nApplying an aligned plan:\n  apply --plan ' +
+  'FILE [--target PATH] [--dry-run]\n    Plans are bound to their ' +
+  'original repository folder. --target must match;\n    it validates ' +
+  'the destination and does not retarget a plan or its recovery ' +
+  'journal.\n  init --target PATH --name NAME --track TRACK --answers ' +
+  'FILE [--dry-run]\n  migrate plan <plan options>\n  migrate apply ' +
+  '--plan FILE [--dry-run]\n  migrate resume --target PATH --journal ' +
+  'FILE\n  migrate rollback --target PATH --journal FILE\n\nPackaging:\n ' +
+  ' export-skill --output PATH [--dry-run]\n  skills ' +
+  'inspect|install|ensure|update|remove|resume|rollback\n    --agent ' +
+  'codex,claude-code [--scope user|project] [--user-home PATH]\n    ' +
+  '[--target PATH] [--save-selection] [--preview|--dry-run] ' +
+  '[--json]\n  skills --help            Standalone setup, sealed ' +
+  'plans and explicit recovery.\n\nAgent workflows (through the skill; ' +
+  'these are not CLI execution subcommands):\n  PHILOSOPHY   Update ' +
+  'the relevant philosophy and navigation with evidence.\n  TASK      ' +
+  '   Register actionable intent; capture does not start ' +
+  'implementation.\n  EXPERIMENT   Standalone experiments, proofs of ' +
+  'concept and bounded learning.\n  EXPLORE      Discuss requirements ' +
+  'and understand the codebase; capture recon.\n  DESIGN       Turn ' +
+  'exploration, experiments or VIBE output into design docs.\n  PLAN  ' +
+  '       Turn a design into execution slices and optional story ' +
+  'outputs.\n  EXECUTE      Carry out ready slices using STRICT MODE ' +
+  'automatically.\n  VIBE         Combine the activities, documenting ' +
+  'as you go and honoring philosophies.\n  REVIEW       Check actual ' +
+  'results and close the requested execution scope.\nStories can ' +
+  'enter EXPLORE/DESIGN or be produced by PLAN; choose per task or ' +
+  'repo.\nPLAN asks about story generation by default; always/never ' +
+  'repository policy\nsuppresses that question. Init seeds an ' +
+  'editable repository story template.\nDirect STRICT MODE remains ' +
+  'available. The CLI plan command above prepares\nadoption/migration ' +
+  'operations; it does not run the agent PLAN workflow.\n\nPackaged ' +
+  'tools:\n  rules list               List available versioned rule ' +
+  'modules.\n  docs <mdcomposer args>   Run the bundled Markdown CLI; ' +
+  'use docs --help.\n\nOptions:\n  --source-root PATH       Explicit ' +
+  'package asset root (normally auto-detected).\n  --framework-path ' +
+  'REL     Relocate adopted internal framework docs within target.\n  ' +
+  '--scope ID_OR_PATH       Select declared capability/source policy ' +
+  'for read/workflow commands.\n  --skill-scope user|project  Select ' +
+  'init skill placement (user by default).\n  --upgrade-baseline      ' +
+  ' Explicit aligned migrate operation to selected package ' +
+  'defaults.\n  --configuration-home root|directory   Select the ' +
+  'supported policy representation.\n  --answers FILE           JSON ' +
+  'answers plus alignment.confirmed=true and the actual instruction ' +
+  'reference.\n  --dry-run                Preflight without creating ' +
+  'files or directories.\n  --managed-only           Check ' +
+  'manifest-owned files plus framework integrity.\n  --progress       ' +
+  '        Report inspection scan progress to stderr.\n  --version, ' +
+  '-v            Print the installed package version.\n  --help, -h   ' +
+  '            Show help.\n\nDiscovery/questions/plan print JSON to ' +
+  'stdout and never generate target files.\nSkill invocation: /stavel ' +
+  'in Claude Code; $stavel or an @stavel skill mention in ' +
+  'Codex.\nGeneration requires all applicable required decisions and ' +
+  'user alignment. Existing\nauthorization counts; silence and ' +
+  'preselected UI options are not answers.\nTools do not run ' +
+  'application code, install packages, commit, push or contact ' +
+  'services.\nAligned selected hook setup may modify owned local hook ' +
+  'assets and local hooks config.\nInspection reads bounded local Git ' +
+  'history when available and reports its limits.\nChecks validate ' +
+  'structural properties; document acceptance and application ' +
+  'semantics require review.\n';

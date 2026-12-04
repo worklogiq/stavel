@@ -29,8 +29,8 @@ Design inputs: [G-07](../../../../skill/guided-workflows/execution/guided-workfl
 
 Relevant current source/contracts (new module names remain routine choices within resolved interfaces):
 
-- [src/stavel.cli.ts](../../../../../../../../../src/stavel.cli.ts)
-- [src/stavel.cli.test.ts](../../../../../../../../../src/stavel.cli.test.ts)
+- [src/stavel.cli.ts](../../../../../../../../../src/cli/stavel.cli.ts)
+- [src/stavel.cli.test.ts](../../../../../../../../../src/cli/stavel.cli.test.ts)
 - [skills/stavel/SKILL.md](../../../../../../../../../skills/stavel/SKILL.md)
 - [config/assets.catalog.json](../../../../../../../../../config/assets.catalog.json)
 
@@ -158,11 +158,27 @@ Completion is based on the [component proof](./effective-help.verification.md), 
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "effective-help",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Delivered shared effective CLI/skill help, contextual availability, selected conventions and configuration provenance.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
@@ -170,7 +186,7 @@ Completion is based on the [component proof](./effective-help.verification.md), 
   "sourceHashes": {
     "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/effective-help.verification.md": "12417471d10d606a252b6fb2e9759139959a538d65448e6bc04de8ad5a1556b2",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
   },
   "status": "complete"
 }

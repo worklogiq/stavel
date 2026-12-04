@@ -1,0 +1,291 @@
+import type { ConfigurationValue } from './configuration.types.js';
+import { Refused, contained, relativeName } from '../filesystem/filesystem.service.js';
+import type { FrameworkConfig } from '../framework.types.js';
+import { resolveTestingConfig } from '../testing/testing.service.js';
+
+import type { ConfigurationCollection, ConfigurationOwner } from './configuration.types.js';
+
+export const CONFIGURATION_ENTRYPOINT = '.stavel-config/stavel.config.json';
+
+export const collections: ConfigurationCollection[] = [
+  'artifacts',
+  'sections',
+  'questions',
+  'checks',
+];
+
+const profileFields = [
+  'schemaVersion',
+  'id',
+  'version',
+  'documentation',
+  'source',
+  'rules',
+  'testing',
+  'workflow',
+  'configuration',
+  'tooling',
+  'ignore',
+];
+
+export const topicFields: Record<string, string[]> = {
+  taxonomy: ['documentation'],
+  tooling: ['id', 'version', 'source', 'rules', 'testing', 'tooling', 'ignore', 'configuration'],
+  workflow: ['workflow'],
+  decisions: ['decisions'],
+};
+
+export const object = (value: unknown, source: string): Record<string, unknown> => {
+  if (!value || typeof value !== 'object' || Array.isArray(value))
+    throw new Refused(`expected configuration object: ${source}`);
+  return value as Record<string, unknown>;
+};
+
+export const text = (value: unknown, source: string): string => {
+  if (typeof value !== 'string' || !value.trim())
+    throw new Refused(`expected nonempty configuration text: ${source}`);
+  return value;
+};
+
+export function keys(record: Record<string, unknown>, allowed: string[], source: string): void {
+  const unknown = Object.keys(record).filter(
+    (key) => !allowed.includes(key) || ['__proto__', 'constructor', 'prototype'].includes(key),
+  );
+  if (unknown.length)
+    throw new Refused(
+      `unsupported configuration fields at ${source}: ${unknown.join(', ')}; explicit mapping is required`,
+    );
+}
+
+export function parsed(bytes: Buffer, source: string): Record<string, unknown> {
+  try {
+    return object(JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, '')), source);
+  } catch (error) {
+    if (error instanceof Refused) throw error;
+    throw new Refused(`cannot read JSON ${source}: ${(error as Error).message}`);
+  }
+}
+
+export function ownConfigurationValue(value: unknown, path: string): ConfigurationValue {
+  const pieces = path.split('.');
+  if (pieces.some((piece) => !piece || ['__proto__', 'prototype', 'constructor'].includes(piece)))
+    throw new Refused(`unsafe configuration property path: ${path}`);
+  let selected = value;
+  for (const piece of pieces) {
+    if (
+      !selected ||
+      typeof selected !== 'object' ||
+      Array.isArray(selected) ||
+      !Object.hasOwn(selected, piece)
+    )
+      return { present: false };
+    selected = (selected as Record<string, unknown>)[piece];
+  }
+  return { present: true, value: selected };
+}
+
+export function validateProfile(
+  value: FrameworkConfig,
+  source: string,
+  strict: boolean,
+): FrameworkConfig {
+  const record = object(value, source);
+  if (record.schemaVersion !== 1)
+    throw new Refused(`unsupported configuration schemaVersion at ${source}; expected 1`);
+  if (record.id !== undefined) text(record.id, `${source}.id`);
+  if (
+    record.version !== undefined &&
+    (!Number.isInteger(record.version) || Number(record.version) < 1)
+  )
+    throw new Refused(`profile version must be a positive integer at ${source}`);
+  if (strict) keys(record, profileFields, source);
+  for (const field of ['documentation', 'source', 'rules', 'workflow', 'configuration', 'tooling'])
+    if (record[field] !== undefined) object(record[field], `${source}.${field}`);
+  const docs = value.documentation;
+  if (strict && docs)
+    keys(
+      docs,
+      [
+        'roots',
+        'naming',
+        'kinds',
+        'states',
+        'audiences',
+        'defaultAudience',
+        'metadata',
+        'archive',
+        'exceptions',
+        'templateRoots',
+        'ownershipRoots',
+        'owners',
+        'publication',
+      ],
+      `${source}.documentation`,
+    );
+  if (strict && value.source)
+    keys(
+      value.source,
+      [
+        'roots',
+        'naming',
+        'languages',
+        'roles',
+        'scopes',
+        'exceptions',
+        'maxLines',
+        'extensions',
+        'decisions',
+      ],
+      `${source}.source`,
+    );
+  if (strict && value.workflow)
+    keys(
+      value.workflow,
+      [
+        'stories',
+        'commits',
+        'review',
+        'definitions',
+        'amendments',
+        'scopes',
+        'workRegistry',
+        'work',
+        'status',
+        'packets',
+        'modes',
+        'phases',
+        'ideas',
+        'tasks',
+        'issueTracking',
+        'gitProtection',
+      ],
+      `${source}.workflow`,
+    );
+  for (const field of ['ideas', 'tasks', 'issueTracking', 'gitProtection'])
+    if (value.workflow?.[field] !== undefined)
+      object(value.workflow[field], `${source}.workflow.${field}`);
+  if (
+    docs?.roots !== undefined &&
+    (!Array.isArray(docs.roots) ||
+      !docs.roots.length ||
+      docs.roots.some((root) => typeof root !== 'string'))
+  )
+    throw new Refused(`documentation roots must be a nonempty array at ${source}`);
+  for (const root of docs?.roots ?? []) relativeName(root);
+  if (
+    docs?.naming &&
+    (!['plain', 'typed'].includes(docs.naming.shape) ||
+      !['camel', 'snake', 'kebab', 'pascal', 'any'].includes(docs.naming.identifierCase))
+  )
+    throw new Refused(`unsupported documentation naming at ${source}`);
+  if (value.testing !== undefined) resolveTestingConfig(value.testing);
+  const sourceConfig = value.source;
+  if (
+    sourceConfig?.extensions !== undefined &&
+    (!Array.isArray(sourceConfig.extensions) ||
+      !sourceConfig.extensions.length ||
+      sourceConfig.extensions.some(
+        (extension) => typeof extension !== 'string' || !/^\.?[a-zA-Z0-9]+$/.test(extension),
+      ))
+  )
+    throw new Refused(`source.extensions must be a nonempty array of file suffixes at ${source}`);
+  if (sourceConfig?.roots !== undefined) {
+    if (!Array.isArray(sourceConfig.roots))
+      throw new Refused(`source roots must be an array at ${source}`);
+    for (const root of sourceConfig.roots) relativeName(root);
+  }
+  if (sourceConfig?.scopes !== undefined)
+    for (const [scope, record] of Object.entries(
+      object(sourceConfig.scopes, `${source}.source.scopes`),
+    )) {
+      relativeName(scope);
+      const convention = object(record, `${source}.source.scopes.${scope}`);
+      keys(convention, ['language', 'naming', 'roles', 'rules'], `source scope ${scope}`);
+      if (
+        convention.language !== undefined &&
+        (typeof convention.language !== 'string' ||
+          !/^[a-z][a-z0-9+#-]*$/i.test(convention.language))
+      )
+        throw new Refused(`invalid source scope language: ${scope}`);
+    }
+  const stories = value.workflow?.stories;
+  if (stories !== undefined) {
+    keys(object(stories, `${source}.workflow.stories`), ['generation', 'template'], source);
+    if (
+      !['ask', 'always', 'never'].includes(stories.generation) ||
+      typeof stories.template !== 'string' ||
+      !stories.template.endsWith('.md')
+    )
+      throw new Refused(`invalid story policy at ${source}`);
+    relativeName(stories.template);
+  }
+  const commits = value.workflow?.commits;
+  if (commits !== undefined) {
+    const record = object(commits, `${source}.workflow.commits`);
+    if (!['conventional', 'repository', 'custom', 'none'].includes(String(record.convention)))
+      throw new Refused(`unsupported commit convention at ${source}`);
+    if (
+      record.types !== undefined &&
+      (!Array.isArray(record.types) ||
+        !record.types.length ||
+        record.types.some((type) => typeof type !== 'string' || !type.trim()))
+    )
+      throw new Refused(`commit types must be nonempty strings at ${source}`);
+    if (record.requireScope !== undefined && typeof record.requireScope !== 'boolean')
+      throw new Refused(`commit requireScope must be boolean at ${source}`);
+    if (record.format !== undefined && (typeof record.format !== 'string' || !record.format.trim()))
+      throw new Refused(`custom commit format must be text at ${source}`);
+  }
+  if (value.workflow?.review !== undefined) {
+    const review = object(value.workflow.review, `${source}.workflow.review`);
+    keys(review, ['design', 'allowTaskException'], `${source}.workflow.review`);
+    if (
+      review.design !== undefined &&
+      !['recommended-for-substantial', 'required-for-substantial', 'none'].includes(
+        String(review.design),
+      )
+    )
+      throw new Refused(`unsupported design review policy at ${source}`);
+    if (review.allowTaskException !== undefined && typeof review.allowTaskException !== 'boolean')
+      throw new Refused(`review allowTaskException must be boolean at ${source}`);
+  }
+  return structuredClone(value);
+}
+
+export function ownersFor(config: FrameworkConfig, root: string): ConfigurationOwner[] {
+  const candidate = config.documentation?.owners ?? [];
+  if (!Array.isArray(candidate)) throw new Refused('documentation.owners must be an array');
+  const owners = candidate.map((item, index) => {
+    const owner = object(item, `documentation.owners[${index}]`);
+    keys(owner, ['id', 'role', 'path', 'parent', 'canonical'], 'documentation.owners');
+    text(owner.id, 'owner.id');
+    text(owner.path, 'owner.path');
+    contained(root, owner.path as string);
+    if (
+      !['product', 'capability', 'feature', 'contract-topic', 'grouping'].includes(
+        String(owner.role),
+      )
+    )
+      throw new Refused(`unsupported owner role: ${owner.id}`);
+    if (owner.parent !== undefined) text(owner.parent, 'owner.parent');
+    if (owner.canonical !== undefined)
+      for (const [role, reference] of Object.entries(object(owner.canonical, 'owner.canonical'))) {
+        text(role, 'canonical role');
+        contained(root, text(reference, `owner.canonical.${role}`));
+      }
+    return structuredClone(owner) as unknown as ConfigurationOwner;
+  });
+  const byId = new Map(owners.map((owner) => [owner.id, owner]));
+  if (byId.size !== owners.length) throw new Refused('duplicate configuration owner ID');
+  for (const owner of owners) {
+    const seen = new Set([owner.id]);
+    let parent = owner.parent;
+    while (parent) {
+      if (seen.has(parent) || !byId.has(parent))
+        throw new Refused(`missing or cyclic owner parent: ${owner.id} -> ${parent}`);
+      seen.add(parent);
+      parent = byId.get(parent)!.parent;
+    }
+  }
+  return owners;
+}

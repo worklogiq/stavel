@@ -131,18 +131,34 @@ Completion is based on the [component proof](./guided-workflows.verification.md)
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "guided-workflows",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Completed combined source/API/CLI/package verification, bounded independent usage and source policy/work-schema adoption; local scope is ready for owner review.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
   "sliceId": "INT-01",
   "sourceHashes": {
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
   },
   "status": "complete"
 }

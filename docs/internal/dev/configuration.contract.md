@@ -55,6 +55,30 @@ Generated local context and newly synthesized document metadata use the resolved
 
 `source.languages` is a list of language identifiers; `source.naming.identifierCase` affects source policy independently of documentation naming. Existing-language decisions do not rename application source files or install a language toolchain. The questions command identifies additional applicable required answers; the example shows the record shape rather than an exhaustive answer list for every repository.
 
+### Guided taxonomy customization
+
+The documentation.taxonomy choice supports default, augmented and mapped. Select augmented to start with the inherited taxonomy and supply documentation.taxonomy.customization as a JSON object, for example:
+
+```json
+{
+  "answers": {
+    "documentation.taxonomy": "augmented",
+    "documentation.taxonomy.customization": {
+      "kinds": ["research-note"],
+      "ownershipRoots": { "research": "docs/internal/research" }
+    }
+  }
+}
+```
+
+This fragment belongs inside a complete answers document with the required project choices and alignment. Customization list fields (roots, kinds, states, audiences, exceptions and templateRoots) add distinct members to inherited lists. Other documentation objects merge using the existing configuration rules. Explicit configuration.documentation overrides apply afterward; their arrays replace lists, so use them deliberately when replacing rather than extending a taxonomy. Unknown customization fields, invalid lists and unsafe roots refuse before writing.
+
+The questions result includes a taxonomy recap with the complete effective documentation settings. The guided terminal alignment recap includes the selected effective configuration. Choice options advertise conditional follow-ups before they are selected: mapped needs roots and ownership; mapped-legacy lifecycle needs states and lifecycleMappings; augmented needs the customization object. Rerun questions with --answers FILE to resolve those follow-ups before planning. Its observations link this contract and the answers / useDefaults / alignment format.
+
+Taxonomy settings govern naming, routing and checks. A new kind does not automatically invent a template or create documents. Use the existing workflow.definitions and workflow.amendments contracts for custom artifact/template definitions, including required concerns; configure their repository-relative templates explicitly. Adoption persists the effective taxonomy as repository overrides and records the selected customization with its decision provenance. Repeat setup deduplicates additions. Configuration changes do not move existing documents; select an explicit migration for moves.
+
+When workflow.review contains free-text policy, questions requires an explicit configuration.workflow.commits choice even with useDefaults. Stavel cannot determine a commit format reliably from prose. The alignment recap shows the prose and structured choice together. Conflicting values supplied both as configuration and as an answer with the same configuration.* ID stay unresolved until reconciled.
+
 ## Test placement
 
 The default profile's testing section records placement=follow-repository and fallback=language-convention. The optional verification.testPlacement question offers repository-following, profile-default, language-convention, colocated, separate or custom policies; profile-default retains configured settings. Custom placement requires verification.testLayout roots/patterns. Explicit configuration.testing can also carry scoped layouts. The [placement guide](test-placement.guide.md) owns validation, examples, evidence/alignment and migration boundaries.
@@ -97,6 +121,8 @@ Optional Java, Python, frontend and backend examples describe decisions to make.
 Optional decisions may be omitted for backward compatibility; explicitly supplied invalid values remain unresolved and block generation rather than silently falling back. Repository-owned template catalog assets are mutable target sources, while inspected hashes still protect stale plans.
 
 ## Committed configuration home
+
+New default-profile adoptions set documentation.ownershipRoots.ideas to docs/internal/ideas. This repository-relative shared home holds IDEA records; capability status files still own their lifecycle. Framework-home mappings relocate it with the other internal ownership roots. Override it in the taxonomy topic for another shared home. An explicit workflow.ideas.directory takes precedence and retains its owner-relative meaning. A selected baseline without a shared root retains owner-local placement. Existing captures and retry identities keep their recorded paths; configuration changes do not relocate them.
 
 Use .stavel-config/stavel.config.json (schemaVersion 1) with baseline {id,version,path,sha256} and topic-name/path references. Commit the selected baseline.profile.json snapshot. Optional schemaVersion-1 topics own documentation (taxonomy), source/rules/testing (tooling), workflow and accepted decision records. Only actual overrides need topic entries; referenced existing topics/paths are preserved. Repository owner nodes carry stable id, role, parent, path and optional canonical artifact paths. Templates remain editable files.
 

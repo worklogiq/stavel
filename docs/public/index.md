@@ -6,11 +6,11 @@ kind: "overview"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-12-02"
+updated: "2026-12-04"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
-Start with [installation and first use](installation.guide.md). The first npm release is being prepared; use a built checkout or local package artifact until registry publication. Init includes selected managed skill setup; standalone setup also works before adoption.
+Start with [installation and first use](installation.guide.md). Version 0.2.0 is being prepared and has not been published; use its built checkout or local package artifact. Init includes selected managed skill setup; standalone setup also works before adoption.
 
 | Route | Guide |
 | --- | --- |
@@ -23,3 +23,5 @@ Start with [installation and first use](installation.guide.md). The first npm re
 | Develop the framework itself | [Contributing](../../CONTRIBUTING.md) |
 
 The [framework index](../internal/index.md) routes portable engineering guidance. Documentation and structural checks support review; they do not prove implementation correctness or agent compliance.
+
+The [optional linting guide](linting.guide.md) explains limits, exclusions, ordered overrides and explicit debt ratchets.

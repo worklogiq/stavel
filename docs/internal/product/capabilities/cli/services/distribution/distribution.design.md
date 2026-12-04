@@ -15,7 +15,7 @@ Locate explicit or relocatable package/skill asset roots; validate product/schem
 
 Without an explicit sourceRoot, the executing runtime owns its asset selection. Package dist and source src layouts use their parent package; complete standalone scripts use that installation's assets/framework. Bundled development consumers resolve the nearest matching package ancestor. The caller's working directory and argv location cannot supply a fallback distribution. A damaged selected installation refuses rather than borrowing another checkout's catalog/version. Explicit sourceRoot remains a deliberate complete-source override.
 
-Implementation: [src/distribution.service.ts](../../../../../../../src/distribution.service.ts). This document records the local boundary and verification obligations, not a claim that a filename proves architecture.
+Implementation: [src/distribution.service.ts](../../../../../../../src/distribution/distribution.service.ts). This document records the local boundary and verification obligations, not a claim that a filename proves architecture.
 
 ## Behavioral verification
 

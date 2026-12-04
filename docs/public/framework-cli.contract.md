@@ -6,11 +6,11 @@ kind: "contract"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-12-01"
+updated: "2026-12-04"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
-The executable is stavel. From a built checkout use node dist/stavel.cli.cjs; an exported skill uses node scripts/stavel.cli.cjs. The package identity is @worklogiq/stavel, initially version 0.1.0; registry publication is deferred. The Markdown framework needs no runtime. Use a supported Node LTS for the tools and each command's --help for the current options.
+The executable is stavel. From a built checkout use node dist/stavel.cli.cjs; an exported skill uses node scripts/stavel.cli.cjs. The package identity is @worklogiq/stavel. Version 0.2.0 is an unpublished release preparation; use a built checkout or local candidate until that version is published. The Markdown framework needs no runtime. Use Node satisfying the package's declared range for the tools and each command's --help for the current options.
 
 The selected runtime uses its own complete package or standalone skill assets. An incomplete installation refuses; it does not borrow framework data/version from the caller's checkout or working directory. An explicit --source-root selects a deliberate complete source where the command supports that option. Running the global command does not implicitly switch to a project's dependency.
 
@@ -126,6 +126,10 @@ The summary reports declared source state, not independent verification of progr
 
 ## Delivery artifacts and diagnosis
 
+`stavel --version` (or `-v`) prints the installed package version. `help --target PATH` prints readable contextual guidance; add `--json` for its structured capability/configuration catalog. Saved adoption/migration plans and their recovery journals are bound to the original folder. The optional apply `--target` validates that folder and cannot retarget a plan; create a new plan for another repository.
+
+Inspection and questions inventory tracked plus untracked nonignored working-tree files through read-only Git when available. Non-Git targets use the iterative walker and built-in exclusions. `--progress` writes scan counts to stderr while stdout remains parseable JSON. Disappearing inputs and filesystem failures identify their paths. Checks use the same repository inventory. `check --managed-only` requires an adoption manifest and scopes document/file-located policy findings to manifest-owned files while retaining required framework structure, routing and integrity checks; full-repository checks remain the default.
+
 Artifacts list/plan uses stable family/section/question IDs, selected owner paths and editable repository templates. Packet plan/read/update/close/archive/vibe manages delivery documents; --input supplies structured API fields. Packet identities/design/dependency pins are versioned; slice execution blocks own results. Complete transitions require actual result/check/review sources and run packaged checks in the CLI. close validates recorded closure and runs diagnosis; it grants no external action. VIBE checkpoints preserve meaningful decisions/outcomes/phase/handoff without a packet per tiny edit.
 
 Doctor reports mechanical, unavailable and semantic-review evidence separately and offers allowlisted repairs. AI-authored migration/repair previews use --performed-by agent --instruction SOURCE, carry an explicit nondeterminism warning and cannot be downgraded to deterministic provenance. Fixed plan application and correct semantic judgment remain distinct claims. General help works outside a repo; contextual help exposes effective choices and availability. Neither path runs detected target scripts.
@@ -133,6 +137,8 @@ Doctor reports mechanical, unavailable and semantic-review evidence separately a
 Packet migrate accepts an explicit one-time batch mapping from provisional slice fields to versioned manifests/blocks, preserving source IDs/paths/body/hash history and warning about agent-selected mappings. Closed prerequisite archival rebases supported Stavel packet/work/decision references with provenance; unsafe authority changes or proof cycles refuse. Baseline upgrades use aligned migrate plans with --upgrade-baseline; ordinary package upgrades do not replace committed pins.
 
 ## IDEA capture
+
+New default-profile repositories capture ideas in `docs/internal/ideas/`, selected by `documentation.ownershipRoots.ideas`. An explicit `workflow.ideas.directory` retains owner-relative placement and takes precedence. Capability status files remain the lifecycle owners. Existing records and request-ID retries retain their recorded paths unless explicitly migrated; package installation does not move them or upgrade a pinned baseline.
 
 idea "short thought" captures and registers an original idea in an adopted repository. --input FILE supplies structured text/title/source/requestId/capabilityId/ownerId/contextPath instead; conflicting positional/file/flag values refuse. --capability and --owner resolve actual accepted mappings, --target overrides root detection, and --request-id makes retries preserve the original ID/bytes. Missing setup/input exits 2 without waiting under --json/--non-interactive. Successful capture or an unchanged retry exits 0; invalid/conflicting input exits 1.
 
@@ -149,3 +155,16 @@ hooks inspect reports actual policy/integrity/activation; hooks resume|rollback 
 Explicit controls amend the default refusals: hooks enable|disable requires exactly one of --local (private Git boolean) and --repo (committed policy through a checked plan). It applies by default; --preview/--dry-run preserves all target bytes. Neither removes hook files nor changes core.hooksPath or global configuration. Enabling committed policy does not clear a personal disable; inspection exposes both and effective enablement.
 
 git -c stavel.allow=true commit|push supplies an exception for that invocation and its subprocesses, without a reason, wrapper or saved allowance. False supplies no exception and preserves configured policy; persisted local/global/system values do not grant an invocation exception. The runner reads command scope only, selects the last command-scoped value, accepts case-insensitive true/false and refuses other values. Integrity/setup refusals remain enforced. The next invocation has no exception unless explicitly selected again. Agent use requires explicit user exception/scope authority, never inferred from generic delivery permission.
+
+
+## Optional lint and workflow capture
+
+`stavel lint --target PATH` runs the enabled registered tools using resolved policy. `lint --staged` selects staged additions/modifications and refuses selected files whose working bytes differ from the index. It never changes lifecycle state. `lint baseline --instruction SOURCE` previews explicit debt capture; add `--tighten` to refuse new/worsened debt, and `--apply` only for the reviewed selected write. Ordinary lint never rewrites allowances. Tools remain optional and can be disabled through rules or omitted through supported check amendments.
+
+`stavel task --input FILE [--preview|--dry-run]` accepts IDEA capture fields plus required `outcome` and a nonempty `acceptance` string array. It registers planned actionable work and a draft internal recon under the selected tasks home. It does not start implementation. `task promote --input FILE [--apply]` takes capabilityId, itemId, outcome, acceptance and source; it preserves the original idea ID, source bytes and capture identity while changing its work type and creating the task document. Without `--apply`, promotion only returns a hash-checked plan.
+
+`tracking prepare --input FILE` accepts workflow (`idea`/`task`), title, text and requestId. It reports unanswered policy separately from explicitly disabled, or renders the selected editable issue template. `workflow.issueTracking.idea` and `.task` independently select enabled, provider, project and optional repository template. Preparation makes no network requests. The library `createTrackedIssue` requires explicit scoped authorization and a host/provider transport. Its receipt prevents completed or uncertain requests from being blindly replayed; a pending outcome needs provider reconciliation. No provider credentials belong in documentation.
+
+`tracking references --input FILE [--apply]` prepares an existing comment-metadata Markdown amendment from path, references, source and optional field (default externalIssues). Each reference has provider, id, HTTP(S) url and optional relationship. The local work tracker remains a repository path. Unknown metadata/body bytes are retained; reserved lifecycle fields and credential-bearing URLs refuse. The caller supplies the field mapping explicitly.
+
+Through the skill, PHILOSOPHY and TASK are case-insensitive postures. PHILOSOPHY updates the relevant philosophy and indexes; it does not automatically implement the changed policy.

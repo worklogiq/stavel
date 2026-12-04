@@ -19,8 +19,8 @@ The existing [Git attributes](../../../../../../../.gitattributes) default to LF
 
 | Pinned file | Current raw SHA-256 retained | Rejected LF SHA-256 |
 | --- | --- | --- |
-| [INIT-00](../../../../capabilities/cli/initialization/execution/release-init-integration/init-00.execution-slice.md), external prerequisite for managed refresh | 74fe9ea624dd79945313823b8398ee29c1351bf130673433830b71ef732c4179 | 2872b3297f2e411d3452fbdef0ad785152941f57f033b9ff408d1c035e515785 |
-| [skill-02](../../../../capabilities/cli/skill-export/execution/managed-skill-delivery/skill-02-managed-core.execution-slice.md), external prerequisite for initialization preparation | 015d5baa80a9728fe5704ec5d09c38a58db0279e4574a884c12c04c75cc03703 | 9b143776509bf242f1e43dbf2d04b0c97866df3e3eca25a7b1e4d7b0379f84b0 |
+| INIT-00 (archived; see historical context), external prerequisite for managed refresh | 74fe9ea624dd79945313823b8398ee29c1351bf130673433830b71ef732c4179 | 2872b3297f2e411d3452fbdef0ad785152941f57f033b9ff408d1c035e515785 |
+| skill-02 (archived; see historical context), external prerequisite for initialization preparation | 015d5baa80a9728fe5704ec5d09c38a58db0279e4574a884c12c04c75cc03703 | 9b143776509bf242f1e43dbf2d04b0c97866df3e3eca25a7b1e4d7b0379f84b0 |
 | [Framework requirements](../../../framework/framework.requirements.md), completed skill-01 check source | e4fab3a5b3206e3d91a33f074196787c8f6b07e9a4948061f57ed8c2c0a48012 | 0b8fcdee0a68d08404e2a39ba4e46e748dd140ec460d3302e7f922ecf17c4d91 |
 
 The integration owner selected exact -text exceptions for those three files, the other eight already-complete canonical slices and the historical guided-workflows-delivery.verification.md. There are twelve unique exceptions: all ten completed slices, the framework requirements and that historical closed verification. Existing attributes remain intact. No blanket exception for mutable owner documentation was introduced.
@@ -55,3 +55,9 @@ The initial post-application reporter called readExecutionPacket with the wrong 
 The checked plan ID is d6a012332c2418494da95fea200552cd7af489cfc4a98187a1ca8139a0b8e2d8. Its owning journal is .stavel/journals/d6a012332c2418494da95fea200552cd7af489cfc4a98187a1ca8139a0b8e2d8.json. The ignored helper, before snapshots, preview/dry-run and complete after-identity receipt remain beside the audit. They distinguish current preservation from historical source inventories.
 
 The eight-cell matrix retains its original 461-file fingerprint 84380e7c90cb41391a907bb55c0f68ff681821039acebed68ef67859848b1f5a as an actual pre-normalization snapshot. LF preparation changes later source/catalog/export content identities. The integration owner must qualify the final LF source, subsequent selected documentation edits and new candidate separately. The held emitted CLI e1421718bcc125d3d3e0ec8af28f025302469f3870f5e9572b970c3993f80221 was not rebuilt by this repair; its post-normalization identity is a subsequent build check, not a result invented here. Real host, exact-revision hosted CI and publication gates remain independent.
+
+## Historical context (archived)
+
+- [skill-02](../../../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-02-managed-core.execution-slice.md)
+
+- [INIT-00](../../../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/init-00.execution-slice.md)

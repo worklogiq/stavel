@@ -16,53 +16,90 @@ test('build refuses missing or empty bundled notice inputs before changing distr
     'node_modules/typescript/LICENSE.txt',
     'node_modules/typescript/ThirdPartyNoticeText.txt',
   ];
-  for (const missing of noticeFiles) for (const condition of ['missing', 'empty']) for (const priorOutput of [false, true]) {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-build-notices-'));
-    const write = (name: string, text: string | Buffer): void => {
-      fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
-      fs.writeFileSync(path.join(root, name), text);
-    };
-    try {
-      write('package.json', '{"type":"module"}\n');
-      write('scripts/build.tool.mjs', actualBuild);
-      fs.mkdirSync(path.join(root, 'node_modules'));
-      fs.symlinkSync(esbuildRoot, path.join(root, 'node_modules/esbuild'), process.platform === 'win32' ? 'junction' : 'dir');
-      write('node_modules/@worklogiq/mdcomposer/package.json', '{"main":"dist/index.cjs"}\n');
-      write('node_modules/@worklogiq/mdcomposer/dist/index.cjs', 'module.exports = {};\n');
-      write('node_modules/typescript/package.json', '{"name":"typescript"}\n');
-      for (const name of noticeFiles) write(name, 'Fixture notice text\n');
-      if (condition === 'missing') fs.unlinkSync(path.join(root, missing));
-      else write(missing, ' \r\n\t');
-      if (priorOutput) write('dist/retained/user-owned.txt', Buffer.from([0, 255, 17, 10]));
-      const snapshot = (): unknown => {
-        if (!fs.existsSync(path.join(root, 'dist'))) return null;
-        const collect = (directory: string): unknown[] => fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).map(entry => {
-          const file = path.join(directory, entry.name), stat = fs.statSync(file);
-          return { name: path.relative(root, file), mtime: stat.mtimeMs, content: entry.isDirectory() ? collect(file) : fs.readFileSync(file).toString('hex') };
-        });
-        return { mtime: fs.statSync(path.join(root, 'dist')).mtimeMs, entries: collect(path.join(root, 'dist')) };
-      };
-      const before = snapshot();
-      const result = spawnSync(process.execPath, ['scripts/build.tool.mjs'], { cwd: root, encoding: 'utf8', timeout: 30000 });
-      const context = `${missing}, ${condition}, priorOutput=${priorOutput}\n${result.stdout}\n${result.stderr}`;
-      assert.notEqual(result.status, 0, context);
-      assert.match(result.stderr, /Required bundled notice input is (?:missing|empty):/, context);
-      assert.match(result.stderr, new RegExp(path.basename(missing).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), context);
-      assert.deepEqual(snapshot(), before, context);
-    } finally {
-      fs.rmSync(root, { recursive: true, force: true });
-    }
-  }
+  for (const missing of noticeFiles)
+    for (const condition of ['missing', 'empty'])
+      for (const priorOutput of [false, true]) {
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-build-notices-'));
+        const write = (name: string, text: string | Buffer): void => {
+          fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+          fs.writeFileSync(path.join(root, name), text);
+        };
+        try {
+          write('package.json', '{"type":"module"}\n');
+          write('scripts/build.tool.mjs', actualBuild);
+          fs.mkdirSync(path.join(root, 'node_modules'));
+          fs.symlinkSync(
+            esbuildRoot,
+            path.join(root, 'node_modules/esbuild'),
+            process.platform === 'win32' ? 'junction' : 'dir',
+          );
+          write('node_modules/@worklogiq/mdcomposer/package.json', '{"main":"dist/index.cjs"}\n');
+          write('node_modules/@worklogiq/mdcomposer/dist/index.cjs', 'module.exports = {};\n');
+          write('node_modules/typescript/package.json', '{"name":"typescript"}\n');
+          for (const name of noticeFiles) write(name, 'Fixture notice text\n');
+          if (condition === 'missing') fs.unlinkSync(path.join(root, missing));
+          else write(missing, ' \r\n\t');
+          if (priorOutput) write('dist/retained/user-owned.txt', Buffer.from([0, 255, 17, 10]));
+          const snapshot = (): unknown => {
+            if (!fs.existsSync(path.join(root, 'dist'))) return null;
+            const collect = (directory: string): unknown[] =>
+              fs
+                .readdirSync(directory, { withFileTypes: true })
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((entry) => {
+                  const file = path.join(directory, entry.name),
+                    stat = fs.statSync(file);
+                  return {
+                    name: path.relative(root, file),
+                    mtime: stat.mtimeMs,
+                    content: entry.isDirectory()
+                      ? collect(file)
+                      : fs.readFileSync(file).toString('hex'),
+                  };
+                });
+            return {
+              mtime: fs.statSync(path.join(root, 'dist')).mtimeMs,
+              entries: collect(path.join(root, 'dist')),
+            };
+          };
+          const before = snapshot();
+          const result = spawnSync(process.execPath, ['scripts/build.tool.mjs'], {
+            cwd: root,
+            encoding: 'utf8',
+            timeout: 30000,
+          });
+          const context = `${missing}, ${condition}, priorOutput=${priorOutput}\n${result.stdout}\n${result.stderr}`;
+          assert.notEqual(result.status, 0, context);
+          assert.match(
+            result.stderr,
+            /Required bundled notice input is (?:missing|empty):/,
+            context,
+          );
+          assert.match(
+            result.stderr,
+            new RegExp(path.basename(missing).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+            context,
+          );
+          assert.deepEqual(snapshot(), before, context);
+        } finally {
+          fs.rmSync(root, { recursive: true, force: true });
+        }
+      }
 });
 
 test('both public library formats execute optional source rules from bundled artifacts', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-package-'));
   fs.mkdirSync(path.join(root, 'src'));
   fs.writeFileSync(path.join(root, 'src', 'GoodName.service.ts'), 'export const item = 1;\n');
-  const config = { documentation: { roots: [] }, source: {
-    roots: ['src'], naming: { identifierCase: 'kebab' },
-    scopes: { src: { naming: { identifierCase: 'pascal' } } },
-  }, rules: { 'source-naming': true } };
+  const config = {
+    documentation: { roots: [] },
+    source: {
+      roots: ['src'],
+      naming: { identifierCase: 'kebab' },
+      scopes: { src: { naming: { identifierCase: 'pascal' } } },
+    },
+    rules: { 'source-naming': true },
+  };
   const requireArtifact = createRequire(path.resolve('package.json'));
   for (const entry of ['index', 'rules']) {
     const esm = await import(pathToFileURL(path.resolve(`dist/${entry}.js`)).href);
@@ -77,32 +114,92 @@ test('both public library formats execute optional source rules from bundled art
 });
 
 test('packed package installs offline and exports its complete portable asset catalog', () => {
+  const sourceDeclarations = fs
+    .readdirSync('src', { recursive: true, withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isFile() && entry.name.endsWith('.ts') && !/\.(?:test|fixture)\.ts$/.test(entry.name),
+    )
+    .map((entry) =>
+      path.relative('src', path.join(entry.parentPath, entry.name)).replace(/\.ts$/, '.d.ts'),
+    )
+    .sort();
+  const actualDeclarations = fs
+    .readdirSync('dist/types', { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.d.ts'))
+    .map((entry) => path.relative('dist/types', path.join(entry.parentPath, entry.name)))
+    .sort();
+  assert.deepEqual(
+    actualDeclarations,
+    sourceDeclarations,
+    'The declaration tree must follow current production owners without stale moved modules.',
+  );
   const npmCli = process.env.npm_execpath;
   assert.ok(npmCli, 'Run the package checks through npm test.');
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-offline-package-'));
   const run = (args: string[]): string => {
-    const child = spawnSync(process.execPath, [npmCli, ...args], { encoding: 'utf8', cwd: process.cwd(), timeout: 120000 });
+    const child = spawnSync(process.execPath, [npmCli, ...args], {
+      encoding: 'utf8',
+      cwd: process.cwd(),
+      timeout: 120000,
+    });
     assert.equal(child.status, 0, `${child.stdout}\n${child.stderr}`);
     return child.stdout;
   };
-  const packed = JSON.parse(run(['pack', '--ignore-scripts', '--json', '--pack-destination', directory]))[0];
+  const packed = JSON.parse(
+    run(['pack', '--ignore-scripts', '--json', '--pack-destination', directory]),
+  )[0];
   assert.equal(packed.name, '@worklogiq/stavel');
-  assert.equal(packed.version, '0.1.0');
-  assert.equal(packed.files.some((file: { path: string }) => /\.test(?:\.d)?\.[cm]?[jt]s$/.test(file.path)), false, 'Colocated test sources and declarations must not enter the package.');
-  assert.equal(packed.files.some((file: { path: string }) => file.path === 'dist/constitutional-dev.cli.cjs' || file.path.startsWith('skills/constitutional-dev/')), false);
+  assert.equal(packed.version, '0.2.0');
+  assert.equal(
+    packed.files.some((file: { path: string }) =>
+      /\.(?:test|fixture)(?:\.d)?\.[cm]?[jt]s$/.test(file.path),
+    ),
+    false,
+    'Colocated tests, shared fixtures and their declarations must not enter the package.',
+  );
+  assert.equal(
+    packed.files.some(
+      (file: { path: string }) =>
+        file.path === 'dist/constitutional-dev.cli.cjs' ||
+        file.path.startsWith('skills/constitutional-dev/'),
+    ),
+    false,
+  );
   const consumer = path.join(directory, 'consumer');
-  run(['install', '--prefix', consumer, '--offline', '--ignore-scripts', '--no-audit', '--no-fund', path.join(directory, packed.filename)]);
+  run([
+    'install',
+    '--prefix',
+    consumer,
+    '--offline',
+    '--ignore-scripts',
+    '--no-audit',
+    '--no-fund',
+    path.join(directory, packed.filename),
+  ]);
   const cli = path.join(consumer, 'node_modules/@worklogiq/stavel/dist/stavel.cli.cjs');
   const output = path.join(directory, 'standalone-skill');
-  const child = spawnSync(process.execPath, [cli, 'export-skill', '--output', output], { cwd: consumer, encoding: 'utf8', timeout: 30000 });
+  const child = spawnSync(process.execPath, [cli, 'export-skill', '--output', output], {
+    cwd: consumer,
+    encoding: 'utf8',
+    timeout: 30000,
+  });
   assert.equal(child.status, 0, `${child.stdout}\n${child.stderr}`);
-  assert.equal(fs.existsSync(path.join(output, 'assets/framework/examples/greenfield.example.md')), true);
+  assert.equal(
+    fs.existsSync(path.join(output, 'assets/framework/examples/greenfield.example.md')),
+    true,
+  );
   assert.equal(fs.existsSync(path.join(output, 'scripts/stavel.cli.cjs')), true);
   assert.equal(fs.existsSync(path.join(output, 'scripts/mdcomposer.cli.cjs')), true);
   assert.equal(fs.existsSync(path.join(output, 'scripts/THIRD-PARTY-NOTICES.txt')), true);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(output, 'assets/manifest.json'), 'utf8')).product, 'stavel');
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(output, 'assets/manifest.json'), 'utf8')).product,
+    'stavel',
+  );
   const requireConsumer = createRequire(path.join(consumer, 'package.json'));
-  assert.deepEqual(requireConsumer('@worklogiq/stavel/package.json').bin, { stavel: 'dist/stavel.cli.cjs' });
+  assert.deepEqual(requireConsumer('@worklogiq/stavel/package.json').bin, {
+    stavel: 'dist/stavel.cli.cjs',
+  });
   const library = requireConsumer('@worklogiq/stavel');
   assert.equal(typeof library.createPlan, 'function');
   assert.equal(typeof library.checkPolicy, 'function');

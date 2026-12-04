@@ -283,11 +283,11 @@
   "prerequisiteEvidence": {
     "foundations/FND-02": {
       "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-02-pure-service-contracts.execution-slice.md",
-      "sha256": "d272b466a77384b56749cd6f603caf6c2e908cdcd2cee4ed5068af69b561f4ab"
+      "sha256": "c37b1379612cfd470c7f1ecb59972d53ab77fff781821097a7f19d450d6e6193"
     },
     "foundations/FND-03": {
       "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-03-effect-service-contracts.execution-slice.md",
-      "sha256": "e48a707e95e3f19a4db66843d76efd794524374683fb2dbd090a63cc6e802cd3"
+      "sha256": "8d19d36c8916284e0126989c920c786cd0a0ebe09dffbaf01f45fcf6cd3565ed"
     }
   },
   "referenceHistory": [
@@ -372,6 +372,32 @@
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "repository-configuration",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-02-pure-service-contracts.execution-slice.md",
+            "sha256": "d272b466a77384b56749cd6f603caf6c2e908cdcd2cee4ed5068af69b561f4ab"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-02-pure-service-contracts.execution-slice.md",
+            "sha256": "c37b1379612cfd470c7f1ecb59972d53ab77fff781821097a7f19d450d6e6193"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-03-effect-service-contracts.execution-slice.md",
+            "sha256": "e48a707e95e3f19a4db66843d76efd794524374683fb2dbd090a63cc6e802cd3"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-03-effect-service-contracts.execution-slice.md",
+            "sha256": "8d19d36c8916284e0126989c920c786cd0a0ebe09dffbaf01f45fcf6cd3565ed"
+          }
+        }
+      ]
     }
   ],
   "review": {

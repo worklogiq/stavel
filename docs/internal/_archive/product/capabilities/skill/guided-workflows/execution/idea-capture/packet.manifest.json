@@ -285,7 +285,7 @@
       "sha256": "4bfed19f0113eb821b3664d58d4fbfe8b8af71744b1e1f3e0795b000752c9dee"
     },
     {
-      "path": "docs/internal/product/capabilities/cli/idea-capture/idea-capture.design.md",
+      "path": "docs/internal/_archive/verification/source-proof-originals/idea-capture.design.46b610175df4.snapshot.txt",
       "sha256": "46b610175df47ecc6032b7761c18165abc326b3877f44b0c812f3e394fbbebf0"
     }
   ],
@@ -321,5 +321,23 @@
       "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/i03.execution-slice.md"
     }
   ],
-  "stories": []
+  "stories": [],
+  "referenceHistory": [
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "idea-capture",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/product/capabilities/cli/idea-capture/idea-capture.design.md",
+            "sha256": "46b610175df47ecc6032b7761c18165abc326b3877f44b0c812f3e394fbbebf0"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/idea-capture.design.46b610175df4.snapshot.txt",
+            "sha256": "46b610175df47ecc6032b7761c18165abc326b3877f44b0c812f3e394fbbebf0"
+          }
+        }
+      ]
+    }
+  ]
 }

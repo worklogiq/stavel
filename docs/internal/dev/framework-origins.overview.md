@@ -6,11 +6,19 @@ kind: "overview"
 state: "accepted"
 audience: "internal"
 owner: "repository-maintainer"
-updated: "2026-12-01"
+updated: "2026-12-04"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
 Stavel generalizes the documentation and AI-development practices developed for MenuLogiq, at the repository owner's request. The portable text and tools were written for this package; this is not a dump of an application's internal documentation or code. No claim of measured effectiveness is made from that provenance.
+
+## December 3 code-readability exploration
+
+The owner requested renewed comparison with MenuLogiq's code-structure philosophy and code tools. The inspected checkout was `C:/Users/steve/Projects/menulogiq`, HEAD `e01c01e49a40e4565abed3bebae87ce36eb31c98`; the selected tracked source files had no local modifications. Sources are `docs/internal/philosophies/code-structure.philosophy.md`, `docs/internal/philosophies/file-naming.philosophy.md`, `tools/code/file-length.linter.js`, `tools/code/code-file-names.linter.cjs` and `tools/code/lint.js`.
+
+The [code-quality philosophy](../philosophies/code-quality.philosophy.md) now makes readable progression, whitespace, small cohesive modules and owned type contracts explicit. Those general principles come from the source philosophy and the owner's current instruction. Stavel's implemented responsibility directories and types-file convention stay in its local profile. MenuLogiq's application roots, React/container conventions, arrow-function preference, command names and fixed thresholds are not exported as universal requirements. Source text contains encoding artifacts; the amendment preserves the underlying meaning rather than reproducing those artifacts.
+
+MenuLogiq's filename linter has a legacy allowlist with stale-entry checks, while its file-length command uses a default 500-line warning and optional warning-count budget. These are reference implementations inspected during exploration, not newly copied Stavel tools. Stavel now provides configurable glob limit overrides, file/line-width debt ratcheting and the optional `stavel lint` command, documented in the [portable linting guide](../../public/linting.guide.md). Existing code-quality/catalog membership supplies the portable philosophy; no new asset or application-specific tool was silently added to exports.
 
 ## Extraction map
 
@@ -68,6 +76,8 @@ The owner's subsequent mode correction separates DESIGN documentation, PLAN exec
 
 ## Guided workflow implementation extraction
 
+On 2026-12-02 the owner selected a shared docs/internal/ideas home for this repository and new default-profile adopters. The portable taxonomy, IDEA prompt and configuration guidance now distinguish document placement from capability-owned lifecycle state. Existing owner-relative overrides and pinned baselines remain supported. This is a direct Stavel product choice, not another MenuLogiq extraction; the filled local migration decision and idea records remain excluded from portable assets.
+
 IDEA capture and local commit/push guards originate from the owner's 2026-11-27 instructions after a protected-branch workflow violation. They are new Stavel mechanisms, not a further MenuLogiq extraction. The portable IDEA prompt, guard guide and standalone runner are explicit catalog members. Filled idea/design/execution records remain local; the runtime invokes no model or target application commands.
 
 The owner's accepted execution answers add pinned repository policy, topic overrides, stable artifact/section/question amendments, guided sessions, pointer-owned work, reviewed repairs and packet lifecycle operations. Generic design fields were compared with MenuLogiq templates for backend responsibilities, architecture, accessibility, authorization, observability and documentation/help. The portable assets contain generic prompts and no MenuLogiq tenant/business/provider/host or frontend-library conventions. mdcomposer remains the separate canonical Markdown engine. The new [provenance guide](change-provenance.guide.md) and [commit conventions](commit-conventions.guide.md) originate from explicit owner instructions. Source config, filled designs/status and trial evidence remain outside portable skill membership; runtime state stays outside committed policy.
@@ -76,3 +86,13 @@ The owner's accepted execution answers add pinned repository policy, topic overr
 ## Publisher onboarding and portable navigation
 
 The owner's first-release execution instruction adds source/package onboarding and contribution guides. Those publisher-specific routes are not adopter policy. The explicit catalog now maps the generic [portable public navigation](portable-public-guides.overview.md) to the adopter's public index, while the source/package public index retains installation and contribution navigation. Catalog-relative links are rewritten through the selected adopter taxonomy; standalone skill exports retain the generic source owner and its complete portable references. No source CONTRIBUTING.md, filled local profile, release draft or execution evidence becomes an adopter asset.
+
+
+## December 3 VIBE workflow and tool extension
+
+Source: user:2026-12-03:vibe-open-work-items. The portable catalog now includes TASK and PHILOSOPHY prompts, a repository-editable task template and separate issue templates. TASK retains capability-owned lifecycle and uses a configurable shared tasks home; PHILOSOPHY updates relevant policy and navigation. Optional linting, ignore-aware repository inventory and adoption taxonomy customization extend the existing CLI. These changes are AI-assisted selections, not an automatic extraction of MenuLogiq application conventions. Current scoped evidence belongs to the open-work VIBE verification; no new npm publication or unmeasured host parity is implied.
+
+
+## Single-file lint controls
+
+The owner selected MenuLogiq tools/code/code-file-names.linter.cjs at clean commit e01c01e49a40e4565abed3bebae87ce36eb31c98 as the source of88 default terminal suffixes for the optional combo-kebab source style. Stavel adds configurable local roles explicitly; it does not claim MenuLogiq enforces this stricter identifier casing. A root stavel.lint.json controls optional tools and embedded ratchet debt. Stavel's selected Prettier dependency/configuration and its filled lint baseline remain local; neither is an adopter requirement. Source: user:2026-12-03:lint-config-ratchet-prettier.

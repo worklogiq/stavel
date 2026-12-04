@@ -70,7 +70,7 @@ The Windows collector additionally checked every manifest-listed payload: 113 pa
 
 ## Original guard bound retained
 
-Actual aligned-hook-init telemetry reports status 0, no signal/error and the original `timeoutMs: 45000` in every cell. No global Git cache or test timeout increase was introduced. The [earlier diagnosis](../release-onboarding/onb-03-resume.verification.md) remains historical evidence rather than being erased by this pass.
+Actual aligned-hook-init telemetry reports status 0, no signal/error and the original `timeoutMs: 45000` in every cell. No global Git cache or test timeout increase was introduced. The earlier diagnosis (archived; see historical context) remains historical evidence rather than being erased by this pass.
 
 | Node major | Linux init elapsed, ms | Windows init elapsed, ms |
 | --- | --- | --- |
@@ -98,3 +98,7 @@ Both copied directories retain the actual executed driver, preparation/source in
 ## Immutable scope and next boundary
 
 Keep this record and its qualified identities unchanged after handoff. The final LF repair, final Codex note, subsequent verification metadata, candidate archive and reviewed branch commit are later inputs. They require their own identity and proportionate verification; a planned final native Node 24 run and eventual GitHub Actions on the exact reviewed task-branch commit are not claimed here. This result neither closes required selected-host acceptance nor supplies publication authority. No main merge, npm publish, real-user skill replacement or hosted-CI success occurred through these local matrix runs.
+
+## Historical context (archived)
+
+- [earlier diagnosis](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-03-resume.verification.md)

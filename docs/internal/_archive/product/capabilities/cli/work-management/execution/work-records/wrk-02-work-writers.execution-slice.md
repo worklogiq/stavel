@@ -29,8 +29,8 @@ Design inputs: [G-03](../../../../skill/guided-workflows/execution/guided-workfl
 
 Relevant current source/contracts (new module names remain routine choices within resolved interfaces):
 
-- [src/migration.service.ts](../../../../../../../../../src/migration.service.ts)
-- [src/stavel.cli.ts](../../../../../../../../../src/stavel.cli.ts)
+- [src/migration.service.ts](../../../../../../../../../src/migration/migration.service.ts)
+- [src/stavel.cli.ts](../../../../../../../../../src/cli/stavel.cli.ts)
 - [src/framework.types.ts](../../../../../../../../../src/framework.types.ts)
 
 Non-goals: No implicit policy upgrades, mass status reassignment, pretend filesystem transaction or arbitrary CLI close bypass.
@@ -157,11 +157,27 @@ Completion is based on the [component proof](./work-records.verification.md), [i
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "work-records",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Delivered pointer-indexed capability records, source-backed queries and exclusive, checked, recoverable writers with explicit schema migration.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
@@ -169,7 +185,7 @@ Completion is based on the [component proof](./work-records.verification.md), [i
   "sourceHashes": {
     "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/work-records.verification.md": "1bbe354872798422f37a43e8fd89ab7c0ca2ac642401f63fa40f3959ddf823ba",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
   },
   "status": "complete"
 }

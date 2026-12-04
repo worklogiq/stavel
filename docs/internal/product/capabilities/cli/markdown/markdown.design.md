@@ -27,4 +27,4 @@ Existing tests cover links with spaces/titles/fragments, reference/image rebasin
 
 The separate mdcomposer repository remains the generic implementation owner. Stavel owns its policy integration and packaging contract.
 
-[source boundary](../../../../../../src/markdown.service.ts) | [CLI architecture](../cli.design.md) | [public CLI contract](../../../../../public/framework-cli.contract.md) | [initiative requirements](../../skill/guided-workflows/guided-workflows.requirements.md)
+[source boundary](../../../../../../src/markdown/markdown.service.ts) | [CLI architecture](../cli.design.md) | [public CLI contract](../../../../../public/framework-cli.contract.md) | [initiative requirements](../../skill/guided-workflows/guided-workflows.requirements.md)

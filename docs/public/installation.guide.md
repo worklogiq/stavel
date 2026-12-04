@@ -6,21 +6,21 @@ kind: guide
 state: active
 audience: public
 owner: repository-maintainer
-updated: 2026-12-02
+updated: 2026-12-04
 -->
 
-The package is @worklogiq/stavel, currently 0.1.0. Its [package declaration](../../package.json) requires Node >=20.19.0. Use a supported Node LTS release satisfying that range. Registry commands require publication of the selected version; current candidate testing uses the built checkout or local package artifact routes below.
+The package is @worklogiq/stavel. Version 0.2.0 is being prepared and has not been published. Its [package declaration](../../package.json) requires Node >=20.19.0. Use the built checkout or a local 0.2.0 package artifact for candidate testing. Registry commands below apply only after that version is published. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
 
 ## Install the exact published version globally
 
-After publication:
+After 0.2.0 is published:
 
 ~~~sh
-npm install --global @worklogiq/stavel@0.1.0
+npm install --global @worklogiq/stavel@0.2.0
 stavel --help
 ~~~
 
-This makes Stavel available across repositories without adding a project dependency. Keep npm's global executable directory on PATH. To deliberately pin a published version in a project instead, use `npm install --save-dev @worklogiq/stavel@0.1.0` and invoke that project's installed runtime. Neither route installs skills through an npm hook; choose standalone skill setup or combined init below.
+This makes Stavel available across repositories without adding a project dependency. Keep npm's global executable directory on PATH. To deliberately pin that published version in a project instead, use `npm install --save-dev @worklogiq/stavel@0.2.0` and invoke that project's installed runtime. Neither route installs skills through an npm hook; choose standalone skill setup or combined init below.
 
 ## Build the checkout
 
@@ -49,7 +49,7 @@ After building the checkout, create an artifact and install that file:
 
 ~~~sh
 npm pack
-npm install --global /path/to/worklogiq-stavel-0.1.0.tgz
+npm install --global /path/to/worklogiq-stavel-0.2.0.tgz
 stavel --help
 ~~~
 
@@ -58,7 +58,7 @@ Use the filename actually returned by npm pack. The npm global executable direct
 Teams that deliberately want a project-pinned tool can install the artifact as a devDependency instead:
 
 ~~~sh
-npm install --save-dev /path/to/worklogiq-stavel-0.1.0.tgz
+npm install --save-dev /path/to/worklogiq-stavel-0.2.0.tgz
 node node_modules/@worklogiq/stavel/dist/stavel.cli.cjs --help
 ~~~
 
@@ -128,16 +128,16 @@ The agent resolves naming, owners, tooling and other applicable decisions with t
 
 ## Update the CLI and selected skills
 
-Install your chosen published version into the same deliberate global or local location, then inspect and explicitly update the selected skills using that runtime. For example, once 0.1.0 is published:
+Install the selected CLI into the same deliberate global or local location, then inspect and explicitly update the selected skills using that runtime. During 0.2.0 candidate preparation, use its actual local artifact:
 
 ~~~sh
-npm install --global @worklogiq/stavel@0.1.0
+npm install --global /path/to/worklogiq-stavel-0.2.0.tgz
 stavel skills inspect
 stavel skills update --preview --json > /path/to/skill-update.json
 stavel skills update --plan /path/to/skill-update.json
 ~~~
 
-For later releases, replace 0.1.0 with the exact chosen published version. During candidate testing, replace the npm line with `npm install --global /path/to/worklogiq-stavel-NEW_VERSION.tgz`, using the actual local artifact filename. These commands reuse saved user choices; pass `--agent` when you have not saved them, or the explicit project-scope options for a project installation. `init` and `skills ensure` install missing skills and preserve ready bundles; they refuse stale ones and direct you to explicit update. Updated CLI/skill bytes do not upgrade an adopted baseline, reset configuration, templates or work records, or accept agent behavior.
+After 0.2.0 is published, its registry install is `npm install --global @worklogiq/stavel@0.2.0`. Select the exact intended version or local artifact for later updates. These commands reuse saved user choices; pass `--agent` when you have not saved them, or the explicit project-scope options for a project installation. `init` and `skills ensure` install missing skills and preserve ready bundles; they refuse stale ones and direct you to explicit update. Updated CLI/skill bytes do not upgrade an adopted baseline, reset configuration, templates or work records, or accept agent behavior.
 
 The [skill guide](skill-installation.guide.md) covers standalone setup before adoption, preserving removal, manual export and host verification. Selected Git guards can be installed through aligned init. Their scope and recovery are separate from skill ownership.
 

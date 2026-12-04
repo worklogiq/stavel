@@ -6,25 +6,29 @@ kind: overview
 state: active
 audience: public
 owner: repository-maintainer
-updated: 2026-12-02
+updated: 2026-12-04
 -->
 
 Stavel gives developers and coding agents a repository-owned workflow for preserving decisions, delivering reviewable slices and checking actual evidence.
 
 ## Start here
 
-Use a supported Node LTS satisfying package.json (currently >=20.19.0). Install the exact released version globally:
+Stavel 0.2.0 is being prepared and has not been published. Use Node satisfying package.json (currently >=20.19.0). Build a local candidate and install the actual tarball:
 
 ~~~sh
-npm install --global @worklogiq/stavel@0.1.0
+npm ci
+npm pack
+npm install --global /path/to/worklogiq-stavel-0.2.0.tgz
 stavel init --target /path/to/project --agent codex,claude-code --save-selection
 ~~~
 
-The registry command works after publication. For current candidate testing, replace its install line with `npm install --global /path/to/worklogiq-stavel-0.1.0.tgz`; see [installation](docs/public/installation.guide.md) for building artifacts and optional project dependencies.
+Use the filename returned by npm pack. After 0.2.0 is published, its registry equivalent is `npm install --global @worklogiq/stavel@0.2.0`. See [installation](docs/public/installation.guide.md) for candidate routes and optional project dependencies, and the [0.2.0 release notes](docs/public/release-0-2-0.overview.md) for changes and upgrade boundaries.
 
 Choose codex, claude-code or both. Init asks project questions, offers a preview and ensures selected complete skills in your user home. Saved choices work across repositories; no project dependency is added. [Skill setup](docs/public/skill-installation.guide.md) also works before repository adoption.
 
 ## Daily use
+
+In your agent, invoke `/stavel` in Claude Code, or `$stavel` / a selected `@stavel` skill mention in Codex. See [skill invocation](docs/public/skill-installation.guide.md#invoke-the-installed-skill).
 
 ~~~sh
 stavel status --target /path/to/project
@@ -41,14 +45,14 @@ For substantial work, use this route through the [agent workflows](docs/internal
 ```mermaid
 flowchart LR
     Idea[IDEA] --> Design[DESIGN]
-    Task["TASK (proposed)"] -.-> Design
+    Task["TASK"] --> Design
     Explore[EXPLORE] --> Design
     Design --> Plan[PLAN]
     Plan --> Execute[EXECUTE]
     Execute --> Review["REVIEW / CLOSE"]
 ```
 
-TASK is proposed. REVIEW verifies results and closes work; CLOSE labels that outcome. Small changes can take a shorter [proportional path](docs/internal/process/development-lifecycle.policy.md).
+TASK captures actionable outcomes and acceptance, or promotes an existing idea while preserving identity. REVIEW verifies results and closes work; CLOSE labels that outcome. Small changes can take a shorter [proportional path](docs/internal/process/development-lifecycle.policy.md).
 
 ## Guides and contributions
 
@@ -57,4 +61,4 @@ TASK is proposed. REVIEW verifies results and closes work; CLOSE labels that out
 - [Troubleshooting](docs/public/troubleshooting.guide.md)
 - [Contributing](CONTRIBUTING.md)
 
-Version [0.1.0](VERSION). Licensed under [MIT](LICENSE). Instructions and structural checks support review; they do not prove application correctness or agent compliance.
+Version [0.2.0](VERSION), unpublished preparation. Licensed under [MIT](LICENSE). Instructions and structural checks support review; they do not prove application correctness or agent compliance.

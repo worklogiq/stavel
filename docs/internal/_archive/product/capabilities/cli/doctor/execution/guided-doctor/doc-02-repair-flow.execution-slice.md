@@ -29,9 +29,9 @@ Design inputs: [G-04](../../../../skill/guided-workflows/execution/guided-workfl
 
 Relevant current source/contracts (new module names remain routine choices within resolved interfaces):
 
-- [src/checking.service.ts](../../../../../../../../../src/checking.service.ts)
-- [src/migration.service.ts](../../../../../../../../../src/migration.service.ts)
-- [src/stavel.cli.ts](../../../../../../../../../src/stavel.cli.ts)
+- [src/checking.service.ts](../../../../../../../../../src/checking/checking.service.ts)
+- [src/migration.service.ts](../../../../../../../../../src/migration/migration.service.ts)
+- [src/stavel.cli.ts](../../../../../../../../../src/cli/stavel.cli.ts)
 
 Non-goals: No unrestricted autofix, detected-script execution by default, force overwrite or implication that preview approves every future repair.
 
@@ -157,11 +157,27 @@ Completion is based on the [component proof](./guided-doctor.verification.md), [
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "guided-doctor",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Delivered diagnosis and conservative preserving repair previews, with unavailable/semantic review distinctions and AI-authorship warnings.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
@@ -169,7 +185,7 @@ Completion is based on the [component proof](./guided-doctor.verification.md), [
   "sourceHashes": {
     "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/guided-doctor.verification.md": "50e1faaa8ff49b38b127a8ec96c51726a5d3ebe4b41e8bf705078d46f3c0ebd7",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
   },
   "status": "complete"
 }

@@ -19,16 +19,20 @@ Select the installed skill through your agent's supported interface, then reques
 
 ## Capture, understand and deliver
 
+Invoke the skill as `/stavel` in Claude Code, or `$stavel` / a selected `@stavel` skill mention in Codex. Follow it with the workflow and request. See [host invocation examples](skill-installation.guide.md#invoke-the-installed-skill).
+
 | Activity | Result |
 | --- | --- |
-| IDEA | Preserve a thought and source in an owner-local record, registered for later work. |
+| IDEA | Preserve a thought and source in the configured ideas home, registered for later work. |
+| TASK | Capture actionable outcomes and acceptance, or promote one existing idea while preserving its identity. |
+| PHILOSOPHY | Amend the relevant philosophy and indexes with its source, scope and enforcement limits. |
 | EXPLORE or EXPERIMENT | Clarify requirements/code evidence, or test a bounded hypothesis/POC. |
 | DESIGN | Record intended behavior, boundaries, mechanisms and unresolved choices. |
 | PLAN | Create coherent slices, dependencies and checks from the selected design, with optional local stories. |
 | EXECUTE | Implement ready authorized slices using STRICT MODE, verify and record actual results. |
 | REVIEW | Assess evidence and reconcile closure/handoff. CLOSE describes that outcome. |
 
-TASK is still proposed. The [README diagram](../../README.md#recommended-workflow) marks it with a dashed entry. Small changes may combine activities in one short record; a mode label never grants implementation, Git, issue-tracker or publication authority. VIBE combines applicable activities while retaining contemporaneous decisions and evidence.
+TASK and PHILOSOPHY are available agent workflows, matched case-insensitively. TASK also has a deterministic CLI capture/promotion interface; PHILOSOPHY remains agent guidance. Small changes may combine activities in one short record; a mode label never grants implementation, Git, issue-tracker or publication authority. VIBE combines applicable activities while retaining contemporaneous decisions and evidence.
 
 ## See current work
 
@@ -54,6 +58,18 @@ stavel idea "Remember this improvement" --capability CAPABILITY_ID --request-id 
 Replace CAPABILITY_ID with an existing configured owner. An agent can resolve the proper owner from current context; ambiguity is reported rather than inventing a product feature. The preview writes nothing. A stable request ID makes a matching retry preserve the original capture; conflicting retry input refuses.
 
 IDEA does not accept a design, generate stories or start implementation. Capture requires adopted configuration and a valid work registry; it does not silently bootstrap a missing setup.
+
+## Capture actionable work or amend a principle
+
+Ask the skill to use TASK with the original request, intended outcome and acceptance criteria. The shell equivalent is stavel task --input task.json --preview, followed by the same command without --preview to capture the selected task. The input contains text, outcome, a nonempty acceptance array, source, a stable requestId and the existing capabilityId/ownerId when needed. It uses the configured tasks home, normally docs/internal/tasks, and the editable [task template](../internal/templates/execution/task.template.md). Registration does not start execution.
+
+To promote an existing idea, use stavel task promote --input promotion.json to review a plan, then add --apply to apply it. The input identifies capabilityId, itemId, outcome, acceptance and source. Promotion preserves the original idea record and registered ID, and links the actionable record; it does not create another backlog item.
+
+Ask for PHILOSOPHY followed by the principle to change. The [PHILOSOPHY prompt](../internal/process/prompts/philosophy.prompt.md) guides amendments to existing owners, relevant indexes, application-specific profile choices and portable export membership. Review actual document changes and checks; the mode does not implicitly authorize code changes.
+
+## Optional external tracking
+
+The agent asks about external tracking on the first IDEA/TASK use unless an existing policy answers it. Missing policy leaves that choice unresolved and causes no external effects; an explicit disabled policy settles it. Shell idea/task capture stays local and does not contact a provider. The separate [issue tracking workflow](../internal/dev/issue-tracking.guide.md) prepares a reviewable draft, uses editable templates, and requires explicit scoped creation authority through a host-provided transport. Provider credentials stay outside repository documents. External issue references use their own metadata field; the local work tracker retains its repository-path meaning.
 
 ## Plan and execute with evidence
 

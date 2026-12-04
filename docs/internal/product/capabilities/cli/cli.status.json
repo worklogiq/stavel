@@ -38,15 +38,40 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:22.986Z",
+          "changes": {
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.836Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../skill/guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
         }
       ],
       "id": "repeat-initialization",
-      "implementationStatus": "partial",
+      "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "Review the delivered healthy-repeat/manual-adoption/cache behavior; separately design broader non-guard partial/damaged setup reconstruction.",
-      "phase": "verification",
+      "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+      "phase": "closed",
       "record": "initialization/repeat-initialization.recon.md",
-      "status": "active",
+      "status": "completed",
       "title": "Repeat initialization and setup recognition"
     },
     {
@@ -219,9 +244,7 @@
       "title": "CI checkout and Windows path identity"
     },
     {
-      "blockers": [
-        "Actual selected user/Claude host acceptance remains incomplete under skill-03; skill-05 retains that gate."
-      ],
+      "blockers": [],
       "capture": {
         "capturedAt": "2026-11-29T00:55:50.686Z",
         "fingerprint": "6012105abcc808a925b3734aed115ff606f75857dbabbb1bf46be8882c596544",
@@ -363,24 +386,74 @@
             "nextAction": "skill-04 refresh/removal and recovery code is delivered; exact b4a-to-e28 same-version explicit update, stale/edited refusals, previews/dryruns and preserving removal pass, alongside corrected eight-cell CI and independent reviews. Finish skill-03 actual user/Claude host acceptance before skill-05 final delivery closure."
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-03T02:44:10.622Z",
+          "changes": {
+            "sourceIdea": "../../../ideas/idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:16:31.458Z",
+          "changes": {
+            "blockers": [
+              "skill-03 host endpoint remains partial: Claude install/discovery is confirmed by field feedback, while its explicit resource/runtime invocation and remaining managed-user/name-selection acceptance are not."
+            ],
+            "nextAction": "Refresh/removal and exact packed preservation/recovery evidence remain delivered. Credit the new Claude user-scope install/discovery report; finish outstanding skill-03 invocation/resource/runtime, Codex managed-user and same-name qualification before skill-05 packet closure."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:51:33.467Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Managed install/refresh/removal/recovery and bounded host acceptance are qualified and the owning packet is closed. Preserve explicit updates, custom edits, repository pins and compatibility limits; future publication remains separately authorized.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "skill-export/execution/managed-skill-delivery/skill-05-closure.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-03T05:51:35.529Z",
+          "operation": "archive-reference-rebase",
+          "packetId": "managed-skill-delivery",
+          "references": [
+            {
+              "field": "record",
+              "from": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+              "sourceSha256": "17d890fc6fb7e593bdcb9c80c699dd09fd33ac083d907b15825479586f5f18ce",
+              "to": "../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md"
+            },
+            {
+              "field": "tracker",
+              "from": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
+              "sourceSha256": "5a712247cd3c351d116ccd801078d84b267471c0bb85c47faac82d689f77fb9e",
+              "to": "../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md"
+            }
+          ]
         }
       ],
       "id": "idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06",
-      "implementationStatus": "partial",
+      "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "skill-04 refresh/removal and recovery code is delivered; exact b4a-to-e28 same-version explicit update, stale/edited refusals, previews/dryruns and preserving removal pass, alongside corrected eight-cell CI and independent reviews. Finish skill-03 actual user/Claude host acceptance before skill-05 final delivery closure.",
-      "phase": "verification",
-      "record": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
-      "sourceIdea": "ideas/idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06.recon.md",
-      "status": "active",
+      "nextAction": "Managed install/refresh/removal/recovery and bounded host acceptance are qualified and the owning packet is closed. Preserve explicit updates, custom edits, repository pins and compatibility limits; future publication remains separately authorized.",
+      "phase": "closed",
+      "record": "../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+      "sourceIdea": "../../../ideas/idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06.recon.md",
+      "status": "completed",
       "title": "Refresh managed skill information when Stavel is upgraded",
-      "tracker": "skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
+      "tracker": "../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
       "workType": "idea"
     },
     {
-      "blockers": [
-        "Original INIT-01 actual selected user-host acceptance remains incomplete; exact project Codex evidence does not qualify managed-user/Claude loading or automatic same-name selection."
-      ],
+      "blockers": [],
       "capture": {
         "capturedAt": "2026-11-29T00:55:51.490Z",
         "fingerprint": "adf7119f5a7bf66ff7ae82d516a65edd374c6959e5b9aa20a20fc46e0f2c8fe3",
@@ -504,18 +577,106 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-03T02:44:10.736Z",
+          "changes": {
+            "sourceIdea": "../../../ideas/idea-install-the-selected-host-skill-during-init-c07a28878428.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:16:32.372Z",
+          "changes": {
+            "blockers": [
+              "Standalone Claude skill discovery is positive evidence but does not establish the required combined-init host invocation or all upstream skill-03/05 host checks."
+            ],
+            "nextAction": "INIT-00/02/03 implementation and packed assurance are delivered. New adopter feedback confirms standalone Claude install/discovery; complete remaining upstream host qualification and combined-init host invocation before original INIT-01/INIT-04 closure."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:55:42.155Z",
+          "changes": {
+            "blockers": [
+              "INIT-04 final end-to-end host acceptance is incomplete; standalone Claude skill invocation succeeds but real-target init/doctor still hit the reported scan blocker.",
+              "Current Node20 full-suite init timeouts remain recorded, including a guarded repeat timeout in isolation. Node24 executable cases have passing results with the package harness correction; no clean default Node20 aggregate is claimed."
+            ],
+            "nextAction": "Managed-skill packet is closed/archived and INIT-01 is complete. INIT-00/02/03 stay complete; finish INIT-04 before/after combined-init host acceptance and final timing/profile reconciliation. Preserve the separately tracked large-target init/doctor stack failure and general reconstruction scope."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:23.092Z",
+          "changes": {
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:10.922Z",
+          "changes": {
+            "blockers": [
+              "Fresh current-candidate Claude before/after combined-init observation is unavailable here.",
+              "New source has local platform verification but no new hosted CI run."
+            ],
+            "implementationStatus": "partial",
+            "mode": "REVIEW",
+            "nextAction": "Obtain current-candidate Claude host acceptance and hosted CI evidence. Exact packed two-repo setup, preserved repeats, removal/reinstall and native Codex project before/after acceptance are qualified.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-04T20:52:42.023Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Implemented setup and preserving first/repeat package checks complete. Owner accepted closing the outstanding Claude item for personal later verification/reopening. Final commit/hosted CI/publication are owned by the release item.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../../contracts/distribution/release-0-2-0-feature.verification.md",
+            "../../contracts/distribution/release-0-2-0-inputs.decision.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-04T20:52:43.099Z",
+          "operation": "archive-reference-rebase",
+          "packetId": "release-init-integration",
+          "references": [
+            {
+              "field": "record",
+              "from": "initialization/execution/release-init-integration/release-init-integration.execution-plan.md",
+              "sourceSha256": "171bbb6c649d752141084199b4a3c80c37c92bac1b92423d2c928260e486d319",
+              "to": "../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.execution-plan.md"
+            },
+            {
+              "field": "tracker",
+              "from": "initialization/execution/release-init-integration/release-init-integration.macro-execution.md",
+              "sourceSha256": "8ee79ae5576fa07ff6580f946afeac8fd5504b1b07189fcdf78da0802c0aec68",
+              "to": "../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.macro-execution.md"
+            }
+          ]
         }
       ],
       "id": "idea-install-the-selected-host-skill-during-init-c07a28878428",
-      "implementationStatus": "partial",
+      "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "INIT-02/03 code and preserving assurance are delivered; corrected exact e28 first/repeat setup in two unrelated/mapped repositories with one saved two-host user policy passes. All8 hosted jobs now pass with original bounds. Finish original INIT-01 real-user/Claude host acceptance before final INIT-04 qualification.",
-      "phase": "verification",
-      "record": "initialization/execution/release-init-integration/release-init-integration.execution-plan.md",
-      "sourceIdea": "ideas/idea-install-the-selected-host-skill-during-init-c07a28878428.recon.md",
-      "status": "active",
+      "nextAction": "Implemented setup and preserving first/repeat package checks complete. Owner accepted closing the outstanding Claude item for personal later verification/reopening. Final commit/hosted CI/publication are owned by the release item.",
+      "phase": "closed",
+      "record": "../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.execution-plan.md",
+      "sourceIdea": "../../../ideas/idea-install-the-selected-host-skill-during-init-c07a28878428.recon.md",
+      "status": "completed",
       "title": "Install the selected host skill during init",
-      "tracker": "initialization/execution/release-init-integration/release-init-integration.macro-execution.md",
+      "tracker": "../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.macro-execution.md",
       "workType": "idea"
     },
     {
@@ -594,6 +755,13 @@
           ],
           "operation": "update",
           "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-03T02:44:10.846Z",
+          "changes": {
+            "sourceIdea": "../../../ideas/idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2.recon.md"
+          },
+          "operation": "update"
         }
       ],
       "id": "idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2",
@@ -602,7 +770,7 @@
       "nextAction": "Use stavel status for readable repository work summaries or --json for complete records/provenance. Release preparation retains the unrelated full-suite hook-init timeout finding.",
       "phase": "closed",
       "record": "work-management/work-management.design.md",
-      "sourceIdea": "ideas/idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2.recon.md",
+      "sourceIdea": "../../../ideas/idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2.recon.md",
       "status": "completed",
       "title": "Concise source-backed status for in-flight work",
       "workType": "idea"
@@ -642,22 +810,392 @@
             "workType": "idea"
           },
           "operation": "create"
+        },
+        {
+          "at": "2026-12-03T02:44:10.957Z",
+          "changes": {
+            "record": "../../../ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+            "sourceIdea": "../../../ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:23.199Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:11.008Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../skill/guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
         }
       ],
       "id": "idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+      "phase": "closed",
+      "record": "../../../ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+      "sourceIdea": "../../../ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+      "status": "completed",
+      "title": "Review lifecycle metadata and checklist consistency before commit",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-03T02:33:48.461Z",
+        "fingerprint": "2661f2eaec5ea17441e112d3b8d49896265b83360ba60c4ccbe08391e281a95c",
+        "ownerId": "cli",
+        "requestId": "first-adopter-295k-files-ignore-directories-2026-12-02",
+        "schemaVersion": 1,
+        "source": "user:2026-12-02:idea-first-adopter-295k-files-call-stack"
+      },
+      "history": [
+        {
+          "at": "2026-12-03T02:33:48.461Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-03T02:33:48.461Z",
+              "fingerprint": "2661f2eaec5ea17441e112d3b8d49896265b83360ba60c4ccbe08391e281a95c",
+              "ownerId": "cli",
+              "requestId": "first-adopter-295k-files-ignore-directories-2026-12-02",
+              "schemaVersion": 1,
+              "source": "user:2026-12-02:idea-first-adopter-295k-files-call-stack"
+            },
+            "id": "idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "ideas/idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a.recon.md",
+            "sourceIdea": "ideas/idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a.recon.md",
+            "status": "planned",
+            "title": "Gracefully handle ignored directories and large repository scans",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-03T02:44:11.066Z",
+          "changes": {
+            "record": "../../../ideas/idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a.recon.md",
+            "sourceIdea": "../../../ideas/idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a.recon.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:21:11.073Z",
+          "changes": {
+            "nextAction": "Reproduce the first-adopter large-folder scan blocker across inspect, questions, doctor and init. Investigate ignore-aware traversal, large-array stack limits, null file reads and located diagnostics; keep successful Claude skill loading separate from command failures."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:23.312Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:11.094Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../skill/guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        }
+      ],
+      "id": "idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+      "phase": "closed",
+      "record": "../../../ideas/idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a.recon.md",
+      "sourceIdea": "../../../ideas/idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a.recon.md",
+      "status": "completed",
+      "title": "Gracefully handle ignored directories and large repository scans",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-03T03:01:36.529Z",
+        "fingerprint": "9c2d9bc8cd3e1613fccff877480caf778395e5c8bbecbb86495186dc5dbe3697",
+        "ownerId": "cli",
+        "requestId": "first-install-report-windows-claude-code-0.1.0-2026-12-02",
+        "schemaVersion": 1,
+        "source": "user:2026-12-02:first-install-report-windows-claude-code"
+      },
+      "history": [
+        {
+          "at": "2026-12-03T03:01:36.529Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-03T03:01:36.529Z",
+              "fingerprint": "9c2d9bc8cd3e1613fccff877480caf778395e5c8bbecbb86495186dc5dbe3697",
+              "ownerId": "cli",
+              "requestId": "first-install-report-windows-claude-code-0.1.0-2026-12-02",
+              "schemaVersion": 1,
+              "source": "user:2026-12-02:first-install-report-windows-claude-code"
+            },
+            "id": "idea-first-install-feedback-stavel-0-1-0-on-windows-w-f0fc62e75fff",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "../../../ideas/idea-first-install-feedback-stavel-0-1-0-on-windows-w-f0fc62e75fff.recon.md",
+            "sourceIdea": "../../../ideas/idea-first-install-feedback-stavel-0-1-0-on-windows-w-f0fc62e75fff.recon.md",
+            "status": "planned",
+            "title": "First-install feedback: Stavel 0.1.0 on Windows with Claude Code",
+            "workType": "idea"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-03T03:02:16.190Z",
+          "changes": {
+            "nextAction": "Triage the eight reported findings; first reproduce the large-folder blocker under existing idea-gracefully-handle-ignored-directories-and-large-cf2eb687749a, then select separate alignment, recovery/help and checking work. Reporter observations remain unverified; capture authorizes no implementation."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T05:21:11.782Z",
+          "changes": {
+            "nextAction": "Investigate the eight first-install findings, prioritizing the existing large-scan item and its newly confirmed doctor/init impact. Owner confirms published Claude skill invocation, reference/runtime use and sole-copy identity; managed-skill acceptance is reconciled separately from these CLI defects."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T18:32:23.416Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:11.178Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../skill/guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        }
+      ],
+      "id": "idea-first-install-feedback-stavel-0-1-0-on-windows-w-f0fc62e75fff",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+      "phase": "closed",
+      "record": "../../../ideas/idea-first-install-feedback-stavel-0-1-0-on-windows-w-f0fc62e75fff.recon.md",
+      "sourceIdea": "../../../ideas/idea-first-install-feedback-stavel-0-1-0-on-windows-w-f0fc62e75fff.recon.md",
+      "status": "completed",
+      "title": "First-install feedback: Stavel 0.1.0 on Windows with Claude Code",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "history": [
+        {
+          "at": "2026-12-03T15:40:45.793Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "not-started",
+            "mode": "EXPLORE",
+            "nextAction": "Resolve ratchet strictness and disabled-versus-unshipped tool choices; DESIGN optional lint aggregation, configuration/glob/baseline semantics and a planning/effects refactor pilot. Preserve current public API, plan/journal hashes, guard checks, test coverage and existing pins. Philosophy/readability documentation is amended; source refactor and lint implementation are not started.",
+            "phase": "exploration",
+            "record": "checking/readable-code-and-optional-linting.recon.md",
+            "status": "active",
+            "title": "Human-readable code structure and optional ratcheted linting"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-03T18:32:23.527Z",
+          "changes": {
+            "mode": "VIBE",
+            "nextAction": "Integrate authorized VIBE delivery, run focused/full verification and reconcile actual remaining acceptance. Source: user:2026-12-03:vibe-open-work-items.",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T19:18:11.264Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Source delivery and selected behavioral verification complete. Review the task-branch diff; release/host gates retain their separate owners and no commit or publication is inferred.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../skill/guided-workflows/open-work-vibe.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-03T20:45:27.392Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Implement the owner-expanded single-file naming/size/ratchet controls, enable local checks/debt, adopt local Prettier and decompose existing large modules. Source user:2026-12-03:lint-config-ratchet-prettier.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-03T21:03:59.519Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Owner-expanded root lint controls, MenuLogiq suffix defaults, local Prettier and reviewed gradual-debt adoption are delivered. Full tests/checks and actual CLI controls pass; future reductions tighten existing debt explicitly. Optional language/framework philosophy packs remain a separate planned IDEA.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "checking/lint-adoption.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-04T01:59:25.394Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "partial",
+            "mode": "VIBE",
+            "nextAction": "Owner correction user:2026-12-03:types-and-directory-followup: extract canonical types, group remaining flat source by responsibility, preserve exports/tests and verify actual structure. Current evidence checking/structure-followup.verification.md.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-04T02:32:47.645Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Owner-corrected directory/type scope verified:204 production modules in27 owner directories,34 canonical type files, no embedded named contracts/rootshims, complete public type/runtime compatibility,541-case suite and check pass. Forty retained legacy test/tooling debt findings await future explicit reductions; release/host gates remain separate.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "checking/structure-followup.verification.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        }
+      ],
+      "id": "readable-code-and-optional-linting",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Owner-corrected directory/type scope verified:204 production modules in27 owner directories,34 canonical type files, no embedded named contracts/rootshims, complete public type/runtime compatibility,541-case suite and check pass. Forty retained legacy test/tooling debt findings await future explicit reductions; release/host gates remain separate.",
+      "phase": "closed",
+      "record": "checking/readable-code-and-optional-linting.recon.md",
+      "status": "completed",
+      "title": "Human-readable code structure and optional ratcheted linting"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-04T19:18:49.611Z",
+        "fingerprint": "7055a80fb1004be4322aa8fe1dd356935e1bd1ba65e1f4a06692f5ddd690ad5d",
+        "ownerId": "cli",
+        "requestId": "user:2026-12-04:inline-lint-ignore-comments",
+        "schemaVersion": 1,
+        "source": "user:2026-12-04:inline-lint-ignore-comments"
+      },
+      "history": [
+        {
+          "at": "2026-12-04T19:18:49.611Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-04T19:18:49.611Z",
+              "fingerprint": "7055a80fb1004be4322aa8fe1dd356935e1bd1ba65e1f4a06692f5ddd690ad5d",
+              "ownerId": "cli",
+              "requestId": "user:2026-12-04:inline-lint-ignore-comments",
+              "schemaVersion": 1,
+              "source": "user:2026-12-04:inline-lint-ignore-comments"
+            },
+            "id": "idea-language-aware-inline-lint-suppressions-and-conf-51e4e705ff5d",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "../../../ideas/idea-language-aware-inline-lint-suppressions-and-conf-51e4e705ff5d.recon.md",
+            "sourceIdea": "../../../ideas/idea-language-aware-inline-lint-suppressions-and-conf-51e4e705ff5d.recon.md",
+            "status": "planned",
+            "title": "Language-aware inline lint suppressions and configurable test exclusions",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-language-aware-inline-lint-suppressions-and-conf-51e4e705ff5d",
       "implementationStatus": "not-started",
       "mode": "IDEA",
       "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
       "phase": "exploration",
-      "record": "ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
-      "sourceIdea": "ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+      "record": "../../../ideas/idea-language-aware-inline-lint-suppressions-and-conf-51e4e705ff5d.recon.md",
+      "sourceIdea": "../../../ideas/idea-language-aware-inline-lint-suppressions-and-conf-51e4e705ff5d.recon.md",
       "status": "planned",
-      "title": "Review lifecycle metadata and checklist consistency before commit",
+      "title": "Language-aware inline lint suppressions and configurable test exclusions",
       "workType": "idea"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-12-03T00:00:09.199Z"
+  "updated": "2026-12-04T20:52:42.023Z"
 }
