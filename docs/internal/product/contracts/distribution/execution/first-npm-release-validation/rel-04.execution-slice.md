@@ -93,10 +93,16 @@ The canonical execution block below records current state, qualified checks and 
   ],
   "evidence": [
     "docs/internal/product/capabilities/skill/guided-workflows/open-work-vibe.verification.md",
-    "docs/internal/product/capabilities/cli/initialization/vibe-candidate.verification.md"
+    "docs/internal/product/capabilities/cli/initialization/vibe-candidate.verification.md",
+    "docs/internal/product/contracts/distribution/release-0-2-0-candidate.verification.md",
+    "docs/internal/product/contracts/distribution/release-0-2-0-inputs.decision.md"
   ],
   "packetId": "first-npm-release-validation",
-  "result": "Historical npm0.1.0 publication remains complete under its immutable publication verification. This different provisional0.1.0 working-tree tarball is not published and cannot replace registry0.1.0; new exact version/tag/digest/source authority is required.",
+  "result": "0.2.0 candidate baf03419 / SHA-256 cf6e1f287643fbadf5cfbdd1fcb41052edd8a39cd597b463432d6902eb6c8776 is qualified. Await refreshed npm authentication and explicit publication approval for the exact tar, public registry and latest tag; no registry write or post-publication verification has occurred.",
+  "review": {
+    "source": "docs/internal/product/contracts/distribution/release-0-2-0-candidate.verification.md",
+    "state": "passed"
+  },
   "schemaVersion": 1,
   "sliceId": "rel-04",
   "status": "planned"
