@@ -9,11 +9,11 @@ owner: repository-maintainer
 updated: 2026-12-04
 -->
 
-The package is @worklogiq/stavel. Version 0.2.0 is being prepared and has not been published. Its [package declaration](../../package.json) requires Node >=20.19.0. Use the built checkout or a local 0.2.0 package artifact for candidate testing. Registry commands below apply only after that version is published. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
+The package is @worklogiq/stavel, version 0.2.0. Its [package declaration](../../package.json) requires Node >=20.19.0. Install the exact version from npm, or use a built checkout or local package artifact for testing. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
 
 ## Install the exact published version globally
 
-After 0.2.0 is published:
+Install the selected version:
 
 ~~~sh
 npm install --global @worklogiq/stavel@0.2.0
@@ -128,16 +128,16 @@ The agent resolves naming, owners, tooling and other applicable decisions with t
 
 ## Update the CLI and selected skills
 
-Install the selected CLI into the same deliberate global or local location, then inspect and explicitly update the selected skills using that runtime. During 0.2.0 candidate preparation, use its actual local artifact:
+Install the selected CLI into the same deliberate global or local location, then inspect and explicitly update the selected skills using that runtime:
 
 ~~~sh
-npm install --global /path/to/worklogiq-stavel-0.2.0.tgz
+npm install --global @worklogiq/stavel@0.2.0
 stavel skills inspect
 stavel skills update --preview --json > /path/to/skill-update.json
 stavel skills update --plan /path/to/skill-update.json
 ~~~
 
-After 0.2.0 is published, its registry install is `npm install --global @worklogiq/stavel@0.2.0`. Select the exact intended version or local artifact for later updates. These commands reuse saved user choices; pass `--agent` when you have not saved them, or the explicit project-scope options for a project installation. `init` and `skills ensure` install missing skills and preserve ready bundles; they refuse stale ones and direct you to explicit update. Updated CLI/skill bytes do not upgrade an adopted baseline, reset configuration, templates or work records, or accept agent behavior.
+Select the exact intended version or local artifact for later updates. These commands reuse saved user choices; pass `--agent` when you have not saved them, or the explicit project-scope options for a project installation. `init` and `skills ensure` install missing skills and preserve ready bundles; they refuse stale ones and direct you to explicit update. Updated CLI/skill bytes do not upgrade an adopted baseline, reset configuration, templates or work records, or accept agent behavior.
 
 The [skill guide](skill-installation.guide.md) covers standalone setup before adoption, preserving removal, manual export and host verification. Selected Git guards can be installed through aligned init. Their scope and recovery are separate from skill ownership.
 

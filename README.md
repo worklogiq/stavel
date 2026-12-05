@@ -13,16 +13,14 @@ Stavel gives developers and coding agents a repository-owned workflow for preser
 
 ## Start here
 
-Stavel 0.2.0 is being prepared and has not been published. Use Node satisfying package.json (currently >=20.19.0). Build a local candidate and install the actual tarball:
+Install Stavel 0.2.0 with Node satisfying package.json (currently >=20.19.0):
 
 ~~~sh
-npm ci
-npm pack
-npm install --global /path/to/worklogiq-stavel-0.2.0.tgz
+npm install --global @worklogiq/stavel@0.2.0
 stavel init --target /path/to/project --agent codex,claude-code --save-selection
 ~~~
 
-Use the filename returned by npm pack. After 0.2.0 is published, its registry equivalent is `npm install --global @worklogiq/stavel@0.2.0`. See [installation](docs/public/installation.guide.md) for candidate routes and optional project dependencies, and the [0.2.0 release notes](docs/public/release-0-2-0.overview.md) for changes and upgrade boundaries.
+See [installation](docs/public/installation.guide.md) for checkout builds, local package testing and optional project dependencies, and the [0.2.0 release notes](docs/public/release-0-2-0.overview.md) for changes and upgrade boundaries.
 
 Choose codex, claude-code or both. Init asks project questions, offers a preview and ensures selected complete skills in your user home. Saved choices work across repositories; no project dependency is added. [Skill setup](docs/public/skill-installation.guide.md) also works before repository adoption.
 
@@ -61,4 +59,4 @@ TASK captures actionable outcomes and acceptance, or promotes an existing idea w
 - [Troubleshooting](docs/public/troubleshooting.guide.md)
 - [Contributing](CONTRIBUTING.md)
 
-Version [0.2.0](VERSION), unpublished preparation. Licensed under [MIT](LICENSE). Instructions and structural checks support review; they do not prove application correctness or agent compliance.
+Version [0.2.0](VERSION). Licensed under [MIT](LICENSE). Instructions and structural checks support review; they do not prove application correctness or agent compliance.

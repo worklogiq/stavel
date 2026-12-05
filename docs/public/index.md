@@ -10,7 +10,7 @@ updated: "2026-12-04"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
-Start with [installation and first use](installation.guide.md). Version 0.2.0 is being prepared and has not been published; use its built checkout or local package artifact. Init includes selected managed skill setup; standalone setup also works before adoption.
+Start with [installation and first use](installation.guide.md) for Stavel 0.2.0, checkout builds and local package testing. Init includes selected managed skill setup; standalone setup also works before adoption.
 
 | Route | Guide |
 | --- | --- |

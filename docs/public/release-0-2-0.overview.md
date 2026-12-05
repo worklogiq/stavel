@@ -1,7 +1,7 @@
-# Stavel 0.2.0 release preparation
+# Stavel 0.2.0 release notes
 
 <!-- mdcomposer:meta
-title: "Stavel 0.2.0 release preparation"
+title: "Stavel 0.2.0 release notes"
 kind: overview
 state: draft
 audience: public
@@ -9,7 +9,7 @@ owner: repository-maintainer
 updated: 2026-12-04
 -->
 
-Version 0.2.0 is being prepared and has not been published. Source: user:2026-12-04:prepare-stavel-0.2.0. Use the current checkout or its local package artifact until publication is explicitly authorized and completed.
+Stavel 0.2.0 improves first installation, guided adoption, workflow capture and optional source checks. Source: user:2026-12-04:merge-and-publish-stavel-0.2.0. The install instructions below target the exact version; a checkout build remains available for local testing.
 
 ## Changes since 0.1.0
 
@@ -25,19 +25,17 @@ The [CLI contract](framework-cli.contract.md), [daily workflow](workflows.guide.
 
 The filled stavel.lint.json debt entries and Prettier settings in this checkout belong to Stavel's own development workflow and are not adopter defaults. Newly captured ideas keep their recorded lifecycle and are outside this release's implemented feature list.
 
-## Install and update the candidate
+## Install and update
 
-From the checkout:
+From npm:
 
 ~~~sh
-npm ci
-npm pack
-npm install --global /path/to/worklogiq-stavel-0.2.0.tgz
+npm install --global @worklogiq/stavel@0.2.0
 stavel --version
 ~~~
 
-Use the artifact filename actually returned by npm pack. After publication, the registry form is npm install --global @worklogiq/stavel@0.2.0. See [installation](installation.guide.md) for project-pinned alternatives and [skill installation](skill-installation.guide.md) for explicit inspect/update previews.
+See [installation](installation.guide.md) for project-pinned alternatives and checkout builds, and [skill installation](skill-installation.guide.md) for explicit inspect/update previews.
 
 Invoke the installed skill with /stavel in Claude Code, or $stavel / a selected @stavel mention in Codex. CLI and skill updates preserve a repository's selected configuration, editable templates, owner records and baseline pins. This package release does not change the selected default profile version from 1 or automatically migrate an existing adopter. Explicit baseline upgrades retain their reviewed migration path.
 
-The earlier 0.1.0 publication and host evidence remain historical records. Current candidate source, built artifacts and runtime qualification have their own evidence. Maintainers will continue their own host verification; publication requires a later explicit instruction.
+The earlier 0.1.0 publication and host evidence remain historical records. Version 0.2.0 source, built artifacts and runtime qualification have their own evidence. The owner accepted closing the outstanding Claude host check for personal verification and reopening if needed; no new native host observation is implied by package installation checks.
