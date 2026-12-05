@@ -283,27 +283,27 @@
   "prerequisiteEvidence": {
     "effective-help/HLP-01": {
       "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/hlp-01-effective-help.execution-slice.md",
-      "sha256": "bf333600df6941430623c081cb1869ae1e4c49900a3a3b701a9b0f98eb6f7ac4"
+      "sha256": "108477de38bb75ede4a227f0accd33d3e9354abd4792016a4cdca7baf1fb9f45"
     },
     "foundations/FND-03": {
       "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-03-effect-service-contracts.execution-slice.md",
-      "sha256": "e48a707e95e3f19a4db66843d76efd794524374683fb2dbd090a63cc6e802cd3"
+      "sha256": "8d19d36c8916284e0126989c920c786cd0a0ebe09dffbaf01f45fcf6cd3565ed"
     },
     "guided-doctor/DOC-02": {
       "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/doc-02-repair-flow.execution-slice.md",
-      "sha256": "a4ec34cd42f919b4c408da5468a223a1ab843f9176925c194865d53c2f7b1761"
+      "sha256": "edc5415277c2f801fea17630f15617fbcb7820ef34f05441374f26492dbccdb8"
     },
     "guided-init/SET-03": {
       "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-03-bare-init.execution-slice.md",
-      "sha256": "2cd6e4a8aa680cae1d4e30cdd892962de7cc2f840d11ca162fec54d1f4f0e1a2"
+      "sha256": "46feeee4318bba1f1ed2fe65eb9b591ae5d1c6e1a0f32f9c5d76398b4ee7367a"
     },
     "lifecycle-delivery/LFC-03": {
       "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lfc-03-vibe-checkpoints.execution-slice.md",
-      "sha256": "339f2cca9caf1b45b31b25db462319d3bb68c54cfb84770c29961ab6a807e7f6"
+      "sha256": "ef46bf7e092ddf2587702fcbe04645a62bd68135c72a9aed30e6bfdf37ad067e"
     },
     "work-records/WRK-03": {
       "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-03-work-schema-migrations.execution-slice.md",
-      "sha256": "f42753ac2733ca2e4c410bd1a7061e02eb39d75534455a4c227a14f689f7426a"
+      "sha256": "a69688717ad1eca511140b92045aefab7292609416ab605015967346381e275e"
     }
   },
   "referenceHistory": [
@@ -650,6 +650,72 @@
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "guided-workflows",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/hlp-01-effective-help.execution-slice.md",
+            "sha256": "bf333600df6941430623c081cb1869ae1e4c49900a3a3b701a9b0f98eb6f7ac4"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/hlp-01-effective-help.execution-slice.md",
+            "sha256": "108477de38bb75ede4a227f0accd33d3e9354abd4792016a4cdca7baf1fb9f45"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-03-effect-service-contracts.execution-slice.md",
+            "sha256": "e48a707e95e3f19a4db66843d76efd794524374683fb2dbd090a63cc6e802cd3"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-03-effect-service-contracts.execution-slice.md",
+            "sha256": "8d19d36c8916284e0126989c920c786cd0a0ebe09dffbaf01f45fcf6cd3565ed"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/doc-02-repair-flow.execution-slice.md",
+            "sha256": "a4ec34cd42f919b4c408da5468a223a1ab843f9176925c194865d53c2f7b1761"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/doc-02-repair-flow.execution-slice.md",
+            "sha256": "edc5415277c2f801fea17630f15617fbcb7820ef34f05441374f26492dbccdb8"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-03-bare-init.execution-slice.md",
+            "sha256": "2cd6e4a8aa680cae1d4e30cdd892962de7cc2f840d11ca162fec54d1f4f0e1a2"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-03-bare-init.execution-slice.md",
+            "sha256": "46feeee4318bba1f1ed2fe65eb9b591ae5d1c6e1a0f32f9c5d76398b4ee7367a"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lfc-03-vibe-checkpoints.execution-slice.md",
+            "sha256": "339f2cca9caf1b45b31b25db462319d3bb68c54cfb84770c29961ab6a807e7f6"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lfc-03-vibe-checkpoints.execution-slice.md",
+            "sha256": "ef46bf7e092ddf2587702fcbe04645a62bd68135c72a9aed30e6bfdf37ad067e"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-03-work-schema-migrations.execution-slice.md",
+            "sha256": "f42753ac2733ca2e4c410bd1a7061e02eb39d75534455a4c227a14f689f7426a"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-03-work-schema-migrations.execution-slice.md",
+            "sha256": "a69688717ad1eca511140b92045aefab7292609416ab605015967346381e275e"
+          }
+        }
+      ]
     }
   ],
   "review": {

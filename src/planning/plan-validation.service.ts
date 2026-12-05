@@ -1,0 +1,104 @@
+import { AI_EFFECT_WARNING } from '../effects/provenance.service.js';
+import {
+  Refused,
+  digest,
+  relativeName,
+  targetRoot,
+  validateDestinations,
+} from '../filesystem/filesystem.service.js';
+import type { MigrationPlan } from '../framework.types.js';
+import { validateGitGuardActivation } from '../git-guard/git-guard.schema.js';
+import { planDigest } from './plan-digest.service.js';
+
+export function validatePlan(plan: MigrationPlan): void {
+  if (!plan || plan.product !== 'stavel')
+    throw new Refused(
+      'unsupported plan product; Stavel accepts only plans generated for ' +
+        'Stavel. Legacy plans and journals are not supported.',
+    );
+  if (
+    !plan ||
+    plan.schemaVersion !== 2 ||
+    !Array.isArray(plan.operations) ||
+    !plan.inputs ||
+    typeof plan.inputs !== 'object'
+  )
+    throw new Refused('unsupported migration plan; expected schemaVersion 2');
+  if (plan.id !== planDigest(plan))
+    throw new Refused(
+      'plan checksum does not match; regenerate the plan rather than ' +
+        'editing serialized operations',
+    );
+  if (plan.gitGuardActivation !== undefined) {
+    validateGitGuardActivation(plan.gitGuardActivation, plan.root);
+    if (
+      Object.keys(plan.inputs).some(
+        (name) => name.replace(/\\/g, '/').toLowerCase() === '.git/config',
+      ) ||
+      plan.operations.some((operation) =>
+        [operation.path, operation.from].some(
+          (name) => name?.replace(/\\/g, '/').toLowerCase() === '.git/config',
+        ),
+      )
+    )
+      throw new Refused(
+        'Git activation owns local config preconditions/effects; ' +
+          'regenerate the plan without a competing generic Git config input ' +
+          'or operation',
+      );
+  }
+  if (plan.execution !== undefined) {
+    const execution = plan.execution;
+    if (
+      !execution ||
+      typeof execution !== 'object' ||
+      Array.isArray(execution) ||
+      Object.keys(execution).some((key) => !['kind', 'source', 'warnings'].includes(key)) ||
+      !['deterministic', 'agent-assisted'].includes(execution.kind) ||
+      !Array.isArray(execution.warnings) ||
+      execution.warnings.some((warning) => typeof warning !== 'string' || !warning.trim())
+    )
+      throw new Refused('invalid plan execution provenance');
+    if (
+      execution.kind === 'agent-assisted' &&
+      (typeof execution.source !== 'string' ||
+        !execution.source.trim() ||
+        !execution.warnings.includes(AI_EFFECT_WARNING))
+    )
+      throw new Refused(
+        'AI-assisted migration or repair requires its source and ' +
+          'nondeterministic judgment warning',
+      );
+  }
+  if (
+    plan.alignment?.confirmed !== true ||
+    typeof plan.alignment.instruction !== 'string' ||
+    !plan.alignment.instruction.trim()
+  )
+    throw new Refused('plan lacks aligned user decisions');
+  targetRoot(plan.root);
+  validateDestinations(
+    plan.operations
+      .filter((operation) => operation.kind !== 'delete')
+      .map((operation) => operation.path),
+  );
+  for (const [name, hash] of Object.entries(plan.inputs)) {
+    relativeName(name);
+    if (hash !== null && !/^[0-9a-f]{64}$/.test(hash))
+      throw new Refused(`invalid input digest: ${name}`);
+  }
+  for (const operation of plan.operations) {
+    relativeName(operation.path);
+    if (operation.from) relativeName(operation.from);
+    if (!['create', 'update', 'move', 'delete'].includes(operation.kind))
+      throw new Refused(`unsupported plan operation: ${operation.kind}`);
+    if (operation.kind === 'move' && !operation.from)
+      throw new Refused('move operation is missing its source');
+    if (
+      operation.kind !== 'delete' &&
+      (typeof operation.content !== 'string' ||
+        digest(Buffer.from(operation.content, 'base64')) !== operation.afterHash)
+    )
+      throw new Refused(`planned content hash mismatch: ${operation.path}`);
+  }
+}

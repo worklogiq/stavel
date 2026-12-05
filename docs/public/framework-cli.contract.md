@@ -6,11 +6,13 @@ kind: "contract"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-25"
+updated: "2026-12-04"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
-The executable is stavel. From a built checkout use node dist/stavel.cli.cjs; an exported skill uses node scripts/stavel.cli.cjs. The package identity is @worklogiq/stavel, initially version 0.1.0; registry publication is deferred. The Markdown framework needs no runtime. Use a supported Node LTS for the tools and each command's --help for the current options.
+The executable is stavel. From a built checkout use node dist/stavel.cli.cjs; an exported skill uses node scripts/stavel.cli.cjs. The package identity is stavel; install version 0.2.0 from npm or use a built checkout or local package artifact for testing. The Markdown framework needs no runtime. Use Node satisfying the package's declared range for the tools and each command's --help for the current options.
+
+The selected runtime uses its own complete package or standalone skill assets. An incomplete installation refuses; it does not borrow framework data/version from the caller's checkout or working directory. An explicit --source-root selects a deliberate complete source where the command supports that option. Running the global command does not implicitly switch to a project's dependency.
 
 Stavel uses stavel.config.json, .stavel.json and .stavel/journals. Installation manifests and plans identify product: stavel; journal recovery validates its embedded plan. Old branded installations and predecessor plans without Stavel's product identity are refused without writing. There are no predecessor command aliases or automatic legacy migration route.
 
@@ -36,6 +38,43 @@ check --target PATH [--framework-path REL] checks documents, actual routing, sel
 
 export-skill --output PATH [--dry-run] creates SKILL.md, host UI metadata, the runnable script, canonical portable assets, version/license/provenance and recorded hashes. Export scope comes from the asset catalog; this package's filled profile, requirements, design and implementation history are excluded. The artifact must work after relocation without this checkout or an implicit npm download.
 
+## Managed local skills
+
+skills inspect|install|ensure|update|remove|resume|rollback manages complete standalone skills for explicitly selected codex and/or claude-code hosts. It works before repository adoption and does not resolve repository policy. User scope is the default; --scope project requires an explicit --target PATH. --user-home PATH selects an alternate user-scope anchor for isolated/alternate-home operation. It cannot be combined with project scope. A project --target must be paired with --scope project, so a target flag never silently redirects a user installation.
+
+~~~sh
+stavel skills inspect --agent codex,claude-code
+stavel skills install --agent codex,claude-code --save-selection --preview --json
+stavel skills install --agent codex,claude-code --save-selection
+stavel skills ensure
+stavel skills update
+stavel skills install --scope project --target /path/to/project --agent claude-code
+stavel skills remove --agent codex
+~~~
+
+--agent takes comma-separated supported IDs and selects only this invocation. --save-selection explicitly persists the selected hosts and destinations for later commands in this scope; it is supported by install, ensure and update. Saved choices live at .stavel/skills.config.json beneath the selected user/project root. Without explicit or saved hosts, inspect is read-only input-required (exit 2); interactive mutation asks which hosts and whether to remember the choice. --json and --non-interactive never prompt and return 2 for unanswered selection. Merely finding a host directory does not select it. No host binary is installed or downloaded.
+
+The current destinations relative to the selected anchor are .agents/skills/stavel for Codex and .claude/skills/stavel for Claude Code. Complete owned-file receipts live at .stavel/skills/HOST.receipt.json. Personal choices and receipts stay beneath the user anchor; explicit project scope stores project-relative receipt identity rather than personal source/home paths. Install and ensure populate missing selections and reuse matching complete bundles; both refuse stale bytes with an explicit update instruction. Update detects changed output even at the same package version. --allow-downgrade is an explicit update-only choice. Unrelated repository baselines, AGENTS, templates, work history and Git settings are outside these operations.
+
+Inspect reports missing, ready, stale, conflict, legacy or foreign per selected destination, plus findings, custom additions and interrupted-operation pointers. It never repairs or updates. Modified/missing owned files, invalid receipts and unproven foreign/legacy ownership refuse install/update. Remove deletes only proven unchanged owned files; custom additions and changed owned content remain and are reported as residuals. It does not recursively delete a host's skill home. A same-name plugin, enterprise or other host-managed copy and its effective precedence are not queried; discovery and invocation remain explicitly unverified. A successful filesystem installation does not establish that a host loaded or invoked the skill.
+
+Mutations apply the narrow explicitly requested operation by default. --preview emits the complete sealed managed wrapper without writes; --dry-run additionally performs application preflight. Neither creates target directories, choices, receipts, journals or caches. With --json, retain the complete preview as a file and pass --plan FILE to the matching mutation. Saved wrappers bind operation, root, source inventory, selection and effects; explicit conflicting scope/home/target/source/agent options refuse. The inner generic migration plan is insufficient and must not be used to bypass managed validation.
+
+~~~sh
+stavel skills install --agent codex --preview --json > managed-plan.json
+stavel skills install --plan managed-plan.json
+stavel skills resume --plan managed-plan.json --journal .stavel/journals/CHILD_PLAN_ID.json
+stavel skills rollback --plan managed-plan.json --journal .stavel/journals/CHILD_PLAN_ID.json
+~~~
+
+Recovery requires the exact original sealed wrapper and matching child journal. Before file effects, managed application durably retains the wrapper's metadata alongside the checked child plan under the existing writer lock. If the process is killed before returning stdout, use skills resume|rollback --journal RELATIVE with explicit --user-home PATH, or --scope project --target PATH, to load that original wrapper from its journal. It never reconstructs ownership from receipts or guesses a recovery root. Older journals without that context still require the retained --plan FILE. The default journal path is derived from the inner plan ID, not the wrapper ID.
+
+Recovery --preview/--dry-run checks wrapper/journal identity only and reports preview-resume or preview-rollback; actual snapshot/transition validation occurs during recovery. This limited preview is not proof that subsequent recovery can overwrite intervening edits. A failed immediate or retained-plan application exits 1 and emits a structured failure document containing the complete managedPlan wrapper to stdout even in human mode, with preservation/recovery instructions on stderr. Saving that JSON preserves the source hashes; --plan also accepts this failure document. A preflight refusal may have neither effects nor a journal.
+
+Each managed transaction has one selected user/project anchor; separate anchors are separate outcomes. No npm lifecycle hook installs, updates or removes a skill. An npm install with scripts disabled still has this explicit setup route; removing the npm package does not remove separately installed complete skills, which retain their matching bundled runtime while Node remains available. General help and read-only status do not acquire hidden skill installation/update effects.
+
+If skill removal deletes the only selected runtime and that operation is interrupted, use another compatible Stavel CLI to inspect/read its exact journal and recover. A deleted runtime cannot be invoked merely because its removal journal remains available.
+
 ## Agent workflow help and story setup
 
 CLI help explains the distinct [agent workflows](../internal/process/prompts/index.md). The skill uses that help and selected prompt. DESIGN produces design docs, PLAN generates execution slices and selected stories, and EXECUTE implements ready scope using STRICT MODE; these names do not add feature-execution CLI subcommands. EXPERIMENT includes learning/POCs and VIBE combines applicable activities with philosophy fidelity.
@@ -50,7 +89,46 @@ Success is exit 0. Expected refusals/check errors return nonzero with actionable
 
 Bare init and doctor discover a unique project boundary and ask when scope is ambiguous; --target overrides discovery. Terminal prompts and agent/headless JSON share question, resolution and preview engines. --json and --non-interactive never wait; new guided flows return 2 for unresolved input, 1 for failure/refusal, and 0 for successful requested scope. --preview and --dry-run never mutate target records; the latter also preflights. Existing explicit name+answers init automation remains supported; its --preview also never writes.
 
+### Combined repository and selected-skill initialization
+
+Every init route prepares the repository through the same guided initialization owner, including product overview, editable templates and pointer-only work registry. Explicit --name plus --answers is compatibility automation and applies its aligned operation by default unless --preview/--dry-run is selected. Other headless preparation requires --apply to mutate. A retained init --plan FILE applies its exact compound preview by default; --preview/--dry-run remains read-only.
+
+Init accepts --agent codex,claude-code, --user-home PATH, --save-selection and --skill-scope user|project. User skill scope is the default; project skill scope uses the selected repository. Repository --scope remains unsupported for adoption and cannot silently become host placement. --user-home is valid only for user skill scope. Explicit --agent selects this invocation; --save-selection explicitly remembers it in the owning skill scope. Otherwise the managed installer reuses saved personal/project choices. Missing interactive selection asks which hosts and whether to remember; missing headless input returns structured questions, including repository questions gathered in memory, and exits 2.
+
+~~~sh
+stavel init --target /path/to/project --agent codex --save-selection --preview --json > init-plan.json
+stavel init --plan init-plan.json
+stavel init --target /path/to/project --answers answers.json --agent codex --apply --json
+stavel init --target /path/to/project --skill-scope project --agent claude-code --preview
+~~~
+
+Preparation inspects explicit/saved skill choices before repository question progress, reads valid previous progress in memory, and never saves or clears sessions. Ordinary CLI questionnaire answers remain in memory: cancelled or interrupted preparation does not automatically save new progress. The lower-level guided API retains its default resumable-session behavior; persistSession false selects in-memory preparation. Preview, dry-run, decline and unanswered headless input leave repository files, skill destinations, choices/receipts, session cache, Git configuration, locks and journals unchanged. Healthy repository repeat skips repository questions and obsolete completed onboarding caches. Validated manual adoption stays manual; no installer manifest is invented. Init ensures missing selected skills, preserves matching bundles, and reports stale/modified/foreign ownership with the explicit skills update/conflict/recovery path instead of changing it automatically.
+
+--reset-session ignores old progress during preparation and seals a reset of only this target's derived cache file into the compound plan. Its exact path, hash and absence of an active cache lock are checked before any selected effect. Physical cleanup occurs under the owning cache lock only after both repository and skill children verify successfully. Decline or partial child failure preserves progress. A cache changed after preview refuses; a change during application is preserved and reported as a separate cleanup finding, without undoing completed children. An already absent cache remains a no-op, with no new cache directories or locks.
+
+The compound envelope has kind stavel-init-plan and owns separately checked repository and managed-skill child plans plus any explicitly selected session-reset descriptor. JSON previews carry the complete envelope at plan, with product/root and operations retained as repository-preview aliases. Those aliases are not a combined effect owner. init --plan accepts that preview document or its complete envelope; an inner generic repository/skill plan is refused. Explicit target, canonical source, host or skill-scope conflicts refuse rather than redirect the operation. New preparation choices require a new preview.
+
+Both child boundaries preflight before the first mutation and recheck at application. The selected order is repository, then skills. Separate roots and journals are separate transactions; no cross-root atomicity is claimed. Application returns per-child states, changes and actual journal/recovery pointers. A failed earlier child leaves the next untouched; a later failure preserves completed work and reports partial or applied-with-findings with exit 1. Unknown partial file counts are null, rather than invented zero. Use the repository migration/guard recovery owner or managed skills recovery owner named in the result; never apply a managed child through generic migration to bypass ownership checks.
+
+Successful JSON application exposes children, verification.repository.readiness/checks, verification.skills and plan IDs; readiness/result and top-level changed/journal retain repository compatibility views; children and the overall ok field own the complete combined outcome. It does not repeat the encoded bundled runtimes or the whole compound preview. A verified two-domain no-op reports already-initialized, questions [], changed 0 and both readiness observations, without a writer or new receipt. Existing structural findings instead report incomplete with exit 1 and zero child changes. Interactive success reports concise child outcomes and journals; use explicit --preview --json to retain a complete plan. Installed-byte readiness continues to report host discovery/invocation as unverified unless separately observed. These command results do not qualify release-host acceptance or publish a package.
+
 Configuration resolves through config explain, using a committed pinned .stavel-config entrypoint or supported root config. Two homes conflict. --configuration-home directory with an explicitly aligned migrate plan converts root configuration, preserving local choices. Work list/create/update/migrate/apply/recover uses capability-owned status and pointer-only registry; previews bind policy and record hashes. Work schema upgrades are explicit.
+
+## Readable work status
+
+stavel status prints a concise read-only summary of the configured work registry: total/open/completed/cancelled counts, open initiatives, and open ideas. Each open item shows its capability-qualified ID, declared status, phase, mode, implementation status, next action, blockers and repository-relative record/tracker/status-source paths. Completed and cancelled items are counted but omitted from the open lists. Other selected status values remain open; a closed phase or checked execution list does not cause inferred completion.
+
+stavel status --json returns the full source-backed work report plus summary and configuration-source hashes, including completed/cancelled records and source provenance. --target overrides root discovery; --scope resolves declared scoped configuration, including its selected registry. --registry can explicitly select a repository-relative registry. The command does not scan unrelated repositories or write a second status index.
+
+Status never asks questions or runs configured scripts. Ambiguous automatic scope returns input-required with candidate roots and exits 2; use --target. Valid empty work is successful and distinct from a missing registry or invalid/unavailable owner source, which exits 1. Readable schema-1 records are shown with migration-needed findings and exit 0; status does not migrate them. Malformed configuration refuses. --preview and --dry-run have the same read-only effects; mutation flags such as --apply refuse. No files, directories, caches, receipts, locks or journals are created.
+
+The summary reports declared source state, not independent verification of progress or completion. Use the linked records and their evidence when assessing actual readiness.
+
+## Delivery artifacts and diagnosis
+
+`stavel --version` (or `-v`) prints the installed package version. `help --target PATH` prints readable contextual guidance; add `--json` for its structured capability/configuration catalog. Saved adoption/migration plans and their recovery journals are bound to the original folder. The optional apply `--target` validates that folder and cannot retarget a plan; create a new plan for another repository.
+
+Inspection and questions inventory tracked plus untracked nonignored working-tree files through read-only Git when available. Non-Git targets use the iterative walker and built-in exclusions. `--progress` writes scan counts to stderr while stdout remains parseable JSON. Disappearing inputs and filesystem failures identify their paths. Checks use the same repository inventory. `check --managed-only` requires an adoption manifest and scopes document/file-located policy findings to manifest-owned files while retaining required framework structure, routing and integrity checks; full-repository checks remain the default.
 
 Artifacts list/plan uses stable family/section/question IDs, selected owner paths and editable repository templates. Packet plan/read/update/close/archive/vibe manages delivery documents; --input supplies structured API fields. Packet identities/design/dependency pins are versioned; slice execution blocks own results. Complete transitions require actual result/check/review sources and run packaged checks in the CLI. close validates recorded closure and runs diagnosis; it grants no external action. VIBE checkpoints preserve meaningful decisions/outcomes/phase/handoff without a packet per tiny edit.
 
@@ -59,6 +137,8 @@ Doctor reports mechanical, unavailable and semantic-review evidence separately a
 Packet migrate accepts an explicit one-time batch mapping from provisional slice fields to versioned manifests/blocks, preserving source IDs/paths/body/hash history and warning about agent-selected mappings. Closed prerequisite archival rebases supported Stavel packet/work/decision references with provenance; unsafe authority changes or proof cycles refuse. Baseline upgrades use aligned migrate plans with --upgrade-baseline; ordinary package upgrades do not replace committed pins.
 
 ## IDEA capture
+
+New default-profile repositories capture ideas in `docs/internal/ideas/`, selected by `documentation.ownershipRoots.ideas`. An explicit `workflow.ideas.directory` retains owner-relative placement and takes precedence. Capability status files remain the lifecycle owners. Existing records and request-ID retries retain their recorded paths unless explicitly migrated; package installation does not move them or upgrade a pinned baseline.
 
 idea "short thought" captures and registers an original idea in an adopted repository. --input FILE supplies structured text/title/source/requestId/capabilityId/ownerId/contextPath instead; conflicting positional/file/flag values refuse. --capability and --owner resolve actual accepted mappings, --target overrides root detection, and --request-id makes retries preserve the original ID/bytes. Missing setup/input exits 2 without waiting under --json/--non-interactive. Successful capture or an unchanged retry exits 0; invalid/conflicting input exits 1.
 
@@ -75,3 +155,16 @@ hooks inspect reports actual policy/integrity/activation; hooks resume|rollback 
 Explicit controls amend the default refusals: hooks enable|disable requires exactly one of --local (private Git boolean) and --repo (committed policy through a checked plan). It applies by default; --preview/--dry-run preserves all target bytes. Neither removes hook files nor changes core.hooksPath or global configuration. Enabling committed policy does not clear a personal disable; inspection exposes both and effective enablement.
 
 git -c stavel.allow=true commit|push supplies an exception for that invocation and its subprocesses, without a reason, wrapper or saved allowance. False supplies no exception and preserves configured policy; persisted local/global/system values do not grant an invocation exception. The runner reads command scope only, selects the last command-scoped value, accepts case-insensitive true/false and refuses other values. Integrity/setup refusals remain enforced. The next invocation has no exception unless explicitly selected again. Agent use requires explicit user exception/scope authority, never inferred from generic delivery permission.
+
+
+## Optional lint and workflow capture
+
+`stavel lint --target PATH` runs the enabled registered tools using resolved policy. `lint --staged` selects staged additions/modifications and refuses selected files whose working bytes differ from the index. It never changes lifecycle state. `lint baseline --instruction SOURCE` previews explicit debt capture; add `--tighten` to refuse new/worsened debt, and `--apply` only for the reviewed selected write. Ordinary lint never rewrites allowances. Tools remain optional and can be disabled through rules or omitted through supported check amendments.
+
+`stavel task --input FILE [--preview|--dry-run]` accepts IDEA capture fields plus required `outcome` and a nonempty `acceptance` string array. It registers planned actionable work and a draft internal recon under the selected tasks home. It does not start implementation. `task promote --input FILE [--apply]` takes capabilityId, itemId, outcome, acceptance and source; it preserves the original idea ID, source bytes and capture identity while changing its work type and creating the task document. Without `--apply`, promotion only returns a hash-checked plan.
+
+`tracking prepare --input FILE` accepts workflow (`idea`/`task`), title, text and requestId. It reports unanswered policy separately from explicitly disabled, or renders the selected editable issue template. `workflow.issueTracking.idea` and `.task` independently select enabled, provider, project and optional repository template. Preparation makes no network requests. The library `createTrackedIssue` requires explicit scoped authorization and a host/provider transport. Its receipt prevents completed or uncertain requests from being blindly replayed; a pending outcome needs provider reconciliation. No provider credentials belong in documentation.
+
+`tracking references --input FILE [--apply]` prepares an existing comment-metadata Markdown amendment from path, references, source and optional field (default externalIssues). Each reference has provider, id, HTTP(S) url and optional relationship. The local work tracker remains a repository path. Unknown metadata/body bytes are retained; reserved lifecycle fields and credential-bearing URLs refuse. The caller supplies the field mapping explicitly.
+
+Through the skill, PHILOSOPHY and TASK are case-insensitive postures. PHILOSOPHY updates the relevant philosophy and indexes; it does not automatically implement the changed policy.

@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-11-30
 -->
 
 Guided workflows owns conversational setup/customization and agent lifecycle behavior within the skill capability. The sibling CLI capability owns its command features and service contracts; shared configuration and distribution topics live under contracts. The [capability status file](../skill.status.json), indexed by the pointer-only [work registry](../../../../work-index.json), owns current work state, phase and next action.
@@ -22,7 +22,17 @@ Guided workflows owns conversational setup/customization and agent lifecycle beh
 
 Execution packets live under each working owner while active. Closed packets move as a unit into the configured archive mirror; canonical feature requirements/design remain here. Work state is read from its owning records, not inferred from document acceptance or a generated tracker.
 
-## IDEA capture
+## First npm release preparation
+
+The [execution coordination plan](execution/first-npm-release/first-npm-release.execution-plan.md) links four owner-local packets and 18 planned slices. It records actual design-selection provenance, the owner's task-scoped execution-slices-only choice, cross-packet evidence gates and meaningful readiness separately from the packet reader's local dependency eligibility.
+
+The [draft release requirements](../../../contracts/framework/first-npm-release.requirements.md) and [test plan](../../../contracts/framework/first-npm-release.test-plan.md) coordinate managed installation/refresh, bounded initialization, [public onboarding](public-onboarding.design.md) and distribution. The owner additionally selected the README Mermaid diagram and readable status command for delivery. Capability work records retain their own states; this proposal does not authorize publication or declare the remaining installer features complete.
+
+## IDEA capture and research
+
+The [global installation and multi-agent skill recon](global-installation-and-skill-availability.recon.md) extends installation/upgrade ideas with npm global use, optional project dependencies and skill discovery for Claude, Codex and other agents.
+
+The [workflow and onboarding ideas research](workflow-ideas.recon.md) links source-preserving captures for skill installation/refresh, TASK, optional issue tracking, public docs, status, metadata, lifecycle review and ideas taxonomy. These are proposals; capability-owned records retain their state.
 
 [IDEA mode](idea-capture.design.md) now has shared CLI/skill capture and registration. The [delivery verification](ideas-delivery.verification.md) records actual implementation, checks and limitations; the capability status file owns current work state.
 

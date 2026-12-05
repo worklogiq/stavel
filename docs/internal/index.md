@@ -26,6 +26,8 @@ Read the [constitution](process/development-constitution.policy.md), [default co
 
 ## Canonical homes
 
+Captured ideas use the configured shared internal ideas directory, normally docs/internal/ideas; capability status files still own their lifecycle. Use the adopted repository's configuration and work registry to locate its idea records.
+
 [Philosophies](philosophies/index.md) own portable engineering principles. [Templates](templates/index.md) describe document roles and output names. The local project profile maps product, requirements, contracts, design, decisions, execution and history to one owner each. Adopt existing owner paths when retaining repository conventions; migrate only within the aligned scope.
 
 Document state is draft, accepted, active, complete or deprecated. Archive is a location. Execution status and evidence are separate from acceptance. Read only the task-relevant documents, not the entire corpus. File presence or passing structural checks cannot establish semantic or agent compliance.

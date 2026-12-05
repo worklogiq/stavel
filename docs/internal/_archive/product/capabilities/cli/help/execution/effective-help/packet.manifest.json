@@ -281,19 +281,19 @@
   "prerequisiteEvidence": {
     "artifact-generation/ART-01": {
       "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/art-01-portable-artifact-catalog.execution-slice.md",
-      "sha256": "713334d69dfff5a5f1d4cfd21b00edb6b359ce102b553ccfb4d60e00010970eb"
+      "sha256": "eef32f7a90607891e7efdf68f8604bc2d03ef74e0f90293e5add6620ac015a50"
     },
     "guided-init/SET-02": {
       "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-02-shared-question-sessions.execution-slice.md",
-      "sha256": "22bec1a89de6a5d87586e7ef81beaf0b8874a038078989fd3b9d9d3a780aa291"
+      "sha256": "53cf4a22393a19987745bcdbc1e2ce0b6eb9dd9e270a52132945b7a7fed27b7e"
     },
     "repository-configuration/CFG-03": {
       "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-03-structured-amendments.execution-slice.md",
-      "sha256": "65c4cd039a8f6ec394853cac3b4b42fb38cd795624a64d20862015e3b97f522c"
+      "sha256": "9ca5e451b06b06bbe79172958082878fbf538a4821e9e325271dfd726ad7cb0a"
     },
     "work-records/WRK-01": {
       "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-01-work-reader.execution-slice.md",
-      "sha256": "9a750d96124ff9070658bcfd7b1ceaf6abd9e8533cb4caadc8277f76ce3a8266"
+      "sha256": "e3c02068851781a09322be63d33d8159ac21516771ff6c46dac30f58178056ad"
     }
   },
   "referenceHistory": [
@@ -522,6 +522,52 @@
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "effective-help",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/art-01-portable-artifact-catalog.execution-slice.md",
+            "sha256": "713334d69dfff5a5f1d4cfd21b00edb6b359ce102b553ccfb4d60e00010970eb"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/art-01-portable-artifact-catalog.execution-slice.md",
+            "sha256": "eef32f7a90607891e7efdf68f8604bc2d03ef74e0f90293e5add6620ac015a50"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-02-shared-question-sessions.execution-slice.md",
+            "sha256": "22bec1a89de6a5d87586e7ef81beaf0b8874a038078989fd3b9d9d3a780aa291"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-02-shared-question-sessions.execution-slice.md",
+            "sha256": "53cf4a22393a19987745bcdbc1e2ce0b6eb9dd9e270a52132945b7a7fed27b7e"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-03-structured-amendments.execution-slice.md",
+            "sha256": "65c4cd039a8f6ec394853cac3b4b42fb38cd795624a64d20862015e3b97f522c"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-03-structured-amendments.execution-slice.md",
+            "sha256": "9ca5e451b06b06bbe79172958082878fbf538a4821e9e325271dfd726ad7cb0a"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-01-work-reader.execution-slice.md",
+            "sha256": "9a750d96124ff9070658bcfd7b1ceaf6abd9e8533cb4caadc8277f76ce3a8266"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-01-work-reader.execution-slice.md",
+            "sha256": "e3c02068851781a09322be63d33d8159ac21516771ff6c46dac30f58178056ad"
+          }
+        }
+      ]
     }
   ],
   "review": {

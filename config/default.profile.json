@@ -101,12 +101,14 @@
       "process": "docs/internal/process",
       "developerGuides": "docs/internal/dev",
       "decisions": "docs/internal/decisions",
+      "ideas": "docs/internal/ideas",
       "modules": "docs/internal/modules",
       "edge": "docs/internal/edge",
       "public": "docs/public",
       "product": "docs/internal/product",
       "capabilities": "docs/internal/product/capabilities",
-      "contracts": "docs/internal/product/contracts"
+      "contracts": "docs/internal/product/contracts",
+      "tasks": "docs/internal/tasks"
     },
     "owners": [
       {

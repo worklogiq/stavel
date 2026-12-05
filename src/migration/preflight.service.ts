@@ -1,0 +1,56 @@
+import {
+  Refused,
+  contained,
+  fileBytes,
+  fileHash,
+  targetRoot,
+} from '../filesystem/filesystem.service.js';
+import type { MigrationPlan } from '../framework.types.js';
+import { preflightGitGuardActivation } from '../git-guard/activation-preflight.service.js';
+import { loadManifest } from '../inspection/manifest.service.js';
+import { validatePlan } from '../planning/plan-validation.service.js';
+
+export function preflightPlan(plan: MigrationPlan): void {
+  validatePlan(plan);
+  if (plan.gitGuardActivation) preflightGitGuardActivation(plan.gitGuardActivation);
+  const root = targetRoot(plan.root);
+  loadManifest(root);
+  for (const [name, expected] of Object.entries(plan.inputs)) {
+    if (fileHash(root, name) !== expected)
+      throw new Refused(`stale plan; source changed since inspection: ${name}`);
+  }
+  const sources = new Set(
+    plan.operations
+      .filter((operation) => operation.kind === 'move')
+      .map((operation) => operation.from!),
+  );
+  const existingCases = new Map(
+    Object.keys(plan.inputs).map((name) => [name.normalize('NFC').toLowerCase(), name]),
+  );
+  for (const operation of plan.operations) {
+    contained(root, operation.path);
+    for (const name of [operation.path, ...(operation.from ? [operation.from] : [])])
+      if (
+        name.toLowerCase() === '.stavel/runtime' ||
+        name.toLowerCase().startsWith('.stavel/runtime/')
+      )
+        throw new Refused(
+          `planned files must be separate from runtime writer/recovery state: ${name}`,
+        );
+    if (!(operation.path in plan.inputs))
+      throw new Refused(`plan is missing destination precondition: ${operation.path}`);
+    const existingName = existingCases.get(operation.path.normalize('NFC').toLowerCase());
+    if (existingName && existingName !== operation.path && !sources.has(existingName))
+      throw new Refused(
+        'case-insensitive destination conflicts with existing file: ' +
+          operation.path +
+          ' and ' +
+          existingName,
+      );
+    const source = operation.kind === 'move' ? operation.from! : operation.path;
+    if (fileHash(root, source) !== operation.beforeHash)
+      throw new Refused(`operation source precondition changed: ${source}`);
+    if (operation.kind === 'create' && fileBytes(root, operation.path))
+      throw new Refused(`create destination already exists: ${operation.path}`);
+  }
+}

@@ -5,6 +5,8 @@ description: Bootstrap, adopt, migrate, or apply the Stavel repository workflow 
 
 # Stavel
 
+Invoke this skill in Claude Code with `/stavel` followed by the request. In Codex, use `$stavel`, or select `@stavel` in clients that expose skill mentions. These are host skill invocations; shell commands use `stavel <command>`. Keep the native skill name `stavel` rather than installing a second slash-command copy.
+
 Start with the target's actual root instructions, local project profile, owning task documents and current work. Preserve accepted requirements, required mechanisms and existing authorization. Read only relevant references.
 
 In an exported skill the generic documents are under assets/framework/docs/internal and the runnable command is node scripts/stavel.cli.cjs. In the source checkout build/export the complete skill first; the source SKILL.md alone is not a standalone installation.
@@ -17,6 +19,10 @@ In an exported skill the generic documents are under assets/framework/docs/inter
 - Implementation/review: follow the adopted repository's actual mode prompts, requirements and verification owners.
 
 For help, run the packaged node scripts/stavel.cli.cjs help and explain its workflow summary using the host's supported invocation. For a requested mode read assets/framework/docs/internal/process/prompts/index.md and only the relevant prompt. DESIGN produces design documents; PLAN prepares execution; EXECUTE implements with STRICT MODE. EXPERIMENT includes learning/POCs; VIBE combines the activities with contemporaneous records and philosophy fidelity. Stories may enter EXPLORE/DESIGN or emerge from PLAN, as chosen per task or repository.
+
+PHILOSOPHY (case-insensitive) updates the relevant philosophy and indexes under the PHILOSOPHY prompt. TASK captures actionable intent under the TASK prompt, preserving identity when promoting an idea. These workflows honor repository policy and actual user authorization.
+
+For IDEA/TASK external tracking, read assets/framework/docs/internal/dev/issue-tracking.guide.md. Ask on first use unless already answered; explicit disabled settles the choice. Local shell capture stays local. Review the separate draft and require scoped authorization before a host transport creates an issue; preserve uncertain receipts rather than retrying creation blindly.
 
 IDEA captures a quick thought through the packaged idea command, preserving original text/source and registering the result in existing capability-owned work. Use a request ID for retries, resolve real owner ambiguity, and return the ID/link without a story/design questionnaire or implementation. Read the IDEA prompt; missing adoption is not permission to bootstrap silently.
 

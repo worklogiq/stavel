@@ -29,9 +29,9 @@ Design inputs: [G-06](../guided-workflows/design-readiness.guide.md) Review pref
 
 Relevant current source/contracts (new module names remain routine choices within resolved interfaces):
 
-- [src/planning.service.ts](../../../../../../../../../src/planning.service.ts)
-- [src/naming.service.ts](../../../../../../../../../src/naming.service.ts)
-- [src/markdown.service.ts](../../../../../../../../../src/markdown.service.ts)
+- [src/planning.service.ts](../../../../../../../../../src/planning/planning.service.ts)
+- [src/naming.service.ts](../../../../../../../../../src/naming/naming.service.ts)
+- [src/markdown.service.ts](../../../../../../../../../src/markdown/markdown.service.ts)
 - [config/default.profile.json](../../../../../../../../../config/default.profile.json)
 - [skills/stavel/SKILL.md](../../../../../../../../../skills/stavel/SKILL.md)
 
@@ -53,9 +53,9 @@ An independent implementation/review agent may own this slice where authorized. 
 
 ## Result and evidence
 
-The [artifact service](../../../../../../../../../src/artifact.service.ts) now provides explicit-input `previewArtifacts` / `createArtifactPlan` paths producing the existing hash-checked plan format. It consumes resolved semantic owners and definitions, preserves canonical documents and repository templates, generates draft product facts and actual mapped-owner references, extends navigation without replacing local prose and refuses unresolved facts or unsafe paths. No empty owner directories are scaffolded. Actual CLI/skill surfaces produce ownership suggestions, not claims of a correct semantic partition.
+The [artifact service](../../../../../../../../../src/artifact/artifact.service.ts) now provides explicit-input `previewArtifacts` / `createArtifactPlan` paths producing the existing hash-checked plan format. It consumes resolved semantic owners and definitions, preserves canonical documents and repository templates, generates draft product facts and actual mapped-owner references, extends navigation without replacing local prose and refuses unresolved facts or unsafe paths. No empty owner directories are scaffolded. Actual CLI/skill surfaces produce ownership suggestions, not claims of a correct semantic partition.
 
-The colocated [suite](../../../../../../../../../src/artifact.service.test.ts) passed 20/20 focused Windows cases. Relevant cases exercise default and nested platform/product/group mappings, capability versus shared-contract ownership, typed camel/snake/Pascal and plain naming, unaligned read-only discovery without an applicable plan, preview/dry-run/apply/repeat, canonical overview preservation, custom story rebasing, source/config staleness, missing fields/links, literal metadata characters and a real Windows junction refusal with outside bytes preserved. All-family rendering is separately exercised; merely seeding a story template does not select story output.
+The colocated [suite](../../../../../../../../../src/artifact/artifact.service.test.ts) passed 20/20 focused Windows cases. Relevant cases exercise default and nested platform/product/group mappings, capability versus shared-contract ownership, typed camel/snake/Pascal and plain naming, unaligned read-only discovery without an applicable plan, preview/dry-run/apply/repeat, canonical overview preservation, custom story rebasing, source/config staleness, missing fields/links, literal metadata characters and a real Windows junction refusal with outside bytes preserved. All-family rendering is separately exercised; merely seeding a story template does not select story output.
 
 CFG-03's implementation is consumed in a real service integration case. Full shared-suite/export/CLI adoption and fresh-agent lifecycle evidence remain pending coordinator integration, so this slice remains active. Next: integrate the public API and selected definitions into guided setup/lifecycle/help, then reconcile whole-packet evidence. No publication or external tracker operation occurred.
 
@@ -70,7 +70,7 @@ Completion is based on the [component proof](./artifact-generation.verification.
   "checks": [
     {
       "description": "Focused mechanism, preservation and refusal evidence, reconciled by the final complete suite.",
-      "evidence": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md",
+      "evidence": "docs/internal/_archive/verification/source-proof-originals/artifact-generation.verification.3a2407ce6b2c.snapshot.txt",
       "id": "component-contracts",
       "required": true,
       "state": "passed"
@@ -91,7 +91,7 @@ Completion is based on the [component proof](./artifact-generation.verification.
     }
   ],
   "evidence": [
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md",
+    "docs/internal/_archive/verification/source-proof-originals/artifact-generation.verification.3a2407ce6b2c.snapshot.txt",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md"
   ],
   "packetId": "artifact-generation",
@@ -163,19 +163,45 @@ Completion is based on the [component proof](./artifact-generation.verification.
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "artifact-generation",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md",
+            "sha256": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/artifact-generation.verification.3a2407ce6b2c.snapshot.txt",
+            "sha256": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Delivered the generic artifact catalog and owner-aware, fact/alignment-gated rendering using effective templates and section amendments.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
   "sliceId": "ART-02",
   "sourceHashes": {
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e",
+    "docs/internal/_archive/verification/source-proof-originals/artifact-generation.verification.3a2407ce6b2c.snapshot.txt": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
   },
   "status": "complete"
 }

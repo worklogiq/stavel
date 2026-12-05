@@ -505,6 +505,28 @@
       ],
       "version": 1,
       "identifierSuffix": "idea"
+    },
+    {
+      "id": "artifact.task",
+      "family": "execution",
+      "title": "Actionable task",
+      "kind": "recon",
+      "template": "docs/internal/templates/execution/task.template.md",
+      "surfaces": [
+        "any"
+      ],
+      "requiredFacts": [
+        "title",
+        "owner",
+        "originalText",
+        "source",
+        "capturedAt",
+        "outcome",
+        "acceptance"
+      ],
+      "sections": [],
+      "version": 1,
+      "identifierSuffix": "task"
     }
   ],
   "sections": [

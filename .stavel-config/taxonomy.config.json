@@ -1,5 +1,9 @@
 {
   "documentation": {
+    "ownershipRoots": {
+      "ideas": "docs/internal/ideas",
+      "tasks": "docs/internal/tasks"
+    },
     "owners": [
       {
         "canonical": {

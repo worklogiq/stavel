@@ -7,3 +7,31 @@
 /docs/internal/product/capabilities/skill/guided-workflows/idea-capture.design.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
 /docs/internal/product/capabilities/cli/idea-capture/idea-capture.design.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
 /docs/internal/product/capabilities/cli/initialization/commit-safety-hooks.design.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# Agent-assisted release preservation: user:2026-12-02:ready-to-publish.
+# Keep selected proof inputs and completed canonical records byte-identical.
+/docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/init-00.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/init-02.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/init-03.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-01-baseline.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-02-managed-core.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-04-refresh-removal.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-01.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-02.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-03.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/capabilities/skill/guided-workflows/guided-workflows-delivery.verification.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/contracts/distribution/execution/first-npm-release-validation/rel-01.execution-slice.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/docs/internal/product/contracts/framework/framework.requirements.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# Sealed source snapshots retain their recorded final empty line.
+# Continue checking literal trailing spaces and indentation.
+/docs/internal/product/capabilities/skill/guided-workflows/global-installation-and-skill-availability.recon.md -text whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+/docs/internal/product/contracts/distribution/npm-release.design.md -text whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+/docs/internal/product/contracts/framework/first-npm-release.requirements.md -text whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+/docs/internal/product/contracts/framework/first-npm-release.test-plan.md -text whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+
+# Exact recovered historical proof/design byte snapshots for release0.2.0 preparation.
+/docs/internal/_archive/verification/source-proof-originals/*.snapshot.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+
+# Owner acceptance is an immutable byte-bound completion source.
+/docs/internal/product/contracts/distribution/release-0-2-0-inputs.decision.md -text whitespace=trailing-space,space-before-tab,cr-at-eol

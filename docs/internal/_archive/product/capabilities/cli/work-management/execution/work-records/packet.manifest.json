@@ -283,15 +283,15 @@
   "prerequisiteEvidence": {
     "guided-init/SET-01": {
       "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-01-scope-discovery.execution-slice.md",
-      "sha256": "99e75b6d43bd3b85337384ed86417b3285cd1d9713610ce6825ffe2976227d66"
+      "sha256": "7bc2ac876d82bf775343cfe691566904d76193718af51d3f969facf1dfe3676f"
     },
     "guided-init/SET-02": {
       "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-02-shared-question-sessions.execution-slice.md",
-      "sha256": "22bec1a89de6a5d87586e7ef81beaf0b8874a038078989fd3b9d9d3a780aa291"
+      "sha256": "53cf4a22393a19987745bcdbc1e2ce0b6eb9dd9e270a52132945b7a7fed27b7e"
     },
     "repository-configuration/CFG-02": {
       "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-02-config-migration-and-adoption.execution-slice.md",
-      "sha256": "bc4092ea739edee81033e44f9b961bb4c793fbaccbf81a6df491b9612d9ab587"
+      "sha256": "fb8c9de633457253739da99b81eb6239358cd6a51803aea05965c4eb767e934c"
     }
   },
   "referenceHistory": [
@@ -458,6 +458,42 @@
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "work-records",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-01-scope-discovery.execution-slice.md",
+            "sha256": "99e75b6d43bd3b85337384ed86417b3285cd1d9713610ce6825ffe2976227d66"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-01-scope-discovery.execution-slice.md",
+            "sha256": "7bc2ac876d82bf775343cfe691566904d76193718af51d3f969facf1dfe3676f"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-02-shared-question-sessions.execution-slice.md",
+            "sha256": "22bec1a89de6a5d87586e7ef81beaf0b8874a038078989fd3b9d9d3a780aa291"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-02-shared-question-sessions.execution-slice.md",
+            "sha256": "53cf4a22393a19987745bcdbc1e2ce0b6eb9dd9e270a52132945b7a7fed27b7e"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-02-config-migration-and-adoption.execution-slice.md",
+            "sha256": "bc4092ea739edee81033e44f9b961bb4c793fbaccbf81a6df491b9612d9ab587"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-02-config-migration-and-adoption.execution-slice.md",
+            "sha256": "fb8c9de633457253739da99b81eb6239358cd6a51803aea05965c4eb767e934c"
+          }
+        }
+      ]
     }
   ],
   "review": {

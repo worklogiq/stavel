@@ -283,19 +283,19 @@
   "prerequisiteEvidence": {
     "artifact-generation/ART-02": {
       "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/art-02-owner-aware-rendering.execution-slice.md",
-      "sha256": "05522db6d32cc30daab99f95867ac1f3d9dc440e4e3f49323e5e8da77500c88f"
+      "sha256": "2597e0de58365333d049ffb1fcdbc59ee5a88cff2afd1c6c3d4c80e566dc96f8"
     },
     "guided-doctor/DOC-02": {
       "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/doc-02-repair-flow.execution-slice.md",
-      "sha256": "a4ec34cd42f919b4c408da5468a223a1ab843f9176925c194865d53c2f7b1761"
+      "sha256": "edc5415277c2f801fea17630f15617fbcb7820ef34f05441374f26492dbccdb8"
     },
     "repository-configuration/CFG-03": {
       "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-03-structured-amendments.execution-slice.md",
-      "sha256": "65c4cd039a8f6ec394853cac3b4b42fb38cd795624a64d20862015e3b97f522c"
+      "sha256": "9ca5e451b06b06bbe79172958082878fbf538a4821e9e325271dfd726ad7cb0a"
     },
     "work-records/WRK-03": {
       "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-03-work-schema-migrations.execution-slice.md",
-      "sha256": "f42753ac2733ca2e4c410bd1a7061e02eb39d75534455a4c227a14f689f7426a"
+      "sha256": "a69688717ad1eca511140b92045aefab7292609416ab605015967346381e275e"
     }
   },
   "referenceHistory": [
@@ -510,6 +510,52 @@
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "lifecycle-delivery",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/art-02-owner-aware-rendering.execution-slice.md",
+            "sha256": "05522db6d32cc30daab99f95867ac1f3d9dc440e4e3f49323e5e8da77500c88f"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/art-02-owner-aware-rendering.execution-slice.md",
+            "sha256": "2597e0de58365333d049ffb1fcdbc59ee5a88cff2afd1c6c3d4c80e566dc96f8"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/doc-02-repair-flow.execution-slice.md",
+            "sha256": "a4ec34cd42f919b4c408da5468a223a1ab843f9176925c194865d53c2f7b1761"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/doc-02-repair-flow.execution-slice.md",
+            "sha256": "edc5415277c2f801fea17630f15617fbcb7820ef34f05441374f26492dbccdb8"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-03-structured-amendments.execution-slice.md",
+            "sha256": "65c4cd039a8f6ec394853cac3b4b42fb38cd795624a64d20862015e3b97f522c"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-03-structured-amendments.execution-slice.md",
+            "sha256": "9ca5e451b06b06bbe79172958082878fbf538a4821e9e325271dfd726ad7cb0a"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-03-work-schema-migrations.execution-slice.md",
+            "sha256": "f42753ac2733ca2e4c410bd1a7061e02eb39d75534455a4c227a14f689f7426a"
+          },
+          "to": {
+            "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-03-work-schema-migrations.execution-slice.md",
+            "sha256": "a69688717ad1eca511140b92045aefab7292609416ab605015967346381e275e"
+          }
+        }
+      ]
     }
   ],
   "review": {

@@ -1,0 +1,1937 @@
+[
+  {
+    "path": "CONTRIBUTING.md",
+    "size": 1731,
+    "sha256": "1c321ab6b754b6a0cb9e1073217bf0c21493239165bb1958a8fadf98eacca970"
+  },
+  {
+    "path": "LICENSE",
+    "size": 1071,
+    "sha256": "e209591515d90f0461f116dbf8536a74b10b4498e638421747e06a78f7e1b974"
+  },
+  {
+    "path": "README.md",
+    "size": 2412,
+    "sha256": "14177d9036f1c329132006ff4c41034e65d5ab11dc01ac23737f03baa357f1c3"
+  },
+  {
+    "path": "VERSION",
+    "size": 7,
+    "sha256": "3d097c315a1c543040f548da4c7051265e94c77211a2411ced1d4621344270de"
+  },
+  {
+    "path": "config/artifacts.catalog.json",
+    "size": 30224,
+    "sha256": "1af147e5ff787aab5a08e60fee5faff823274cfecf6c693939f5add10a83f5c3"
+  },
+  {
+    "path": "config/assets.catalog.json",
+    "size": 18776,
+    "sha256": "1fb2940f6f46b2b460298c6573565327f5908c97f1a03051240bc05229705a12"
+  },
+  {
+    "path": "config/decisions.catalog.json",
+    "size": 13684,
+    "sha256": "0ed354dbfea047864a43ace5aefd9d315023603c491fd282232681f547738f37"
+  },
+  {
+    "path": "config/default.profile.json",
+    "size": 5510,
+    "sha256": "d333a20ce98d7548e3a59965326490c137d28a85097ae25bfe888cb03d2140ec"
+  },
+  {
+    "path": "config/profiles/backend.example.json",
+    "size": 508,
+    "sha256": "7bd5814711f79e76f7920e26ecd6dfd36fb69c254bda930845834673d33dadd6"
+  },
+  {
+    "path": "config/profiles/frontend.example.json",
+    "size": 468,
+    "sha256": "36680a46288d1e94935fc927ed970dffa07d629afb30b6b431a4ecf5519cc2a8"
+  },
+  {
+    "path": "config/profiles/java.example.json",
+    "size": 490,
+    "sha256": "8be7bea9f63a41ef141fe2e73be4a94500c1699afbda1a1cbe9125f584d811f5"
+  },
+  {
+    "path": "config/profiles/python.example.json",
+    "size": 477,
+    "sha256": "45dc55261d9c604c03082799cbebed612a079cc4b9770e33379271c376c2b961"
+  },
+  {
+    "path": "dist/THIRD-PARTY-NOTICES.txt",
+    "size": 101723,
+    "sha256": "125a77cb636762d7da4136ed8552aebd464cf146bf079e53725a06a448e449e5"
+  },
+  {
+    "path": "dist/index.cjs",
+    "size": 11006009,
+    "sha256": "0390f79f5edaefb115a652d369596b4744d9888a146c5fbfdaccec8d4cc8f23c"
+  },
+  {
+    "path": "dist/index.js",
+    "size": 10991639,
+    "sha256": "96c23210392313c5e29af1e1421f377a99ee30bab131c47d51dfc9fd1efbc548"
+  },
+  {
+    "path": "dist/mdcomposer.cli.cjs",
+    "size": 513239,
+    "sha256": "34ad98e9e5c47788733f93161ab0a46542316861afa18ed3f65d6663eab250b3"
+  },
+  {
+    "path": "dist/rules.cjs",
+    "size": 10546169,
+    "sha256": "4bb106d689d7b2ac5b8538c62e22b2ae9780884c81c39ca38a77ba454d428492"
+  },
+  {
+    "path": "dist/rules.js",
+    "size": 10544123,
+    "sha256": "ed7412d43b0927759b77d488b923804b08ae808702fc36e723549f1907af668d"
+  },
+  {
+    "path": "dist/stavel.cli.cjs",
+    "size": 11028547,
+    "sha256": "86d318f230b88847fd2b506e1bf0e608e642c8b5b2054f84b125c5fd3ae078ee"
+  },
+  {
+    "path": "dist/stavel.git-hook.cjs",
+    "size": 302369,
+    "sha256": "3489005ea9238f5ad2e85af18b13fff673bb9dff1d6990db9da511a847cf2682"
+  },
+  {
+    "path": "dist/types/artifact.service.d.ts",
+    "size": 4482,
+    "sha256": "17432ec5e5450c4fc46425de3af1749baa3c33f4e403798a5747872ba0c304a7"
+  },
+  {
+    "path": "dist/types/checking.service.d.ts",
+    "size": 393,
+    "sha256": "7c035fa4104dcd8a61182a7f400db71bf13d133851fba853822a5dac14be1aa5"
+  },
+  {
+    "path": "dist/types/configuration.service.d.ts",
+    "size": 4025,
+    "sha256": "264bb4aeb3cfd70b349b8a6ca30b5e5df93d605941ff8573300ba78165e50ec8"
+  },
+  {
+    "path": "dist/types/decisions.service.d.ts",
+    "size": 1076,
+    "sha256": "37f63cdcc4e8162554e047a9d8cbfd3161813f7294118ff2646bbfd1a81a1980"
+  },
+  {
+    "path": "dist/types/distribution.service.d.ts",
+    "size": 137,
+    "sha256": "a8ebc3208cea23d34cb6384fd8d32fec2dbb6c21470102a798fa7b82fea5e08c"
+  },
+  {
+    "path": "dist/types/doctor.service.d.ts",
+    "size": 1391,
+    "sha256": "cb65fa4f3e009797ed1a9b9ef86c84a8373b35763adc838a665eed6e127739a1"
+  },
+  {
+    "path": "dist/types/effects.service.d.ts",
+    "size": 1085,
+    "sha256": "00c8db788152d1463666580d2f32e61911afabe03556b9c9824597da8d84fed0"
+  },
+  {
+    "path": "dist/types/export.service.d.ts",
+    "size": 202,
+    "sha256": "641dad17c34f30ea92d7cd85dadffe4c260308504098b63f11ef17a3213fc888"
+  },
+  {
+    "path": "dist/types/filesystem.service.d.ts",
+    "size": 1167,
+    "sha256": "25053f62e1e276fc0529f2407ed7a9537c28a7ae063db0f96a669709be6456fe"
+  },
+  {
+    "path": "dist/types/framework.types.d.ts",
+    "size": 5870,
+    "sha256": "f5e09928ca5b6a84d80672c91737b15b39ba576e87b8d16c8bfaf7d013cccc5c"
+  },
+  {
+    "path": "dist/types/git-guard.service.d.ts",
+    "size": 4130,
+    "sha256": "22b52d01cd8545e6d6619f8312fac26c382fcd7177e3e818b546f380a2ec680f"
+  },
+  {
+    "path": "dist/types/git-hook.cli.d.ts",
+    "size": 31,
+    "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012"
+  },
+  {
+    "path": "dist/types/guided.service.d.ts",
+    "size": 2099,
+    "sha256": "f705c98b7099c33ca3a6bccd52e48b1f1b270ce903c1707c270bb8901bd31521"
+  },
+  {
+    "path": "dist/types/help.service.d.ts",
+    "size": 1337,
+    "sha256": "5c8e8aa47a7cfe83a69e404c834e23ae39728c8a287f1eb5d641c2707965d3e6"
+  },
+  {
+    "path": "dist/types/idea.service.d.ts",
+    "size": 1577,
+    "sha256": "88c22d32fdb737d930396289c422dd43cc20d741cfc210fdd0324687882c712f"
+  },
+  {
+    "path": "dist/types/index.d.ts",
+    "size": 939,
+    "sha256": "bf917689316e738bad5f7e9f77e91e44404cc674addaf70adfd3b84710a7682a"
+  },
+  {
+    "path": "dist/types/initialization.service.d.ts",
+    "size": 1841,
+    "sha256": "0a5a8edd32735133310680ebb7a5eb0f3128a871814312d34f2c1cba86cd873f"
+  },
+  {
+    "path": "dist/types/lifecycle.service.d.ts",
+    "size": 4665,
+    "sha256": "354a0280f18d071f0616e6549cc69fe43098926e3fd27091a1d31fb1887618c6"
+  },
+  {
+    "path": "dist/types/markdown.service.d.ts",
+    "size": 397,
+    "sha256": "8f1c557e79112343932d43af707a2c3726c0d7f22eec5a60cacb700dc3d7ecb3"
+  },
+  {
+    "path": "dist/types/migration.service.d.ts",
+    "size": 930,
+    "sha256": "179fd219b64550a88db980d2bb96684e8f373304d3ef51874b23be30638bc86f"
+  },
+  {
+    "path": "dist/types/naming.service.d.ts",
+    "size": 428,
+    "sha256": "1d28f51b785ff6f22696cdf0641f97b7638ac170042a803495b4d398ea7cd4d4"
+  },
+  {
+    "path": "dist/types/planning.service.d.ts",
+    "size": 851,
+    "sha256": "2bccdc088fbcf734b809a16ba19e4e213474931f08731bd6cc4cf1326c692734"
+  },
+  {
+    "path": "dist/types/rules/documentation-impact.rule.d.ts",
+    "size": 785,
+    "sha256": "7646594d6954eeb73e59e0e4f16c2742ce200eff70f666b9902bdfb0c9cebe2d"
+  },
+  {
+    "path": "dist/types/rules/encoding.rule.d.ts",
+    "size": 189,
+    "sha256": "58f48f6be1f70881bc1240db8ad530a247675eb630d9eb063cf53219ba7ce485"
+  },
+  {
+    "path": "dist/types/rules/image-manifest.rule.d.ts",
+    "size": 1160,
+    "sha256": "faec40238ae9cb649e71d7a9e89460fc66a617d459b064812439aa87ee3259dc"
+  },
+  {
+    "path": "dist/types/rules/policy.service.d.ts",
+    "size": 906,
+    "sha256": "0c5469a2abf3142b57793bfd6ea0c9fa2581cff39f22cbad118b78cce3c91aaf"
+  },
+  {
+    "path": "dist/types/rules/policy.types.d.ts",
+    "size": 2014,
+    "sha256": "a175d18328872f079c470955d8205efa359a5f9d9ffe189338332306d83b7a7e"
+  },
+  {
+    "path": "dist/types/rules/shared.service.d.ts",
+    "size": 660,
+    "sha256": "c650907e1dfdeff1029468c1358e2914a591d632d6347cfe28bbd62057f4e4d4"
+  },
+  {
+    "path": "dist/types/rules/typescript.rule.d.ts",
+    "size": 160,
+    "sha256": "031a335ada1806adf5578b07c1d4b569af5e785fa07cb9540c22bd544b1cf70a"
+  },
+  {
+    "path": "dist/types/stavel.cli.d.ts",
+    "size": 212,
+    "sha256": "3d69b58cb163c5951ccb36842b36ed39598f8223dbeae1aa0047eb3cf47ec62e"
+  },
+  {
+    "path": "dist/types/testing.service.d.ts",
+    "size": 1582,
+    "sha256": "6229af72415718f43febd60d479f3bdcbdc2c968961d69f2b8f6b62e4758ea3b"
+  },
+  {
+    "path": "dist/types/work.service.d.ts",
+    "size": 5156,
+    "sha256": "baddd589785d6a2b87577409343d43c665c9f0bf35d10a56f8a2ffe31d4bb306"
+  },
+  {
+    "path": "docs/internal/_archive/delivery/initial-verification.overview.md",
+    "size": 3201,
+    "sha256": "2f1f85adc17a041c6ac1f8f2f3a73a686d5c750fa12c3fbcb48d3a996388d1fd"
+  },
+  {
+    "path": "docs/internal/_archive/delivery/pre-stavel/constitutional-dev-renames.manifest.json",
+    "size": 7402,
+    "sha256": "7009475302b963aac97573a8bd4d5c2f8935202698eec5d8f066655e91a73531"
+  },
+  {
+    "path": "docs/internal/_archive/delivery/pre-stavel/framework-v02.decision.md",
+    "size": 1794,
+    "sha256": "b7daab69bbfe39d6746ebccf9152f04d5bb6aca40cd0f256c783b687defd90eb"
+  },
+  {
+    "path": "docs/internal/_archive/delivery/pre-stavel/framework-v02.execution-plan.md",
+    "size": 6192,
+    "sha256": "795e102e0389e6787c9e9e900a1690defb970e1c4ae9f4006ce66ebc8356339a"
+  },
+  {
+    "path": "docs/internal/_archive/delivery/stavel-restart.execution-plan.md",
+    "size": 5507,
+    "sha256": "94a3f70e086c87c220d51e0aecaaa86d9acaba34fea7f41173beb0ee38bea617"
+  },
+  {
+    "path": "docs/internal/_archive/index.md",
+    "size": 631,
+    "sha256": "8d5f22945e7c325d0905713de8ed75154d5c2840b7c72bd904869860ca99421b"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/doc-01-diagnosis.execution-slice.md",
+    "size": 11381,
+    "sha256": "a8131b89ca22d154447a8dc4eadd702131c5c3f22874551db07f0d7d74919c46"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/doc-02-repair-flow.execution-slice.md",
+    "size": 11215,
+    "sha256": "a4ec34cd42f919b4c408da5468a223a1ab843f9176925c194865d53c2f7b1761"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/guided-doctor.execution-plan.md",
+    "size": 3999,
+    "sha256": "d0da619e2dbd72a31c6fe77df9fc6cc8bf699205be053e503229194760fcbb6e"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/guided-doctor.macro-execution.md",
+    "size": 3500,
+    "sha256": "248d8bc7c3c48de608046f3a3af49aeb5efe8243c5e6e413ce3c4681b6efdd6a"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/guided-doctor.verification.md",
+    "size": 1736,
+    "sha256": "50e1faaa8ff49b38b127a8ec96c51726a5d3ebe4b41e8bf705078d46f3c0ebd7"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/index.md",
+    "size": 992,
+    "sha256": "e947cf39bd0ec2313a0ad014d6e6bd20a28221c6a82a41e6d8fb0c1cab4869e3"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/doctor/execution/guided-doctor/packet.manifest.json",
+    "size": 56155,
+    "sha256": "91105cc786a93423a517aac8186e1763ec991d783014f7979f83b66e7e4c0956"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/effective-help.execution-plan.md",
+    "size": 3670,
+    "sha256": "f37ed386014aa2c1a430f46ab1887a0294415cf77bd3dc8b44c4edf2b6872e6b"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/effective-help.macro-execution.md",
+    "size": 3161,
+    "sha256": "9a9aaf90acfe5fedc8e6db1aa54af5461c801b343e58603f9527db0cc9ad777d"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/effective-help.verification.md",
+    "size": 1596,
+    "sha256": "12417471d10d606a252b6fb2e9759139959a538d65448e6bc04de8ad5a1556b2"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/hlp-01-effective-help.execution-slice.md",
+    "size": 11577,
+    "sha256": "bf333600df6941430623c081cb1869ae1e4c49900a3a3b701a9b0f98eb6f7ac4"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/index.md",
+    "size": 883,
+    "sha256": "f280a70e346d06209716f1138c6c27727063cf02ee5aeb5199409cd672d0ebeb"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/help/execution/effective-help/packet.manifest.json",
+    "size": 53454,
+    "sha256": "ce45ae7ae01a492d65e77db03b59bbfaaa720d26fcdd09223873b12721829f0a"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/commit-safety-hooks/commit-safety-hooks.execution-plan.md",
+    "size": 2625,
+    "sha256": "1b2f72f8af8ff6ff29b21d2bd5e47dfc00415bb29f450eaea95374ad9a624f53"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/commit-safety-hooks/commit-safety-hooks.macro-execution.md",
+    "size": 1745,
+    "sha256": "2b996c1cea89e2aa96d998147b7a62754548c2c46df2063fd8b5476b0eab6f78"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/commit-safety-hooks/g01.execution-slice.md",
+    "size": 3023,
+    "sha256": "0b66b6c9cbdf6483ed22d0cd5003591f718a736a56dd5678efa7b8ce00adcab7"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/commit-safety-hooks/g02.execution-slice.md",
+    "size": 3093,
+    "sha256": "66c6226345d16f1fe585f815a4d33232a30969b1a3973c1a57595ee547b9cd57"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/commit-safety-hooks/g03.execution-slice.md",
+    "size": 3032,
+    "sha256": "5161d01044a2adf80799b0a3b0ccd61b8a9e81c0b61a52a976d844e21f862d65"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/commit-safety-hooks/packet.manifest.json",
+    "size": 44801,
+    "sha256": "22129b821b255a030bd63bf8dc23dd9e0186bf5ddabb00852fd7b16d04b1b249"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/guided-init.execution-plan.md",
+    "size": 4259,
+    "sha256": "e5a14b9fa9bcf5d777aab6956971ba84f5800f804f10e455b1d8a3b427cbc176"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/guided-init.macro-execution.md",
+    "size": 3640,
+    "sha256": "7f6bad54c24f655d5785b1ab0aa7341c228e46f4df3b0f4a57ed6e0df37c1f20"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/guided-init.verification.md",
+    "size": 5446,
+    "sha256": "104253a653d97c8dbb3543093c87510d0ae402d371eacb2df1d4f12309013ade"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/index.md",
+    "size": 1244,
+    "sha256": "b83dd6722f71443a4819b8624c56bb709bbb5a2e64a5cd0176fa25ddcaffcc27"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/packet.manifest.json",
+    "size": 51874,
+    "sha256": "a10c57e5d4fccb4a2322fdb68b06255ffe165a42a54fa3d78cf2a02c57e1695f"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-01-scope-discovery.execution-slice.md",
+    "size": 11757,
+    "sha256": "99e75b6d43bd3b85337384ed86417b3285cd1d9713610ce6825ffe2976227d66"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-02-shared-question-sessions.execution-slice.md",
+    "size": 12113,
+    "sha256": "22bec1a89de6a5d87586e7ef81beaf0b8874a038078989fd3b9d9d3a780aa291"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/set-03-bare-init.execution-slice.md",
+    "size": 12444,
+    "sha256": "2cd6e4a8aa680cae1d4e30cdd892962de7cc2f840d11ca162fec54d1f4f0e1a2"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-01-package-inspection.execution-slice.md",
+    "size": 10880,
+    "sha256": "717e5589cd48b84abf4ed09757b27a3d1e9d484b7484e5a075887f8e18f799b6"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-02-pure-service-contracts.execution-slice.md",
+    "size": 11205,
+    "sha256": "d272b466a77384b56749cd6f603caf6c2e908cdcd2cee4ed5068af69b561f4ab"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/fnd-03-effect-service-contracts.execution-slice.md",
+    "size": 11507,
+    "sha256": "e48a707e95e3f19a4db66843d76efd794524374683fb2dbd090a63cc6e802cd3"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/foundations.execution-plan.md",
+    "size": 3791,
+    "sha256": "ee7b07bbbc1186b2f058b3cb0f754e9966dabdd096de74c17b9be0d354665487"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/foundations.macro-execution.md",
+    "size": 3180,
+    "sha256": "57b657ca00dafe0c70c34efd4fbacc5bb5ada82637596543e02950d6ca4b20e5"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/foundations.verification.md",
+    "size": 4972,
+    "sha256": "b1d95c5deec6ff423518664670a9dcc041785a10346903012a6331a495330c59"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/index.md",
+    "size": 1268,
+    "sha256": "abf1d268bbcd905376daf3a32df02ac944c76b913dda93f37c05ba271c71f6a1"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/services/execution/foundations/packet.manifest.json",
+    "size": 42826,
+    "sha256": "3504389ccec76deea3fda81026f992aa16066c983e48db35fb7b0abff0216141"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/index.md",
+    "size": 1142,
+    "sha256": "774a62e4c2080b464979174e591a4b69e80ef10bf031f850e3eb6b6bac12b8b3"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/packet.manifest.json",
+    "size": 50753,
+    "sha256": "f1cb9c5a7d762215d853bd1497deb5a0ece1d5022a371b4b91b67b27d68fa164"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/work-records.execution-plan.md",
+    "size": 3906,
+    "sha256": "6aaf1b1e3fea2118b304c461c8b71c8cefcc4c93dd905ad0864ea9a4b8e9ea6c"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/work-records.macro-execution.md",
+    "size": 3419,
+    "sha256": "85bf0afb75de0614f13b7a05feea0ba4d00506a4bfcb61e18c61f69e1c6b399e"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/work-records.verification.md",
+    "size": 1742,
+    "sha256": "1bbe354872798422f37a43e8fd89ab7c0ca2ac642401f63fa40f3959ddf823ba"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-01-work-reader.execution-slice.md",
+    "size": 11204,
+    "sha256": "9a750d96124ff9070658bcfd7b1ceaf6abd9e8533cb4caadc8277f76ce3a8266"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-02-work-writers.execution-slice.md",
+    "size": 11203,
+    "sha256": "c902342e87a2e46c0f4b428d3083e616bae5c0a9c2c4110650257b96bb460a1f"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/cli/work-management/execution/work-records/wrk-03-work-schema-migrations.execution-slice.md",
+    "size": 11014,
+    "sha256": "f42753ac2733ca2e4c410bd1a7061e02eb39d75534455a4c227a14f689f7426a"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/art-01-portable-artifact-catalog.execution-slice.md",
+    "size": 12645,
+    "sha256": "713334d69dfff5a5f1d4cfd21b00edb6b359ce102b553ccfb4d60e00010970eb"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/art-02-owner-aware-rendering.execution-slice.md",
+    "size": 12608,
+    "sha256": "05522db6d32cc30daab99f95867ac1f3d9dc440e4e3f49323e5e8da77500c88f"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.execution-plan.md",
+    "size": 3403,
+    "sha256": "56e19de23d533cea51006848691c8aed9c894f04a7e6df9fe21dd028746290d1"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.macro-execution.md",
+    "size": 3045,
+    "sha256": "caa8ee1bcc31be6e4eb8eb593a2df96607318cf0def742586d92c98e6ca4bb30"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md",
+    "size": 1818,
+    "sha256": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-inventory.recon.md",
+    "size": 7798,
+    "sha256": "3d39f7e302c9a44f41ff4cf4a62ff0ed229798286d3d5d388205f33e15c37357"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/index.md",
+    "size": 1183,
+    "sha256": "59d3dc5bea3ad5a642debada3ca2ec0444b895834ee38f373878c4ad597f1a99"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/packet.manifest.json",
+    "size": 45101,
+    "sha256": "4f5692463d93d03ad4aa78b317233bb914bbb0d44a9c936c8b7673d80a56904b"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/design-readiness.guide.md",
+    "size": 7915,
+    "sha256": "7bb78737bbea6e97e00e5795f61bef147a7f04003871292b0454483b984ec416"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/documentation-home.verification.md",
+    "size": 4754,
+    "sha256": "61d2bcf094f08c841b590e73a4269563dcb040cd1f9e428a636780644645324d"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/execution-acceptance.decision.md",
+    "size": 4153,
+    "sha256": "0598fe8bfe6f745b19de74df2686fc1a550afd61aa4814411f1c0be40aa6e113"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/execution-checkpoint.verification.md",
+    "size": 4205,
+    "sha256": "98019cb7025dc7b41aa957ccd2e3a467b8d4f5edbf01a1477a7c4eca3248a1db"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/execution-contract.guide.md",
+    "size": 5489,
+    "sha256": "605bdc9618bfabee1136c17b21e850aa9a41e730326baaf72f824b9b59da9a19"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/execution-contracts.design.md",
+    "size": 11728,
+    "sha256": "b1e30415b56db16776d413a21e00daca2ba0e7471fd26b51cbf4ab64b63d304a"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.execution-plan.md",
+    "size": 18471,
+    "sha256": "c716dfcbd075b25ddd6946c521363f34a8459afeb63f69e065994805d56fb1a6"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.macro-execution.md",
+    "size": 6799,
+    "sha256": "ac2dfd5b00ba86fd3b7fb4d101b5a1886318661102b4e1a54c36a898fa9724d3"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md",
+    "size": 9029,
+    "sha256": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/independent-agent.verification.md",
+    "size": 15340,
+    "sha256": "b36df442c4074fe4b1a63a3c1656ca35006437fca199b0d1c88e5c1ae955ee20"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/index.md",
+    "size": 4454,
+    "sha256": "63beeb43b871b78a63860eccee4215cad80c2409d7382b5bb8c82e740bd2454e"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/int-01-integrated-proof.execution-slice.md",
+    "size": 10260,
+    "sha256": "348cc8b75ddf9dd74a6bc72775c733faf0b927ae18087a69f5834f9235076bca"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/int-02-local-adoption-and-closure.execution-slice.md",
+    "size": 9424,
+    "sha256": "7adc6b63e3e5d7ec9db3072b2fa235c4ec2f3efa00eac55459a01e2636a6ad68"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/packet.manifest.json",
+    "size": 60248,
+    "sha256": "cea28a0a202b76d96a329341e7bdfef96bf079be53fe5fd6cf16cdec335c4fa3"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "size": 9499,
+    "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/planning-baseline.json",
+    "size": 20252,
+    "sha256": "e5f801df92865945378b7d45905da1f18774fe13364e4ebdd6e0f9856fc79bb4"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/planning-packet.verification.md",
+    "size": 3983,
+    "sha256": "abd82826712f7a0a2cc93c7740a84b80cdb8403180f0d56068ec229b87b8d5a8"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-00-contract-resolution.execution-slice.md",
+    "size": 4769,
+    "sha256": "57bc2f276cfe41c379a5073ce6f814f83df7164a20a81c35e9ff1040ccdf956e"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-01-diagnostic-foundations.execution-slice.md",
+    "size": 3419,
+    "sha256": "963b2991603aa32b8ca879a32d712df47422773594a8ab5a132886179680d211"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-02-effective-profile.execution-slice.md",
+    "size": 4644,
+    "sha256": "ca47d2c55b4ee69a079cd7ad8a30d576a09ee777bf78015376ab8df348912a14"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-03-packet-catalog.execution-slice.md",
+    "size": 4494,
+    "sha256": "71683fd2180a9d0c97db76c46018f7ca8cb92dd3939a819d92cbee9c52a778bc"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-04-scope-and-questions.execution-slice.md",
+    "size": 4384,
+    "sha256": "431c815aeec2953a943caef385086e14fd7ceca460fe572ee46f246b4b64fac2"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-05-guided-init.execution-slice.md",
+    "size": 4198,
+    "sha256": "9aa01251d4125f686aacb5d1d0b8e379166bd6d27dc24700a63cb7fb3cb2d3c3"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-06-doctor-and-repair.execution-slice.md",
+    "size": 3066,
+    "sha256": "4de3a03ee483760b8304c1678d479fac9f23891cecb749be13a165617adb37a9"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-07-execution-and-closure.execution-slice.md",
+    "size": 5795,
+    "sha256": "b45a4985f406e6eae4f70672fd35e8ffc2f6fb8904f5a419d8f70922ea7d369a"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-08-guided-help.execution-slice.md",
+    "size": 3672,
+    "sha256": "89163f385ff03c1f53d641167a4d16b60d92dae975762e2132d3d4b221ad37ad"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-09-integration-and-proof.execution-slice.md",
+    "size": 5304,
+    "sha256": "9aab5bc66a7044effa897236e718a23f04552633593c1eec0a24a0e1e5aa4b55"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-10-work-status-cli.execution-slice.md",
+    "size": 4340,
+    "sha256": "59518d9c98c791a2ef85753682ea4f0525609452e8be1072053e56eda59b77b9"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/slice-11-cli-service-contracts.execution-slice.md",
+    "size": 3997,
+    "sha256": "1d415df1d6ffceeb6ccbb099de1557171b9bda30fcb58b5c76d50016f9a2164b"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/test-placement.verification.md",
+    "size": 3225,
+    "sha256": "c890a0f85cadaab958385e32bef85ea0d8f1a11ba6e190ca5809dbe4be34ad33"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/workflow-story.verification.md",
+    "size": 3812,
+    "sha256": "b9e4afed4845fcf1adb0c670b65e463b366511fdb6a26595bfd7aaf8a06f55ad"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/i01.execution-slice.md",
+    "size": 3191,
+    "sha256": "0896cc21d187febc0d66098ee5dc7955aeb14b51d37f85bd1f16cf888de914b1"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/i02.execution-slice.md",
+    "size": 3131,
+    "sha256": "a55c0ff5314b356122960302abb6c400f0c2adcc41fb84846ddbdd61ac9ebc3d"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/i03.execution-slice.md",
+    "size": 3100,
+    "sha256": "b8cf7562e7a5c806208ecb6fd65d017682764d5b2d67d095e5f1e2fd3ef1562e"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/idea-capture.execution-plan.md",
+    "size": 2701,
+    "sha256": "6929412067cdbf6a32d0720d2f2d138953f2ed1be570836b54afe093dcc4fdbd"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/idea-capture.macro-execution.md",
+    "size": 1686,
+    "sha256": "8c633a7dae30bd04b8c5b72ce998338b27fab6db4262f7c370afd61e3d187418"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/packet.manifest.json",
+    "size": 44897,
+    "sha256": "5cd35bfea54f66519c181b663f7fab4989978315bee00080d9059e586972e9d9"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/index.md",
+    "size": 1090,
+    "sha256": "d7acb4590faf0c05c210395033dab5f9629f6b143f8d37ce909d29269fa94557"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lfc-01-plan-packets.execution-slice.md",
+    "size": 11795,
+    "sha256": "83cfbbdbb413e44fb7c1153b66aff877a733781d79dea123b0c4d8e40d4e76c4"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lfc-02-execute-and-close.execution-slice.md",
+    "size": 11774,
+    "sha256": "20aacecf557ac5a703de9d4d865d55517c37783636621405ca9eebbf56dd3274"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lfc-03-vibe-checkpoints.execution-slice.md",
+    "size": 11114,
+    "sha256": "339f2cca9caf1b45b31b25db462319d3bb68c54cfb84770c29961ab6a807e7f6"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lifecycle-delivery.execution-plan.md",
+    "size": 3984,
+    "sha256": "36f40c75a72752a8cf58eab0e6bcc9385944aad0ddadf7b51d71e2591387c7db"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lifecycle-delivery.macro-execution.md",
+    "size": 3531,
+    "sha256": "7e91e29809afa9b461de220b426ea6e68460671a7f0ff1163fbda4e4b304e815"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lifecycle-delivery.verification.md",
+    "size": 11011,
+    "sha256": "1a4e552ec36b8e0898854e701c26a31663d47d6cdd26a62544f15ec9145c0d74"
+  },
+  {
+    "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/packet.manifest.json",
+    "size": 53319,
+    "sha256": "0f3b6ab443be89a97e988c41d78c296844e9611fd1864cbb9d065932579e9d50"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-01-effective-config-reader.execution-slice.md",
+    "size": 11745,
+    "sha256": "fa9d9e03d503475204c4ffd10f26d06bf3d5f5a1b5cadf32b200b3c994a04f34"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-02-config-migration-and-adoption.execution-slice.md",
+    "size": 11491,
+    "sha256": "bc4092ea739edee81033e44f9b961bb4c793fbaccbf81a6df491b9612d9ab587"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/cfg-03-structured-amendments.execution-slice.md",
+    "size": 11508,
+    "sha256": "65c4cd039a8f6ec394853cac3b4b42fb38cd795624a64d20862015e3b97f522c"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/config-integration.recon.md",
+    "size": 8317,
+    "sha256": "4bb76dc4d72c2042257a9acdcc528dbe225a1407fb6b1a1a370e6d17e81bd333"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/configuration.verification.md",
+    "size": 8752,
+    "sha256": "6054076afddd2669b2d319c4a5947aafb6daa28d95217ab6d94b90f927641cd3"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/index.md",
+    "size": 1391,
+    "sha256": "4ed7be77de17feb2072e4d3dd709783549fe2cc23e23fb2422117100aa08b7ce"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/packet.manifest.json",
+    "size": 46080,
+    "sha256": "de7fb99f46dc75b0bc85ea38a8ca3624aedc8bc81acbac805182aadf6d433bd7"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/repository-configuration.execution-plan.md",
+    "size": 4176,
+    "sha256": "05efa67ca92aa24dd809d08ccd21f1a073ffe1a7f8a0319d676436e1dbf72021"
+  },
+  {
+    "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/repository-configuration.macro-execution.md",
+    "size": 3484,
+    "sha256": "f22d5bb1e389faf665b567cc9580cc33b65b0f5f01fb5281b4dc01193ed336c8"
+  },
+  {
+    "path": "docs/internal/decisions/capability-ownership.decision.md",
+    "size": 3672,
+    "sha256": "2c01c2c8a7e40281e82974f369395beb01c2db74d3edd5adf60a589885747dfe"
+  },
+  {
+    "path": "docs/internal/decisions/index.md",
+    "size": 895,
+    "sha256": "c4d989ffc343299e6954051c5f5955fbd2db29394ed1045fb9b5f1359cdc9311"
+  },
+  {
+    "path": "docs/internal/decisions/product-documentation-home.decision.md",
+    "size": 4191,
+    "sha256": "0b2ebffd880a0a0a3eb548cddaef28389bdc74c8089f25b0df1ae4e0318e542d"
+  },
+  {
+    "path": "docs/internal/decisions/stavel-restart.decision.md",
+    "size": 1661,
+    "sha256": "45146fcb44b4e3be0d2ef7e42efb783445b2d038edadcb76afc4495cd90e5501"
+  },
+  {
+    "path": "docs/internal/dev/agent-questions.guide.md",
+    "size": 4340,
+    "sha256": "041b62725de2774b1aec6848348eaa401263fd3b616529c02cc3803a5f09501d"
+  },
+  {
+    "path": "docs/internal/dev/bootstrap.guide.md",
+    "size": 2254,
+    "sha256": "cbad270847ba674f5da2d65c82f12596729d5e03074caa35459784ded2555cbc"
+  },
+  {
+    "path": "docs/internal/dev/change-provenance.guide.md",
+    "size": 1444,
+    "sha256": "09d275f18bc9df6a934d666375d389e519d5760e4dc7c8c282b189f387d0dad4"
+  },
+  {
+    "path": "docs/internal/dev/commit-conventions.guide.md",
+    "size": 1433,
+    "sha256": "12c434f85b11a237301bb11e5d1487d438465767e8a4f6cf9848604a2ed82345"
+  },
+  {
+    "path": "docs/internal/dev/configuration.contract.md",
+    "size": 10204,
+    "sha256": "a1eeb16b5922d09b4065c8ae70a10e22611335bb3ea0046e9840f932762d3796"
+  },
+  {
+    "path": "docs/internal/dev/contribution-profiles.guide.md",
+    "size": 1627,
+    "sha256": "f9eb7e985b269a01eeb4fa6675db309250dcbab4aec66c2887d21bee94948e6b"
+  },
+  {
+    "path": "docs/internal/dev/existing-system.guide.md",
+    "size": 2428,
+    "sha256": "5fd41ba61fecd50b89f6de3b598bbc1af02480498f43398ee5b1344300064b7f"
+  },
+  {
+    "path": "docs/internal/dev/framework-adoption.guide.md",
+    "size": 3692,
+    "sha256": "d99e8cd72d925f90de7eb41f3160e14e0cbcbbf24aa893e3add95b0c451e70b0"
+  },
+  {
+    "path": "docs/internal/dev/framework-origins.overview.md",
+    "size": 10396,
+    "sha256": "5fe6b311f5d1d9b3554bb15a4a61599db4469fd85e40a3bad84b6a6eb46de322"
+  },
+  {
+    "path": "docs/internal/dev/git-guards.guide.md",
+    "size": 4711,
+    "sha256": "b049c3086ae739f2feb03baf8325e7abb8bfc41aeb9636ae4a891496ff2a8750"
+  },
+  {
+    "path": "docs/internal/dev/greenfield.guide.md",
+    "size": 1815,
+    "sha256": "68a46f58f982caa577dba54eb39484b44f41d6a7589eb12af568804d8ee81d49"
+  },
+  {
+    "path": "docs/internal/dev/index.md",
+    "size": 903,
+    "sha256": "dbfe01b6ee575017dc0cbe3f0a4ca63f22e5eccb3ab0a9974bc6812a63e1e117"
+  },
+  {
+    "path": "docs/internal/dev/philosophy-extraction.overview.md",
+    "size": 4537,
+    "sha256": "71f79bbe234418d75c55cb2ea94156993409711c487d4fb3ec63c6a9c57758b3"
+  },
+  {
+    "path": "docs/internal/dev/portable-public-guides.overview.md",
+    "size": 714,
+    "sha256": "65f697f1fd0356641d45dc9024c01090922e1cca2e7f30c4b1b393971fecc837"
+  },
+  {
+    "path": "docs/internal/dev/profiles/backend.profiles.md",
+    "size": 845,
+    "sha256": "6b67417ee34c1ad93bdaee50a16d3218b895f027d4d572a8bdef31111ebfd2b8"
+  },
+  {
+    "path": "docs/internal/dev/profiles/frontend.profiles.md",
+    "size": 835,
+    "sha256": "c74ac0676f2af90903ab2cc12296dd396f93dcaa71ba3b48191f4bfd251d5679"
+  },
+  {
+    "path": "docs/internal/dev/profiles/index.md",
+    "size": 327,
+    "sha256": "bd6a81fc86d6967c3d0f8f5e01a7a69dc7d44eedf0d43f325390c0d0e62aead6"
+  },
+  {
+    "path": "docs/internal/dev/profiles/java.profiles.md",
+    "size": 872,
+    "sha256": "6750dbf88e88d9c28072a53e263fa51ec2ffb63206a8c4fc3673d6415fdfcd18"
+  },
+  {
+    "path": "docs/internal/dev/profiles/python.profiles.md",
+    "size": 857,
+    "sha256": "c8bc2aa93df131f673fbf8eee59b1b5aa551ac12bd8f0fc47c234a3371e1f2aa"
+  },
+  {
+    "path": "docs/internal/dev/project-profile.overview.md",
+    "size": 7945,
+    "sha256": "4b071a44f548bd60198ba6efac81dc5655a680ce8179cc8af9753b74dcb050f2"
+  },
+  {
+    "path": "docs/internal/dev/repository-history.guide.md",
+    "size": 1766,
+    "sha256": "69056489b13309e933b2ca299b96b057e0c94ee80e5911cb43726f42879571af"
+  },
+  {
+    "path": "docs/internal/dev/repository-migration.guide.md",
+    "size": 2565,
+    "sha256": "0e331ee328bed5ed2be541f40db1468b50df6800bee482856075e8cff2a36a7b"
+  },
+  {
+    "path": "docs/internal/dev/research.guide.md",
+    "size": 1869,
+    "sha256": "211a3451401dc17927db19323afbc7c8a716b63299cf92c21c65c001728bbdd0"
+  },
+  {
+    "path": "docs/internal/dev/story-workflow.guide.md",
+    "size": 3886,
+    "sha256": "e6d7066e387c02bc695aa06b6b61ece4d8e784d53de2a605fe55d04ed36cb420"
+  },
+  {
+    "path": "docs/internal/dev/test-placement.guide.md",
+    "size": 5214,
+    "sha256": "139bc9189297184d17f5bbb7c8980352ddc75bef3a5bc4aab4fec654fa4d3f47"
+  },
+  {
+    "path": "docs/internal/index.md",
+    "size": 2665,
+    "sha256": "39a5d88b2c539c766ac82f5d1d80ff1d85df7082c1aa929d6d8386c0aca8c496"
+  },
+  {
+    "path": "docs/internal/philosophies/ai-collaboration.philosophy.md",
+    "size": 2117,
+    "sha256": "d7d610f78e6315fe5fc9dec0dc73b36bf1c83cdff2cd4b716acf8a6bbf5bbdc9"
+  },
+  {
+    "path": "docs/internal/philosophies/architecture.philosophy.md",
+    "size": 1717,
+    "sha256": "6bb56c8e0484c8ce64ed035d86d36bee22ddf08d875b1060d5c9e0cf20570c4f"
+  },
+  {
+    "path": "docs/internal/philosophies/capability-ownership.philosophy.md",
+    "size": 2636,
+    "sha256": "6b10c5a780808371acae824829c5bdc833f7f65002f7e816cf83cd22df978f5e"
+  },
+  {
+    "path": "docs/internal/philosophies/cli-tools.philosophy.md",
+    "size": 3646,
+    "sha256": "41bcbc8c33bba5839ffbd909f7cd9005def1e358f9ccb61dc55b9f7ab8fe17b0"
+  },
+  {
+    "path": "docs/internal/philosophies/code-quality.philosophy.md",
+    "size": 1732,
+    "sha256": "dec01f3f8d7a8128d59ed240299ee8f4d292d6d5066ae8a96e179eadb38c1bef"
+  },
+  {
+    "path": "docs/internal/philosophies/data-and-persistence.philosophy.md",
+    "size": 1789,
+    "sha256": "4bf233f229e68aaf7a41db8c70e38254b3336ea92d450d9724f745463512a27b"
+  },
+  {
+    "path": "docs/internal/philosophies/delivery-and-infrastructure.philosophy.md",
+    "size": 1581,
+    "sha256": "1a8616b6a9f9b1bbe8297cf35b2af844fa77ff4b3e15fa961b7dd6f5eb2b5cfe"
+  },
+  {
+    "path": "docs/internal/philosophies/documentation.philosophy.md",
+    "size": 1894,
+    "sha256": "564ca88fe54923c00a2c5b2a1e72f622b77054afcd0da57570e87813efb82d4f"
+  },
+  {
+    "path": "docs/internal/philosophies/index.md",
+    "size": 2294,
+    "sha256": "256d37d0f151c88f17b2d069da58d45f5bcd8368ef5008e67b1e489e61bcea6c"
+  },
+  {
+    "path": "docs/internal/philosophies/interfaces-and-accessibility.philosophy.md",
+    "size": 1746,
+    "sha256": "c07bdf7607fbde63d622a40eb2cfc6930d600bfc0efa3402788254c2197ffc1c"
+  },
+  {
+    "path": "docs/internal/philosophies/observability.philosophy.md",
+    "size": 1399,
+    "sha256": "abc2b0fdd36c3819e6d40f2fbd3fbc4d2cc00ca942b3bdd10e6b8712750137ef"
+  },
+  {
+    "path": "docs/internal/philosophies/product-intent.philosophy.md",
+    "size": 1344,
+    "sha256": "ac14313a80d63e84a4350119077a96eaafc4b347ac711c9f17c81ee35e115918"
+  },
+  {
+    "path": "docs/internal/philosophies/security-and-privacy.philosophy.md",
+    "size": 1652,
+    "sha256": "e802a6e7c12308969bf5575ee5b870d0b23ff89f3e639f6802de2ec69962c757"
+  },
+  {
+    "path": "docs/internal/philosophies/stavel-testing.philosophy.md",
+    "size": 2408,
+    "sha256": "12e77cba5800944acd4773ed07b84472ae58d09222c0ba367fcc3d92474f971f"
+  },
+  {
+    "path": "docs/internal/philosophies/tooling.philosophy.md",
+    "size": 2562,
+    "sha256": "c2535f277f58f36df18268a5778b36ff3c61d169d2eeb0d845f5fe5e292602db"
+  },
+  {
+    "path": "docs/internal/philosophies/verification.philosophy.md",
+    "size": 1956,
+    "sha256": "dbea4c30f466d160f28a787efaa3cf0a2e1871cdef477a95cbafbb2dffda1c30"
+  },
+  {
+    "path": "docs/internal/process/default-conventions.decision.md",
+    "size": 2465,
+    "sha256": "6826a0de885db2999a09462459f84170ac78df1db0068273d7995f12dbbc9eef"
+  },
+  {
+    "path": "docs/internal/process/development-constitution.policy.md",
+    "size": 4864,
+    "sha256": "3604b27377ee3e50cba9700851d36ac9185e9f199a1f691b2f0b053fb51a571e"
+  },
+  {
+    "path": "docs/internal/process/development-lifecycle.policy.md",
+    "size": 3672,
+    "sha256": "efd599bb350177ee32edc879f61a05414c86e73392b33d6c8049af7f4f438a4e"
+  },
+  {
+    "path": "docs/internal/process/documentation-hierarchy.design.md",
+    "size": 10074,
+    "sha256": "22c24e842a74565716e330cfae85eea31fbd48d8d67f92f106b16a2ee0041b65"
+  },
+  {
+    "path": "docs/internal/process/documentation-taxonomy.policy.md",
+    "size": 3990,
+    "sha256": "b6a259470ebc72150204d29086f8b424bfad2af3958f0044dd6aade6f81673c0"
+  },
+  {
+    "path": "docs/internal/process/framework-extension.policy.md",
+    "size": 2326,
+    "sha256": "b105b597b42861cc600b7156a58b3c6ef5eab7ab9cab236d582bbc82ae1387a8"
+  },
+  {
+    "path": "docs/internal/process/index.md",
+    "size": 498,
+    "sha256": "0bdb3fdbd11bd3dd5bca40bd728a87723f1302ee2d71c729d5c453e829c5dc3f"
+  },
+  {
+    "path": "docs/internal/process/naming-conventions.policy.md",
+    "size": 2548,
+    "sha256": "c658db0db82a731b5ceed2c89758a4b4d6f116a8b5b3dc81b1d73de3cd5fa1e6"
+  },
+  {
+    "path": "docs/internal/process/prompts/design.prompt.md",
+    "size": 1750,
+    "sha256": "641f58a505862976a80de386f29fc20984992902e40987bb2bf52511e661efea"
+  },
+  {
+    "path": "docs/internal/process/prompts/execute.prompt.md",
+    "size": 1992,
+    "sha256": "d62e96c90e87494e915f9ef1da986200eda596b224440f085703dce708dfd3fc"
+  },
+  {
+    "path": "docs/internal/process/prompts/experiment.prompt.md",
+    "size": 1237,
+    "sha256": "d8926bb85f61e41a6d50ebf73534a8e1894f2be74497cab11bae075c75781be4"
+  },
+  {
+    "path": "docs/internal/process/prompts/explore.prompt.md",
+    "size": 1015,
+    "sha256": "bfd968fd799409b17b700de4c7e3501856c73b673d2525489f8ab0e6e038da5c"
+  },
+  {
+    "path": "docs/internal/process/prompts/idea.prompt.md",
+    "size": 1190,
+    "sha256": "a33f0b288a8002170c3935bde711ebbcbb8f0fe5b57be770193495651bdc9b05"
+  },
+  {
+    "path": "docs/internal/process/prompts/index.md",
+    "size": 2375,
+    "sha256": "b9c164b8a44fe0a35762fbd206455cb66b23f4aae3e8a1e7344fb4346bb577ae"
+  },
+  {
+    "path": "docs/internal/process/prompts/plan.prompt.md",
+    "size": 2943,
+    "sha256": "51f5ffe7d9177721af3275e59a13c13d2a453e74a843abcf9f1e43ffbc73703b"
+  },
+  {
+    "path": "docs/internal/process/prompts/review.prompt.md",
+    "size": 1106,
+    "sha256": "8f9e21fa6d9d695e9ee5be78ab71defc4bb21e5407c02163f96b5c996e1503ed"
+  },
+  {
+    "path": "docs/internal/process/prompts/strict.prompt.md",
+    "size": 1767,
+    "sha256": "f1699f0c5848ada96bea0b66fc0b3967b2d662600bf9448ef9421aaff06acf77"
+  },
+  {
+    "path": "docs/internal/process/prompts/vibe.prompt.md",
+    "size": 2360,
+    "sha256": "ee2064f054fd60e028ef890899beb69beba486fbc5e4a7c561ccfadbdda4344c"
+  },
+  {
+    "path": "docs/internal/process/session-handoff.guide.md",
+    "size": 1355,
+    "sha256": "2260bff2c8c09f891f9952233480692172f7322ad4f7be3143a4180626621ce0"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/checking/checking.design.md",
+    "size": 2176,
+    "sha256": "14ec67db9dcfb9809305b621a8822e4d5b248f0f2f6fb5c08020eb3ecdb2b377"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/cli.design.md",
+    "size": 7088,
+    "sha256": "b333424048949a794dcae878b9543d78e2f4b50f234a774916be9472d9368643"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/cli.overview.md",
+    "size": 1832,
+    "sha256": "217be6195eebc0c442573c77af5fdb2b8313c084f32e5ae00783d7a5505159bc"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/cli.status.json",
+    "size": 23505,
+    "sha256": "36567d60d77c7cccdf4e37f5c0ba4d97e15507ccf2216bbfa4a8507ebc97f707"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/doctor/doctor.design.md",
+    "size": 2488,
+    "sha256": "feb9cf6ee07830935128a950fbd9011c67c8a75684e96e8fa97d8d0efe8969de"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/help/help.design.md",
+    "size": 1895,
+    "sha256": "ba324ff25957903609af7c8449c6d207ee3905e282dbab0b73136e7f9e3a4c85"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/idea-capture/idea-capture.design.md",
+    "size": 1946,
+    "sha256": "46b610175df47ecc6032b7761c18165abc326b3877f44b0c812f3e394fbbebf0"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/ideas/idea-concise-source-backed-status-for-in-flight-work-105d5c53c7c2.recon.md",
+    "size": 3273,
+    "sha256": "975e2aafb7b0904baebe37c8558ff58e599afdcff58cc7d794ed3cc39ee46b69"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/ideas/idea-install-the-selected-host-skill-during-init-c07a28878428.recon.md",
+    "size": 2727,
+    "sha256": "323ebb1d6cb167eaf73d6800a83ae55b9715557162b927a3a6bbd1548016c2c8"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/ideas/idea-refresh-managed-skill-information-when-stavel-is-1aa44c230f06.recon.md",
+    "size": 2769,
+    "sha256": "a997abe83b7f7c7f3574f30f9bd4fbb06a49e33b3a766803ef177fcdd38220e3"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/ideas/idea-review-lifecycle-metadata-and-checklist-consiste-2fc72e932556.recon.md",
+    "size": 3153,
+    "sha256": "55d235a90bf2d0ff7e2187657a939a94d266d5bba46a3abb9b3962955ab3e19d"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/index.md",
+    "size": 4387,
+    "sha256": "b0efc1b3d8960c90dfbc6eec1d449d492f2228a372a5e37fe922b65e4a1a4ee3"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/commit-safety-hooks.design.md",
+    "size": 7485,
+    "sha256": "9934c4dff366018a7809d00f36af9ca8359f3200e6c4324a8962f9c966357674"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/commit-safety-hooks.recon.md",
+    "size": 1695,
+    "sha256": "60fecbfaf906336a3b35d4bb6a539c8c03878e4d4c778caa3bae06f515c5c00b"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/init-01.execution-slice.md",
+    "size": 9358,
+    "sha256": "f689e63498833bb395b13fc7579752fd3b0e4aeade19e4433068d496bc32150c"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/init-02.execution-slice.md",
+    "size": 10052,
+    "sha256": "4e9b5ac15e7fc0861e09f03f3c1712ad13d35401f0fc2b262d0241783cb98a22"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/init-03.execution-slice.md",
+    "size": 9154,
+    "sha256": "add658f1b3d2d1ee05486b6204909b7a2866cb87ce9a046e8d6f1a273766f497"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/init-04.execution-slice.md",
+    "size": 9242,
+    "sha256": "5f4fbb8cbecd83b4d2185c31b40fcff9c1dbc0bf765be5882aa9bd21fdb24587"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/packet.manifest.json",
+    "size": 2385,
+    "sha256": "b89709f0c06b3b2d4c6568e4e45b0be78cd24f80edb7030323cdc378a7c30482"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.execution-plan.md",
+    "size": 5485,
+    "sha256": "2bffcbe55a677756e63a7c2b135ea6efe60e60c795eeb2f48dc3d848abfebc50"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.macro-execution.md",
+    "size": 1377,
+    "sha256": "f230329c5df0317a97b61a025572f8e0d8b413ccb2c0becee37a737041746924"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/first-release-initialization.design.md",
+    "size": 17310,
+    "sha256": "0d09ba896914872076529ce5eb8c1be88f790b8dbf70a630680abd6f9dfb9a6b"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/git-guard-controls.decision.md",
+    "size": 3377,
+    "sha256": "6e8dd37e451f0876b5895cfb6df2bb8e4ccc99a0830502c870690dfb6e4821f0"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/git-guard-controls.verification.md",
+    "size": 3170,
+    "sha256": "26030102ec440afbb4dc1ac3a7f620bb441114db853b67c18db135d60e8b4f23"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/initialization.design.md",
+    "size": 3620,
+    "sha256": "3e06f42ef9398f36da5199e0fa32ec8f4061dbad63bb0d8e8cd3dd35ce2355ff"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/repeat-initialization.decision.md",
+    "size": 3337,
+    "sha256": "ee23fed73f71d41bc8b47d64b7a2c03b2f7adf394f9bb3d90c3bad334d74a0ae"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/initialization/repeat-initialization.recon.md",
+    "size": 15780,
+    "sha256": "e6204074a40c6038353dd3ceaf1287b4a7feb61a6d169f6024611bbde4a2c0eb"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/inspection/inspection.design.md",
+    "size": 1807,
+    "sha256": "9a5a1c76db8f2461731ae320eae5018f3c549bafea0fa93a6d1a4c297b966ef8"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/markdown/markdown.design.md",
+    "size": 1733,
+    "sha256": "aa4010d12eacc910b5c6a052d67a32f3f1fa7985e630a74db6392af3af5a43aa"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/migration/migration.design.md",
+    "size": 1719,
+    "sha256": "1b392d88cd32eeb62c7b521bd2e88e2e59058e88a24fc8520008c305d3ee5dda"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/planning/planning.design.md",
+    "size": 2409,
+    "sha256": "fddeb517442b9c75cc2be46777823657b2db4524e58e2d618c6dc664de837cb1"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/service-verification.test-plan.md",
+    "size": 11535,
+    "sha256": "751fdb996d4140edb52238f5819bead745334889933bb92d4f10c3e60ec46c47"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/services/distribution/distribution.design.md",
+    "size": 1524,
+    "sha256": "4a831e05c08b97f617e3059b2de1acff926ccc86634cec17202dd8204ed5ef28"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/services/filesystem/ci-paths.verification.md",
+    "size": 2790,
+    "sha256": "6a681794c9489c951b50d02296d91a1ffaccfdedf5b888199fe8c9f345cb9165"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/services/filesystem/filesystem.design.md",
+    "size": 1642,
+    "sha256": "d1cdc1a268c1f4e84ed9e84d14d9e9e9a97633166822a6c8ac60f5214de056bf"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/services/naming/naming.design.md",
+    "size": 1491,
+    "sha256": "9eaa43d1bab2834bdfe557b8f70b50d4c5793db6646382c190b9679501e84553"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/services/policy-support/policy-support.design.md",
+    "size": 1620,
+    "sha256": "8e9d2759f71bf78699c4296b8dfc1b708ff0976a9c7096cdff46c0bc12061595"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/services/testing/testing.design.md",
+    "size": 2565,
+    "sha256": "15963eb947c1d85957b189685fbd5684d3c137ebe5df0298fc3b29525e9cdd00"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md",
+    "size": 6172,
+    "sha256": "bfa78baa0d79ea113fdc6485406436e5855321e43065e5860fa98b25115f00d8"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.macro-execution.md",
+    "size": 1574,
+    "sha256": "a8fb1f8ba6d4cac970606b93873339c61dd68bd76e5b20d1a5237a5000676daf"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/packet.manifest.json",
+    "size": 2794,
+    "sha256": "074ca3e9fb9ed0a1e1d5b0b33813278200150c9999505ebd4ca057f0496ba5cf"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-01-baseline.execution-slice.md",
+    "size": 8705,
+    "sha256": "5f9718f85e8a4d592b72e063f6caea500ee4398bc53fce7bb3d465cf653425e9"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-01.verification.md",
+    "size": 2781,
+    "sha256": "4f7c58e9e6485c89fa03d47ab325e14d5dc65135d2267b9b55d98a3e85474ce9"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-02-managed-core.execution-slice.md",
+    "size": 8923,
+    "sha256": "58dfc0d113f4733a0eddab745b418877f01d03597a929f9442047a8d7fcfaeb2"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-03-host-entrypoints.execution-slice.md",
+    "size": 9190,
+    "sha256": "1aa0e8d942621b6ec4f1fb432c33ee70790aeb2c3acf53a7c67ef50298fbe982"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-04-refresh-removal.execution-slice.md",
+    "size": 9024,
+    "sha256": "6b4d7df35d64a3390a3f3d91f1e8c9123d08357157b42d0f8bd66e43267f71d1"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-05-release-evidence.execution-slice.md",
+    "size": 9012,
+    "sha256": "299bead6fd34ceb52ecd206e069e09d99960a6004f051645eb7ba8e6f538e169"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/managed-skill-baseline.decision.md",
+    "size": 5698,
+    "sha256": "105de6909b7e6907dffba228ec6c95326adfb7f86e0b9494ea5d80067283e1e2"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/managed-skill-installation.design.md",
+    "size": 18056,
+    "sha256": "5ac24cdd8cb9b11f7e224f49a06d40f6c84e4ef8d3db8ec1047a133aad77d211"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/skill-export/skill-export.design.md",
+    "size": 1676,
+    "sha256": "ec4228d980cd5b92093cc639d6be9963b2d6f986e500531f2c52611098e89d20"
+  },
+  {
+    "path": "docs/internal/product/capabilities/cli/work-management/work-management.design.md",
+    "size": 4529,
+    "sha256": "27252961435845a831731657e6d11c8dce005e85ccb8706bb530cbaef4d0c432"
+  },
+  {
+    "path": "docs/internal/product/capabilities/index.md",
+    "size": 903,
+    "sha256": "ac0ebf6031abb1010b88aafbd5e8979626ca02d83a4f02b8bf964e63c57255a5"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/delivery-workflows.design.md",
+    "size": 15984,
+    "sha256": "5f036ee3d5b7678503192a02c733eb82c2a26632ee74a9fdb16a7fd8b7640330"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/first-npm-release/first-npm-release-plan.verification.md",
+    "size": 4421,
+    "sha256": "bc30d69518c6bf54a2fb207d3e301c3959967b7d1ab802078ecbaa1b7e91639c"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md",
+    "size": 8789,
+    "sha256": "6bc5b6282ea996b5877a0d4aa3a44f32ef978d4120147c10516df1d63caf57c9"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/first-npm-release/index.md",
+    "size": 783,
+    "sha256": "554b67bec0e015247b3831da094195699053bfb96edb5a03e16f1c92465a89c5"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-01.execution-slice.md",
+    "size": 7666,
+    "sha256": "af19210af02d6336d73b400a9f3486fc8b15f7fed389ade47973a0fc56e84202"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-01.verification.md",
+    "size": 8428,
+    "sha256": "ecb5e009aed9f906afbe16391357414cb7622063891a907ffb8b6819c230c70a"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-02.execution-slice.md",
+    "size": 6990,
+    "sha256": "8c7fcdad5e6a92702439cb919ab29fe1a9359092742f8d47632bceb49f7a0676"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-02.verification.md",
+    "size": 5608,
+    "sha256": "5e8f1d7127089c1c68951b0b55b57df90be53543a7a97ede5271b4bdf04e2bae"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-03.execution-slice.md",
+    "size": 7605,
+    "sha256": "0f7879d9ce4f87a5fcf1b90f2f9f5b25ecaf16ea76a9836c9a24e801124320a8"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-03.verification.md",
+    "size": 10207,
+    "sha256": "142ca5484adb791559165597f178d46d2860aec9117f98a1cfafcdb21fc64d62"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-04.execution-slice.md",
+    "size": 6945,
+    "sha256": "3376e7e0288882e33323de581e64defc31ba4cf22d2daa6a00a5fb2c26e95f3b"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-05.execution-slice.md",
+    "size": 8168,
+    "sha256": "14b8f4bfe2c3b25dcd308ea57c5576efa09421a2e12b3b8a1f364d7c71a00cf4"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/packet.manifest.json",
+    "size": 2328,
+    "sha256": "7d6c2ae4bcfcc86769c527e2f841d389a00840b96c5a6df0385e0d3ceee04dba"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md",
+    "size": 5437,
+    "sha256": "f04de60d3203cb643c068ac13ef55cae59ddd688759fc6a139eec269f72b3d79"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.macro-execution.md",
+    "size": 1378,
+    "sha256": "6c9c624bf8301ee5bb8a09491e5acdd96d2b850538fd16f06c1c28c2b9185a7f"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/global-installation-and-skill-availability.recon.md",
+    "size": 17817,
+    "sha256": "f3f7077f8afb9129c712e1da78e3935d0612a8e4751368c0be3e944d47047f88"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/guided-setup-and-repair.recon.md",
+    "size": 47607,
+    "sha256": "e92cdcfbb9e48dfb954ab746bc92fb7d71067f7bea01db3bd428828e6c3a8e6a"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/guided-workflows-delivery.verification.md",
+    "size": 6012,
+    "sha256": "4246ee41677b0590591e547866112d25bd229689e7e5c46242a24350360ae875"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/guided-workflows.decision.md",
+    "size": 13022,
+    "sha256": "18c79e0fa3d2646ed3a823f6f9dbd5462c5a640cb062805bbe8ba9a9715b685e"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/guided-workflows.design.md",
+    "size": 23504,
+    "sha256": "fe3e679539548aae9715b164df9317d2aaa89ec437336b3bb5c0f41d6522a820"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/guided-workflows.requirements.md",
+    "size": 19660,
+    "sha256": "09f3d4b4cc8b78a383b5f43ed324553cab1b7f621b0cf55993ec5fba768f8866"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/guided-workflows.test-plan.md",
+    "size": 19752,
+    "sha256": "9f2b572f6601f0777965cf780ec14f7667307453df527e5b38385a98837af3d6"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/idea-capture.design.md",
+    "size": 6168,
+    "sha256": "4bfed19f0113eb821b3664d58d4fbfe8b8af71744b1e1f3e0795b000752c9dee"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas-delivery.verification.md",
+    "size": 5573,
+    "sha256": "a01c6866006efbdb0a2ceb6d5823f89891eb190d31343bd920417b63a752ba8e"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas-execution.decision.md",
+    "size": 1758,
+    "sha256": "dc714436ef9488c671cfb2738ca5779ff2c15340c5311440e30065f9834c03b2"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas-philosophy-review.verification.md",
+    "size": 3421,
+    "sha256": "b0966c15cf7cbbf9aa017e41462d42ffe0b4d4b78808314ff693908357089541"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas/idea-configurable-issue-and-task-links-in-markdown-me-e179b5fdce09.recon.md",
+    "size": 2605,
+    "sha256": "f4cd4e68a357a528d70505490e568a65762cf35348e73280b771f8293416824d"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas/idea-first-class-owner-local-ideas-directories-in-the-4efba81797b5.recon.md",
+    "size": 2745,
+    "sha256": "efdac6becb3a5a9eb4f866f39b039fdbf384bde3aa084d85e912ba20a742f68a"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas/idea-global-npm-cli-and-discoverable-portable-skill-a-8ee9d28fd544.recon.md",
+    "size": 2413,
+    "sha256": "f46b958893b2bec1767d2d4c5d82f757bda2018b41c403679ee21b5ede21fe68"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas/idea-optional-issue-tracking-with-editable-idea-and-t-5cfa5c44cb7f.recon.md",
+    "size": 3024,
+    "sha256": "25a4949b20f9c1b80dcd52b872c8480b4680d18a9e1fc16a40304c6e338fd406"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas/idea-readme-mermaid-diagram-for-the-recommended-workf-a7ff10a31a44.recon.md",
+    "size": 3025,
+    "sha256": "0b5b245551f0fff074b4bf0cc1cc05e023c6a2625d076efda80f656bff30b22b"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas/idea-sparse-quick-start-readme-and-contributor-entryp-45df03870e37.recon.md",
+    "size": 3121,
+    "sha256": "b32d540838536e3db42c362b5f6f907325acc6c544ad5ceaa067046d0aacc22e"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/ideas/idea-task-workflow-for-actionable-work-alongside-idea-fe774546d112.recon.md",
+    "size": 2343,
+    "sha256": "26dccfeabf139704260fce63d3dbac34f86381317cb097847ea7f05d94edfad9"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/index.md",
+    "size": 4127,
+    "sha256": "0d7bf9f05951934a3cdcdd07e8e25f1c0e7367ca0e9e5a35c4b9bf29fc0e2e20"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/public-onboarding.design.md",
+    "size": 16984,
+    "sha256": "d1fc6d3a263318cb3918329e45d40b7efdcaa98b395ae24e6f8ecd478082e38f"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/guided-workflows/workflow-ideas.recon.md",
+    "size": 7895,
+    "sha256": "5de87f1fcc846aa4e447020e7ec195693caf426d5de614b57089661a00a40e7e"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/index.md",
+    "size": 951,
+    "sha256": "0429984fa9eb6c05dc53c501ccdec59bdd02fca64c1c7a378dc0a2e02e2c124b"
+  },
+  {
+    "path": "docs/internal/product/capabilities/skill/skill.status.json",
+    "size": 33793,
+    "sha256": "2906b2f47e79ccbbe31ca30bc3c8616f2ee52dd3b3c0d3728e7867831df93b3e"
+  },
+  {
+    "path": "docs/internal/product/contracts/configuration/index.md",
+    "size": 1311,
+    "sha256": "c1fbd7e1755d391800712115d1b3243f8f3e71ef13241d88210d12b4f8d5dcc1"
+  },
+  {
+    "path": "docs/internal/product/contracts/configuration/repository-configuration.design.md",
+    "size": 10818,
+    "sha256": "6384d7e9b976a1753f6e32fe0a259e99368e13d2c14e9284e2b2d0a543844563"
+  },
+  {
+    "path": "docs/internal/product/contracts/configuration/work-status.design.md",
+    "size": 8010,
+    "sha256": "ff95d5bc0603a8381aa487edd405edec668dc30f17c83423a74c50ee15e7ba49"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/dependency-snapshots.contract.md",
+    "size": 1737,
+    "sha256": "83db349d489f9c6d102a6fd7aaa46a0c870fc7c71573d65dea6dc703904cec84"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md",
+    "size": 5041,
+    "sha256": "0faf402ece68aff43e4bb0cd94b60558f2547c66213ac3107406ccb4de37f3ef"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/execution/first-npm-release-validation/first-npm-release-validation.macro-execution.md",
+    "size": 1382,
+    "sha256": "6802d8f42a06dd408d19b2a9b3f155a15ab1a051a530998752050b28196e3728"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/execution/first-npm-release-validation/packet.manifest.json",
+    "size": 2093,
+    "sha256": "464f469f4567211ddc17f46875a7e8540eebc842ac7b4c92b51d58c955e69510"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/execution/first-npm-release-validation/rel-01.execution-slice.md",
+    "size": 7103,
+    "sha256": "c28a6c884a3a74244bb400ccd4de4c85e626c41a4f986fe517a6e8f484468612"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/execution/first-npm-release-validation/rel-02.execution-slice.md",
+    "size": 6969,
+    "sha256": "9dda5e1dd778ea108341f4381c1f735a0564a2479e27041cee229403318aa41f"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/execution/first-npm-release-validation/rel-03.execution-slice.md",
+    "size": 7663,
+    "sha256": "329a3e72df9e7da49bdd6641edde2d4ddd392af0a56f35bf116a81512d012243"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/execution/first-npm-release-validation/rel-04.execution-slice.md",
+    "size": 6925,
+    "sha256": "05fbd638dff38cbde2cfdd2a064918f7d2c16a26fa3c1c89a828d7e98a9ad2d5"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/index.md",
+    "size": 1006,
+    "sha256": "bcbb9a07d7127090c14b6f9770aafd1d78b1a34d1792578ed9ce4196995b7f56"
+  },
+  {
+    "path": "docs/internal/product/contracts/distribution/npm-release.design.md",
+    "size": 7264,
+    "sha256": "87f6329a538ee6669ce7c548eac7a4979b798f6463ef7b163fcceec81a0144fc"
+  },
+  {
+    "path": "docs/internal/product/contracts/framework/first-npm-release-preparation.verification.md",
+    "size": 5209,
+    "sha256": "53c475adf83af33c65a3cb15191f43df1b32325f5475a762f12204f7c42279dc"
+  },
+  {
+    "path": "docs/internal/product/contracts/framework/first-npm-release.requirements.md",
+    "size": 9658,
+    "sha256": "8449b99c8145eb2300c82d766253901d39a76a256c4fd1a6f7c01ce802e6591b"
+  },
+  {
+    "path": "docs/internal/product/contracts/framework/first-npm-release.test-plan.md",
+    "size": 7412,
+    "sha256": "852fac17d8ccfe18340230f9c1900ca2766c34edb30d1c935207ee61a665179d"
+  },
+  {
+    "path": "docs/internal/product/contracts/framework/framework.design.md",
+    "size": 3720,
+    "sha256": "5a5e63279f228bd06e8a76429cdbc730cebcd6c94287ebe7e2f81122d3f51a68"
+  },
+  {
+    "path": "docs/internal/product/contracts/framework/framework.requirements.md",
+    "size": 5101,
+    "sha256": "e4fab3a5b3206e3d91a33f074196787c8f6b07e9a4948061f57ed8c2c0a48012"
+  },
+  {
+    "path": "docs/internal/product/contracts/framework/index.md",
+    "size": 1411,
+    "sha256": "b4654684cac1d02e7c540783f33e50890fdbb4ea6019474a2c2b3bb34c0fff34"
+  },
+  {
+    "path": "docs/internal/product/contracts/index.md",
+    "size": 1012,
+    "sha256": "366952fcb3ada0b5ce85ab9fc5ac696a59bf908974609b2e3f3ee00984953681"
+  },
+  {
+    "path": "docs/internal/product/index.md",
+    "size": 1437,
+    "sha256": "6535dbe3d3438199e712a6f216c2f7ec581b23fbcea6b69501d8d70f12c3f7cc"
+  },
+  {
+    "path": "docs/internal/product/product.overview.md",
+    "size": 4917,
+    "sha256": "fae86e21d7f8a6ded9b56a78556bc2545b23e824e1114a3dbda02151147c7c49"
+  },
+  {
+    "path": "docs/internal/proposals/index.md",
+    "size": 756,
+    "sha256": "03743ba41d1f3aea868104e21eefe75f64c4aaf0b1cff0f5e5b97bd174393a7a"
+  },
+  {
+    "path": "docs/internal/templates/agents.template.md",
+    "size": 3109,
+    "sha256": "65177021b0740687e53b5012f08d38f0d10926f48a25e57e4fdeb72ae37cafe5"
+  },
+  {
+    "path": "docs/internal/templates/design/accessibility-plan.template.md",
+    "size": 1082,
+    "sha256": "7f2592e050db4ae7a48cf5fd4cbc33634d5bbd5dfdcfdc4e94998d7ef6252327"
+  },
+  {
+    "path": "docs/internal/templates/design/architecture-diagram.template.md",
+    "size": 1000,
+    "sha256": "571dea38e9efc082a1f43a8d4c92b5c06c2b30d9c1bfa8dece67caff9fc1cc2e"
+  },
+  {
+    "path": "docs/internal/templates/design/authorization-matrix.template.md",
+    "size": 1063,
+    "sha256": "4803c55833064b8bb15e44d37f96105c99e6145e9f334ebcc21aeb5519f8a6fd"
+  },
+  {
+    "path": "docs/internal/templates/design/backend-design.template.md",
+    "size": 1082,
+    "sha256": "52cc356f96d35b0975755a19205895ddae9c021b6a8c39e1db4bd6054f45273d"
+  },
+  {
+    "path": "docs/internal/templates/design/decision.template.md",
+    "size": 998,
+    "sha256": "109776d087343ddc5ab9c643cfa664ea303feedba5b1e9f593e39b4d962ecb86"
+  },
+  {
+    "path": "docs/internal/templates/design/design.template.md",
+    "size": 1306,
+    "sha256": "8ecd0d8c5092747a0fc87d8cf833bbed5ba19ba9990edde8d2efbbddecc7656b"
+  },
+  {
+    "path": "docs/internal/templates/design/documentation-plan.template.md",
+    "size": 1033,
+    "sha256": "c19b1b2a7de28e50172d02ed8d3cc5780e30c24b80a3536d500ba97c1b5eb552"
+  },
+  {
+    "path": "docs/internal/templates/design/help-documentation.template.md",
+    "size": 876,
+    "sha256": "9cdaa3f71e235803dbd7925bc020ab297b07df04081a6368cd864bb2a3a92d34"
+  },
+  {
+    "path": "docs/internal/templates/design/index.md",
+    "size": 512,
+    "sha256": "d35be6a27bb02859f08b1c0d74cb4316cd188224c0ffaf2a0eb6490a3d6b5426"
+  },
+  {
+    "path": "docs/internal/templates/design/interface.template.md",
+    "size": 1176,
+    "sha256": "6b0fa620c5d926711f45b6d1e854ab7ec3f1034dec8ae4f83fd4176ea1ef02df"
+  },
+  {
+    "path": "docs/internal/templates/design/observability-plan.template.md",
+    "size": 951,
+    "sha256": "a52534be76d550b49fee5a7e7bada674d6f452cf98ca6840a3d0e3a55381d677"
+  },
+  {
+    "path": "docs/internal/templates/design/philosophy.template.md",
+    "size": 1056,
+    "sha256": "0c8c956d5c81d5dd4663562b394e99a7006868dbaec00164884e3cdefa8897df"
+  },
+  {
+    "path": "docs/internal/templates/design/product-overview.template.md",
+    "size": 749,
+    "sha256": "599115e604b4b8d8f1c56deca293fd3129b8359e0e70a45bc5ce4b6950c7e5a3"
+  },
+  {
+    "path": "docs/internal/templates/design/product.template.md",
+    "size": 918,
+    "sha256": "f298bf4ad087c30fb7c6ed65c6337eeed202e2358815ff2ef582a2358b6d39d1"
+  },
+  {
+    "path": "docs/internal/templates/design/public-documentation.template.md",
+    "size": 768,
+    "sha256": "7e84f9d78be252c50cecb1dbc36ac42953ecf80a9c6aaa52f692aa45da520aab"
+  },
+  {
+    "path": "docs/internal/templates/design/requirements.template.md",
+    "size": 1354,
+    "sha256": "008aab7c47df360856ec6246ec055daf041be4f1e94caf8c6cfe6a2afaaae2ee"
+  },
+  {
+    "path": "docs/internal/templates/design/story.template.md",
+    "size": 1863,
+    "sha256": "c423fc0bc1508d81f2f24c5835f1c6efff5a9bf724982f6a5a923340f97badaf"
+  },
+  {
+    "path": "docs/internal/templates/design/test-plan.template.md",
+    "size": 1237,
+    "sha256": "179a7c33c37e9e530e11930d1167e4cf6eb33568455468b2c4d7790cf8e173f0"
+  },
+  {
+    "path": "docs/internal/templates/execution/execution-plan.template.md",
+    "size": 945,
+    "sha256": "d9ff1cc2e3d557ee4f6d8b6a140de5e3341ca242cfa27185b78ac2bc03ffef6a"
+  },
+  {
+    "path": "docs/internal/templates/execution/execution-slice.template.md",
+    "size": 1205,
+    "sha256": "a63b0a67624ce7b888ba114c58d662d8f325dd32f24626183338b887ded20d4c"
+  },
+  {
+    "path": "docs/internal/templates/execution/experiment.template.md",
+    "size": 1157,
+    "sha256": "5448723668dc9a2109b36339c01d6086acc5f01de72b5da948922d5dbf59a588"
+  },
+  {
+    "path": "docs/internal/templates/execution/idea.template.md",
+    "size": 444,
+    "sha256": "69303f2e33d0556cd7638bf94355ca5a6a76bd86ad6b0d0d7cc9ae59e0a64f8a"
+  },
+  {
+    "path": "docs/internal/templates/execution/index.md",
+    "size": 553,
+    "sha256": "5cdb6d65662fb10ac3ff3cef5b72c021fc25d8cc497ca70e1551df457a265565"
+  },
+  {
+    "path": "docs/internal/templates/execution/macro-execution.template.md",
+    "size": 931,
+    "sha256": "853b4d7716561a151dd1a3ba0ea99032542f10664555fc4dfa5b6618fa796036"
+  },
+  {
+    "path": "docs/internal/templates/execution/recon.template.md",
+    "size": 1136,
+    "sha256": "18dc26cf514413473e0e3bf0878fc4faceda36ac33a824fda212c27e97e45586"
+  },
+  {
+    "path": "docs/internal/templates/execution/verification.template.md",
+    "size": 1269,
+    "sha256": "5334039c7d85c6a30d645533342621aeb88183182b2c3ed5954bf33d00e8b261"
+  },
+  {
+    "path": "docs/internal/templates/index.md",
+    "size": 3124,
+    "sha256": "8a5f4aa164652358438af41a9cda6785ae98a243de23107777ae169e1c34f0bb"
+  },
+  {
+    "path": "docs/internal/templates/profiles/index.md",
+    "size": 311,
+    "sha256": "3cd78ede53a188131dcdb3ab162b9c6ef6ed1fbb0b0038afa20f0420aa73f957"
+  },
+  {
+    "path": "docs/internal/templates/profiles/language-profile.template.md",
+    "size": 1125,
+    "sha256": "55060400070137d36113dd0a3d0ed4ede6c9e3eed31b8637d239c3aee4e96f65"
+  },
+  {
+    "path": "docs/internal/templates/project-profile.template.md",
+    "size": 1283,
+    "sha256": "3f8f2772096e7f5f267ce46e2ee7fb30a8b079ec16e4599e21bae925c65bd589"
+  },
+  {
+    "path": "docs/internal/work-index.json",
+    "size": 245,
+    "sha256": "f209532edab7c0b52901a2f7183ca4d5bc18142b9c552a586e83fe12d0999dcb"
+  },
+  {
+    "path": "docs/public/configuration.guide.md",
+    "size": 3544,
+    "sha256": "21a91dc090cf79d1ad28c98491d2b56df36109c32211e0090c2a0099a77d25ee"
+  },
+  {
+    "path": "docs/public/framework-cli.contract.md",
+    "size": 13050,
+    "sha256": "5c53edcc6bde1ddb634f6e453bde7b4b035b09fea73208397737000ab4a6960a"
+  },
+  {
+    "path": "docs/public/index.md",
+    "size": 1313,
+    "sha256": "cd6fdefde10efdabac058c159b86f281052daef75ad7187765db02f2a2dc7ad2"
+  },
+  {
+    "path": "docs/public/installation.guide.md",
+    "size": 3763,
+    "sha256": "e575de29246fa8f5b29dc41a8eba085354fba00a99ba94bd0f45a05985c73b48"
+  },
+  {
+    "path": "docs/public/skill-installation.guide.md",
+    "size": 2115,
+    "sha256": "b654870e3a72c2d0d925ba1a07ab3d38cf1595367bbac72122572c9706a4da96"
+  },
+  {
+    "path": "docs/public/troubleshooting.guide.md",
+    "size": 4438,
+    "sha256": "bc743a688bb6d9c6b8cfb344095f9d4d8bbfc814724b28390551589ce4a26150"
+  },
+  {
+    "path": "docs/public/workflows.guide.md",
+    "size": 3923,
+    "sha256": "61e8b2847cc1cc2058a2fcfa7e810be29544ab1b23f6164550c668b8b23fa701"
+  },
+  {
+    "path": "examples/README.md",
+    "size": 680,
+    "sha256": "8aafc76bc47f3a658ee788419af459383d1f76010378fa506a1398c5bc9132e8"
+  },
+  {
+    "path": "examples/existing-system.example.md",
+    "size": 1964,
+    "sha256": "665f3183b350ed0fb9a6ec8e9f159059a9d4a4817ee8d316779c491c53d9cf15"
+  },
+  {
+    "path": "examples/greenfield.example.md",
+    "size": 1560,
+    "sha256": "305fe522821562f60a6ae77e9e055b93e236a88f8e653cfd57526c9014584301"
+  },
+  {
+    "path": "examples/research.example.md",
+    "size": 1944,
+    "sha256": "037e7f42dcdac1ba18786a48dcb3a8e5dba27f26e8b1d837f3aaf42e266b47e6"
+  },
+  {
+    "path": "package.json",
+    "size": 1809,
+    "sha256": "d228b372ff6074496db5478df44274b57f74757ac2cb32cd0bd6c2037b8ed40a"
+  },
+  {
+    "path": "skills/stavel/SKILL.md",
+    "size": 7017,
+    "sha256": "27d243f0cf51096f029f093e401b949bdf8a5ea816ef4e35513babf97b9fdc37"
+  },
+  {
+    "path": "skills/stavel/agents/openai.yaml",
+    "size": 230,
+    "sha256": "574ef1fd27cee80547239a3346185383f9eb6624f1cf574efb74d3f3d8a02639"
+  }
+]

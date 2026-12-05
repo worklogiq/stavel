@@ -1,7 +1,7 @@
 {
   "product": "stavel",
   "schemaVersion": 1,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "defaultProfile": "default@1",
   "entrypoints": {
     "index": "docs/internal/index.md",
@@ -405,7 +405,7 @@
       "role": "documentation"
     },
     {
-      "source": "docs/public/index.md",
+      "source": "docs/internal/dev/portable-public-guides.overview.md",
       "target": "docs/public/index.md",
       "role": "documentation"
     },
@@ -518,6 +518,41 @@
       "source": "docs/internal/templates/execution/idea.template.md",
       "target": "docs/internal/templates/execution/idea.template.md",
       "role": "repository-template"
+    },
+    {
+      "source": "docs/internal/templates/execution/task.template.md",
+      "target": "docs/internal/templates/execution/task.template.md",
+      "role": "repository-template"
+    },
+    {
+      "source": "docs/internal/process/prompts/philosophy.prompt.md",
+      "target": "docs/internal/process/prompts/philosophy.prompt.md",
+      "role": "framework"
+    },
+    {
+      "source": "docs/internal/process/prompts/task.prompt.md",
+      "target": "docs/internal/process/prompts/task.prompt.md",
+      "role": "framework"
+    },
+    {
+      "source": "docs/internal/templates/execution/idea-issue.template.md",
+      "target": "docs/internal/templates/execution/idea-issue.template.md",
+      "role": "repository-template"
+    },
+    {
+      "source": "docs/internal/templates/execution/task-issue.template.md",
+      "target": "docs/internal/templates/execution/task-issue.template.md",
+      "role": "repository-template"
+    },
+    {
+      "source": "docs/internal/dev/issue-tracking.guide.md",
+      "target": "docs/internal/dev/issue-tracking.guide.md",
+      "role": "documentation"
+    },
+    {
+      "source": "docs/public/linting.guide.md",
+      "target": "docs/public/linting.guide.md",
+      "role": "framework"
     }
   ]
 }

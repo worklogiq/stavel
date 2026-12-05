@@ -6,7 +6,7 @@ kind: test-plan
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-12-01
 -->
 
 ## Contract and evidence boundary
@@ -31,6 +31,8 @@ The owner requires tests for every service. This matrix inventories all twelve c
 | testing.service.ts | 9 direct/process cases: policy/default/scope validation, heuristic layout evidence, custom input and actual init preservation. | [contract owner](services/testing/testing.design.md) |
 
 ## Delivery acceptance
+
+Managed skill delivery adds focused [service cases](../../../../../src/managed-skills/managed-skills.service.test.ts) and [CLI adapter cases](../../../../../src/managed-skills/managed-skills.cli.test.ts). Required evidence covers complete runtime/resource/license bytes, unchanged retry, no-write planning/dry-run, stale source/destination/choice refusal, owned-file preservation, interruption/recovery/concurrency and actual CLI prompts/exits. The managed execution packet (archived; see historical context) owns current results and host/package qualification. A recovery identity preview does not establish journal snapshot preflight, and service filesystem fixtures do not establish host loading. Historical counts below remain historical.
 
 The owner-local foundation packet (archived; see historical context) assigns FND-02/FND-03 to focused coverage gaps and FND-01 to the remaining malformed-package finding. The default-kind divergence is already fixed and verified. Add meaningful tests for each service with independent expected values, relevant invalid/refusal cases and explicit effect/preservation assertions. Use a colocated <responsibility>.service.test.ts file beside its implementation, retaining existing public API/package consumer suites beside their owners. The local [testing philosophy](../../../philosophies/stavel-testing.philosophy.md) owns placement; that filename choice does not replace behavioral evidence.
 
@@ -57,35 +59,59 @@ The foundation table above records its original twelve-module scope. New source 
 
 | Source owner | Colocated test owner | Declared cases |
 | --- | --- | --- |
-| [src/artifact.service.ts](../../../../../src/artifact.service.ts) | [src/artifact.service.test.ts](../../../../../src/artifact.service.test.ts) | 26 |
-| [src/checking.service.ts](../../../../../src/checking.service.ts) | [src/checking.service.test.ts](../../../../../src/checking.service.test.ts) | 7 |
-| [src/configuration.service.ts](../../../../../src/configuration.service.ts) | [src/configuration.service.test.ts](../../../../../src/configuration.service.test.ts) | 27 |
-| [src/decisions.service.ts](../../../../../src/decisions.service.ts) | [src/decisions.service.test.ts](../../../../../src/decisions.service.test.ts) | 5 |
-| [src/distribution.service.ts](../../../../../src/distribution.service.ts) | [src/distribution.service.test.ts](../../../../../src/distribution.service.test.ts) | 5 |
-| [src/doctor.service.ts](../../../../../src/doctor.service.ts) | [src/doctor.service.test.ts](../../../../../src/doctor.service.test.ts) | 10 |
-| [src/effects.service.ts](../../../../../src/effects.service.ts) | [src/effects.service.test.ts](../../../../../src/effects.service.test.ts) | 4 |
-| [src/export.service.ts](../../../../../src/export.service.ts) | [src/export.service.test.ts](../../../../../src/export.service.test.ts) | 7 |
-| [src/filesystem.service.ts](../../../../../src/filesystem.service.ts) | [src/filesystem.service.test.ts](../../../../../src/filesystem.service.test.ts) | 8 |
-| [src/guided.service.ts](../../../../../src/guided.service.ts) | [src/guided.service.test.ts](../../../../../src/guided.service.test.ts) | 17 |
-| [src/help.service.ts](../../../../../src/help.service.ts) | [src/help.service.test.ts](../../../../../src/help.service.test.ts) | 8 |
-| [src/initialization.service.ts](../../../../../src/initialization.service.ts) | [src/initialization.service.test.ts](../../../../../src/initialization.service.test.ts) | 5 |
-| [src/lifecycle.service.ts](../../../../../src/lifecycle.service.ts) | [src/lifecycle.service.test.ts](../../../../../src/lifecycle.service.test.ts) | 42 |
-| [src/markdown.service.ts](../../../../../src/markdown.service.ts) | [src/markdown.service.test.ts](../../../../../src/markdown.service.test.ts) | 8 |
-| [src/migration.service.ts](../../../../../src/migration.service.ts) | [src/migration.service.test.ts](../../../../../src/migration.service.test.ts) | 13 |
-| [src/naming.service.ts](../../../../../src/naming.service.ts) | [src/naming.service.test.ts](../../../../../src/naming.service.test.ts) | 4 |
-| [src/planning.service.ts](../../../../../src/planning.service.ts) | [src/planning.service.test.ts](../../../../../src/planning.service.test.ts) | 10 |
+| [src/artifact.service.ts](../../../../../src/artifact/artifact.service.ts) | [src/artifact.service.test.ts](../../../../../src/artifact/artifact.service.test.ts) | 26 |
+| [src/checking.service.ts](../../../../../src/checking/checking.service.ts) | [src/checking.service.test.ts](../../../../../src/checking/checking.service.test.ts) | 7 |
+| [src/configuration.service.ts](../../../../../src/configuration/configuration.service.ts) | [src/configuration.service.test.ts](../../../../../src/configuration/configuration.service.test.ts) | 27 |
+| [src/decisions.service.ts](../../../../../src/inspection/decisions.service.ts) | [src/decisions.service.test.ts](../../../../../src/inspection/decisions.service.test.ts) | 5 |
+| [src/distribution.service.ts](../../../../../src/distribution/distribution.service.ts) | [src/distribution.service.test.ts](../../../../../src/distribution/distribution.service.test.ts) | 5 |
+| [src/doctor.service.ts](../../../../../src/doctor/doctor.service.ts) | [src/doctor.service.test.ts](../../../../../src/doctor/doctor.service.test.ts) | 10 |
+| [src/effects.service.ts](../../../../../src/effects/effects.service.ts) | [src/effects/effects.service.test.ts](../../../../../src/effects/effects.service.test.ts) | 4 |
+| [src/export.service.ts](../../../../../src/export/export.service.ts) | [src/export.service.test.ts](../../../../../src/export/export.service.test.ts) | 7 |
+| [src/filesystem.service.ts](../../../../../src/filesystem/filesystem.service.ts) | [src/filesystem.service.test.ts](../../../../../src/filesystem/filesystem.service.test.ts) | 8 |
+| [src/guided.service.ts](../../../../../src/guided/guided.service.ts) | [src/guided.service.test.ts](../../../../../src/guided/guided.service.test.ts) | 17 |
+| [src/help.service.ts](../../../../../src/help/help.service.ts) | [src/help.service.test.ts](../../../../../src/help/help.service.test.ts) | 8 |
+| [src/initialization.service.ts](../../../../../src/initialization/initialization.service.ts) | [src/initialization.service.test.ts](../../../../../src/initialization/initialization.service.test.ts) | 5 |
+| [src/lifecycle.service.ts](../../../../../src/lifecycle/lifecycle.service.ts) | [src/lifecycle.service.test.ts](../../../../../src/lifecycle/lifecycle.service.test.ts) | 42 |
+| [src/markdown.service.ts](../../../../../src/markdown/markdown.service.ts) | [src/markdown.service.test.ts](../../../../../src/markdown/markdown.service.test.ts) | 8 |
+| [src/migration.service.ts](../../../../../src/migration/migration.service.ts) | [src/migration.service.test.ts](../../../../../src/migration/migration.service.test.ts) | 13 |
+| [src/naming.service.ts](../../../../../src/naming/naming.service.ts) | [src/naming.service.test.ts](../../../../../src/naming/naming.service.test.ts) | 4 |
+| [src/planning.service.ts](../../../../../src/planning/planning.service.ts) | [src/planning/planning.service.test.ts](../../../../../src/planning/planning.service.test.ts) | 10 |
 | [src/rules/policy.service.ts](../../../../../src/rules/policy.service.ts) | [src/rules/policy.service.test.ts](../../../../../src/rules/policy.service.test.ts) | 17 |
 | [src/rules/shared.service.ts](../../../../../src/rules/shared.service.ts) | [src/rules/shared.service.test.ts](../../../../../src/rules/shared.service.test.ts) | 8 |
-| [src/testing.service.ts](../../../../../src/testing.service.ts) | [src/testing.service.test.ts](../../../../../src/testing.service.test.ts) | 15 |
-| [src/work.service.ts](../../../../../src/work.service.ts) | [src/work.service.test.ts](../../../../../src/work.service.test.ts) | 20 |
+| [src/testing.service.ts](../../../../../src/testing/testing.service.ts) | [src/testing.service.test.ts](../../../../../src/testing/testing.service.test.ts) | 15 |
+| [src/work.service.ts](../../../../../src/work/work.service.ts) | [src/work.service.test.ts](../../../../../src/work/work.service.test.ts) | 20 |
 
 The 21 modules have 266 declared direct cases. Integrated API/CLI/package cases and the explicit Windows skip are recorded in the coordination verification. Case count alone does not establish semantic correctness.
-
-## Historical context (archived)
-
-- [owner-local foundation packet](../../../_archive/product/capabilities/cli/services/execution/foundations/foundations.execution-plan.md)
-- [Foundation verification](../../../_archive/product/capabilities/cli/services/execution/foundations/foundations.verification.md)
 
 ## IDEA and guard delivery increment
 
 The inventories above retain their historical counts. The current increment adds idea.service with 26 colocated cases and git-guard.service with 21, extends work to 24 cases, and adds readiness/doctor, CLI, help and artifact regression coverage beside their owners. [Current slice-to-evidence verification](../skill/guided-workflows/ideas-delivery.verification.md) records the actual final 387-test result (386 passed, one existing Windows permission skip) and 22 real commands on each Windows/Linux exported artifact. Every new service has behavioral preservation/refusal tests; no file-presence-only enforcement claim is made.
+
+## Init orchestration increment
+
+[init-orchestration.service.ts](../../../../../src/initialization/init-orchestration.service.ts) owns the reusable compound init endpoint and has [colocated real-filesystem cases](../../../../../src/initialization/init-orchestration.service.test.ts). Its selected contract comes from INIT-00 qualification (archived; see historical context), while repository readiness and managed installation retain their existing owners. Existing inventory counts above are historical, not a current total.
+
+Required coverage includes missing selection/preparation without writes; first repository-plus-skill setup; healthy manual adoption and timestamp-preserving two-domain repeats; missing/stale/edited skills; all-source/root/receipt/choice hash binding; mixed package and resealed verification-root refusals; complete standalone source aliases; same-root project children; cross-child write/write, write/read, directory-inventory and guard-private receipt/lock collisions; uncertain writers; repository/between-child/skill interruption; child-specific durable recovery and untouched-child retry; and post-application repository findings that do not trigger host writes. Run these cases against real temporary roots without modifying actual user homes. The adapter/guided suites separately own questions, in-memory session preservation, flags, output/exits and both init routes. Final integrated tests, packed-artifact trials and actual host acceptance remain separate evidence.
+
+Explicit session reset also requires sealed namespace/hash/lock validation before effects, preview/decline/partial preservation, cleanup only after both domains verify, a ready-setup reset as the sole selected effect, absent-file no-write behavior, and separate cleanup failure without reclassifying completed children as failed. Cross-resource checks must prevent cache cleanup from deleting a managed/source read dependency. The coordinator has six focused reset cases in addition to its initial 18 cases; guided/CLI owners cover actual reset flag and default low-level persistence compatibility separately.
+
+## Local readability decomposition
+
+The lifecycle facade retains its42-case cross-module suite after extraction into focused lifecycle modules; [evidence](checking/lifecycle-structure.verification.md) records declaration preservation. Guard API assurance now uses29 unchanged scenarios across colocated [controls](../../../../../src/git-guard/controls.service.test.ts), [activation](../../../../../src/git-guard/activation.service.test.ts), [installation](../../../../../src/git-guard/installation.service.test.ts) and [hook](../../../../../src/git-guard/hook.service.test.ts) suites. Their shared fixture is explicitly excluded from production declarations. [Guard decomposition evidence](initialization/git-guard-structure.verification.md) maps the original tests and declaration/public-export preservation. Numeric legacy tables above describe their original delivery snapshots.
+
+## Complete directory/type follow-up
+
+The [source structure follow-up](checking/structure-followup.verification.md) supersedes the remaining flat-source organization. Existing focused suites now live beside their directory-owned implementations; all 538 source test calls and complete assertions are preserved by AST comparison. The three package cases remain beside package.json, with a declaration-tree assertion added to reject stale moved owners. API integration remains beside src/index.ts. Type-only files are verified through compiler/API compatibility rather than artificial tests. The local migration and CLI test helpers now have explicit fixture owners excluded from production declarations.
+
+Every production module, including the shared contract owner and domain types, is within the selected 500-line/120-column limits. Remaining reviewed debt is in legacy test suites and tooling; its 40 entries remain visible in stavel.lint.json. The source-link migration keeps exact original sealed/historical document bytes in the navigation snapshot linked under Historical context (archived); original proof hashes are retained as historical rather than regenerated for this changed source.
+
+## Historical context (archived)
+
+- [Exact pre-navigation source record bytes](../../../_archive/verification/source-structure-navigation.snapshot.json)
+
+- [owner-local foundation packet](../../../_archive/product/capabilities/cli/services/execution/foundations/foundations.execution-plan.md)
+- [Foundation verification](../../../_archive/product/capabilities/cli/services/execution/foundations/foundations.verification.md)
+
+- [managed execution packet](../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md)
+
+- [INIT-00 qualification](../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/init-00.verification.md)

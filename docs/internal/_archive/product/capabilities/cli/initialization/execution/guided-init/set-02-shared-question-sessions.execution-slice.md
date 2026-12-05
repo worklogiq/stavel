@@ -29,9 +29,9 @@ Design inputs: [G-02](../../../../skill/guided-workflows/execution/guided-workfl
 
 Relevant current source/contracts (new module names remain routine choices within resolved interfaces):
 
-- [src/decisions.service.ts](../../../../../../../../../src/decisions.service.ts)
+- [src/decisions.service.ts](../../../../../../../../../src/inspection/decisions.service.ts)
 - [src/framework.types.ts](../../../../../../../../../src/framework.types.ts)
-- [src/stavel.cli.ts](../../../../../../../../../src/stavel.cli.ts)
+- [src/stavel.cli.ts](../../../../../../../../../src/cli/stavel.cli.ts)
 - [docs/internal/dev/agent-questions.guide.md](../../../../../../../dev/agent-questions.guide.md)
 
 Non-goals: No embedded AI provider, interpretation of silence as consent or terminal-only second decision implementation.
@@ -65,7 +65,7 @@ Completion is based on the [component proof](./guided-init.verification.md), [in
   "checks": [
     {
       "description": "Focused mechanism, preservation and refusal evidence, reconciled by the final complete suite.",
-      "evidence": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/guided-init.verification.md",
+      "evidence": "docs/internal/_archive/verification/source-proof-originals/guided-init.verification.104253a653d9.snapshot.txt",
       "id": "component-contracts",
       "required": true,
       "state": "passed"
@@ -86,7 +86,7 @@ Completion is based on the [component proof](./guided-init.verification.md), [in
     }
   ],
   "evidence": [
-    "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/guided-init.verification.md",
+    "docs/internal/_archive/verification/source-proof-originals/guided-init.verification.104253a653d9.snapshot.txt",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md"
   ],
   "packetId": "guided-init",
@@ -174,19 +174,45 @@ Completion is based on the [component proof](./guided-init.verification.md), [in
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "guided-init",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/guided-init.verification.md",
+            "sha256": "104253a653d97c8dbb3543093c87510d0ae402d371eacb2df1d4f12309013ade"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/guided-init.verification.104253a653d9.snapshot.txt",
+            "sha256": "104253a653d97c8dbb3543093c87510d0ae402d371eacb2df1d4f12309013ade"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Delivered detected-root terminal/headless initialization, shared resumable questions and aligned preserving product/config/work setup.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
   "sliceId": "SET-02",
   "sourceHashes": {
-    "docs/internal/_archive/product/capabilities/cli/initialization/execution/guided-init/guided-init.verification.md": "104253a653d97c8dbb3543093c87510d0ae402d371eacb2df1d4f12309013ade",
+    "docs/internal/_archive/verification/source-proof-originals/guided-init.verification.104253a653d9.snapshot.txt": "104253a653d97c8dbb3543093c87510d0ae402d371eacb2df1d4f12309013ade",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
   },
   "status": "complete"
 }

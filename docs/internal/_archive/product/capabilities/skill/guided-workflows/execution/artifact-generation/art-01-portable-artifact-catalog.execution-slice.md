@@ -54,9 +54,9 @@ An independent implementation/review agent may own this slice where authorized. 
 
 Implemented under the user's EXECUTE instruction and subsequent acceptance of the eight consolidated contracts, including the scoped chat-reviewed design exception. [The inventory](./artifact-inventory.recon.md) preserves the pre-implementation 16 Stavel / 22 MenuLogiq template counts; those are historical observations, not the resulting asset count.
 
-[The artifact service](../../../../../../../../../src/artifact.service.ts) and [portable artifact catalog](../../../../../../../../../config/artifacts.catalog.json) expose 22 artifact definitions, 91 section identities and eight fact-question identities. Queries support explicit selection, surface applicability, reasoned omissions and effective definitions produced by the shared configuration resolver. Required artifacts/sections and unresolved dependencies refuse. Ten new generic templates cover product overview, backend, architecture/ERD, accessibility, authorization, observability, documentation/help/public docs and macro navigation. Existing story customization remains repository-owned.
+[The artifact service](../../../../../../../../../src/artifact/artifact.service.ts) and [portable artifact catalog](../../../../../../../../../config/artifacts.catalog.json) expose 22 artifact definitions, 91 section identities and eight fact-question identities. Queries support explicit selection, surface applicability, reasoned omissions and effective definitions produced by the shared configuration resolver. Required artifacts/sections and unresolved dependencies refuse. Ten new generic templates cover product overview, backend, architecture/ERD, accessibility, authorization, observability, documentation/help/public docs and macro navigation. Existing story customization remains repository-owned.
 
-The colocated [behavioral suite](../../../../../../../../../src/artifact.service.test.ts) passed 20/20 focused Windows cases using an isolated `.cache/artifact` bundle. This includes real shared-resolver amendments and stale-config refusal, surface variants, section/artifact changes, all-family rendering and actual filesystem effects. Unaligned discovery validates facts/paths without issuing an applicable plan; selected kinds must be registered. Focused artifact-source type analysis reported no diagnostics. The resulting source/export integration, relocated CLI checks and fresh-agent semantic evidence remain the coordinator's responsibility; this record does not declare the whole packet complete.
+The colocated [behavioral suite](../../../../../../../../../src/artifact/artifact.service.test.ts) passed 20/20 focused Windows cases using an isolated `.cache/artifact` bundle. This includes real shared-resolver amendments and stale-config refusal, surface variants, section/artifact changes, all-family rendering and actual filesystem effects. Unaligned discovery validates facts/paths without issuing an applicable plan; selected kinds must be registered. Focused artifact-source type analysis reported no diagnostics. The resulting source/export integration, relocated CLI checks and fresh-agent semantic evidence remain the coordinator's responsibility; this record does not declare the whole packet complete.
 
 ## Actual local execution result
 
@@ -69,7 +69,7 @@ Completion is based on the [component proof](./artifact-generation.verification.
   "checks": [
     {
       "description": "Focused mechanism, preservation and refusal evidence, reconciled by the final complete suite.",
-      "evidence": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md",
+      "evidence": "docs/internal/_archive/verification/source-proof-originals/artifact-generation.verification.3a2407ce6b2c.snapshot.txt",
       "id": "component-contracts",
       "required": true,
       "state": "passed"
@@ -90,7 +90,7 @@ Completion is based on the [component proof](./artifact-generation.verification.
     }
   ],
   "evidence": [
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md",
+    "docs/internal/_archive/verification/source-proof-originals/artifact-generation.verification.3a2407ce6b2c.snapshot.txt",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md"
   ],
   "packetId": "artifact-generation",
@@ -162,19 +162,45 @@ Completion is based on the [component proof](./artifact-generation.verification.
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "artifact-generation",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md",
+            "sha256": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/artifact-generation.verification.3a2407ce6b2c.snapshot.txt",
+            "sha256": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Delivered the generic artifact catalog and owner-aware, fact/alignment-gated rendering using effective templates and section amendments.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
   "sliceId": "ART-01",
   "sourceHashes": {
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/artifact-generation/artifact-generation.verification.md": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e",
+    "docs/internal/_archive/verification/source-proof-originals/artifact-generation.verification.3a2407ce6b2c.snapshot.txt": "3a2407ce6b2cc4d9cb74f0ecb560f3049545b91316678eb4790569403cd7598e",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
   },
   "status": "complete"
 }

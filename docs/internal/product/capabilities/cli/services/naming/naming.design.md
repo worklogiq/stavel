@@ -13,7 +13,7 @@ updated: 2026-11-26
 
 Own identifier casing, typed document filename generation, fixed host exceptions and explicit known-kind checks for renames. Documentation naming stays separate from scoped source naming; its use in planning does not authorize source renames.
 
-Implementation: [src/naming.service.ts](../../../../../../../src/naming.service.ts). This document records the local boundary and verification obligations, not a claim that a filename proves architecture.
+Implementation: [src/naming.service.ts](../../../../../../../src/naming/naming.service.ts). This document records the local boundary and verification obligations, not a claim that a filename proves architecture.
 
 ## Behavioral verification
 

@@ -5,6 +5,7 @@ export interface PolicyDiagnostic {
   line?: number;
   column?: number;
   message: string;
+  metric?: number;
 }
 
 export interface RuleOptions {
@@ -17,6 +18,7 @@ export interface NamingPolicy {
   shape?: 'plain' | 'typed';
   identifierCase?: 'camel' | 'snake' | 'kebab' | 'pascal' | 'any';
   generatedIdentifierCase?: string;
+  typeSegmentsCase?: 'kebab';
   allowedNames?: string[];
   legacyKinds?: string[];
   typePatterns?: string[];
@@ -30,11 +32,32 @@ export interface PolicyConfig {
     kinds?: string[];
     states?: string[];
     metadata?: { required?: string[]; requiredFields?: string[] };
-    archive?: { root?: string; historicalHeading?: string; activeRoots?: string[]; allowedAudiences?: string[]; allowedStates?: string[] };
+    archive?: {
+      root?: string;
+      historicalHeading?: string;
+      activeRoots?: string[];
+      allowedAudiences?: string[];
+      allowedStates?: string[];
+    };
     publication?: { requirePublicMarkerForCrossRoot?: boolean };
     audiences?: string[];
   };
-  source?: { roots?: string[]; naming?: NamingPolicy; roles?: string[]; scopes?: Record<string, { language?: string; naming?: NamingPolicy; roles?: string[]; rules?: Record<string, boolean | RuleOptions> }> };
+  source?: {
+    roots?: string[];
+    maxLines?: number;
+    extensions?: string[];
+    naming?: NamingPolicy;
+    roles?: string[];
+    scopes?: Record<
+      string,
+      {
+        language?: string;
+        naming?: NamingPolicy;
+        roles?: string[];
+        rules?: Record<string, boolean | RuleOptions>;
+      }
+    >;
+  };
   rules?: Record<string, boolean | RuleOptions>;
   ignore?: string[];
   [key: string]: unknown;
@@ -56,5 +79,17 @@ export interface RuleModule {
   id: string;
   version: 1;
   applicability: string;
-  check: (context: RuleContext, options: RuleOptions) => PolicyDiagnostic[] | Promise<PolicyDiagnostic[]>;
+  check: (
+    context: RuleContext,
+    options: RuleOptions,
+  ) => PolicyDiagnostic[] | Promise<PolicyDiagnostic[]>;
 }
+
+export type PolicyCheckOptions = {
+  root: string;
+  config?: PolicyConfig | Record<string, unknown>;
+  inputs?: string[];
+  changedFiles?: string[];
+};
+
+export type RuleDescriptor = { id: string; version: number; applicability: string };

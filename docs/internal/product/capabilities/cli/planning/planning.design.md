@@ -31,6 +31,6 @@ The story template's repository-template catalog role seeds it once, then preser
 
 S-02/S-03 integrate resolved configuration/catalog behavior. S-07 owns feature PLAN orchestration; do not replace the current command contract.
 
-[source boundary](../../../../../../src/planning.service.ts) | [CLI architecture](../cli.design.md) | [public CLI contract](../../../../../public/framework-cli.contract.md) | [initiative requirements](../../skill/guided-workflows/guided-workflows.requirements.md)
+[source boundary](../../../../../../src/planning/planning.service.ts) | [CLI architecture](../cli.design.md) | [public CLI contract](../../../../../public/framework-cli.contract.md) | [initiative requirements](../../skill/guided-workflows/guided-workflows.requirements.md)
 
 [Feature planning and execution workflow](../../skill/guided-workflows/delivery-workflows.design.md)

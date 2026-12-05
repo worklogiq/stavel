@@ -63,7 +63,7 @@ Completion is based on the [component proof](./lifecycle-delivery.verification.m
   "checks": [
     {
       "description": "Focused mechanism, preservation and refusal evidence, reconciled by the final complete suite.",
-      "evidence": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lifecycle-delivery.verification.md",
+      "evidence": "docs/internal/_archive/verification/source-proof-originals/lifecycle-delivery.verification.1a4e552ec36b.snapshot.txt",
       "id": "component-contracts",
       "required": true,
       "state": "passed"
@@ -84,7 +84,7 @@ Completion is based on the [component proof](./lifecycle-delivery.verification.m
     }
   ],
   "evidence": [
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lifecycle-delivery.verification.md",
+    "docs/internal/_archive/verification/source-proof-originals/lifecycle-delivery.verification.1a4e552ec36b.snapshot.txt",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md"
   ],
   "packetId": "lifecycle-delivery",
@@ -156,19 +156,45 @@ Completion is based on the [component proof](./lifecycle-delivery.verification.m
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "lifecycle-delivery",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lifecycle-delivery.verification.md",
+            "sha256": "1a4e552ec36b8e0898854e701c26a31663d47d6cdd26a62544f15ec9145c0d74"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/lifecycle-delivery.verification.1a4e552ec36b.snapshot.txt",
+            "sha256": "1a4e552ec36b8e0898854e701c26a31663d47d6cdd26a62544f15ec9145c0d74"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Delivered template-based execution packets, canonical slice state, strict evidence and dependency gates, VIBE checkpoints and tested whole-packet mirrored archival.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
   "sliceId": "LFC-03",
   "sourceHashes": {
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/lifecycle-delivery/lifecycle-delivery.verification.md": "1a4e552ec36b8e0898854e701c26a31663d47d6cdd26a62544f15ec9145c0d74"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae",
+    "docs/internal/_archive/verification/source-proof-originals/lifecycle-delivery.verification.1a4e552ec36b.snapshot.txt": "1a4e552ec36b8e0898854e701c26a31663d47d6cdd26a62544f15ec9145c0d74"
   },
   "status": "complete"
 }

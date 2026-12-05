@@ -29,9 +29,9 @@ Design inputs: [G-01](../../../../capabilities/skill/guided-workflows/execution/
 
 Relevant current source/contracts (new module names remain routine choices within resolved interfaces):
 
-- [src/planning.service.ts](../../../../../../../../src/planning.service.ts)
-- [src/migration.service.ts](../../../../../../../../src/migration.service.ts)
-- [src/checking.service.ts](../../../../../../../../src/checking.service.ts)
+- [src/planning.service.ts](../../../../../../../../src/planning/planning.service.ts)
+- [src/migration.service.ts](../../../../../../../../src/migration/migration.service.ts)
+- [src/checking.service.ts](../../../../../../../../src/checking/checking.service.ts)
 - [docs/internal/dev/project-profile.overview.md](../../../../../../dev/project-profile.overview.md)
 
 Non-goals: No rename of an adopter merely because product is the new default; no unapproved source-repo dogfood changes beyond the implementation task.
@@ -65,7 +65,7 @@ Completion is based on the [component proof](./configuration.verification.md), [
   "checks": [
     {
       "description": "Focused mechanism, preservation and refusal evidence, reconciled by the final complete suite.",
-      "evidence": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/configuration.verification.md",
+      "evidence": "docs/internal/_archive/verification/source-proof-originals/configuration.verification.6054076afddd.snapshot.txt",
       "id": "component-contracts",
       "required": true,
       "state": "passed"
@@ -86,7 +86,7 @@ Completion is based on the [component proof](./configuration.verification.md), [
     }
   ],
   "evidence": [
-    "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/configuration.verification.md",
+    "docs/internal/_archive/verification/source-proof-originals/configuration.verification.6054076afddd.snapshot.txt",
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md"
   ],
   "packetId": "repository-configuration",
@@ -158,19 +158,45 @@ Completion is based on the [component proof](./configuration.verification.md), [
       ],
       "kind": "archive-reference-rebase",
       "packetId": "guided-workflows"
+    },
+    {
+      "kind": "archive-reference-rebase",
+      "packetId": "repository-configuration",
+      "changes": [
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/configuration.verification.md",
+            "sha256": "6054076afddd2669b2d319c4a5947aafb6daa28d95217ab6d94b90f927641cd3"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/configuration.verification.6054076afddd.snapshot.txt",
+            "sha256": "6054076afddd2669b2d319c4a5947aafb6daa28d95217ab6d94b90f927641cd3"
+          }
+        },
+        {
+          "from": {
+            "path": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          },
+          "to": {
+            "path": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
+            "sha256": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae"
+          }
+        }
+      ]
     }
   ],
   "result": "Delivered early pinned configuration, explicit baseline/topic migrations, scoped amendments and preserved standing decisions including configurable conventional commits.",
   "review": {
-    "source": "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md",
+    "source": "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt",
     "state": "passed"
   },
   "schemaVersion": 1,
   "sliceId": "CFG-02",
   "sourceHashes": {
     "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/guided-workflows.verification.md": "6cc37a80c0b00d832bc16c848e350ad5ed03d14b51f448c98cda610075bf1262",
-    "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/philosophy-review.verification.md": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae",
-    "docs/internal/_archive/product/contracts/configuration/execution/repository-configuration/configuration.verification.md": "6054076afddd2669b2d319c4a5947aafb6daa28d95217ab6d94b90f927641cd3"
+    "docs/internal/_archive/verification/source-proof-originals/philosophy-review.verification.2e9c93b740f6.snapshot.txt": "2e9c93b740f6aac7feea53a5ef0615aca0b4894400d4020dbd4afc5d805685ae",
+    "docs/internal/_archive/verification/source-proof-originals/configuration.verification.6054076afddd.snapshot.txt": "6054076afddd2669b2d319c4a5947aafb6daa28d95217ab6d94b90f927641cd3"
   },
   "status": "complete"
 }

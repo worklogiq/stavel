@@ -6,7 +6,7 @@ kind: "policy"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-25"
+updated: "2026-12-01"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -20,7 +20,9 @@ Source conventions are scope-aware. A Python module, Java class, frontend compon
 
 ## Required exceptions
 
-AGENTS.md, SKILL.md, README.md and index.md retain their conventional names. LICENSE, VERSION, package.json, package-lock.json, tsconfig.json, Git dotfiles, manifests, configuration formats and agents/openai.yaml retain the exact names required by their consumer. Template source agents.template.md produces the host-required AGENTS.md. This is an explicit exception, not an implicit bypass.
+AGENTS.md, SKILL.md, README.md, root CONTRIBUTING.md and index.md retain their conventional names. LICENSE, VERSION, package.json, package-lock.json, tsconfig.json, Git dotfiles, manifests, configuration formats and agents/openai.yaml retain the exact names required by their consumer. Template source agents.template.md produces the host-required AGENTS.md. These are explicit exceptions, not implicit bypasses.
+
+The owner's first-release onboarding task selects root CONTRIBUTING.md as the public contributor entrypoint. In this checkout it is outside the configured documentation roots; this bounded exception does not change generalized rename behavior or the repository's pinned baseline. Repositories that include that host file inside a checked documentation root must explicitly preserve its accepted filename in their selected policy.
 
 ## Changes and verification
 

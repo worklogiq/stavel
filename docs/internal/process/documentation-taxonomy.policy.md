@@ -16,6 +16,8 @@ The default profile uses docs/internal for engineering documents and docs/public
 
 Each concept has one canonical product, requirements, design and contract owner. Execution plans, slices and recon live beside their owner while active. A closed execution packet moves as a unit into the configured archive mirror, normally docs/internal/_archive/<owner-relative path>/execution/<packet-id>. Preserve existing historical buckets and mapped archive conventions when adopted. Current docs route to current authority; history links appear under an explicit Historical context (archived) heading.
 
+Captured ideas have a first-class shared home at docs/internal/ideas by default. Configure its repository-relative path with documentation.ownershipRoots.ideas. Capability status files retain ownership of each idea's lifecycle; the shared directory is not a separate backlog. An explicit workflow.ideas.directory preserves the existing owner-relative convention, and existing records move only through an explicitly selected migration. Designs and execution records retain their normal owner homes.
+
 ## Naming and roles
 
 Use [typed filenames](naming-conventions.policy.md) by default: identifier.file-type.md. The identifier defaults to kebab-case; the document type is always kebab-case. Common roles are product, requirements, design, contract, philosophy, policy, guide, runbook, overview, decision, prompt, template, test-plan, recon, execution-plan, execution-slice, experiment, verification and profiles. The versioned default profile is the machine-readable kind registry.

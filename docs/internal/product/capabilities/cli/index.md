@@ -6,12 +6,14 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-26
+updated: 2026-12-03
 -->
 
 The CLI is an implemented Stavel capability alongside the [skill](../skill/index.md). It exposes deterministic inspection, planning, aligned application, checks, Markdown tooling and skill export. Agent workflows consume the same operations where supported.
 
 [CLI overview](cli.overview.md) | [Architecture and service ownership](cli.design.md) | [Per-service test obligations](service-verification.test-plan.md)
+
+The [shared ideas-home amendment](../../../decisions/shared-ideas-home.decision.md) owns current IDEA placement. Hash-pinned capture and release designs retain their historical bytes and links; the amendment supersedes their owner-local placement default for new adopters.
 
 ## Feature owners
 
@@ -27,10 +29,18 @@ The CLI is an implemented Stavel capability alongside the [skill](../skill/index
 | [Portable skill export](skill-export/skill-export.design.md) | export-skill |
 | [CLI help and capability discovery](help/help.design.md) | help; --help; -h |
 | [Diagnosis and reviewed repair](doctor/doctor.design.md) | doctor; bounded preview/repair |
-| [Work records, queries and schema upgrades](work-management/work-management.design.md) | work list/create/update/migrate/apply/recover |
+| [Work records, queries and schema upgrades](work-management/work-management.design.md) | status; work list/create/update/migrate/apply/recover |
 | [IDEA capture](idea-capture/idea-capture.design.md) | idea; aligned capture, preview and stable retry |
 
 ## Shared services and delivery
+
+The [readable-code and optional linting exploration](checking/readable-code-and-optional-linting.recon.md) owns the proposed `stavel lint` front door, override/baseline behavior and Stavel source-structure assessment. It is EXPLORE work; the feature table above continues to describe the existing check/rules interface.
+
+The selected release planning scope has owner-local managed-skill delivery (archived; see historical context) and init integration (archived; see historical context) packets. The [single coordination plan](../skill/guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md) describes future evidence gates; packet presence does not imply implementation readiness or closure.
+
+First-release proposals have local owners for [managed skill installation/refresh](skill-export/managed-skill-installation.design.md) and [initialization/skill readiness](initialization/first-release-initialization.design.md), coordinated by the [draft release requirements](../../contracts/framework/first-npm-release.requirements.md). Existing feature contracts stay authoritative until a scoped amendment is selected.
+
+The [workflow and onboarding ideas research](../skill/guided-workflows/workflow-ideas.recon.md) links new CLI-owned installation, refresh, status and lifecycle-review proposals alongside related skill workflow ideas.
 
 The services directory documents filesystem, naming, distribution, test placement and shared policy helpers once; the architecture maps every current service to those or its owning feature. Shared framework/configuration/distribution contracts remain in their accepted homes.
 
@@ -43,3 +53,12 @@ Current CLI owner-local execution plans are indexed by the initiative coordinati
 ## Historical context (archived)
 
 - [initiative coordination packet](../../../_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/index.md)
+
+- [managed-skill delivery](../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md)
+
+
+The [actionable capture extension](idea-capture/actionable-capture.design.md) owns TASK promotion and optional external issue/reference preparation alongside IDEA.
+
+The [linting design](checking/linting.design.md) owns optional aggregation and debt policy; the [delivery evidence](checking/readable-code-linting.verification.md) records its focused checks.
+
+- [init integration](../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.execution-plan.md)

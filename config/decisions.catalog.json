@@ -137,19 +137,46 @@
       "group": "workflow",
       "prompt": "What branch, review, tracking, commit and release conventions should apply?",
       "type": "text",
-      "required": false
+      "required": false,
+      "followUps": {
+        "provided": [
+          {
+            "id": "configuration.workflow.commits",
+            "prompt": "Reconcile commit conventions explicitly; free-text policy is never interpreted by useDefaults."
+          }
+        ]
+      }
     },
     {
       "id": "documentation.taxonomy",
       "group": "documentation",
-      "prompt": "Use the MenuLogiq-derived default taxonomy or preserve mapped canonical homes?",
+      "prompt": "Keep the default documentation taxonomy, augment/customize its kinds and locations, or preserve mapped canonical homes?",
       "type": "choice",
       "required": true,
       "options": [
         "default",
+        "augmented",
         "mapped"
       ],
-      "default": "default"
+      "default": "default",
+      "followUps": {
+        "augmented": [
+          {
+            "id": "documentation.taxonomy.customization",
+            "prompt": "JSON documentation settings; list members add to inherited defaults. Explicit configuration.documentation arrays replace lists. Artifact templates use workflow definitions/amendments."
+          }
+        ],
+        "mapped": [
+          {
+            "id": "configuration.documentation.roots",
+            "prompt": "Accepted repository-relative documentation roots."
+          },
+          {
+            "id": "ownership",
+            "prompt": "Canonical roles mapped to existing owner documents."
+          }
+        ]
+      }
     },
     {
       "id": "documentation.audiences",
@@ -173,7 +200,19 @@
         "default",
         "mapped-legacy"
       ],
-      "default": "default"
+      "default": "default",
+      "followUps": {
+        "mapped-legacy": [
+          {
+            "id": "configuration.documentation.states",
+            "prompt": "Explicit allowed lifecycle states."
+          },
+          {
+            "id": "lifecycleMappings",
+            "prompt": "Legacy lifecycle labels mapped to accepted states."
+          }
+        ]
+      }
     },
     {
       "id": "documentation.naming.style",
@@ -382,7 +421,33 @@
         "markdown-and-javascript-typescript",
         "custom"
       ],
-      "default": "markdown-defaults"
+      "default": "markdown-defaults",
+      "followUps": {
+        "custom": [
+          {
+            "id": "configuration.rules",
+            "prompt": "Explicit enabled/disabled rules and their options."
+          }
+        ],
+        "markdown-and-javascript-typescript": [
+          {
+            "id": "configuration.rules.api-client-usage",
+            "prompt": "Enable with explicit roots/options, or disable with an applicability reason."
+          },
+          {
+            "id": "configuration.rules.api-error-codes",
+            "prompt": "Enable with explicit roots/options, or disable with an applicability reason."
+          },
+          {
+            "id": "configuration.rules.frontend-i18n-copy",
+            "prompt": "Enable with explicit roots/options, or disable with an applicability reason."
+          },
+          {
+            "id": "configuration.rules.frontend-error-surfaces",
+            "prompt": "Enable with explicit roots/options, or disable with an applicability reason."
+          }
+        ]
+      }
     },
     {
       "id": "tooling.recurringIssues",
