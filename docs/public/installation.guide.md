@@ -6,35 +6,21 @@ kind: guide
 state: active
 audience: public
 owner: repository-maintainer
-updated: 2026-12-04
+updated: 2026-12-05
 -->
 
-The selected next package is stavel, version 0.2.0. Its [package declaration](../../package.json) requires Node >=20.19.0. Publication is blocked because npm rejected `stavel` as too similar to `save`; 0.2.0 is not available from the registry. Use a built checkout or local package artifact for testing. The existing registry release remains `@worklogiq/stavel@0.1.0`, unchanged and not deprecated. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
+The package is @worklogiq/stavel. Version 0.2.0 is being prepared and is not yet published; registry examples below apply after publication. The current registry release remains 0.1.0. Its [package declaration](../../package.json) requires Node >=20.19.0. Use a built checkout or local package artifact for pre-release testing. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
 
 ## Install the exact published version globally
 
-The following registry command is for use after publication succeeds; it currently returns not found:
+Install the selected version:
 
 ~~~sh
-npm install --global stavel@0.2.0
+npm install --global @worklogiq/stavel@0.2.0
 stavel --help
 ~~~
 
-This makes Stavel available across repositories without adding a project dependency. Keep npm's global executable directory on PATH. To deliberately pin that published version in a project instead, use `npm install --save-dev stavel@0.2.0` and invoke that project's installed runtime. Neither route installs skills through an npm hook; choose standalone skill setup or combined init below.
-
-## Move from the earlier scoped package
-
-Stavel 0.2.0 selects the npm name `stavel`, currently blocked by npm's name validation. The earlier `@worklogiq/stavel` package remains unchanged. Its deprecation and the migration steps below will apply only after a replacement is successfully published and verified; do not remove a working installation to install a currently unavailable package. npm deprecation does not automatically redirect downloads. The CLI command and installed skill name remain `stavel`.
-
-For an existing global installation, remove the old package before installing the new one so their shared executable name does not conflict:
-
-~~~sh
-npm uninstall --global @worklogiq/stavel
-npm install --global stavel@0.2.0
-stavel --version
-~~~
-
-For a deliberately project-pinned installation, remove the old dependency with `npm uninstall --save-dev @worklogiq/stavel`, then install `stavel@0.2.0` with `--save-dev`. Your adopted repository configuration and pinned framework baseline remain unchanged. Inspect the installed skill and explicitly preview its update using the new CLI.
+This makes Stavel available across repositories without adding a project dependency. Keep npm's global executable directory on PATH. To deliberately pin that published version in a project instead, use `npm install --save-dev @worklogiq/stavel@0.2.0` and invoke that project's installed runtime. Neither route installs skills through an npm hook; choose standalone skill setup or combined init below.
 
 ## Build the checkout
 
@@ -63,7 +49,7 @@ After building the checkout, create an artifact and install that file:
 
 ~~~sh
 npm pack
-npm install --global /path/to/stavel-0.2.0.tgz
+npm install --global /path/to/worklogiq-stavel-0.2.0.tgz
 stavel --help
 ~~~
 
@@ -72,8 +58,8 @@ Use the filename actually returned by npm pack. The npm global executable direct
 Teams that deliberately want a project-pinned tool can install the artifact as a devDependency instead:
 
 ~~~sh
-npm install --save-dev /path/to/stavel-0.2.0.tgz
-node node_modules/stavel/dist/stavel.cli.cjs --help
+npm install --save-dev /path/to/worklogiq-stavel-0.2.0.tgz
+node node_modules/@worklogiq/stavel/dist/stavel.cli.cjs --help
 ~~~
 
 This is a separate project choice. Invoking a global command does not automatically switch it to that local runtime. Do not use an implicit download as a substitute for a missing selected project version.
@@ -145,7 +131,7 @@ The agent resolves naming, owners, tooling and other applicable decisions with t
 Install the selected CLI into the same deliberate global or local location, then inspect and explicitly update the selected skills using that runtime:
 
 ~~~sh
-npm install --global stavel@0.2.0
+npm install --global @worklogiq/stavel@0.2.0
 stavel skills inspect
 stavel skills update --preview --json > /path/to/skill-update.json
 stavel skills update --plan /path/to/skill-update.json

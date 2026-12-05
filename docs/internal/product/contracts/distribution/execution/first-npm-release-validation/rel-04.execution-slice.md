@@ -64,10 +64,10 @@ The canonical execution block below records current state, qualified checks and 
   "checks": [
     {
       "description": "Require explicit current publication source plus exact scope/version/tag/candidate digest and access method. Missing authority is an unsatisfied execution gate, not permission inferred from prior planning or generic commit instructions.",
-      "evidence": "docs/internal/product/contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
+      "evidence": "docs/internal/product/contracts/distribution/scoped-package-name.decision.md",
       "id": "check-1",
       "required": true,
-      "state": "passed"
+      "state": "unavailable"
     },
     {
       "description": "Bind what is actually published to the accepted candidate; if CI rebuilds, compare bytes/provenance and verify any differences rather than assuming equivalence.",
@@ -89,6 +89,13 @@ The canonical execution block below records current state, qualified checks and 
       "id": "check-4",
       "required": true,
       "state": "passed"
+    },
+    {
+      "description": "Qualify and hash-bind the restored @worklogiq/stavel candidate before publication; unscoped archive and its historical passing checks cannot substitute for the selected package identity.",
+      "evidence": "docs/internal/product/contracts/distribution/scoped-package-name.decision.md",
+      "id": "restored-scoped-candidate",
+      "required": true,
+      "state": "unavailable"
     }
   ],
   "evidence": [
@@ -97,12 +104,13 @@ The canonical execution block below records current state, qualified checks and 
     "docs/internal/product/contracts/distribution/release-0-2-0-candidate.verification.md",
     "docs/internal/product/contracts/distribution/release-0-2-0-inputs.decision.md",
     "docs/internal/product/contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
-    "docs/internal/product/contracts/distribution/unscoped-package-name.decision.md"
+    "docs/internal/product/contracts/distribution/unscoped-package-name.decision.md",
+    "docs/internal/product/contracts/distribution/scoped-package-name.decision.md"
   ],
   "packetId": "first-npm-release-validation",
-  "result": "Authorized unscoped publication was attempted and rejected by npm E403: stavel too similar to save. Registry confirms no new package; scoped 0.1.0 remains unchanged and not deprecated. Actual upload/registry install checks remain unavailable pending owner name-resolution choice.",
+  "result": "Owner restored @worklogiq/stavel and canceled the unscoped migration/deprecation plan. The recorded unscoped rejection is preserved history. Qualify the restored exact scoped candidate before the remaining authorized publication/registry checks; no publication or registry mutation is claimed by this restoration.",
   "review": {
-    "source": "docs/internal/product/contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
+    "source": "docs/internal/product/contracts/distribution/scoped-package-name.decision.md",
     "state": "passed"
   },
   "schemaVersion": 1,

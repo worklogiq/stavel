@@ -6,7 +6,7 @@ kind: "overview"
 state: "accepted"
 audience: "internal"
 owner: "repository-maintainer"
-updated: "2026-12-04"
+updated: "2026-12-05"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -14,7 +14,7 @@ acceptance: "user:2026-11-25:framework-v02-implementation"
 
 The [product overview](../product/product.overview.md) owns the product-level explanation, audience and scope. This profile maps local authority, conventions and commands.
 
-Project: Stavel. Maintainer and acceptance authority: repository owner. Goal: preserve accepted intent across AI-assisted sessions with useful reusable tooling. Package: stavel, version 0.2.0 (release preparation; not published), under the [unscoped package decision](../product/contracts/distribution/unscoped-package-name.decision.md). Default profile: default@1.
+Project: Stavel. Maintainer and acceptance authority: repository owner. Goal: preserve accepted intent across AI-assisted sessions with useful reusable tooling. Package: @worklogiq/stavel, version 0.2.0 (release preparation; not published), under the [scoped package decision](../product/contracts/distribution/scoped-package-name.decision.md). Default profile: default@1.
 
 The owner's 2026-11-26 instruction selected a clean Stavel 0.1.0 restart on main. It retains the MenuLogiq-derived documentation taxonomy, independent documentation/source naming, Node tooling, question-led aligned adoption, generic migration, historical context, tool extraction and subagent delivery. It removes predecessor aliases and automatic legacy imports. See the [restart decision](../decisions/stavel-restart.decision.md).
 

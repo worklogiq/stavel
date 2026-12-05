@@ -104,7 +104,7 @@ test('package version and legacy question collection remain supported without VE
 
 function runtimeFixture(root: string): void {
   seed(root);
-  write(root, 'package.json', { name: 'stavel', type: 'module', version: '3.2.1' });
+  write(root, 'package.json', { name: '@worklogiq/stavel', type: 'module', version: '3.2.1' });
   write(root, 'LICENSE', 'Fixture license\n');
   write(
     root,
@@ -192,7 +192,7 @@ test('selected package CLI and both API formats refuse damaged ownership instead
     'foreign-package',
     'misleading-embedded-assets',
   ]) {
-    const root = path.join(directory, condition, 'consumer/node_modules/stavel');
+    const root = path.join(directory, condition, 'consumer/node_modules/@worklogiq/stavel');
     runtimeFixture(root);
     fs.unlinkSync(path.join(root, 'config/assets.catalog.json'));
     if (condition === 'missing-package') fs.unlinkSync(path.join(root, 'package.json'));
