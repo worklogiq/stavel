@@ -1035,8 +1035,8 @@
     },
     {
       "blockers": [
-        "npm authentication must be refreshed: read-only whoami returned 401.",
-        "Await later explicit publication approval for the exact qualified 0.2.0 tar, public registry and latest tag."
+        "Qualify the changed unscoped stavel@0.2.0 source and exact artifact; earlier scoped candidates remain unpublished history.",
+        "Merge the authorized PR, publish and registry-verify stavel@0.2.0, then deprecate @worklogiq/stavel with the selected migration message."
       ],
       "history": [
         {
@@ -1327,14 +1327,26 @@
             "status": "active"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-05T02:33:31.497Z",
+          "changes": {
+            "blockers": [
+              "Qualify the changed unscoped stavel@0.2.0 source and exact artifact; earlier scoped candidates remain unpublished history.",
+              "Merge the authorized PR, publish and registry-verify stavel@0.2.0, then deprecate @worklogiq/stavel with the selected migration message."
+            ],
+            "nextAction": "Run full tests/check/hosted CI and exact unscoped archive/install verification, merge PR #2 and publish the reviewed stavel@0.2.0 tar to the public npm registry/latest channel. Owner login and publication authority are provided. Deprecate the scoped package only after new-name registry verification succeeds.",
+            "record": "../../contracts/distribution/unscoped-package-name.decision.md"
+          },
+          "operation": "update"
         }
       ],
       "id": "first-npm-release",
       "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "Publish only after npm authentication and explicit approval; use frozen archive .stavel/runtime/release-0.2.0/final/worklogiq-stavel-0.2.0.tgz with SHA-256 cf6e1f287643fbadf5cfbdd1fcb41052edd8a39cd597b463432d6902eb6c8776, then verify registry bytes and clean explicit-version installs. Candidate checks and rel-02/03 are complete; Claude/Mermaid acceptance remains closed.",
+      "nextAction": "Run full tests/check/hosted CI and exact unscoped archive/install verification, merge PR #2 and publish the reviewed stavel@0.2.0 tar to the public npm registry/latest channel. Owner login and publication authority are provided. Deprecate the scoped package only after new-name registry verification succeeds.",
       "phase": "verification",
-      "record": "../../contracts/distribution/release-0-2-0-candidate.verification.md",
+      "record": "../../contracts/distribution/unscoped-package-name.decision.md",
       "source": "user:2026-11-30:first-npm-release-documentation",
       "status": "active",
       "title": "Stavel0.2.0 release preparation and publication",
@@ -1468,5 +1480,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-04T21:08:16.625Z"
+  "updated": "2026-12-05T02:33:31.497Z"
 }

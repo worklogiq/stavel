@@ -16,7 +16,7 @@ function runtimeAssetRoot(moduleDirectory: string): string {
   for (let candidate = moduleDirectory; ; candidate = path.dirname(candidate)) {
     const packageFile = contained(candidate, 'package.json');
     if (fs.existsSync(packageFile)) {
-      if (readJson<{ name?: string }>(packageFile).name === '@worklogiq/stavel') return candidate;
+      if (readJson<{ name?: string }>(packageFile).name === 'stavel') return candidate;
       throw new Refused(
         'runtime has no matching Stavel asset owner; provide sourceRoot ' +
           'for an explicit complete distribution',

@@ -13,6 +13,7 @@ Stavel 0.2.0 improves first installation, guided adoption, workflow capture and 
 
 ## Changes since 0.1.0
 
+- The npm package name is now `stavel`. The CLI and skill names stay the same. Existing scoped installations can follow the [migration instructions](installation.guide.md#move-from-the-earlier-scoped-package); deprecation points users to the new package without removing old pinned versions.
 - Repository discovery uses tracked and untracked nonignored Git inventory, with a bounded iterative fallback for non-Git targets. Scan progress and located input failures make large-folder setup problems easier to diagnose.
 - Guided adoption offers default, augmented and mapped document taxonomies. Conditional follow-ups are discoverable before selection, and free-text workflow policy requires an explicit structured commit choice. The effective taxonomy and complete configuration appear before alignment.
 - CLI discovery includes version output and readable contextual help. Plan help explains folder binding and recovery expectations. The managed-only check option separates adopted framework files from unrelated pre-existing document findings while retaining framework integrity checks.
@@ -30,7 +31,7 @@ The filled stavel.lint.json debt entries and Prettier settings in this checkout 
 From npm:
 
 ~~~sh
-npm install --global @worklogiq/stavel@0.2.0
+npm install --global stavel@0.2.0
 stavel --version
 ~~~
 

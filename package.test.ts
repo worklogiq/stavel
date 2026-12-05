@@ -149,7 +149,7 @@ test('packed package installs offline and exports its complete portable asset ca
   const packed = JSON.parse(
     run(['pack', '--ignore-scripts', '--json', '--pack-destination', directory]),
   )[0];
-  assert.equal(packed.name, '@worklogiq/stavel');
+  assert.equal(packed.name, 'stavel');
   assert.equal(packed.version, '0.2.0');
   assert.equal(
     packed.files.some((file: { path: string }) =>
@@ -177,7 +177,7 @@ test('packed package installs offline and exports its complete portable asset ca
     '--no-fund',
     path.join(directory, packed.filename),
   ]);
-  const cli = path.join(consumer, 'node_modules/@worklogiq/stavel/dist/stavel.cli.cjs');
+  const cli = path.join(consumer, 'node_modules/stavel/dist/stavel.cli.cjs');
   const output = path.join(directory, 'standalone-skill');
   const child = spawnSync(process.execPath, [cli, 'export-skill', '--output', output], {
     cwd: consumer,
@@ -197,10 +197,10 @@ test('packed package installs offline and exports its complete portable asset ca
     'stavel',
   );
   const requireConsumer = createRequire(path.join(consumer, 'package.json'));
-  assert.deepEqual(requireConsumer('@worklogiq/stavel/package.json').bin, {
+  assert.deepEqual(requireConsumer('stavel/package.json').bin, {
     stavel: 'dist/stavel.cli.cjs',
   });
-  const library = requireConsumer('@worklogiq/stavel');
+  const library = requireConsumer('stavel');
   assert.equal(typeof library.createPlan, 'function');
   assert.equal(typeof library.checkPolicy, 'function');
 });

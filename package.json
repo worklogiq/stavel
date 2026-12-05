@@ -1,5 +1,5 @@
 {
-  "name": "@worklogiq/stavel",
+  "name": "stavel",
   "version": "0.2.0",
   "description": "Repository-owned development conventions, evidence, Markdown tooling, and agent-guided adoption.",
   "type": "module",

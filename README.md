@@ -16,7 +16,7 @@ Stavel gives developers and coding agents a repository-owned workflow for preser
 Install Stavel 0.2.0 with Node satisfying package.json (currently >=20.19.0):
 
 ~~~sh
-npm install --global @worklogiq/stavel@0.2.0
+npm install --global stavel@0.2.0
 stavel init --target /path/to/project --agent codex,claude-code --save-selection
 ~~~
 
