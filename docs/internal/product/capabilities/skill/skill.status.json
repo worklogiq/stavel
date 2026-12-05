@@ -1035,8 +1035,8 @@
     },
     {
       "blockers": [
-        "Qualify the changed unscoped stavel@0.2.0 source and exact artifact; earlier scoped candidates remain unpublished history.",
-        "Merge the authorized PR, publish and registry-verify stavel@0.2.0, then deprecate @worklogiq/stavel with the selected migration message."
+        "npm rejected the selected unscoped name stavel with E403 because it is too similar to save. No 0.2.0 publication exists.",
+        "Owner must select npm Support review, return to the existing scope, or another name before the dependent publication step."
       ],
       "history": [
         {
@@ -1339,17 +1339,34 @@
             "record": "../../contracts/distribution/unscoped-package-name.decision.md"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-05T03:00:48.885Z",
+          "changes": {
+            "blockers": [
+              "npm rejected the selected unscoped name stavel with E403 because it is too similar to save. No 0.2.0 publication exists.",
+              "Owner must select npm Support review, return to the existing scope, or another name before the dependent publication step."
+            ],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Resolve the actual npm name rejection; preserve qualified unscoped archive 2c88d4072b5f3eabeecdd1b47bda2c3891932143bed3159ce56a7e5efcf2bafb and do not deprecate/unpublish @worklogiq/stavel before a verified replacement exists. Requalify affected inputs if an alternative identity is selected; host acceptance remains closed.",
+            "phase": "verification",
+            "record": "../../contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
+            "status": "active",
+            "title": "Stavel 0.2.0 publication: npm name rejection"
+          },
+          "operation": "update"
         }
       ],
       "id": "first-npm-release",
       "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "Run full tests/check/hosted CI and exact unscoped archive/install verification, merge PR #2 and publish the reviewed stavel@0.2.0 tar to the public npm registry/latest channel. Owner login and publication authority are provided. Deprecate the scoped package only after new-name registry verification succeeds.",
+      "nextAction": "Resolve the actual npm name rejection; preserve qualified unscoped archive 2c88d4072b5f3eabeecdd1b47bda2c3891932143bed3159ce56a7e5efcf2bafb and do not deprecate/unpublish @worklogiq/stavel before a verified replacement exists. Requalify affected inputs if an alternative identity is selected; host acceptance remains closed.",
       "phase": "verification",
-      "record": "../../contracts/distribution/unscoped-package-name.decision.md",
+      "record": "../../contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
       "source": "user:2026-11-30:first-npm-release-documentation",
       "status": "active",
-      "title": "Stavel0.2.0 release preparation and publication",
+      "title": "Stavel 0.2.0 publication: npm name rejection",
       "tracker": "guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md",
       "workType": "initiative"
     },
@@ -1480,5 +1497,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-05T02:33:31.497Z"
+  "updated": "2026-12-05T03:00:48.885Z"
 }

@@ -11,6 +11,8 @@ updated: 2026-12-04
 
 Stavel 0.2.0 improves first installation, guided adoption, workflow capture and optional source checks. Source: user:2026-12-04:merge-and-publish-stavel-0.2.0. The install instructions below target the exact version; a checkout build remains available for local testing.
 
+Publication status: 0.2.0 is not published. npm rejected the requested name `stavel` as too similar to the existing package `save`. Registry installation and scoped-package migration below are pending resolution of that rejection. Existing `@worklogiq/stavel@0.1.0` downloads remain unchanged and are not deprecated.
+
 ## Changes since 0.1.0
 
 - The npm package name is now `stavel`. The CLI and skill names stay the same. Existing scoped installations can follow the [migration instructions](installation.guide.md#move-from-the-earlier-scoped-package); deprecation points users to the new package without removing old pinned versions.

@@ -9,11 +9,11 @@ owner: repository-maintainer
 updated: 2026-12-04
 -->
 
-The package is stavel, version 0.2.0. Its [package declaration](../../package.json) requires Node >=20.19.0. Install the exact version from npm, or use a built checkout or local package artifact for testing. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
+The selected next package is stavel, version 0.2.0. Its [package declaration](../../package.json) requires Node >=20.19.0. Publication is blocked because npm rejected `stavel` as too similar to `save`; 0.2.0 is not available from the registry. Use a built checkout or local package artifact for testing. The existing registry release remains `@worklogiq/stavel@0.1.0`, unchanged and not deprecated. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
 
 ## Install the exact published version globally
 
-Install the selected version:
+The following registry command is for use after publication succeeds; it currently returns not found:
 
 ~~~sh
 npm install --global stavel@0.2.0
@@ -24,7 +24,7 @@ This makes Stavel available across repositories without adding a project depende
 
 ## Move from the earlier scoped package
 
-Stavel 0.2.0 uses the npm name `stavel`. The earlier `@worklogiq/stavel` package remains available for existing pinned installations and carries a migration warning after the new package is published. It does not automatically redirect downloads. The CLI command and installed skill name remain `stavel`.
+Stavel 0.2.0 selects the npm name `stavel`, currently blocked by npm's name validation. The earlier `@worklogiq/stavel` package remains unchanged. Its deprecation and the migration steps below will apply only after a replacement is successfully published and verified; do not remove a working installation to install a currently unavailable package. npm deprecation does not automatically redirect downloads. The CLI command and installed skill name remain `stavel`.
 
 For an existing global installation, remove the old package before installing the new one so their shared executable name does not conflict:
 

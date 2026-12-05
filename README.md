@@ -13,10 +13,14 @@ Stavel gives developers and coding agents a repository-owned workflow for preser
 
 ## Start here
 
-Install Stavel 0.2.0 with Node satisfying package.json (currently >=20.19.0):
+Stavel 0.2.0 is not published: npm rejected the requested unscoped name `stavel` as too similar to `save`. The existing `@worklogiq/stavel@0.1.0` release remains unchanged. The new name is awaiting resolution under npm's [package-name guidelines](https://docs.npmjs.com/package-name-guidelines/).
+
+To test 0.2.0 locally, use Node satisfying package.json (currently >=20.19.0), build the checkout and install the actual archive returned by npm pack:
 
 ~~~sh
-npm install --global stavel@0.2.0
+npm ci
+npm pack
+npm install --global /path/to/stavel-0.2.0.tgz
 stavel init --target /path/to/project --agent codex,claude-code --save-selection
 ~~~
 

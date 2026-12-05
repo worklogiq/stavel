@@ -78,14 +78,14 @@ The canonical execution block below records current state, qualified checks and 
     },
     {
       "description": "Verify every selected support/version/baseline/dependency change has its real accepted source or scoped amendment. Do not silently interpret PLAN as design review or publication approval.",
-      "evidence": "docs/internal/product/contracts/distribution/release-0-2-0-feature.verification.md",
+      "evidence": "docs/internal/product/contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
       "id": "check-3",
       "required": true,
       "state": "passed"
     },
     {
       "description": "Record a stable selected revision and prospective candidate identity; reject stale/changed dependencies and leave gate/checks unavailable when prerequisites are not truly ready.",
-      "evidence": "docs/internal/product/contracts/distribution/release-0-2-0-candidate.verification.md",
+      "evidence": "docs/internal/product/contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
       "id": "check-4",
       "required": true,
       "state": "passed"
@@ -96,12 +96,14 @@ The canonical execution block below records current state, qualified checks and 
     "docs/internal/product/capabilities/cli/initialization/vibe-candidate.verification.md",
     "docs/internal/product/contracts/distribution/release-0-2-0-feature.verification.md",
     "docs/internal/product/contracts/distribution/release-0-2-0-inputs.decision.md",
-    "docs/internal/product/contracts/distribution/release-0-2-0-candidate.verification.md"
+    "docs/internal/product/contracts/distribution/release-0-2-0-candidate.verification.md",
+    "docs/internal/product/contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
+    "docs/internal/product/contracts/distribution/unscoped-package-name.decision.md"
   ],
   "packetId": "first-npm-release-validation",
-  "result": "Qualified archived upstream evidence and selected owner policies; frozen clean-source commit baf03419 and exact 0.2.0 archive cf6e1f28 are hash-bound in candidate verification.",
+  "result": "Qualified owner-selected unscoped identity, exact merged source and frozen archive; earlier scoped candidates remain preserved unpublished history.",
   "review": {
-    "source": "docs/internal/product/contracts/distribution/release-0-2-0-candidate.verification.md",
+    "source": "docs/internal/product/contracts/distribution/release-0-2-0-unscoped-candidate.verification.md",
     "state": "passed"
   },
   "schemaVersion": 1,
@@ -111,7 +113,9 @@ The canonical execution block below records current state, qualified checks and 
     "docs/internal/product/capabilities/skill/guided-workflows/open-work-vibe.verification.md": "bf9466ca52111f95184ce6987e4a8ef86f904364b5dba4abce937a29cd0d82a6",
     "docs/internal/product/contracts/distribution/release-0-2-0-candidate.verification.md": "e03543093b4374977adccc67eecfe4da361611d4f66265b43c55ae389a86af40",
     "docs/internal/product/contracts/distribution/release-0-2-0-feature.verification.md": "5de491f164dc9e7eca51e906776dec67f123ca32372e9de039f0537fcaa3862c",
-    "docs/internal/product/contracts/distribution/release-0-2-0-inputs.decision.md": "a4edf522a0ac1f674c05b42c02b54370332fad55e8ea9d36e88ff1dec819b0d9"
+    "docs/internal/product/contracts/distribution/release-0-2-0-inputs.decision.md": "a4edf522a0ac1f674c05b42c02b54370332fad55e8ea9d36e88ff1dec819b0d9",
+    "docs/internal/product/contracts/distribution/release-0-2-0-unscoped-candidate.verification.md": "3b276ad7fb6188354508d305f2a9db18d2c99fd6fac5f3aceb5fd510ad32617b",
+    "docs/internal/product/contracts/distribution/unscoped-package-name.decision.md": "b3165ebc455a05a52a0920f67b91633a832c0392b6e45038517a8db32eecbd2b"
   },
   "status": "complete"
 }
