@@ -11,7 +11,7 @@ updated: 2026-12-05
 
 Stavel 0.2.0 improves first installation, guided adoption, workflow capture and optional source checks. Source: user:2026-12-04:merge-and-publish-stavel-0.2.0. The install instructions below target the exact version; a checkout build remains available for local testing.
 
-Publication status: @worklogiq/stavel@0.2.0 is being prepared and is not yet published. The package retains its original Worklogiq scope; no package-name migration or deprecation is planned.
+The package retains its original Worklogiq scope; no package-name migration or deprecation is planned.
 
 ## Changes since 0.1.0
 

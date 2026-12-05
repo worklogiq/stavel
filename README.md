@@ -13,8 +13,6 @@ Stavel gives developers and coding agents a repository-owned workflow for preser
 
 ## Start here
 
-Version 0.2.0 is being prepared and is not yet published. Registry examples below apply after publication; see [installation](docs/public/installation.guide.md) for checkout builds and local package testing. The current registry release remains `@worklogiq/stavel@0.1.0`.
-
 Install Stavel 0.2.0 with Node satisfying package.json (currently >=20.19.0):
 
 ~~~sh
