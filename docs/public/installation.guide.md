@@ -9,7 +9,7 @@ owner: repository-maintainer
 updated: 2026-12-05
 -->
 
-The package is @worklogiq/stavel. Version 0.2.0 is being prepared and is not yet published; registry examples below apply after publication. The current registry release remains 0.1.0. Its [package declaration](../../package.json) requires Node >=20.19.0. Use a built checkout or local package artifact for pre-release testing. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
+The package is @worklogiq/stavel, version 0.2.0. Its [package declaration](../../package.json) requires Node >=20.19.0. Install the exact version from npm, or use a built checkout or local package artifact for testing. See the [0.2.0 release notes](release-0-2-0.overview.md) for changes and upgrade boundaries.
 
 ## Install the exact published version globally
 
