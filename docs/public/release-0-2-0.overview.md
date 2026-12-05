@@ -6,16 +6,15 @@ kind: overview
 state: draft
 audience: public
 owner: repository-maintainer
-updated: 2026-12-04
+updated: 2026-12-05
 -->
 
 Stavel 0.2.0 improves first installation, guided adoption, workflow capture and optional source checks. Source: user:2026-12-04:merge-and-publish-stavel-0.2.0. The install instructions below target the exact version; a checkout build remains available for local testing.
 
-Publication status: 0.2.0 is not published. npm rejected the requested name `stavel` as too similar to the existing package `save`. Registry installation and scoped-package migration below are pending resolution of that rejection. Existing `@worklogiq/stavel@0.1.0` downloads remain unchanged and are not deprecated.
+Publication status: @worklogiq/stavel@0.2.0 is being prepared and is not yet published. The package retains its original Worklogiq scope; no package-name migration or deprecation is planned.
 
 ## Changes since 0.1.0
 
-- The npm package name is now `stavel`. The CLI and skill names stay the same. Existing scoped installations can follow the [migration instructions](installation.guide.md#move-from-the-earlier-scoped-package); deprecation points users to the new package without removing old pinned versions.
 - Repository discovery uses tracked and untracked nonignored Git inventory, with a bounded iterative fallback for non-Git targets. Scan progress and located input failures make large-folder setup problems easier to diagnose.
 - Guided adoption offers default, augmented and mapped document taxonomies. Conditional follow-ups are discoverable before selection, and free-text workflow policy requires an explicit structured commit choice. The effective taxonomy and complete configuration appear before alignment.
 - CLI discovery includes version output and readable contextual help. Plan help explains folder binding and recovery expectations. The managed-only check option separates adopted framework files from unrelated pre-existing document findings while retaining framework integrity checks.
@@ -33,7 +32,7 @@ The filled stavel.lint.json debt entries and Prettier settings in this checkout 
 From npm:
 
 ~~~sh
-npm install --global stavel@0.2.0
+npm install --global @worklogiq/stavel@0.2.0
 stavel --version
 ~~~
 
