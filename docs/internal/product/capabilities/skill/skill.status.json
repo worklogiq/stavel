@@ -1034,9 +1034,7 @@
       "workType": "idea"
     },
     {
-      "blockers": [
-        "The restored @worklogiq/stavel identity needs an exact scoped release candidate and affected qualification before publication."
-      ],
+      "blockers": [],
       "history": [
         {
           "at": "2026-12-01T02:01:29.234Z",
@@ -1371,18 +1369,38 @@
             "title": "Stavel 0.2.0 scoped release preparation and publication"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-06T00:10:45.395Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "@worklogiq/stavel@0.2.0/latest is published and registry-verified. All release slices are complete and archived. Future changes require a new release/version; retain baseline 1 and the unchanged old-version downloads. Owner may reopen personal host verification findings if needed.",
+            "phase": "closed",
+            "record": "../../contracts/distribution/release-0-2-0-scoped-publication.verification.md",
+            "status": "completed",
+            "title": "Stavel 0.2.0 scoped publication",
+            "tracker": "../../../_archive/product/contracts/distribution/execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md"
+          },
+          "closureEvidence": [
+            "../../contracts/distribution/release-0-2-0-scoped-publication.verification.md",
+            "../../contracts/distribution/scoped-package-name.decision.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
         }
       ],
       "id": "first-npm-release",
       "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "Retain @worklogiq/stavel. Qualify the restored scoped source and freeze the exact archive, then resume the existing authorized scoped publication workflow. The unscoped name rejection is historical, not a current naming decision; do not deprecate/unpublish the scoped package or reuse the rejected unscoped tar.",
-      "phase": "verification",
-      "record": "../../contracts/distribution/scoped-package-name.decision.md",
+      "nextAction": "@worklogiq/stavel@0.2.0/latest is published and registry-verified. All release slices are complete and archived. Future changes require a new release/version; retain baseline 1 and the unchanged old-version downloads. Owner may reopen personal host verification findings if needed.",
+      "phase": "closed",
+      "record": "../../contracts/distribution/release-0-2-0-scoped-publication.verification.md",
       "source": "user:2026-11-30:first-npm-release-documentation",
-      "status": "active",
-      "title": "Stavel 0.2.0 scoped release preparation and publication",
-      "tracker": "guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md",
+      "status": "completed",
+      "title": "Stavel 0.2.0 scoped publication",
+      "tracker": "../../../_archive/product/contracts/distribution/execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md",
       "workType": "initiative"
     },
     {
@@ -1512,5 +1530,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-05T23:12:43.030Z"
+  "updated": "2026-12-06T00:10:45.395Z"
 }

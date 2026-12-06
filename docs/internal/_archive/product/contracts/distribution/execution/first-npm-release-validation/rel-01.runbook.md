@@ -3,19 +3,19 @@
 <!-- mdcomposer:meta
 title: "Release artifact and publication preflight"
 kind: runbook
-state: active
+state: deprecated
 audience: internal
 owner: repository-maintainer
 updated: 2026-12-01
 -->
 
-This procedure implements the preparation boundary of [rel-01](rel-01.execution-slice.md). Its [verification record](rel-01.verification.md) contains the actual provisional trial. It does not authorize publishing, version changes, tags or remote permission changes. The [distribution design](../../npm-release.design.md), [snapshot contract](../../dependency-snapshots.contract.md) and [release requirements](../../../framework/first-npm-release.requirements.md) retain their authority; unresolved choices below stop the dependent release step.
+This procedure implements the preparation boundary of [rel-01](./rel-01.execution-slice.md). Its [verification record](./rel-01.verification.md) contains the actual provisional trial. It does not authorize publishing, version changes, tags or remote permission changes. The [distribution design](../../../../../../product/contracts/distribution/npm-release.design.md), [snapshot contract](../../../../../../product/contracts/distribution/dependency-snapshots.contract.md) and [release requirements](../../../../../../product/contracts/framework/first-npm-release.requirements.md) retain their authority; unresolved choices below stop the dependent release step.
 
 ## Required release inputs
 
 Record one reviewed source commit and its accepted scope, package name/version, registry, channel/dist-tag, selected Node/OS and agent-host support matrix, dependency delivery choice, publishing method, and actual external-action authorization. Keep the source revision, tarball digest, standalone-export digest, host receipts and registry receipts distinct.
 
-Current source declares @worklogiq/stavel 0.1.0, Node >=20.19.0 and public publish access. These declarations do not select a 1.0 promise, channel or package ownership. CI declares Windows/Linux with Node 20/22/24/26; a configured matrix is not a successful run for a candidate. Host discovery/invocation needs separate evidence from npm installation. Read the [first-release test plan](../../../framework/first-npm-release.test-plan.md) for those gates.
+Current source declares @worklogiq/stavel 0.1.0, Node >=20.19.0 and public publish access. These declarations do not select a 1.0 promise, channel or package ownership. CI declares Windows/Linux with Node 20/22/24/26; a configured matrix is not a successful run for a candidate. Host discovery/invocation needs separate evidence from npm installation. Read the [first-release test plan](../../../../../../product/contracts/framework/first-npm-release.test-plan.md) for those gates.
 
 Select the build-time mdcomposer arrangement explicitly. The present repository-contained snapshot is reproducible input, not proof of an upstream registry release. Retaining it for a release requires a selected amendment where the current snapshot contract says to replace it after upstream publication; choosing a released dependency requires actual registry/version/integrity evidence and a rebuilt/retested lock. Never edit the vendor archive in place. Review its recorded source revision and SHA-256 in tools/vendor/README.md against the bytes.
 

@@ -15,4 +15,8 @@ The draft [npm release design](npm-release.design.md) specifies candidate artifa
 
 The [initial release input selection](initial-release-inputs.decision.md) fixes 0.1.0 and the existing bundled dependency snapshot for candidate preparation. Actual host/CI/artifact acceptance and separate publication authority remain required.
 
-The [candidate/release execution packet](execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md) separates local preparation, real upstream evidence qualification, exact candidate acceptance and separately authorized publication. All slice states begin planned.
+The candidate/release execution packet (archived; see historical context) separates local preparation, real upstream evidence qualification, exact candidate acceptance and separately authorized publication. All slice states begin planned.
+
+## Historical context (archived)
+
+- [candidate/release execution packet](../../../_archive/product/contracts/distribution/execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md)

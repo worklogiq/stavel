@@ -26,7 +26,7 @@ The [accepted baseline](../../../../cli/skill-export/managed-skill-baseline.deci
 | Managed core/API | Core verification (archived; see historical context): complete bundles, receipts, stale/conflict refusal, explicit refresh, preserving removal and checked recovery. |
 | Managed command adapter | CLI verification (archived; see historical context): install/ensure/inspect/update/remove/resume/rollback, explicit selections, no-write previews, root/scope checks, headless exits and real SIGKILL recovery without a saved preview. |
 | Actual Codex discovery | Host observations (archived; see historical context): managed project and existing user entry both discovered; invocation and effective same-name winner remain unverified. Claude Code was absent. |
-| Release procedure and provisional archive | [Preflight verification](../../../../../contracts/distribution/execution/first-npm-release-validation/rel-01.verification.md): exact 387-file inventory and 19 isolated global/local/API/refusal/export checks; no authentication or publication claim. |
+| Release procedure and provisional archive | Preflight verification (archived; see historical context): exact 387-file inventory and 19 isolated global/local/API/refusal/export checks; no authentication or publication claim. |
 | Init prerequisite evaluation | Incomplete gate (archived; see historical context): both actual init routes mapped, separate child-root/preflight/recovery proposal recorded, and required upstream evidence still unavailable. No init feature code was changed. |
 
 The complete managed feature trial installed both full bundles in an isolated user home in 125.897 seconds, verified their matching bundled runtime/reference, installed explicit project scope without adoption/dependencies, and exercised an offline global npm install with scripts disabled. Its provisional tarball SHA-256 is 750cbf0bd21862bafe84f24a0a04b3ec4bf97721052028352841cb0a5ef4c6c5, independently rehashed by integration. A later human inspection wording change required a new build, so this is feature evidence rather than the final release candidate. The earlier 60-second harness cutoff and successful 28.722-second rollback remain contrary evidence; no production timeout was extended.
@@ -82,3 +82,5 @@ The user asked why execution stopped. The [continued execution record](continued
 - [Current-feature onboarding](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-01.verification.md)
 - [Diagram verification](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-02.verification.md)
 - [timing investigation](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/onb-03.verification.md)
+
+- [Preflight verification](../../../../../../_archive/product/contracts/distribution/execution/first-npm-release-validation/rel-01.verification.md)
