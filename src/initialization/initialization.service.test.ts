@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+﻿import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,6 +26,11 @@ const sourceRoot = process.cwd();
 const rootFixture = (): string => fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-initialization-'));
 function answers(): AnswersDocument {
   return {
+    configuration: {
+      schemaVersion: 1,
+      documentation: { selectedTemplates: ['docs/internal/templates/design/story.template.md'] },
+      workflow: { work: { participation: 'native', backend: 'legacy-json' } },
+    },
     useDefaults: true,
     alignment: { confirmed: true, instruction: 'user:fixture:aligned-init' },
     answers: {
@@ -119,6 +124,7 @@ test('mapped documentation home and plain naming route through actual persisted 
   fs.writeFileSync(path.join(root, 'AGENTS.md'), '# Existing rules\n');
   const document = answers();
   document.configuration = structuredClone(locateDistribution(sourceRoot).config);
+  document.configuration.workflow!.work = { participation: 'native', backend: 'legacy-json' };
   document.configuration.documentation!.roots = ['handbook'];
   document.configuration.documentation!.owners = [
     { id: 'product', role: 'product', path: 'handbook/product' },
@@ -302,7 +308,24 @@ test('guard-only completion reuses the shared preserving installer after Git bec
 test('partial init previews exact missing owned assets and preserves amendments through apply and rollback', async () => {
   const root = rootFixture(),
     document = answers();
-  document.configuration = { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } };
+  const legacy = JSON.parse(fs.readFileSync('.stavel-config/baseline.profile.json', 'utf8'));
+  document.configuration = {
+    schemaVersion: 1,
+    documentation: {
+      delivery: 'legacy',
+      kinds: [
+        ...new Set([
+          ...locateDistribution(sourceRoot).config.documentation!.kinds!,
+          ...legacy.documentation.kinds,
+        ]),
+      ],
+    },
+    workflow: {
+      gitProtection: { enabled: false },
+      work: { participation: 'native', backend: 'legacy-json' },
+      stories: { generation: 'ask', template: 'docs/internal/templates/design/story.template.md' },
+    },
+  };
   const base = createPlan({
     root,
     name: 'Example',
@@ -382,7 +405,11 @@ test('partial init previews exact missing owned assets and preserves amendments 
 test('missing editable owner documents and templates remain explicit reconstruction gaps', () => {
   const root = rootFixture(),
     document = answers();
-  document.configuration = { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } };
+  document.configuration = {
+    ...document.configuration,
+    schemaVersion: 1,
+    workflow: { ...document.configuration?.workflow, gitProtection: { enabled: false } },
+  };
   const base = createPlan({
     root,
     name: 'Example',

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { locateDistribution } from '../distribution/distribution.service.js';
+import { assetDelivery } from '../distribution/asset-delivery.service.js';
 import {
   Refused,
   contained,
@@ -49,9 +50,11 @@ export function assembleSkillExport(options: SkillExportOptions = {}): Assembled
   const catalog: AssetCatalog = structuredClone(distribution.catalog);
   const mapping: Record<string, string> = {};
   for (const asset of catalog.assets) {
+    const delivery = assetDelivery(catalog, asset, 'skill');
+    if (!delivery) continue;
     const bytes = read(asset.source);
     if (!bytes) throw new Refused(`missing portable source asset: ${asset.source}`);
-    const name = `assets/framework/${asset.source}`;
+    const name = `assets/framework/${delivery.path}`;
     files.set(name, bytes);
     mapping[asset.source] = name;
   }

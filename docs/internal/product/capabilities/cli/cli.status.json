@@ -1192,10 +1192,86 @@
       "status": "planned",
       "title": "Language-aware inline lint suppressions and configurable test exclusions",
       "workType": "idea"
+    },
+    {
+      "acceptance": [
+        "stavel --v exits successfully and prints the same installed-package version as stavel --version and stavel -v.",
+        "All three version flags work outside an adopted repository without creating or modifying files.",
+        "Help and the public CLI contract document accepted aliases; focused regression coverage fixes --v and preserves existing flags."
+      ],
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-06T00:33:31.849Z",
+        "fingerprint": "395e6173a61708bd3fe19debd7e1661d150a97dac85905eabb7323dd6682651f",
+        "ownerId": "cli",
+        "requestId": "task-version-command-2026-12-05",
+        "schemaVersion": 1,
+        "source": "user:2026-12-05:task-version-command"
+      },
+      "classification": "bugfix",
+      "history": [
+        {
+          "at": "2026-12-06T00:33:31.849Z",
+          "changes": {
+            "acceptance": [
+              "stavel version exits successfully and prints the same installed-package version as stavel --version and stavel -v.",
+              "The version command works outside an adopted repository and does not create or modify files.",
+              "CLI help and the public CLI contract describe the version command; focused CLI coverage verifies it and preserves existing version flags."
+            ],
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-06T00:33:31.849Z",
+              "fingerprint": "395e6173a61708bd3fe19debd7e1661d150a97dac85905eabb7323dd6682651f",
+              "ownerId": "cli",
+              "requestId": "task-version-command-2026-12-05",
+              "schemaVersion": 1,
+              "source": "user:2026-12-05:task-version-command"
+            },
+            "id": "task-add-stavel-version-command-9082f84fa3a8",
+            "implementationStatus": "not-started",
+            "mode": "TASK",
+            "nextAction": "Review the outcome and acceptance, then select authorized execution.",
+            "outcome": "Users can run stavel version to print the installed Stavel package version without adopting a repository.",
+            "phase": "planning",
+            "record": "../../../tasks/task-add-stavel-version-command-9082f84fa3a8.recon.md",
+            "status": "planned",
+            "title": "Add stavel version command",
+            "workType": "task"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-06T00:36:13.094Z",
+          "changes": {
+            "acceptance": [
+              "stavel --v exits successfully and prints the same installed-package version as stavel --version and stavel -v.",
+              "All three version flags work outside an adopted repository without creating or modifying files.",
+              "Help and the public CLI contract document accepted aliases; focused regression coverage fixes --v and preserves existing flags."
+            ],
+            "classification": "bugfix",
+            "nextAction": "Implement the --v version-alias bugfix from the user's 0.2.0 screenshot and add focused regression coverage. Preserve the original capture identity; a version subcommand is outside this revised task.",
+            "outcome": "stavel --v prints the installed package version consistently with --version and -v, without requiring adoption.",
+            "scopeSource": "user:2026-12-05:version-alias-bugfix",
+            "title": "Fix rejected --v version alias"
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "task-add-stavel-version-command-9082f84fa3a8",
+      "implementationStatus": "not-started",
+      "mode": "TASK",
+      "nextAction": "Implement the --v version-alias bugfix from the user's 0.2.0 screenshot and add focused regression coverage. Preserve the original capture identity; a version subcommand is outside this revised task.",
+      "outcome": "stavel --v prints the installed package version consistently with --version and -v, without requiring adoption.",
+      "phase": "planning",
+      "record": "../../../tasks/task-add-stavel-version-command-9082f84fa3a8.recon.md",
+      "scopeSource": "user:2026-12-05:version-alias-bugfix",
+      "status": "planned",
+      "title": "Fix rejected --v version alias",
+      "workType": "task"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-12-04T20:52:42.023Z"
+  "updated": "2026-12-06T00:36:13.094Z"
 }

@@ -102,14 +102,15 @@
     {
       "id": "workflow.stories.generation",
       "group": "workflow",
-      "prompt": "Should PLAN ask whether to generate stories (default), always generate them, or never generate them? This controls output stories, not stories supplied as input. Use profile-default to preserve accepted profile/repo settings.",
+      "prompt": "Select story generation: ask-when-relevant offers useful coordination stories without interrupting small work; ask preserves a question for each unresolved PLAN; always/never remain explicit policies.",
       "type": "choice",
       "required": false,
       "options": [
         "profile-default",
         "ask",
         "always",
-        "never"
+        "never",
+        "ask-when-relevant"
       ],
       "default": "profile-default"
     },

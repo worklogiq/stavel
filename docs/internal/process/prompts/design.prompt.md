@@ -6,11 +6,13 @@ kind: "prompt"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-26"
-acceptance: "user:2026-11-26:distinct-design-plan-execute-workflows"
+updated: "2026-12-05"
+acceptance: "user:2026-12-05:refine-stavel-architecture"
 -->
 
 Read the accepted task and requirements, existing owners, and applicable philosophies. Identify data flow, domain boundaries, required mechanisms, authoritative state, interfaces, errors, and relevant non-functional constraints.
+
+Accept an authoritative external story, existing requirements or prior exploration without requiring native registration or a recreated story. Reuse accepted design where it already answers the scope. Explain meaningful responsibilities and mechanisms rather than merely repeating technologies or headings. Strongly recommend PLAN, strict EXECUTE, REVIEW and closure for substantial work; sufficient prior work can satisfy predecessors without another invocation.
 
 Resolve meaningful alternatives with rationale. Keep proposals distinct from accepted decisions. Flag contradictions with existing contracts and empirical evidence. Specify migration, compatibility, security, recovery, and operational effects only where relevant.
 

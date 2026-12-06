@@ -16,7 +16,7 @@ A bootstrap starts a greenfield repository with the selected framework defaults.
 2. Use the [decision catalog and Q&A workflow](agent-questions.guide.md). Explain selected defaults and any evidence-backed alternatives. Include [test placement](test-placement.guide.md): reuse accepted repository conventions or propose a profile/language default with evidence. Obtain complete applicable answers and alignment before creating target files.
 3. Create a plan naming source/default versions, selected profiles, actual instructions establishing alignment, file operations and verification. A preview does not write the target.
 4. Apply the aligned plan. Preflight containment, links and all differing-file conflicts; preserve host instructions and user work. No force-overwrite option is implied.
-The aligned init also seeds the editable [story template](story-workflow.guide.md) and records the default-ask output policy. Existing template customization is preserved.
+Lean initialization seeds the selected core templates. The editable [story template](story-workflow.guide.md) remains available offline from the complete distribution and can be adopted when needed. New defaults ask about stories when relevant; existing explicit policies and customized templates retain their meaning.
 
 5. Verify structural routing and tool behavior. Start the [greenfield workflow](greenfield.guide.md) with one accepted outcome and first verifiable slice.
 

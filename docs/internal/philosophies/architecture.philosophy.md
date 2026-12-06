@@ -20,4 +20,20 @@ Applies when responsibilities, interfaces, dependency direction, or required alg
 - If the mechanism is itself the research or product goal, specify its data flow and invariants. Equivalent-looking output from another mechanism is not automatic conformance.
 - Treat a copied working directory as source isolation, not an OS security sandbox. Name the actual execution boundary.
 
-Verification: trace a representative request or datum through its owners and side effects. Test contracts at boundaries and any defining mechanism. Assess breaking changes and migration before promotion.
+## Domain, runtime and adapter boundaries
+
+For systems selecting a domain core, keep its models, shared schemas, normalization, semantic constants and compatibility helpers free of IO, framework transports and environment reads. A pure core must be independently runnable against representative fixtures. Runtime ports describe context and execution contracts; adapters implement effects. Do not introduce a core package merely for naming symmetry, but preserve these boundaries when they are part of the accepted architecture.
+
+Adapters accept explicit configuration and domain-shaped inputs/outputs. Keep transport/UI types out of reusable persistence/provider adapters. Normalize infrastructure failures into owned domain codes before returning to clients or transport. Document writes, network calls, retry/idempotency guarantees and partial failure. Inject configuration at composition time; deep environment reads and hardcoded emulator/provider endpoints conceal dependencies.
+
+## Service, transport and client contracts
+
+For backend APIs, edge handlers parse and validate, authenticate/authorize, call domain/service operations, map normalized errors and respond. They do not own a second copy of business policy. Revalidate access, money, lifecycle and persistence invariants at the authoritative service boundary even when a client mirrors them for usability. Tenant or workspace context has one explicit authority selected by the project; never infer authorization from arbitrary UI state.
+
+Maintain canonical schemas and API specifications together with implementation changes. Typed/generated clients consume those contracts; do not hand-roll divergent DTOs or access protected persistence directly from UI code when the architecture requires service access. Error envelopes expose stable shared codes, safe messages and appropriate details without raw SDK payloads or stacks. Breaking changes require an explicit compatibility/migration strategy.
+
+Use one shared client transport for authentication, serialization, error normalization and selected correlation/trace propagation. Domain clients remain thin typed functions with injected endpoints/credentials; caching and retries stay at their selected owner. Public unauthenticated calls must not accidentally inherit protected credentials or tenant headers. Test payloads, normalized failures and required header behavior at the actual transport boundary.
+
+Adding a third-party SDK, webhook, hosted script, telemetry exporter or other external integration requires authorization for its provider and purpose in accepted design or explicit user instruction. A generic need for an adapter is insufficient. Resolve data sharing, failure behavior, security, cost and local operation before dependent implementation. Approved integrations remain isolated and testable with fakes; do not hide unauthorized calls behind a feature flag.
+
+Verification: trace a representative request or datum through its owners and side effects. Test schemas/normalizers, adapter effects/failures and transport/client contracts independently, plus any defining mechanism. Account for contract updates, logs/metrics, rollout/exposure and legacy impact in relevant slices. Assess breaking changes and migration before promotion. These principles do not universally select Express, React, Zod, cloud services, ULIDs or any package layout.

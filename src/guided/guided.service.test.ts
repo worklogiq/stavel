@@ -19,6 +19,7 @@ import {
 } from './decision-session.service.js';
 import { prepareGuidedInit as guidedInit } from './guided.service.js';
 import { discoverScope } from './scope.service.js';
+import { snapshot } from './guided.fixture.js';
 
 const sourceRoot = process.cwd();
 const fixture = () => {
@@ -32,22 +33,6 @@ function write(root: string, name: string, value: unknown): void {
     file,
     Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value),
   );
-}
-function snapshot(root: string): Record<string, string> {
-  const result: Record<string, string> = {};
-  if (!fs.existsSync(root)) return result;
-  const visit = (directory: string): void => {
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      const file = path.join(directory, entry.name);
-      const name = path.relative(root, file).replace(/\\/g, '/');
-      if (entry.isDirectory()) {
-        result[`${name}/`] = 'directory';
-        visit(file);
-      } else result[name] = fs.readFileSync(file).toString('base64');
-    }
-  };
-  visit(root);
-  return result;
 }
 const partial = (): AnswersDocument => ({
   answers: {},
@@ -607,7 +592,7 @@ test('headless setup asks distinct product facts before alignment and generates 
   assert.deepEqual(record, before);
 });
 
-test('aligned defaults select the actual bootstrap mode and preview overview, story template and empty registry', async () => {
+test('aligned defaults preview bootstrap overview and core templates without native tracking', async () => {
   const f = fixture();
   const result = await guidedInit({
     target: f.root,
@@ -629,16 +614,18 @@ test('aligned defaults select the actual bootstrap mode and preview overview, st
   );
   assert.ok(
     result.plan!.operations.some(
-      (operation) => operation.path === 'docs/internal/templates/design/story.template.md',
+      (operation) => operation.path === 'docs/internal/templates/design/design.template.md',
     ),
   );
   const registry = result.plan!.operations.find(
     (operation) => operation.path === 'docs/internal/work-index.json',
-  )!;
-  assert.deepEqual(JSON.parse(Buffer.from(registry.content!, 'base64').toString('utf8')), {
-    schemaVersion: 2,
-    capabilities: [],
-  });
+  );
+  assert.equal(registry, undefined);
+  assert(
+    !result.plan!.operations.some(
+      (operation) => operation.path === 'docs/internal/templates/design/story.template.md',
+    ),
+  );
   const config = plannedRepositoryConfiguration(result.plan!, { schemaVersion: 1 });
   assert.equal(
     (config.documentation!.owners as Array<{ path: string }>)[0].path,
@@ -648,7 +635,7 @@ test('aligned defaults select the actual bootstrap mode and preview overview, st
   assert.equal(fs.existsSync(path.join(f.root, overview.path)), true);
 });
 
-test('framework-home mapping reaches actual product owner, overview, template and registry paths', async () => {
+test('mapped framework home preserves local owners and packaged story guidance', async () => {
   const f = fixture();
   const result = await guidedInit({
     target: f.root,
@@ -664,7 +651,9 @@ test('framework-home mapping reaches actual product owner, overview, template an
     ),
   );
   assert.ok(
-    result.plan!.operations.some((operation) => operation.path === 'engineering/work-index.json'),
+    result.plan!.operations.some(
+      (operation) => operation.path === 'engineering/templates/design/design.template.md',
+    ),
   );
   assert.equal(
     (result.config!.documentation!.owners as Array<{ path: string }>)[0].path,
@@ -672,7 +661,7 @@ test('framework-home mapping reaches actual product owner, overview, template an
   );
   assert.equal(
     result.config!.workflow!.stories!.template,
-    'engineering/templates/design/story.template.md',
+    'docs/internal/templates/design/story.template.md',
   );
   assert.equal(fs.existsSync(f.root), false);
 });

@@ -17,6 +17,11 @@ const fixture = () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-stories-'));
   const root = path.join(directory, 'target');
   const answers: AnswersDocument = {
+    configuration: {
+      schemaVersion: 1,
+      documentation: { selectedTemplates: [templateName] },
+      workflow: { stories: { generation: 'ask', template: templateName } },
+    },
     useDefaults: true,
     alignment: {
       confirmed: true,
@@ -127,11 +132,15 @@ test('mapped taxonomy and selected optional tooling require their concrete confi
   assert.deepEqual(result.rules!['file-length'], { enabled: true, maxLines: 300 });
 });
 
-test('init dry-run creates no files; actual init seeds an editable template and ask policy', () => {
+test('init dry-run creates no files; explicit selection seeds an editable story template and ask policy', () => {
   const f = fixture();
   const input = path.join(f.directory, 'answers.json');
   const record = structuredClone(f.answers);
-  record.configuration = { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } };
+  record.configuration = {
+    ...record.configuration,
+    schemaVersion: 1,
+    workflow: { ...record.configuration?.workflow, gitProtection: { enabled: false } },
+  };
   Object.assign(record.answers, {
     'product.audience': 'Repository contributors',
     'product.scope': 'Story template initialization',
@@ -300,6 +309,7 @@ test('invalid policy, missing custom template and unsafe template paths refuse w
 
 test('accepted profile story settings survive default selections; init does not ask the PLAN output question', () => {
   const f = fixture();
+  delete f.answers.configuration!.workflow;
   const base = {
     schemaVersion: 1,
     workflow: { stories: { generation: 'never' as const, template: 'team/story.template.md' } },

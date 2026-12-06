@@ -15,6 +15,7 @@ import {
 import type { MigrationPlan, NamingConvention } from '../framework.types.js';
 import { headingSlugs } from '../markdown/markdown.service.js';
 import { documentFilename } from '../naming/naming.service.js';
+import { matchesDocumentKind } from '../naming/document-kinds.service.js';
 import { planDigest } from '../planning/plan-digest.service.js';
 
 import { loadArtifactCatalog, queryArtifacts } from './artifact-catalog.service.js';
@@ -81,7 +82,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
   const distribution = locateDistribution(options.sourceRoot);
   const naming: NamingConvention =
     config.documentation?.naming ?? distribution.config.documentation!.naming!;
-  const knownKinds = config.documentation?.kinds ?? distribution.config.documentation?.kinds;
+  const knownKinds = config.documentation?.kinds;
   if (
     !naming ||
     !['plain', 'typed'].includes(naming.shape) ||
@@ -91,7 +92,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
       'artifact rendering requires a valid selected documentation naming convention',
     );
   for (const artifact of selection.artifacts)
-    if (knownKinds && !knownKinds.includes(artifact.kind))
+    if (knownKinds && !matchesDocumentKind(artifact.kind, knownKinds, naming.typePatterns))
       result.unresolved.push(
         `${artifact.id} requires registering document kind ${artifact.kind} in the selected configuration.`,
       );

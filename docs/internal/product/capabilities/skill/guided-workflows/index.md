@@ -13,30 +13,34 @@ Guided workflows owns conversational setup/customization and agent lifecycle beh
 
 | Canonical owner | Responsibility |
 | --- | --- |
-| [Requirements](guided-workflows.requirements.md) | Observable outcomes and accepted intent |
-| [Design](guided-workflows.design.md) | Shared engine, state and representative flows |
-| [Delivery workflows](delivery-workflows.design.md) | EXPLORE, EXPERIMENT, DESIGN, PLAN, EXECUTE/STRICT, VIBE and REVIEW |
-| [Decision register](guided-workflows.decision.md) | Selected behavior and amendment sources |
-| [Test plan](guided-workflows.test-plan.md) | Behavioral, failure/recovery, packaging and agent acceptance |
-| [Delivery verification](guided-workflows-delivery.verification.md) | Actual local results, limitations and historical packet navigation |
+| [Requirements](./guided-workflows.requirements.md) | Observable outcomes and accepted intent |
+| [Design](./guided-workflows.design.md) | Shared engine, state and representative flows |
+| [Delivery workflows](./delivery-workflows.design.md) | EXPLORE, EXPERIMENT, DESIGN, PLAN, EXECUTE/STRICT, VIBE and REVIEW |
+| [Decision register](./guided-workflows.decision.md) | Selected behavior and amendment sources |
+| [Test plan](./guided-workflows.test-plan.md) | Behavioral, failure/recovery, packaging and agent acceptance |
+| [Delivery verification](./guided-workflows-delivery.verification.md) | Actual local results, limitations and historical packet navigation |
 
 Execution packets live under each working owner while active. Closed packets move as a unit into the configured archive mirror; canonical feature requirements/design remain here. Work state is read from its owning records, not inferred from document acceptance or a generated tracker.
 
 ## First npm release preparation
 
-The [execution coordination plan](execution/first-npm-release/first-npm-release.execution-plan.md) links four owner-local packets and 18 planned slices. It records actual design-selection provenance, the owner's task-scoped execution-slices-only choice, cross-packet evidence gates and meaningful readiness separately from the packet reader's local dependency eligibility.
+The [execution coordination plan](./execution/first-npm-release/first-npm-release.execution-plan.md) links four owner-local packets and 18 planned slices. It records actual design-selection provenance, the owner's task-scoped execution-slices-only choice, cross-packet evidence gates and meaningful readiness separately from the packet reader's local dependency eligibility.
 
-The [draft release requirements](../../../contracts/framework/first-npm-release.requirements.md) and [test plan](../../../contracts/framework/first-npm-release.test-plan.md) coordinate managed installation/refresh, bounded initialization, [public onboarding](public-onboarding.design.md) and distribution. The owner additionally selected the README Mermaid diagram and readable status command for delivery. Capability work records retain their own states; this proposal does not authorize publication or declare the remaining installer features complete.
+The [draft release requirements](../../../contracts/framework/first-npm-release.requirements.md) and [test plan](../../../contracts/framework/first-npm-release.test-plan.md) coordinate managed installation/refresh, bounded initialization, [public onboarding](./public-onboarding.design.md) and distribution. The owner additionally selected the README Mermaid diagram and readable status command for delivery. Capability work records retain their own states; this proposal does not authorize publication or declare the remaining installer features complete.
 
 ## IDEA capture and research
 
-The [global installation and multi-agent skill recon](global-installation-and-skill-availability.recon.md) extends installation/upgrade ideas with npm global use, optional project dependencies and skill discovery for Claude, Codex and other agents.
+The [canonical response format](../../../../process/prompts/strict.prompt.md#response-format) now owns status-first code-change reporting for STRICT, EXECUTE and VIBE. The earlier candidate is superseded; source prompts/skill route to the same packaged definition.
 
-The [workflow and onboarding ideas research](workflow-ideas.recon.md) links source-preserving captures for skill installation/refresh, TASK, optional issue tracking, public docs, status, metadata, lifecycle review and ideas taxonomy. These are proposals; capability-owned records retain their state.
+The [global installation and multi-agent skill recon](./global-installation-and-skill-availability.recon.md) extends installation/upgrade ideas with npm global use, optional project dependencies and skill discovery for Claude, Codex and other agents.
 
-[IDEA mode](idea-capture.design.md) now has shared CLI/skill capture and registration. The [delivery verification](ideas-delivery.verification.md) records actual implementation, checks and limitations; the capability status file owns current work state.
+The [workflow and onboarding ideas research](./workflow-ideas.recon.md) links source-preserving captures for skill installation/refresh, TASK, optional issue tracking, public docs, status, metadata, lifecycle review and ideas taxonomy. These are proposals; capability-owned records retain their state.
+
+[IDEA mode](./idea-capture.design.md) now has shared CLI/skill capture and registration. The [delivery verification](./ideas-delivery.verification.md) records actual implementation, checks and limitations; the capability status file owns current work state.
 
 ## Historical context (archived)
+
+The [structured execution-response record](../../../../_archive/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md) preserves the MenuLogiq comparison and implementation evidence.
 
 ### Guided workflows draft packet
 

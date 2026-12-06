@@ -34,7 +34,7 @@ Before generating any target files, obtain alignment on the complete selected co
 
 ## PLAN story question
 
-Follow the [story guide](story-workflow.guide.md). Unless the selected policy is always/never or the current scope already has an explicit answer, ask whether PLAN should generate stories. Do this during PLAN; a story already supplied to EXPLORE/DESIGN is not an answer to the output question. Use the repository template seeded by init and preserve its overrides.
+Follow the [story guide](story-workflow.guide.md). New ask-when-relevant defaults offer stories when useful for substantial coordination; do not interrupt a small defect/minor VIBE iteration, duplicate an external story or reopen a settled selection. Explicit ask preserves the legacy unresolved per-PLAN output question; always and never retain their meaning. An external story does not itself satisfy planning/design requirements or request replacement stories. Use the selected editable repository template when available, otherwise the complete distribution's offline template; preserve local customization.
 
 ## Decision record and behavior
 

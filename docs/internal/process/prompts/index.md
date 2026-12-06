@@ -6,8 +6,8 @@ kind: "overview"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-26"
-acceptance: "user:2026-11-26:distinct-design-plan-execute-workflows"
+updated: "2026-12-05"
+acceptance: "user:2026-12-05:refine-stavel-architecture"
 -->
 
 Use these short instructions with any coding assistant. They inherit the [constitution](../development-constitution.policy.md) and the task's actual scope and authorization. They do not grant tools, external access, or permission to make changes.
@@ -22,9 +22,11 @@ Use these short instructions with any coding assistant. They inherit the [consti
 - [EXECUTE](execute.prompt.md): carry out ready execution slices using STRICT MODE automatically.
 - [VIBE](vibe.prompt.md): combine the development activities, documenting decisions and honoring philosophies throughout.
 
-[STRICT MODE](strict.prompt.md) remains the implementation fidelity protocol and direct entrypoint. [REVIEW](review.prompt.md) assesses actual results and supports execution closure.
+[STRICT MODE](strict.prompt.md) remains the implementation fidelity protocol and direct entrypoint, with the same sufficient-plan prerequisite as EXECUTE. [REVIEW](review.prompt.md) assesses actual results; CLOSE uses its closure/handoff activity and the selected checked packet operations.
 
-Stories can enter EXPLORE/DESIGN or be produced by PLAN in an enterprise or other selected workflow. They may flow both ways or be unused, as defined by the user for the task or repository. Input stories need not wait for design review; final implementation commitment still honors the selected substantial-feature review gate.
+Modes accept sufficient authoritative external/existing context without mandatory native work registration or recreated predecessor documents. Strongly recommend the complete applicable lifecycle for substantial work. PLAN and EXECUTE in STRICT MODE are mandatory before implementation, including during VIBE; proportionality changes planning depth rather than removing it. A sufficient existing plan can satisfy PLAN after readiness assessment.
+
+Stories can enter EXPLORE/DESIGN or be produced by PLAN in an enterprise or other selected workflow. They may flow both ways or be unused, as defined by the user for the task or repository. Input stories need not wait for design review. Implementation honors review/approval requirements selected by the effective repository policy; the default substantial-work review recommendation creates no mandatory gate. New story defaults offer generation when relevant rather than at every PLAN invocation; explicit legacy policies retain their meaning.
 
 The source CLI's help explains these workflows. Development modes are agent guidance rather than feature-execution CLI subcommands; IDEA and TASK have deterministic capture commands, and TASK supports preserving promotion of an existing idea. The existing CLI plan still prepares adoption/migration operations. An overall task can authorize transitions among modes without manually invoking each one, while keeping their responsibilities explicit.
 

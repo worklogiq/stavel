@@ -97,13 +97,10 @@ export function contained(root: string, name: string): string {
   const relation = path.relative(root, target);
   if (relation === '..' || relation.startsWith(`..${path.sep}`) || path.isAbsolute(relation))
     throw new Refused(`destination leaves target: ${name}`);
+  // This ancestor walk checks both links and non-directory parents. Repeating
+  // exists/stat over the same parents adds filesystem work to every read/write
+  // without closing the filesystem race between validation and use.
   assertNoLinks(target);
-  let parent = path.dirname(target);
-  while (parent !== root && parent !== path.dirname(parent)) {
-    if (fs.existsSync(parent) && !fs.statSync(parent).isDirectory())
-      throw new Refused(`parent is a file: ${posix(path.relative(root, parent))}`);
-    parent = path.dirname(parent);
-  }
   return target;
 }
 
@@ -175,11 +172,16 @@ export function walkFiles(root: string, relative = '', options: WalkFilesOptions
 }
 
 /** Read the working tree, including untracked files, without entering Git-ignored trees. */
-export function repositoryFiles(root: string): string[] {
+export function repositoryFiles(root: string, roots?: string[]): string[] {
+  const scopes = roots?.map(relativeName);
+  if (scopes?.length === 0) return [];
   let ancestor = path.resolve(root);
   while (!fs.existsSync(path.join(ancestor, '.git'))) {
     const parent = path.dirname(ancestor);
-    if (parent === ancestor) return walkFiles(root);
+    if (parent === ancestor)
+      return scopes
+        ? [...new Set(scopes.flatMap((scope) => walkFiles(root, scope)))].sort()
+        : walkFiles(root);
     ancestor = parent;
   }
   const git = spawnSync('git', ['-C', root, 'rev-parse', '--show-toplevel'], {
@@ -194,7 +196,18 @@ export function repositoryFiles(root: string): string[] {
 
   const inventory = spawnSync(
     'git',
-    ['-C', root, 'ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', '.'],
+    [
+      '-C',
+      root,
+      '--literal-pathspecs',
+      'ls-files',
+      '--cached',
+      '--others',
+      '--exclude-standard',
+      '-z',
+      '--',
+      ...(scopes ?? ['.']),
+    ],
     {
       encoding: 'utf8',
       timeout: 30000,

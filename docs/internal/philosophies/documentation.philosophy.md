@@ -22,3 +22,7 @@ Applies to durable intent, instructions, decisions, execution notes, and user he
 - Keep a small number of relevant documents in each coding session. Retain references to detailed specs rather than relying on an ever-growing chat summary.
 
 Verification: check links and ownership, inspect conflicting definitions, and compare acceptance claims with the recorded decision. Follow the [extension guide](../process/framework-extension.policy.md) when ownership or policy changes.
+
+Component-local READMEs should answer `## What is this?`, `## How to run locally` and `## Canonical documentation` by default. Describe responsibility/public entrypoints/dependencies, verified commands and authoritative links. Customize these headings intentionally when local conventions warrant it. A source component, shared infrastructure boundary and delivery initiative are not automatically separate product capabilities.
+
+Keep product purpose, required behavior, architectural mechanism, contract boundary, enduring test strategy and actual execution evidence distinct. A meaningful small record can combine related sections without duplicating authority. Native project management is available when selected; ordinary external-context work does not need a work registry merely to produce useful engineering documentation. Project-specific instructions and navigation stay local; generic Stavel manuals and unselected profiles remain in the complete distribution.

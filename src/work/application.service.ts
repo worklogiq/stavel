@@ -14,16 +14,43 @@ import {
 import { settings } from './configuration.service.js';
 import { parse, plain } from './work.schema.js';
 import type { WorkApplyOptions, WorkApplyResult, WorkOptions, WorkPlan } from './work.types.js';
+import {
+  preflightSourceInventories,
+  validateSourceInventories,
+} from '../effects/source-inventory.service.js';
+import {
+  plannedSourceObjects,
+  preflightSourceReferences,
+  validateSourcePreconditions,
+} from '../effects/source-preconditions.service.js';
+
+function changeBytes(item: WorkPlan['changes'][number]): Buffer {
+  const bytes = Buffer.from(item.content, item.encoding === 'base64' ? 'base64' : 'utf8');
+  if (item.encoding && (item.encoding !== 'base64' || bytes.toString('base64') !== item.content))
+    throw new Refused('invalid native work content encoding');
+  return bytes;
+}
 
 function validatePlan(value: WorkPlan): void {
   if (
     !plain(value) ||
-    value.schemaVersion !== 1 ||
+    ![1, 2].includes(value.schemaVersion) ||
     value.kind !== 'stavel-work-plan' ||
     !Array.isArray(value.sources) ||
     !Array.isArray(value.changes)
   )
     throw new Refused('unsupported work plan');
+  if (value.schemaVersion === 2) {
+    if (value.backend !== 'markdown' || !value.sourceInventories)
+      throw new Refused('native work plan requires versioned backend and discovery inventory');
+    validateSourceInventories(value.sourceInventories);
+    if (value.sourceReferences) validateSourcePreconditions(value.sourceReferences);
+  } else if (
+    value.backend ||
+    value.sourceInventories ||
+    value.changes.some((item) => item.encoding)
+  )
+    throw new Refused('legacy work plan cannot carry native effects');
   if (value.mechanism !== 'deterministic')
     throw new Refused(
       'agent-assisted or nondeterministic changes require a separate warning and semantic review; ' +
@@ -50,7 +77,7 @@ function validatePlan(value: WorkPlan): void {
     )
       throw new Refused('work plan cannot overwrite runtime state');
     if (
-      digest(item.content) !== item.afterHash ||
+      digest(changeBytes(item)) !== item.afterHash ||
       !value.sources.some(
         (source) => source.path === item.path && source.sha256 === item.beforeHash,
       )
@@ -61,6 +88,33 @@ function validatePlan(value: WorkPlan): void {
 
 function preflight(value: WorkPlan, recovery = false): void {
   validatePlan(value);
+  preflightSourceInventories(
+    value.target,
+    value.sourceInventories,
+    recovery ? new Set(value.changes.map((item) => item.path)) : undefined,
+  );
+  if (value.sourceReferences) {
+    const operations = value.changes.map((entry, index) => ({
+      id: `work-${index}`,
+      path: entry.path,
+      kind: entry.beforeHash === null ? ('create' as const) : ('update' as const),
+      beforeHash: entry.beforeHash,
+      afterHash: entry.afterHash,
+      content: entry.content,
+      encoding: 'base64' as const,
+      reason: 'sealed native work effect',
+    }));
+    preflightSourceReferences(
+      value.target,
+      value.sourceReferences,
+      plannedSourceObjects(
+        value.target,
+        value.sourceReferences,
+        operations,
+        Object.fromEntries(value.sources.map((source) => [source.path, source.sha256])),
+      ),
+    );
+  }
   for (const source of value.sources) {
     const current = fileHash(value.target, source.path);
     const after = value.changes.find((item) => item.path === source.path)?.afterHash;
@@ -112,7 +166,7 @@ function runTransitions(value: WorkPlan, directory: string): number {
       value.target,
       `${directory}/write-${crypto.randomBytes(8).toString('hex')}.tmp`,
     );
-    fs.writeFileSync(temporary, item.content, { flag: 'wx' });
+    fs.writeFileSync(temporary, changeBytes(item), { flag: 'wx' });
     try {
       if (fileHash(value.target, item.path) !== item.beforeHash)
         throw new Refused(`work changed during apply: ${item.path}`);
@@ -203,7 +257,8 @@ export function recoverWork(
     value.target !== config.target ||
     value.registryFile !== config.registryFile ||
     value.runtimeDirectory !== config.runtimeDirectory ||
-    value.id !== lock.planId
+    value.id !== lock.planId ||
+    (value.backend ?? 'legacy-json') !== (options.backend ?? 'legacy-json')
   )
     throw new Refused('work recovery belongs to another scope or plan');
   // A live cooperating writer owns its lock. A dead process can be resumed; a

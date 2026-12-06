@@ -59,10 +59,12 @@ test('renaming preserves required hosts, explicit kind mappings and mixed-case e
     'docs/user-guide.overview.md',
   );
   assert.equal(
-    renameDocument('docs/User_Guide.ui.design.md', { shape: 'typed', identifierCase: 'kebab' }, [
-      'ui-design',
-    ]),
-    'docs/user-guide.ui-design.md',
+    renameDocument(
+      'docs/User_Guide.public-docs.design.md',
+      { shape: 'typed', identifierCase: 'kebab' },
+      ['public-docs.design'],
+    ),
+    'docs/user-guide.public-docs.design.md',
   );
   assert.equal(
     renameDocument('docs/Mixed_ID.guide.md', { shape: 'typed', identifierCase: 'any' }, ['guide']),
@@ -78,5 +80,38 @@ test('renaming preserves required hosts, explicit kind mappings and mixed-case e
         'guide',
       ]),
     /explicit mapping/,
+  );
+  assert.throws(
+    () =>
+      renameDocument('docs/topic.ui.design.md', { shape: 'typed', identifierCase: 'kebab' }, [
+        'ui-design',
+      ]),
+    /explicit mapping/,
+    'dotted types must not be silently flattened into another registered type',
+  );
+});
+
+test('generation and renaming preserve exact dotted and selected execution-pattern types', () => {
+  const naming = {
+    shape: 'typed' as const,
+    identifierCase: 'kebab' as const,
+    typePatterns: ['^slice-\\d{2}-[a-z0-9-]+\\.execution-prompt$'],
+    archiveKinds: ['execution-macro.prompt'],
+  };
+  assert.equal(
+    documentFilename('Payments', 'integration.contract', naming),
+    'payments.integration.contract.md',
+  );
+  assert.equal(
+    renameDocument('docs/Payments.slice-02-jobs.execution-prompt.md', naming, ['execution-prompt']),
+    'docs/payments.slice-02-jobs.execution-prompt.md',
+  );
+  assert.throws(
+    () => renameDocument('docs/payments.execution-macro.prompt.md', naming, ['guide']),
+    /archive root/,
+  );
+  assert.equal(
+    renameDocument('history/payments.execution-macro.prompt.md', naming, ['guide'], true),
+    'history/payments.execution-macro.prompt.md',
   );
 });

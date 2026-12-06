@@ -34,6 +34,12 @@ Human review evaluates cohesion and approachability alongside observable behavio
 
 ## Selected checks and existing debt
 
+`any` or an equivalent unchecked escape is not acceptable for convenience. Prefer concrete domain/DTO types, schema inference, discriminated unions, generics or `unknown` with boundary narrowing. An unavoidable exception must explain why a stricter representation cannot model the value; it is not a way to avoid investigating an error.
+
+Semantic constants have one runtime owner per concept: lifecycle values, event/error codes, permission keys, route segments, provider identifiers and shared storage/query keys must not drift across layers. Prefer finite constant objects/arrays with derived types when the language supports them, so validation, clients and producers consume the same values. Ordinary local literals do not need artificial abstraction; cross-boundary semantic values do.
+
+Required lint/type/test checks are engineering constraints. Routine inline suppressions, disabled rules, skipped hooks and widened debt allowances are not fixes. An extreme unavoidable suppression requires explicit human approval for that exception, its reason and scope; an existing explicit user selection remains authoritative. Investigate a better boundary, type, helper or fixture before seeking an exception.
+
 Offer mechanical naming, formatting and size checks as configurable tools. Adopters select applicable rules, scopes and enforcement; a repository can make its selected checks required under local policy. Explicit exclusions and justified file or pattern overrides should make exceptions reviewable. Agents must not expand exclusions, raise limits, disable selected rules or refresh a baseline merely to silence a failure.
 
 When adopting checks into existing code, distinguish observed legacy debt from new regressions. An explicitly reviewed baseline can support gradual improvement without treating existing violations as clean code. Keep baseline updates visible, preserve the original evidence, and show which findings are accepted debt, new, worsened or resolved. Prefer a ratchet that makes progress durable over an allowance that grows silently. Concrete baseline, override and command behavior belongs to the selected tooling contract; this philosophy does not establish that every mechanism is implemented.

@@ -1,5 +1,6 @@
 import type { ArtifactTemplateSource } from './artifact.types.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
+import { assetDelivery, leanDelivery } from '../distribution/asset-delivery.service.js';
 import {
   Refused,
   contained,
@@ -34,8 +35,37 @@ export function artifactTemplateSource(
       ? artifact.template
       : undefined;
   const templateInputs: Record<string, string | null> = {};
+  const distribution = locateDistribution(distributionRoot);
+  const registeredTemplate = distribution.catalog.assets.find(
+    (value) => value.source === artifact.template,
+  );
+  const selectedDelivery = registeredTemplate
+    ? assetDelivery(distribution.catalog, registeredTemplate, 'repository', config)
+    : undefined;
   if (
     !repositoryPath &&
+    leanDelivery(config) &&
+    registeredTemplate &&
+    selectedDelivery?.ownership === 'seed'
+  ) {
+    const mapped = remapAsset(selectedDelivery.path, config.documentation?.roots?.[0], config);
+    const candidate = config.documentation?.naming
+      ? renameDocument(mapped, config.documentation.naming)
+      : mapped;
+    const bytes = fileBytes(root, candidate);
+    templateInputs[candidate] = bytes ? digest(bytes) : null;
+    templateInputs['.stavel.json'] = fileBytes(root, '.stavel.json')
+      ? digest(fileBytes(root, '.stavel.json')!)
+      : null;
+    if (bytes) repositoryPath = candidate;
+    else if (fileBytes(root, '.stavel.json'))
+      throw new Refused(
+        `selected repository template is missing: ${candidate}; restore its customized source explicitly`,
+      );
+  }
+  if (
+    !repositoryPath &&
+    !leanDelivery(config) &&
     artifact.templateSource === undefined &&
     ['artifact.idea', 'artifact.task'].includes(artifact.id)
   ) {
@@ -49,7 +79,7 @@ export function artifactTemplateSource(
             contained(root, '.stavel.json'),
           )
         : undefined;
-      if (manifest && (manifest.product !== 'stavel' || manifest.format !== 2))
+      if (manifest && (manifest.product !== 'stavel' || ![2, 3].includes(Number(manifest.format))))
         throw new Refused(
           'unsupported Stavel manifest while resolving the repository capture template',
         );

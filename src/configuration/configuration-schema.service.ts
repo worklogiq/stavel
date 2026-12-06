@@ -2,6 +2,7 @@ import type { ConfigurationValue } from './configuration.types.js';
 import { Refused, contained, relativeName } from '../filesystem/filesystem.service.js';
 import type { FrameworkConfig } from '../framework.types.js';
 import { resolveTestingConfig } from '../testing/testing.service.js';
+import { validateDocumentNaming } from '../naming/document-kinds.service.js';
 
 import type { ConfigurationCollection, ConfigurationOwner } from './configuration.types.js';
 
@@ -102,6 +103,7 @@ export function validateProfile(
   for (const field of ['documentation', 'source', 'rules', 'workflow', 'configuration', 'tooling'])
     if (record[field] !== undefined) object(record[field], `${source}.${field}`);
   const docs = value.documentation;
+  validateDocumentNaming(docs?.naming as unknown as Record<string, unknown>, docs?.kinds, source);
   if (strict && docs)
     keys(
       docs,
@@ -119,9 +121,19 @@ export function validateProfile(
         'ownershipRoots',
         'owners',
         'publication',
+        'delivery',
+        'selectedTemplates',
       ],
       `${source}.documentation`,
     );
+  if (docs?.delivery !== undefined && !['lean', 'legacy'].includes(String(docs.delivery)))
+    throw new Refused(`documentation.delivery must be lean or legacy at ${source}`);
+  if (
+    docs?.selectedTemplates !== undefined &&
+    (!Array.isArray(docs.selectedTemplates) ||
+      docs.selectedTemplates.some((item) => typeof item !== 'string' || !item.trim()))
+  )
+    throw new Refused(`documentation.selectedTemplates must be an explicit array at ${source}`);
   if (strict && value.source)
     keys(
       value.source,
@@ -164,6 +176,14 @@ export function validateProfile(
   for (const field of ['ideas', 'tasks', 'issueTracking', 'gitProtection'])
     if (value.workflow?.[field] !== undefined)
       object(value.workflow[field], `${source}.workflow.${field}`);
+  if (value.workflow?.packets !== undefined) {
+    const packets = object(value.workflow.packets, `${source}.workflow.packets`);
+    if (
+      packets.referenceMode !== undefined &&
+      !['legacy', 'versioned'].includes(String(packets.referenceMode))
+    )
+      throw new Refused(`unsupported packet source-reference mode at ${source}`);
+  }
   if (
     docs?.roots !== undefined &&
     (!Array.isArray(docs.roots) ||
@@ -172,6 +192,8 @@ export function validateProfile(
   )
     throw new Refused(`documentation roots must be a nonempty array at ${source}`);
   for (const root of docs?.roots ?? []) relativeName(root);
+  if (docs?.archive?.root !== undefined)
+    relativeName(text(docs.archive.root, `${source}.documentation.archive.root`));
   if (
     docs?.naming &&
     (!['plain', 'typed'].includes(docs.naming.shape) ||
@@ -212,7 +234,7 @@ export function validateProfile(
   if (stories !== undefined) {
     keys(object(stories, `${source}.workflow.stories`), ['generation', 'template'], source);
     if (
-      !['ask', 'always', 'never'].includes(stories.generation) ||
+      !['ask-when-relevant', 'ask', 'always', 'never'].includes(stories.generation) ||
       typeof stories.template !== 'string' ||
       !stories.template.endsWith('.md')
     )

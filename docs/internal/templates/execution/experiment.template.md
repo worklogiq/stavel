@@ -9,7 +9,7 @@ owner: "{{OWNER}}"
 updated: "2026-11-25"
 -->
 
-<!-- Template output: save as identifier.experiment.md, replace placeholders, then record real acceptance. -->
+<!-- Template output: use the configured artifact kind and identifier suffix; new defaults use an experiment identifier with recon kind. Replace placeholders and record real acceptance separately. -->
 
 Status: draft experiment; not an accepted production contract. Owner: {{OWNER}}.
 

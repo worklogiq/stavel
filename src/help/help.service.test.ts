@@ -43,8 +43,12 @@ test('general help works without target adoption and does not read even explicit
   assert(
     result.modes.some((mode) => mode.name === 'PHILOSOPHY' && mode.availability === 'available'),
   );
-  for (const name of ['task', 'tracking', 'lint'])
+  for (const name of ['task', 'tracking', 'lint', 'update'])
     assert(result.commands.some((command) => command.name === name));
+  assert.match(
+    result.commands.find((command) => command.name === 'update')!.summary,
+    /equivalent to skills update/,
+  );
   assert(result.modes.some((mode) => mode.name === 'IDEA' && mode.availability === 'available'));
   assert(result.commands.some((command) => command.name === 'idea'));
   assert(
@@ -217,7 +221,7 @@ test('relocated portable assets suffice without source checkout code or adopted 
   assert.equal(result.configuration!.kind, 'absent');
   assert.equal(
     result.artifacts.filter((artifact) => artifact.availability === 'available').length,
-    24,
+    26,
   );
   assert(result.modes.every((mode) => mode.availability === 'available'));
   assert.equal(fs.existsSync(path.join(relocatedRoot, 'src')), false);

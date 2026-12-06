@@ -1,9 +1,11 @@
 import { change, plan, timestamp } from './plan-envelope.service.js';
 import { readable } from './reader.service.js';
 import type { WorkChange, WorkOptions, WorkPlan } from './work.types.js';
+import { migrateMarkdownWork } from './markdown-migration.service.js';
 
 /** The only supported conversion is schema 1 -> 2. It changes no user-selected state or policy. */
 export function planWorkMigration(options: WorkOptions): WorkPlan {
+  if (options.backend === 'markdown') return migrateMarkdownWork(options);
   const report = readable(options, true);
   const changes: Array<WorkChange | undefined> = [];
   if (report.registry!.schemaVersion === 1)

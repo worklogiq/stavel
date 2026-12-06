@@ -2,14 +2,15 @@ export const help =
   'Usage: stavel <command> [options]\n\nGuided commands (detect ' +
   'project root; explicit --target always wins):\n  init              ' +
   '       Align repository setup and ensure selected host skills.\n  ' +
+  'update                   Refresh saved managed skills from this package.\n  ' +
   'lint [baseline]          Run enabled tools or preview explicit ' +
   'debt capture (--tighten).\n  tracking prepare|references|reconcile ' +
   '--input FILE  Prepare optional issues or reference metadata.\n  ' +
   'task promote --input FILE [--apply]  Promote one idea, preserving ' +
   'identity and source.\n  task --input FILE        Capture an ' +
   'actionable outcome and acceptance criteria.\n  idea "short ' +
-  'thought"     Capture and register an idea; --capability resolves ' +
-  'its owner.\n  hooks inspect|resume|rollback  Inspect local guard ' +
+  'thought"     Capture an idea; --owner selects its actual owner ' +
+  '(--capability remains supported).\n  hooks inspect|resume|rollback  Inspect local guard ' +
   'setup or recover its activation.\n  hooks enable|disable ' +
   '--local|--repo  Select checkout-only or committed protection.\n  ' +
   'git -c stavel.allow=true commit|push ...  Explicit exception for ' +
@@ -19,7 +20,7 @@ export const help =
   'Explain effective configuration and provenance.\n  status          ' +
   '         Summarize open initiatives and ideas; --json includes ' +
   'source records.\n  work list|create|update|migrate|apply|recover   ' +
-  'Manage pointer-indexed work.\n  artifacts list|plan       Inspect ' +
+  'Manage selected native work records.\n  artifacts list|plan       Inspect ' +
   'templates or preview owner-aware documents.\n  packet ' +
   'plan|migrate|read|update|close|archive|vibe    Manage delivery ' +
   'records.\n  Use --input FILE for structured work/artifact/packet ' +
@@ -62,9 +63,9 @@ export const help =
   'as you go and honoring philosophies.\n  REVIEW       Check actual ' +
   'results and close the requested execution scope.\nStories can ' +
   'enter EXPLORE/DESIGN or be produced by PLAN; choose per task or ' +
-  'repo.\nPLAN asks about story generation by default; always/never ' +
-  'repository policy\nsuppresses that question. Init seeds an ' +
-  'editable repository story template.\nDirect STRICT MODE remains ' +
+  'repo.\nNew defaults ask about stories when relevant; explicit ask, ' +
+  'always and never\nretain their selected meaning. Lean adoption selects ' +
+  'editable story templates on demand.\nDirect STRICT MODE remains ' +
   'available. The CLI plan command above prepares\nadoption/migration ' +
   'operations; it does not run the agent PLAN workflow.\n\nPackaged ' +
   'tools:\n  rules list               List available versioned rule ' +

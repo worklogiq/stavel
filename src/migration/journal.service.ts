@@ -14,6 +14,7 @@ import {
 } from '../filesystem/filesystem.service.js';
 import type { MigrationJournal, MigrationPlan } from '../framework.types.js';
 import { loadManifest } from '../inspection/manifest.service.js';
+import { preflightSourceInventories } from '../effects/source-inventory.service.js';
 import { validatePlan } from '../planning/plan-validation.service.js';
 import { recoveryLockName, writerLockName } from './coordination.service.js';
 import type { Journal } from './migration.types.js';
@@ -166,6 +167,7 @@ export function preflightJournal(root: string, journal: MigrationJournal): void 
   const touched = new Set(
     journal.files.flatMap((file) => [file.path, ...(file.beforePath ? [file.beforePath] : [])]),
   );
+  preflightSourceInventories(root, journal.plan.sourceInventories, touched);
   for (const [name, hash] of Object.entries(journal.plan.inputs)) {
     if (!touched.has(name) && fileHash(root, name) !== hash)
       throw new Refused(`unrelated source changed after planning; review before recovery: ${name}`);

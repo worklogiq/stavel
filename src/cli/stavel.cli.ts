@@ -64,7 +64,7 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
     const { values, flags } = parsed;
     if (parsed.command === 'init' && (flags.has('help') || flags.has('h')))
       return await runInitCli({ values, flags, out, error });
-    if (parsed.command === 'skills') {
+    if (parsed.command === 'skills' || parsed.command === 'update') {
       const ask =
         flags.has('json') || flags.has('non-interactive')
           ? undefined
@@ -83,7 +83,8 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
                 }
               : undefined));
       return await runManagedSkillsCli({
-        subcommand: parsed.subcommand,
+        command: parsed.command,
+        subcommand: parsed.command === 'update' ? 'update' : parsed.subcommand,
         values,
         flags,
         out,

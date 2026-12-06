@@ -20,8 +20,11 @@ export interface NamingPolicy {
   generatedIdentifierCase?: string;
   typeSegmentsCase?: 'kebab';
   allowedNames?: string[];
+  identifierPattern?: string;
   legacyKinds?: string[];
   typePatterns?: string[];
+  archiveKinds?: string[];
+  archiveTypePatterns?: string[];
 }
 
 export interface PolicyConfig {
@@ -41,6 +44,7 @@ export interface PolicyConfig {
     };
     publication?: { requirePublicMarkerForCrossRoot?: boolean };
     audiences?: string[];
+    exceptions?: string[];
   };
   source?: {
     roots?: string[];

@@ -104,6 +104,15 @@ export function preparePlanning(options: PlanningOptions): PlanningContext {
       : undefined);
   if (frameworkRoot) {
     relativeName(frameworkRoot);
+    const work = config.workflow?.work as Record<string, unknown> | undefined;
+    const explicitWork = normalizedAnswers.configuration?.workflow?.work as
+      Record<string, unknown> | undefined;
+    if (resolved.kind === 'absent' && Array.isArray(work?.roots) && !explicitWork?.roots)
+      work.roots = work.roots.map((name) =>
+        typeof name === 'string' && (name === 'docs/internal' || name.startsWith('docs/internal/'))
+          ? `${frameworkRoot}${name.slice('docs/internal'.length)}`
+          : name,
+      );
     config.documentation!.roots = (
       config.documentation?.roots ?? ['docs/internal', 'docs/public']
     ).map((name) =>
@@ -167,6 +176,7 @@ export function preparePlanning(options: PlanningOptions): PlanningContext {
           normalizedAnswers,
           naming,
           config.documentation?.kinds ?? [],
+          config.documentation?.archive?.root as string | undefined,
         )
       : {};
   for (const [from, to] of Object.entries(mapping)) {

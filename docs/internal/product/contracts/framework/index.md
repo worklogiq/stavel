@@ -18,3 +18,9 @@ The [preparation verification](first-npm-release-preparation.verification.md) re
 The [execution coordination plan](../../capabilities/skill/guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md) links four packets implementing these requirements once their semantic readiness and execution authorization are satisfied.
 
 [Skill capability designs](../../capabilities/skill/guided-workflows/index.md) reference these owners; a feature packet must not silently replace package-wide requirements or manufacture acceptance from generated files.
+
+The [adoption and workflow refinement](adoption-architecture.design.md) records the selected and implemented lean delivery, exact naming, canonical work/evidence and workflow architecture. Project management and mandatory PLAN/strict EXECUTE remain preserved. New defaults and explicit migration remain separate from existing pinned policy.
+
+## Historical context (archived)
+
+The [architecture refinement execution record (archived)](../../../_archive/product/contracts/framework/execution/architecture-refinement/architecture-refinement.execution-plan.md) contains actual delivery, verification, independent review and migration/distribution limits.

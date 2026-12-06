@@ -36,9 +36,15 @@ export function applicability(
       };
       const pattern = patterns[rule.capability];
       const managed = inspection.manifest?.files as Record<string, unknown> | undefined;
+      const templates = inspection.manifest?.repository_templates as
+        Record<string, unknown> | undefined;
+      const retired = inspection.manifest?.retired_assets as Record<string, unknown> | undefined;
       return pattern
         ? inspection.files.some(
-            (file) => !Object.hasOwn(managed ?? {}, file.path) && pattern.test(file.path),
+            (file) =>
+              ![managed, templates, retired].some((files) =>
+                Object.hasOwn(files ?? {}, file.path),
+              ) && pattern.test(file.path),
           ) ||
             Object.entries(answers).some(
               ([key, value]) =>

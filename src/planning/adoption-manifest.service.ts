@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { leanDelivery } from '../distribution/asset-delivery.service.js';
 import {
   digest,
   fileBytes,
@@ -42,6 +43,7 @@ export function recordAdoptionManifest(
     if (
       !(configurationHome === 'directory' && name === 'stavel.config.json') &&
       !repositoryTemplates.has(name) &&
+      !context.retiredAssets?.[name] &&
       !mapping[name] &&
       fileBytes(root, name) &&
       !installedFiles[name]
@@ -65,7 +67,40 @@ export function recordAdoptionManifest(
     digest(routingBlocks[0]) === routingHash;
   const manifest = {
     product: 'stavel',
-    format: 2,
+    format: leanDelivery(config) ? 3 : 2,
+    ...(leanDelivery(config)
+      ? {
+          delivery_profile: 'lean',
+          catalog_schema: distribution.catalog.schemaVersion,
+          repository_templates: Object.fromEntries(
+            [...repositoryTemplates].map((name) => [
+              name,
+              {
+                source: Object.entries(assets.catalogMapping).find(
+                  ([, target]) => target === name,
+                )?.[0],
+                seed_sha256:
+                  (
+                    priorManifest?.repository_templates as
+                      Record<string, { seed_sha256: string }> | undefined
+                  )?.[name]?.seed_sha256 ??
+                  digest(
+                    fileBytes(
+                      distribution.root,
+                      Object.entries(assets.catalogMapping).find(
+                        ([, target]) => target === name,
+                      )![0],
+                    )!,
+                  ),
+              },
+            ]),
+          ),
+          retired_assets: {
+            ...((priorManifest?.retired_assets as Record<string, unknown>) ?? {}),
+            ...context.retiredAssets,
+          },
+        }
+      : {}),
     framework_version: distribution.version,
     profile_version: `${config.id ?? 'default'}@${config.version ?? 1}`,
     framework_path: path.posix.dirname(entrypoints.index),

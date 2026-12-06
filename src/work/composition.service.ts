@@ -17,6 +17,8 @@ import type {
   WorkPlan,
   WorkUpdateInput,
 } from './work.types.js';
+import { createMarkdownWork, updateMarkdownWork } from './markdown-mutation.service.js';
+import { markdownComposition } from './markdown-plan.service.js';
 
 /**
  * Compose new referenced files and work registration into one outer migration plan;
@@ -27,6 +29,8 @@ export function composeWorkCreate(
   input: WorkCreateInput,
   projectedFiles: ProjectedWorkFiles,
 ): WorkComposition {
+  if (options.backend === 'markdown')
+    return markdownComposition(createMarkdownWork(options, input, projectedFiles));
   return composeWorkReferences(options, projectedFiles, (files) =>
     createWorkPlan(options, input, files),
   );
@@ -38,6 +42,8 @@ export function composeWorkUpdate(
   input: WorkUpdateInput,
   projectedFiles: ProjectedWorkFiles,
 ): WorkComposition {
+  if (options.backend === 'markdown')
+    return markdownComposition(updateMarkdownWork(options, input, projectedFiles));
   return composeWorkReferences(options, projectedFiles, (files) =>
     updateWorkPlan(options, input, files),
   );

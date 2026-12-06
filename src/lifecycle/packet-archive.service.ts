@@ -23,9 +23,13 @@ import { archiveOwnerReferences } from './archive-owners.service.js';
 import { renderArchiveReferences } from './archive-references.service.js';
 import { requireFile } from './execution-evidence.service.js';
 import { readExecutionPacket } from './packet-reading.service.js';
+import { transformOutsideEvidence } from './source-reference.service.js';
+import { rebaseMarkdownWorkReferences } from '../work/markdown-record.service.js';
+import { archiveRetainedWorkLocations } from '../work/retained-locations.service.js';
 
 export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan {
   const packet = readExecutionPacket(options.root, options.manifestFile);
+  const sourceReferences = [...packet.sourceReferences];
   if (!packet.closed)
     throw new Refused('archive requires every slice to be actually complete or cancelled');
   const home = path.posix.dirname(options.manifestFile);
@@ -84,9 +88,15 @@ export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan 
           ? 'complete'
           : 'deprecated'
         : undefined;
-    const content = archivedMetadata(
-      rewriteMarkdownLinks(original, name, mapping[name], mapping),
-      outcome,
+    const content = transformOutsideEvidence(original, (outside) =>
+      archivedMetadata(
+        rebaseMarkdownWorkReferences(
+          rewriteMarkdownLinks(outside, name, mapping[name], mapping),
+          mapping,
+          name,
+        ),
+        outcome,
+      ),
     );
     contents.set(name, Buffer.from(content));
   }
@@ -110,6 +120,7 @@ export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan 
     packet.inputs,
     packet.manifest.id,
     options.sourceRoot,
+    sourceReferences,
   );
   renderArchiveReferences(
     packet.root,
@@ -118,6 +129,15 @@ export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan 
     mapping,
     contents,
     packet.inputs,
+    sourceReferences,
+  );
+  archiveRetainedWorkLocations(
+    packet.root,
+    options.config,
+    mapping,
+    contents,
+    packet.inputs,
+    packet.manifest.id,
   );
   for (const name of files) {
     const destination = mapping[name];
@@ -149,6 +169,7 @@ export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan 
     root: packet.root,
     alignment: options.alignment,
     inputs: packet.inputs,
+    ...(sourceReferences.length ? { sourceReferences } : {}),
     changes,
   });
 }

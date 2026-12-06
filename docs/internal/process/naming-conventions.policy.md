@@ -12,9 +12,11 @@ acceptance: "user:2026-11-25:framework-v02-implementation"
 
 ## Independent decisions
 
-Ask about documentation and source naming separately. For documents offer camelCase, snake_case, kebab-case, PascalCase or the default typed shape identifier.file-type.md. With typed names, ask whether identifiers use camel, snake, kebab, pascal or any case. With any case, preserve existing identifiers and choose a generator case explicitly. Document types remain kebab-case.
+Ask about documentation and source naming separately. For documents offer camelCase, snake_case, kebab-case, PascalCase or the default typed shape identifier.file-type.md. With typed names, ask whether identifiers use camel, snake, kebab, pascal or any case. With any case, preserve existing identifiers and choose a generator case explicitly. Types follow the selected exact registry and patterns, including registered dotted types; split the identifier at the first dot and retain the full remaining type.
 
 The default is typed names with kebab identifiers. Examples are product-intent.philosophy.md, repository-migration.guide.md and order-processing.requirements.md. Identifiers can contain letters, numbers and the selected separators; paths, traversal, empty identifiers and ambiguous type boundaries are invalid. A simple naming selection still records document kind in metadata.
+
+New defaults preserve MenuLogiq's actual 53 active kinds and four active execution patterns. The four archive-only exact kinds and two archive patterns apply only within the configured archive root, not a similar prefix or an arbitrary folder named archive. Dotted examples include payments.integration.contract.md and payments.high-level.design.md. Generation, schema validation, metadata and scanning must agree; preserve older explicit registries and casing until selected migration.
 
 Source conventions are scope-aware. A Python module, Java class, frontend component and shell script need not share one case. Preserve language- and host-required filenames and accepted scoped exceptions.
 
@@ -22,7 +24,7 @@ Source conventions are scope-aware. A Python module, Java class, frontend compon
 
 AGENTS.md, SKILL.md, README.md, root CONTRIBUTING.md and index.md retain their conventional names. LICENSE, VERSION, package.json, package-lock.json, tsconfig.json, Git dotfiles, manifests, configuration formats and agents/openai.yaml retain the exact names required by their consumer. Template source agents.template.md produces the host-required AGENTS.md. These are explicit exceptions, not implicit bypasses.
 
-The owner's first-release onboarding task selects root CONTRIBUTING.md as the public contributor entrypoint. In this checkout it is outside the configured documentation roots; this bounded exception does not change generalized rename behavior or the repository's pinned baseline. Repositories that include that host file inside a checked documentation root must explicitly preserve its accepted filename in their selected policy.
+When a repository selects root CONTRIBUTING.md as its contributor entrypoint, preserve that host filename explicitly. Repositories checking it inside a documentation root must include the applicable exception in their selected policy. One project's publishing history does not establish another project's current instructions or broaden general rename permissions.
 
 ## Changes and verification
 

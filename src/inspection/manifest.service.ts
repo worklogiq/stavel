@@ -19,9 +19,15 @@ export function loadManifest(root: string): Record<string, unknown> | null {
       );
   if (!fs.existsSync(contained(root, '.stavel.json'))) return null;
   const value = readJson<Record<string, unknown>>(contained(root, '.stavel.json'));
-  if (!value || Array.isArray(value) || value.format !== 2 || value.product !== 'stavel')
+  if (
+    !value ||
+    Array.isArray(value) ||
+    ![2, 3].includes(Number(value.format)) ||
+    value.product !== 'stavel'
+  )
     throw new Refused(
-      'unsupported Stavel manifest; expected product "stavel" and format 2. Legacy installations are not supported.',
+      'unsupported Stavel manifest; expected product "stavel" and format 2 or 3. ' +
+        'Legacy installations are not supported.',
     );
   if (
     typeof value.framework_path !== 'string' ||
@@ -40,6 +46,29 @@ export function loadManifest(root: string): Record<string, unknown> | null {
     contained(root, name);
     if (typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash))
       throw new Refused(`manifest has an invalid digest: ${name}`);
+  }
+  if (value.format === 3) {
+    if (
+      value.delivery_profile !== 'lean' ||
+      !value.repository_templates ||
+      typeof value.repository_templates !== 'object' ||
+      Array.isArray(value.repository_templates)
+    )
+      throw new Refused('unsupported lean manifest delivery/template ownership');
+    for (const [name, entry] of Object.entries(
+      value.repository_templates as Record<string, unknown>,
+    )) {
+      contained(root, name);
+      const record = entry as Record<string, unknown>;
+      if (
+        !record ||
+        typeof record.source !== 'string' ||
+        typeof record.seed_sha256 !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(record.seed_sha256)
+      )
+        throw new Refused('invalid repository template seed provenance');
+      contained(root, record.source);
+    }
   }
   return value;
 }

@@ -1,8 +1,8 @@
 {
   "product": "stavel",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "version": "0.2.0",
-  "defaultProfile": "default@1",
+  "defaultProfile": "default@2",
   "entrypoints": {
     "index": "docs/internal/index.md",
     "constitution": "docs/internal/process/development-constitution.policy.md",
@@ -17,542 +17,2445 @@
     {
       "source": "config/decisions.catalog.json",
       "target": "config/decisions.catalog.json",
-      "role": "configuration"
+      "role": "configuration",
+      "id": "config-decisions.catalog.json",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "config/decisions.catalog.json",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "config/decisions.catalog.json",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "config/default.profile.json",
       "target": "config/default.profile.json",
-      "role": "configuration"
+      "role": "configuration",
+      "id": "config-default.profile.json",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "config/default.profile.json",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "config/default.profile.json",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "config/profiles/backend.example.json",
       "target": "config/profiles/backend.example.json",
-      "role": "configuration"
+      "role": "configuration",
+      "id": "config-profiles-backend.example.json",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "config/profiles/backend.example.json",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "config/profiles/backend.example.json",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "config/profiles/frontend.example.json",
       "target": "config/profiles/frontend.example.json",
-      "role": "configuration"
+      "role": "configuration",
+      "id": "config-profiles-frontend.example.json",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "config/profiles/frontend.example.json",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "config/profiles/frontend.example.json",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "config/profiles/java.example.json",
       "target": "config/profiles/java.example.json",
-      "role": "configuration"
+      "role": "configuration",
+      "id": "config-profiles-java.example.json",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "config/profiles/java.example.json",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "config/profiles/java.example.json",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "config/profiles/python.example.json",
       "target": "config/profiles/python.example.json",
-      "role": "configuration"
+      "role": "configuration",
+      "id": "config-profiles-python.example.json",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "config/profiles/python.example.json",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "config/profiles/python.example.json",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/agent-questions.guide.md",
       "target": "docs/internal/dev/agent-questions.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-agent-questions.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/agent-questions.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/agent-questions.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/bootstrap.guide.md",
       "target": "docs/internal/dev/bootstrap.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-bootstrap.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/bootstrap.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/bootstrap.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/configuration.contract.md",
       "target": "docs/internal/dev/configuration.contract.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-configuration.contract.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/configuration.contract.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/configuration.contract.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/contribution-profiles.guide.md",
       "target": "docs/internal/dev/contribution-profiles.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-contribution-profiles.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/contribution-profiles.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/contribution-profiles.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/existing-system.guide.md",
       "target": "docs/internal/dev/existing-system.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-existing-system.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/existing-system.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/existing-system.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/framework-adoption.guide.md",
       "target": "docs/internal/dev/framework-adoption.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-framework-adoption.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/framework-adoption.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/framework-adoption.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/greenfield.guide.md",
       "target": "docs/internal/dev/greenfield.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-greenfield.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/greenfield.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/greenfield.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/philosophy-extraction.overview.md",
       "target": "docs/internal/dev/philosophy-extraction.overview.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-philosophy-extraction.overview.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/philosophy-extraction.overview.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/philosophy-extraction.overview.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/profiles/backend.profiles.md",
       "target": "docs/internal/dev/profiles/backend.profiles.md",
-      "role": "profile-example"
+      "role": "profile-example",
+      "id": "docs-internal-dev-profiles-backend.profiles.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/profiles/backend.profiles.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/profiles/backend.profiles.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/profiles/frontend.profiles.md",
       "target": "docs/internal/dev/profiles/frontend.profiles.md",
-      "role": "profile-example"
+      "role": "profile-example",
+      "id": "docs-internal-dev-profiles-frontend.profiles.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/profiles/frontend.profiles.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/profiles/frontend.profiles.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/profiles/index.md",
       "target": "docs/internal/dev/profiles/index.md",
-      "role": "profile-example"
+      "role": "profile-example",
+      "id": "docs-internal-dev-profiles-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/profiles/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/profiles/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/profiles/java.profiles.md",
       "target": "docs/internal/dev/profiles/java.profiles.md",
-      "role": "profile-example"
+      "role": "profile-example",
+      "id": "docs-internal-dev-profiles-java.profiles.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/profiles/java.profiles.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/profiles/java.profiles.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/profiles/python.profiles.md",
       "target": "docs/internal/dev/profiles/python.profiles.md",
-      "role": "profile-example"
+      "role": "profile-example",
+      "id": "docs-internal-dev-profiles-python.profiles.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/profiles/python.profiles.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/profiles/python.profiles.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/repository-history.guide.md",
       "target": "docs/internal/dev/repository-history.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-repository-history.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/repository-history.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/repository-history.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/repository-migration.guide.md",
       "target": "docs/internal/dev/repository-migration.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-repository-migration.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/repository-migration.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/repository-migration.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/research.guide.md",
       "target": "docs/internal/dev/research.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-research.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/research.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/research.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/story-workflow.guide.md",
       "target": "docs/internal/dev/story-workflow.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-story-workflow.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/story-workflow.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/story-workflow.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/test-placement.guide.md",
       "target": "docs/internal/dev/test-placement.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-test-placement.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/test-placement.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/test-placement.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/index.md",
       "target": "docs/internal/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/ai-collaboration.philosophy.md",
       "target": "docs/internal/philosophies/ai-collaboration.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-ai-collaboration.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/ai-collaboration.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/ai-collaboration.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/architecture.philosophy.md",
       "target": "docs/internal/philosophies/architecture.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-architecture.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/architecture.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/architecture.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/capability-ownership.philosophy.md",
       "target": "docs/internal/philosophies/capability-ownership.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-capability-ownership.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/capability-ownership.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/capability-ownership.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/cli-tools.philosophy.md",
       "target": "docs/internal/philosophies/cli-tools.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-cli-tools.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/cli-tools.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/cli-tools.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/code-quality.philosophy.md",
       "target": "docs/internal/philosophies/code-quality.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-code-quality.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/code-quality.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/code-quality.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/data-and-persistence.philosophy.md",
       "target": "docs/internal/philosophies/data-and-persistence.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-data-and-persistence.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/data-and-persistence.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/data-and-persistence.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/delivery-and-infrastructure.philosophy.md",
       "target": "docs/internal/philosophies/delivery-and-infrastructure.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-delivery-and-infrastructure.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/delivery-and-infrastructure.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/delivery-and-infrastructure.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/documentation.philosophy.md",
       "target": "docs/internal/philosophies/documentation.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-documentation.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/documentation.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/documentation.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/index.md",
       "target": "docs/internal/philosophies/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/interfaces-and-accessibility.philosophy.md",
       "target": "docs/internal/philosophies/interfaces-and-accessibility.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-interfaces-and-accessibility.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/interfaces-and-accessibility.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/interfaces-and-accessibility.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/observability.philosophy.md",
       "target": "docs/internal/philosophies/observability.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-observability.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/observability.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/observability.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/product-intent.philosophy.md",
       "target": "docs/internal/philosophies/product-intent.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-product-intent.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/product-intent.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/product-intent.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/security-and-privacy.philosophy.md",
       "target": "docs/internal/philosophies/security-and-privacy.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-security-and-privacy.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/security-and-privacy.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/security-and-privacy.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/tooling.philosophy.md",
       "target": "docs/internal/philosophies/tooling.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-tooling.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/tooling.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/tooling.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/philosophies/verification.philosophy.md",
       "target": "docs/internal/philosophies/verification.philosophy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-philosophies-verification.philosophy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/philosophies/verification.philosophy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/philosophies/verification.philosophy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/default-conventions.decision.md",
       "target": "docs/internal/process/default-conventions.decision.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-default-conventions.decision.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/default-conventions.decision.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/default-conventions.decision.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/development-constitution.policy.md",
       "target": "docs/internal/process/development-constitution.policy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-development-constitution.policy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/development-constitution.policy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/development-constitution.policy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/development-lifecycle.policy.md",
       "target": "docs/internal/process/development-lifecycle.policy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-development-lifecycle.policy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/development-lifecycle.policy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/development-lifecycle.policy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/documentation-taxonomy.policy.md",
       "target": "docs/internal/process/documentation-taxonomy.policy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-documentation-taxonomy.policy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/documentation-taxonomy.policy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/documentation-taxonomy.policy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/framework-extension.policy.md",
       "target": "docs/internal/process/framework-extension.policy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-framework-extension.policy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/framework-extension.policy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/framework-extension.policy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/index.md",
       "target": "docs/internal/process/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/naming-conventions.policy.md",
       "target": "docs/internal/process/naming-conventions.policy.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-naming-conventions.policy.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/naming-conventions.policy.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/naming-conventions.policy.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/design.prompt.md",
       "target": "docs/internal/process/prompts/design.prompt.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-design.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/design.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/design.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/execute.prompt.md",
       "target": "docs/internal/process/prompts/execute.prompt.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-execute.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/execute.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/execute.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/experiment.prompt.md",
       "target": "docs/internal/process/prompts/experiment.prompt.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-experiment.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/experiment.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/experiment.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/explore.prompt.md",
       "target": "docs/internal/process/prompts/explore.prompt.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-explore.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/explore.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/explore.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/index.md",
       "target": "docs/internal/process/prompts/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/plan.prompt.md",
       "target": "docs/internal/process/prompts/plan.prompt.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-plan.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/plan.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/plan.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/review.prompt.md",
       "target": "docs/internal/process/prompts/review.prompt.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-review.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/review.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/review.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/strict.prompt.md",
       "target": "docs/internal/process/prompts/strict.prompt.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-strict.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/strict.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/strict.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/vibe.prompt.md",
       "target": "docs/internal/process/prompts/vibe.prompt.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-prompts-vibe.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/vibe.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/vibe.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/session-handoff.guide.md",
       "target": "docs/internal/process/session-handoff.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-process-session-handoff.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/session-handoff.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/session-handoff.guide.md",
+          "ownership": "managed",
+          "selection": "core",
+          "purpose": "Local canonical engineering authority and philosophy."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/agents.template.md",
       "target": "docs/internal/templates/agents.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-agents.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/agents.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/agents.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/decision.template.md",
       "target": "docs/internal/templates/design/decision.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-decision.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/decision.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/decision.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/design.template.md",
       "target": "docs/internal/templates/design/design.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-design.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/design.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/design.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/index.md",
       "target": "docs/internal/templates/design/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-templates-design-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/interface.template.md",
       "target": "docs/internal/templates/design/interface.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-interface.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/interface.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/interface.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/philosophy.template.md",
       "target": "docs/internal/templates/design/philosophy.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-philosophy.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/philosophy.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/philosophy.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/product.template.md",
       "target": "docs/internal/templates/design/product.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-product.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/product.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/product.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/requirements.template.md",
       "target": "docs/internal/templates/design/requirements.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-requirements.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/requirements.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/requirements.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/story.template.md",
       "target": "docs/internal/templates/design/story.template.md",
-      "role": "repository-template"
+      "role": "repository-template",
+      "id": "docs-internal-templates-design-story.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/story.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/story.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/test-plan.template.md",
       "target": "docs/internal/templates/design/test-plan.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-test-plan.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/test-plan.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/test-plan.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/execution-plan.template.md",
       "target": "docs/internal/templates/execution/execution-plan.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-execution-execution-plan.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/execution-plan.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/execution-plan.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/execution-slice.template.md",
       "target": "docs/internal/templates/execution/execution-slice.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-execution-execution-slice.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/execution-slice.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/execution-slice.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/experiment.template.md",
       "target": "docs/internal/templates/execution/experiment.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-execution-experiment.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/experiment.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/experiment.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/index.md",
       "target": "docs/internal/templates/execution/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-templates-execution-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/recon.template.md",
       "target": "docs/internal/templates/execution/recon.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-execution-recon.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/recon.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/recon.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/verification.template.md",
       "target": "docs/internal/templates/execution/verification.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-execution-verification.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/verification.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/verification.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/index.md",
       "target": "docs/internal/templates/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-templates-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/profiles/index.md",
       "target": "docs/internal/templates/profiles/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-templates-profiles-index.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/profiles/index.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/profiles/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/profiles/language-profile.template.md",
       "target": "docs/internal/templates/profiles/language-profile.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-profiles-language-profile.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/profiles/language-profile.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/profiles/language-profile.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/project-profile.template.md",
       "target": "docs/internal/templates/project-profile.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-project-profile.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/project-profile.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/project-profile.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/public/framework-cli.contract.md",
       "target": "docs/public/framework-cli.contract.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-public-framework-cli.contract.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/public/framework-cli.contract.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/public/framework-cli.contract.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/portable-public-guides.overview.md",
       "target": "docs/public/index.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-portable-public-guides.overview.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/portable-public-guides.overview.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/public/index.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/public/skill-installation.guide.md",
       "target": "docs/public/skill-installation.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-public-skill-installation.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/public/skill-installation.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/public/skill-installation.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "examples/README.md",
       "target": "examples/README.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "examples-readme.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "examples/README.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "examples/README.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "examples/existing-system.example.md",
       "target": "examples/existing-system.example.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "examples-existing-system.example.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "examples/existing-system.example.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "examples/existing-system.example.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "examples/greenfield.example.md",
       "target": "examples/greenfield.example.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "examples-greenfield.example.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "examples/greenfield.example.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "examples/greenfield.example.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "examples/research.example.md",
       "target": "examples/research.example.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "examples-research.example.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "examples/research.example.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "examples/research.example.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/change-provenance.guide.md",
       "target": "docs/internal/dev/change-provenance.guide.md",
-      "role": "guide"
+      "role": "guide",
+      "id": "docs-internal-dev-change-provenance.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/change-provenance.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/change-provenance.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/commit-conventions.guide.md",
       "target": "docs/internal/dev/commit-conventions.guide.md",
-      "role": "guide"
+      "role": "guide",
+      "id": "docs-internal-dev-commit-conventions.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/commit-conventions.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/commit-conventions.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "config/artifacts.catalog.json",
       "target": "config/artifacts.catalog.json",
-      "role": "configuration"
+      "role": "configuration",
+      "id": "config-artifacts.catalog.json",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "config/artifacts.catalog.json",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "config/artifacts.catalog.json",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/product-overview.template.md",
       "target": "docs/internal/templates/design/product-overview.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-product-overview.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/product-overview.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/product-overview.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/backend-design.template.md",
       "target": "docs/internal/templates/design/backend-design.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-backend-design.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/backend-design.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/backend-design.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/architecture-diagram.template.md",
       "target": "docs/internal/templates/design/architecture-diagram.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-architecture-diagram.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/architecture-diagram.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/architecture-diagram.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/accessibility-plan.template.md",
       "target": "docs/internal/templates/design/accessibility-plan.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-accessibility-plan.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/accessibility-plan.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/accessibility-plan.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/authorization-matrix.template.md",
       "target": "docs/internal/templates/design/authorization-matrix.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-authorization-matrix.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/authorization-matrix.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/authorization-matrix.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/observability-plan.template.md",
       "target": "docs/internal/templates/design/observability-plan.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-observability-plan.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/observability-plan.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/observability-plan.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/documentation-plan.template.md",
       "target": "docs/internal/templates/design/documentation-plan.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-documentation-plan.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/documentation-plan.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/documentation-plan.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/help-documentation.template.md",
       "target": "docs/internal/templates/design/help-documentation.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-help-documentation.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/help-documentation.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/help-documentation.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/design/public-documentation.template.md",
       "target": "docs/internal/templates/design/public-documentation.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-design-public-documentation.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/public-documentation.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/public-documentation.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/macro-execution.template.md",
       "target": "docs/internal/templates/execution/macro-execution.template.md",
-      "role": "template"
+      "role": "template",
+      "id": "docs-internal-templates-execution-macro-execution.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/macro-execution.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/macro-execution.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/idea.prompt.md",
       "target": "docs/internal/process/prompts/idea.prompt.md",
-      "role": "mode-prompt"
+      "role": "mode-prompt",
+      "id": "docs-internal-process-prompts-idea.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/idea.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/idea.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "dist/stavel.git-hook.cjs",
       "target": ".stavel-hooks/stavel.git-hook.cjs",
-      "role": "git-hook-runtime"
+      "role": "git-hook-runtime",
+      "id": "dist-stavel.git-hook.cjs",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "dist/stavel.git-hook.cjs",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "runtime",
+          "path": ".stavel-hooks/stavel.git-hook.cjs",
+          "ownership": "runtime",
+          "selection": "on-demand",
+          "feature": "gitProtection",
+          "purpose": "Install only when repository Git protection is selected."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/git-guards.guide.md",
       "target": "docs/internal/dev/git-guards.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-git-guards.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/git-guards.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/git-guards.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/idea.template.md",
       "target": "docs/internal/templates/execution/idea.template.md",
-      "role": "repository-template"
+      "role": "repository-template",
+      "id": "docs-internal-templates-execution-idea.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/idea.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/idea.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/task.template.md",
       "target": "docs/internal/templates/execution/task.template.md",
-      "role": "repository-template"
+      "role": "repository-template",
+      "id": "docs-internal-templates-execution-task.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/task.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/task.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/philosophy.prompt.md",
       "target": "docs/internal/process/prompts/philosophy.prompt.md",
-      "role": "framework"
+      "role": "framework",
+      "id": "docs-internal-process-prompts-philosophy.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/philosophy.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/philosophy.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/process/prompts/task.prompt.md",
       "target": "docs/internal/process/prompts/task.prompt.md",
-      "role": "framework"
+      "role": "framework",
+      "id": "docs-internal-process-prompts-task.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/task.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/task.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/idea-issue.template.md",
       "target": "docs/internal/templates/execution/idea-issue.template.md",
-      "role": "repository-template"
+      "role": "repository-template",
+      "id": "docs-internal-templates-execution-idea-issue.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/idea-issue.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/idea-issue.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/templates/execution/task-issue.template.md",
       "target": "docs/internal/templates/execution/task-issue.template.md",
-      "role": "repository-template"
+      "role": "repository-template",
+      "id": "docs-internal-templates-execution-task-issue.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/task-issue.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/task-issue.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     },
     {
       "source": "docs/internal/dev/issue-tracking.guide.md",
       "target": "docs/internal/dev/issue-tracking.guide.md",
-      "role": "documentation"
+      "role": "documentation",
+      "id": "docs-internal-dev-issue-tracking.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/issue-tracking.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/dev/issue-tracking.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
     },
     {
       "source": "docs/public/linting.guide.md",
       "target": "docs/public/linting.guide.md",
-      "role": "framework"
+      "role": "framework",
+      "id": "docs-public-linting.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/public/linting.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/public/linting.guide.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
+    },
+    {
+      "source": "docs/internal/templates/execution/execution-slices.template.md",
+      "target": "docs/internal/templates/execution/execution-slices.template.md",
+      "role": "template",
+      "id": "docs-internal-templates-execution-execution-slices.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/execution-slices.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/execution-slices.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
+    },
+    {
+      "source": "docs/internal/templates/execution/execution-prompt.template.md",
+      "target": "docs/internal/templates/execution/execution-prompt.template.md",
+      "role": "template",
+      "id": "docs-internal-templates-execution-execution-prompt.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/execution-prompt.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/execution-prompt.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Repository-customizable core engineering and execution template."
+        }
+      ]
+    },
+    {
+      "source": "docs/internal/templates/design/component-readme.template.md",
+      "target": "docs/internal/templates/design/component-readme.template.md",
+      "role": "template",
+      "id": "docs-internal-templates-design-component-readme.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/design/component-readme.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/design/component-readme.template.md",
+          "ownership": "seed",
+          "selection": "on-demand",
+          "purpose": "Optional repository-customizable specialized template."
+        }
+      ]
     }
   ]
 }

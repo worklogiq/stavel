@@ -9,12 +9,23 @@ import type { MigrationPlan } from '../framework.types.js';
 import { preflightGitGuardActivation } from '../git-guard/activation-preflight.service.js';
 import { loadManifest } from '../inspection/manifest.service.js';
 import { validatePlan } from '../planning/plan-validation.service.js';
+import { preflightSourceInventories } from '../effects/source-inventory.service.js';
+import {
+  plannedSourceObjects,
+  preflightSourceReferences,
+} from '../effects/source-preconditions.service.js';
 
 export function preflightPlan(plan: MigrationPlan): void {
   validatePlan(plan);
   if (plan.gitGuardActivation) preflightGitGuardActivation(plan.gitGuardActivation);
   const root = targetRoot(plan.root);
   loadManifest(root);
+  preflightSourceInventories(root, plan.sourceInventories);
+  preflightSourceReferences(
+    root,
+    plan.sourceReferences,
+    plannedSourceObjects(root, plan.sourceReferences, plan.operations, plan.inputs),
+  );
   for (const [name, expected] of Object.entries(plan.inputs)) {
     if (fileHash(root, name) !== expected)
       throw new Refused(`stale plan; source changed since inspection: ${name}`);

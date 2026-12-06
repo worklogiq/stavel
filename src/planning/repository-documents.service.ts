@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { leanDelivery } from '../distribution/asset-delivery.service.js';
 import { Refused, fileBytes, relativeName } from '../filesystem/filesystem.service.js';
 import { documentFilename, fixedFilenames, renameDocument } from '../naming/naming.service.js';
 import {
@@ -139,7 +140,14 @@ export function planRepositoryDocuments(
   if (config.workflow?.stories) {
     const stories = config.workflow.stories;
     stories.template = catalogMapping[stories.template] ?? stories.template;
-    if (!desired.has(stories.template) && !fileBytes(root, stories.template))
+    if (
+      !desired.has(stories.template) &&
+      !fileBytes(root, stories.template) &&
+      !(
+        leanDelivery(config) &&
+        stories.template === 'docs/internal/templates/design/story.template.md'
+      )
+    )
       throw new Refused(`configured story template is missing: ${stories.template}`);
   }
   return { entrypoints, values };

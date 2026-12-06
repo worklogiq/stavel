@@ -1,8 +1,10 @@
 import path from 'node:path';
 import defaultProfile from '../../config/default.profile.json' with { type: 'json' };
+import { Refused } from '../filesystem/filesystem.service.js';
+import { matchesDocumentKind, splitDocumentStem } from '../naming/document-kinds.service.js';
 import { docFiles } from './document-context.service.js';
 import type { NamingPolicy, RuleModule } from './policy.types.js';
-import { diagnostic } from './shared.service.js';
+import { diagnostic, inside } from './shared.service.js';
 
 export const defaultKinds = defaultProfile.documentation.kinds;
 
@@ -24,8 +26,9 @@ export function validIdentifier(
 
 export function validateDocumentFilename(
   filename: string,
-  naming: NamingPolicy = {},
+  naming: NamingPolicy = defaultProfile.documentation.naming as NamingPolicy,
   kinds: string[] = defaultKinds,
+  inArchive = false,
 ): string[] {
   if (fixedDocNames.has(filename) || naming.allowedNames?.includes(filename)) return [];
   if (!filename.endsWith('.md')) return ['Documentation filename must end in .md.'];
@@ -34,26 +37,27 @@ export function validateDocumentFilename(
     return validIdentifier(stem, naming.identifierCase)
       ? []
       : [`Identifier must use ${naming.identifierCase ?? 'kebab'} case.`];
-  const firstDot = stem.indexOf('.');
-  if (
-    firstDot > 0 &&
-    naming.typePatterns?.some((pattern) =>
-      new RegExp(`^(?:${pattern})$`).test(stem.slice(firstDot + 1)),
-    )
-  ) {
-    return validIdentifier(stem.slice(0, firstDot), naming.identifierCase)
-      ? []
-      : [`Identifier must use ${naming.identifierCase ?? 'kebab'} case.`];
-  }
-  const allowed = [...kinds, ...(naming.legacyKinds ?? [])].sort((a, b) => b.length - a.length);
-  const kind = allowed.find((value) => stem.endsWith(`.${value}`));
-  if (!kind) {
-    return ['Expected <identifier>.<registered-doc-kind>.md; document kinds use kebab-case.'];
-  }
-  const identifier = stem.slice(0, -kind.length - 1);
-  return validIdentifier(identifier, naming.identifierCase)
-    ? []
-    : [`Identifier must use ${naming.identifierCase ?? 'kebab'} case.`];
+  const { identifier, kind } = splitDocumentStem(stem);
+  const active = matchesDocumentKind(
+    kind,
+    [...kinds, ...(naming.legacyKinds ?? [])],
+    naming.typePatterns,
+  );
+  const archiveOnly = matchesDocumentKind(
+    kind,
+    naming.archiveKinds ?? [],
+    naming.archiveTypePatterns,
+  );
+  if (!active && archiveOnly && !inArchive)
+    return [`Document kind ${kind} is allowed only beneath the configured archive root.`];
+  if (!active && !(archiveOnly && inArchive))
+    return [
+      'Expected <identifier>.<registered-doc-kind>.md; document kinds use lowercase type segments.',
+    ];
+  const valid = naming.identifierPattern
+    ? new RegExp(`^(?:${naming.identifierPattern})$`).test(identifier)
+    : validIdentifier(identifier, naming.identifierCase);
+  return valid ? [] : [`Identifier must use ${naming.identifierCase ?? 'kebab'} case.`];
 }
 
 export const namingRule: RuleModule = {
@@ -62,8 +66,19 @@ export const namingRule: RuleModule = {
   applicability: 'Configured Markdown roots',
   check(context, options) {
     const docs = context.config.documentation;
+    const archiveRoot = path.resolve(context.root, docs?.archive?.root ?? 'docs/internal/_archive');
+    if (!inside(context.root, archiveRoot)) throw new Refused('archive root leaves repository');
+    const naming = {
+      ...docs?.naming,
+      allowedNames: [...(docs?.naming?.allowedNames ?? []), ...(docs?.exceptions ?? [])],
+    };
     return docFiles(context).flatMap((file) =>
-      validateDocumentFilename(path.basename(file), docs?.naming, docs?.kinds).map((message) =>
+      validateDocumentFilename(
+        path.basename(file),
+        naming,
+        docs?.kinds,
+        inside(archiveRoot, file),
+      ).map((message) =>
         diagnostic('doc-naming', path.relative(context.root, file), message, options),
       ),
     );

@@ -1,5 +1,7 @@
 import { extractMarkdownLinks, parseMetadata } from '@worklogiq/mdcomposer';
 import path from 'node:path';
+import { leanDelivery } from '../distribution/asset-delivery.service.js';
+import { frameworkReferenceDiagnostics } from '../distribution/framework-references.service.js';
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
 import { ownConfigurationValue } from '../configuration/configuration-schema.service.js';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
@@ -20,6 +22,7 @@ import { markdownLinks } from '../markdown/markdown.service.js';
 import { renameDocument } from '../naming/naming.service.js';
 import { workOptionsForConfiguration } from '../work/configuration.service.js';
 import { readWork } from '../work/reader.service.js';
+import { nativeParticipation } from '../work/participation.service.js';
 import type {
   InitializationGap,
   InitializationReadiness,
@@ -111,6 +114,20 @@ export function initializationReadiness(
     const bytes = read(name);
     if (!bytes?.toString('utf8').trim()) {
       gap(id, component, 'A selected setup document is missing or empty.', name);
+      return false;
+    }
+    const frameworkIssues = frameworkReferenceDiagnostics(
+      distribution,
+      name,
+      bytes.toString('utf8'),
+    );
+    if (frameworkIssues.length) {
+      gap(
+        `${id}:framework-reference`,
+        component,
+        frameworkIssues.map((issue) => issue.message).join('; '),
+        name,
+      );
       return false;
     }
     if (withinDocs(name) && !['index.md', 'README.md'].includes(path.posix.basename(name))) {
@@ -302,7 +319,18 @@ export function initializationReadiness(
     }
     document(overview, 'product', `product:${owner.id}`);
   }
-  if (config.workflow?.stories) {
+  for (const name of Object.keys(
+    (manifest?.repository_templates as Record<string, unknown> | undefined) ?? {},
+  ))
+    document(name, 'templates', `template:${name}`);
+  if (
+    config.workflow?.stories &&
+    !(
+      leanDelivery(config) &&
+      config.workflow.stories.template === 'docs/internal/templates/design/story.template.md' &&
+      !fileBytes(root, config.workflow.stories.template)
+    )
+  ) {
     const template = config.workflow.stories.template,
       bytes = read(template);
     if (!bytes || parseMetadata(bytes.toString('utf8')).data.kind !== 'template')
@@ -313,15 +341,17 @@ export function initializationReadiness(
         template,
       );
   }
-  const work = readWork(workOptionsForConfiguration(root, config));
-  for (const source of work.sources) inputs[source.path] = source.sha256;
-  if (!['ready', 'empty'].includes(work.state))
+  const work = nativeParticipation(root, config)
+    ? readWork(workOptionsForConfiguration(root, config))
+    : undefined;
+  for (const source of work?.sources ?? []) inputs[source.path] = source.sha256;
+  if (work && !['ready', 'empty'].includes(work.state))
     gap(
       'work:registry',
       'work',
       work.issues.join('; ') || `Selected work records need attention: ${work.state}.`,
       work.registryFile,
-      work.state === 'migration-needed',
+      work.state === 'migration-needed' && work.backend !== 'markdown',
     );
   // Missing routed documents can produce both an asset gap and a derived route
   // gap. Restoring their exact owned bytes resolves both without editing AGENTS.

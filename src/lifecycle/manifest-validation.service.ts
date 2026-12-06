@@ -15,6 +15,7 @@ import {
   validateReferenceHistory,
 } from './execution-validation.service.js';
 import type { PacketManifest } from './lifecycle.types.js';
+import { evidenceLocator, validateSourceReference } from './source-reference.service.js';
 
 export function validateManifest(
   root: string,
@@ -23,7 +24,7 @@ export function validateManifest(
 ): void {
   if (
     !plain(manifest) ||
-    manifest.schemaVersion !== 1 ||
+    ![1, 2].includes(manifest.schemaVersion) ||
     !meaningful(manifest.id) ||
     !Array.isArray(manifest.slices) ||
     !manifest.slices.length ||
@@ -37,6 +38,8 @@ export function validateManifest(
   )
     throw new Refused('unsupported or incomplete packet manifest');
   safeId(manifest.id);
+  if (manifest.schemaVersion === 2 && !manifest.plan)
+    throw new Refused('versioned packet requires its canonical execution plan');
   relativeName(manifest.ownerPath);
   relativeName(manifestFile);
   validateReferenceHistory(manifest.referenceHistory);
@@ -118,6 +121,14 @@ export function validateManifest(
       throw new Refused('invalid manifest design source checksum');
     relativeName(source.path);
     contained(root, source.path);
+    if (source.reference) {
+      if (manifest.schemaVersion !== 2)
+        throw new Refused('legacy packet cannot change pin semantics');
+      validateSourceReference(source.reference);
+      if (source.reference.path !== source.path || source.reference.sha256 !== source.sha256)
+        throw new Refused('design source and versioned identity disagree');
+    } else if (manifest.schemaVersion === 2)
+      throw new Refused('versioned design source lacks identity');
   }
   validateDestinations(manifest.designs.map((source) => source.path));
   if (/^(?:chat:|user:|https?:\/\/)/i.test(manifest.review.source)) {
@@ -126,10 +137,27 @@ export function validateManifest(
   } else {
     relativeName(manifest.review.source);
     if (!sha256(manifest.review.sha256)) throw new Refused('review source lacks pinned checksum');
+    if (manifest.review.reference) {
+      if (manifest.schemaVersion !== 2)
+        throw new Refused('legacy review cannot change pin semantics');
+      validateSourceReference(manifest.review.reference);
+      const location = evidenceLocator(manifest.review.source);
+      if (
+        manifest.review.reference.path !== location.path ||
+        (manifest.review.reference.kind === 'section'
+          ? manifest.review.reference.section !== location.section
+          : location.section !== undefined) ||
+        manifest.review.reference.sha256 !== manifest.review.sha256
+      )
+        throw new Refused('review source and versioned identity disagree');
+    } else if (manifest.schemaVersion === 2)
+      throw new Refused('versioned review source lacks identity');
   }
   if (
     manifest.review.kind === 'design-selection' &&
-    (manifest.review.source !== manifest.designs[0]!.path ||
+    ((manifest.schemaVersion === 2
+      ? evidenceLocator(manifest.review.source).path
+      : manifest.review.source) !== manifest.designs[0]!.path ||
       manifest.review.sha256 !== manifest.designs[0]!.sha256)
   )
     throw new Refused(
@@ -144,6 +172,11 @@ export function validateManifest(
       !sha256(evidence.sha256)
     )
       throw new Refused('invalid qualified prerequisite/checksum');
+    if (
+      evidence.scope !== undefined &&
+      (manifest.schemaVersion !== 2 || evidence.scope !== 'execution-state')
+    )
+      throw new Refused('unsupported prerequisite source scope');
     relativeName(evidence.path);
     if (evidence.path.startsWith(`${home}/`))
       throw new Refused('external prerequisite points inside its dependent packet');

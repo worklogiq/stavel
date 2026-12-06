@@ -19,6 +19,7 @@ import { CONFIGURATION_ENTRYPOINT } from './configuration-schema.service.js';
 import { directoryConfigurationFiles } from './configuration-serialization.service.js';
 import type { ConfigurationAmendment } from './configuration.types.js';
 import { resolveRepositoryConfiguration } from './repository-configuration.service.js';
+import { copiedSource } from './configuration.fixture.js';
 
 const sourceRoot = process.cwd();
 const fixture = () => {
@@ -94,6 +95,10 @@ const amendment = (overrides: Partial<ConfigurationAmendment> = {}): Configurati
   ...overrides,
 });
 const answers = (): AnswersDocument => ({
+  configuration: {
+    schemaVersion: 1,
+    documentation: { selectedTemplates: ['docs/internal/templates/design/story.template.md'] },
+  },
   useDefaults: true,
   alignment: {
     confirmed: true,
@@ -115,22 +120,6 @@ const plan = (root: string, extra: Partial<Parameters<typeof createPlan>[0]> = {
     answers: answers(),
     ...extra,
   });
-function copiedSource(directory: string): string {
-  const source = path.join(directory, 'policy-source');
-  const catalog = JSON.parse(
-    fs.readFileSync(path.join(sourceRoot, 'config/assets.catalog.json'), 'utf8'),
-  );
-  for (const name of new Set<string>([
-    'config/assets.catalog.json',
-    'config/decisions.catalog.json',
-    'config/default.profile.json',
-    'LICENSE',
-    ...catalog.assets.map((asset: { source: string }) => asset.source),
-  ]))
-    write(source, name, fs.readFileSync(path.join(sourceRoot, name)));
-  write(source, 'VERSION', '0.2.0');
-  return source;
-}
 
 test('absent configuration is read-only and records both absent authorities', () => {
   const f = fixture();

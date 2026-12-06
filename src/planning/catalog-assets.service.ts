@@ -1,9 +1,13 @@
 import path from 'node:path';
+import { assetDelivery, leanDelivery } from '../distribution/asset-delivery.service.js';
 import { Refused, fileBytes } from '../filesystem/filesystem.service.js';
 import { rewriteMarkdownLinks } from '../markdown/markdown.service.js';
 import { fixedFilenames, renameDocument } from '../naming/naming.service.js';
 import { generateMetadata, remapAsset, setAudience } from './documents.service.js';
 import type { PlannedCatalogAssets, PlanningContext } from './planning.types.js';
+import { repositoryDeliveryLinks } from './delivery-links.service.js';
+import { planLeanNavigation } from './lean-navigation.service.js';
+import { selectRetiredAssets } from './retired-assets.service.js';
 
 export function planCatalogAssets(context: PlanningContext): PlannedCatalogAssets {
   const {
@@ -23,21 +27,47 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
   const catalogMapping: Record<string, string> = {};
   const repositoryTemplates = new Set<string>();
   const preservedTemplates = new Set<string>();
-  for (const asset of distribution.catalog.assets) {
-    if (asset.role === 'git-hook-runtime') continue;
-    const destination = remapAsset(asset.target, frameworkRoot, config);
+  const deliveries = distribution.catalog.assets.flatMap((asset) => {
+    const delivery = assetDelivery(distribution.catalog, asset, 'repository', config);
+    return delivery ? [{ asset, delivery }] : [];
+  });
+  const selected = config.documentation?.selectedTemplates;
+  if (Array.isArray(selected))
+    for (const id of selected) {
+      if (
+        !deliveries.some(
+          ({ asset, delivery }) =>
+            delivery.ownership === 'seed' && (asset.id === id || asset.source === id),
+        )
+      )
+        throw new Refused(`unknown or unavailable selected repository template: ${String(id)}`);
+    }
+  for (const { asset, delivery } of deliveries) {
+    const destination = remapAsset(delivery.path, frameworkRoot, config);
     const filename = path.posix.basename(destination);
     const typedDestination =
       destination.endsWith('.md') && !fixedFilenames.has(filename)
         ? renameDocument(destination, naming, config.documentation?.kinds ?? [])
         : destination;
     catalogMapping[asset.source] = typedDestination;
-    if (asset.role === 'repository-template') repositoryTemplates.add(typedDestination);
+    if (delivery.ownership === 'seed') repositoryTemplates.add(typedDestination);
     const bytes = fileBytes(distribution.root, asset.source);
     if (!bytes) throw new Refused(`missing source asset: ${asset.source}`);
     const existing = fileBytes(root, typedDestination);
+    const priorTemplates = context.inspection.manifest?.repository_templates as
+      Record<string, unknown> | undefined;
+    const priorFiles = context.inspection.manifest?.files as Record<string, unknown> | undefined;
+    if (
+      delivery.ownership === 'seed' &&
+      !existing &&
+      (priorTemplates?.[typedDestination] || priorFiles?.[typedDestination])
+    )
+      throw new Refused(
+        `repository-owned template is missing: ${typedDestination}; ` +
+          'restore its customized bytes before repeat adoption',
+      );
     if (desired.has(typedDestination)) continue;
-    if (existing && asset.role === 'repository-template') {
+    if (existing && delivery.ownership === 'seed') {
       desired.set(typedDestination, existing);
       preservedTemplates.add(typedDestination);
       reasons.set(typedDestination, 'preserve repository-owned template customization');
@@ -46,11 +76,24 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
       reasons.set(typedDestination, 'preserve existing accepted document content');
     } else {
       desired.set(typedDestination, bytes);
-      reasons.set(typedDestination, `portable asset: ${asset.role}`);
+      reasons.set(typedDestination, delivery.purpose);
     }
   }
-  for (const asset of distribution.catalog.assets) {
-    if (asset.role === 'git-hook-runtime') continue;
+  if (leanDelivery(config)) {
+    const home = frameworkRoot ?? config.documentation?.roots?.[0] ?? 'docs/internal';
+    for (const source of [
+      'docs/internal/index.md',
+      'docs/internal/dev/project-profile.overview.md',
+    ])
+      catalogMapping[source] = source.endsWith('/index.md')
+        ? remapAsset(source, home, config)
+        : renameDocument(
+            remapAsset(source, home, config),
+            naming,
+            config.documentation?.kinds ?? [],
+          );
+  }
+  for (const { asset } of deliveries) {
     const destination = catalogMapping[asset.source];
     if (
       preservedTemplates.has(destination) ||
@@ -59,7 +102,7 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
     )
       continue;
     if (destination.endsWith('.md')) {
-      let text = rewriteMarkdownLinks(
+      let text = (leanDelivery(config) ? repositoryDeliveryLinks : rewriteMarkdownLinks)(
         desired.get(destination)!.toString('utf8'),
         asset.source,
         destination,
@@ -76,5 +119,7 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
       desired.set(destination, Buffer.from(text));
     }
   }
+  planLeanNavigation(context, catalogMapping);
+  selectRetiredAssets(context, catalogMapping);
   return { catalogMapping, repositoryTemplates };
 }

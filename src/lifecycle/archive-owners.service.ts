@@ -16,6 +16,7 @@ import { readWork } from '../work/reader.service.js';
 
 import { requireFile } from './execution-evidence.service.js';
 import { plain } from './execution-validation.service.js';
+import type { SourceReference } from './lifecycle.types.js';
 
 export function archiveOwnerReferences(
   root: string,
@@ -25,6 +26,7 @@ export function archiveOwnerReferences(
   inputs: Record<string, string | null>,
   packetId: string,
   sourceRoot?: string,
+  sourceReferences?: SourceReference[],
 ): void {
   const sourcePath = (
     value: string,
@@ -122,6 +124,7 @@ export function archiveOwnerReferences(
     }
   }
   const work = readWork(workOptionsForConfiguration(root, config));
+  sourceReferences?.push(...(work.sourceReferences ?? []));
   if (work.state === 'invalid')
     throw new Refused(
       `cannot safely preserve work references during archival: ${work.issues.join('; ')}`,

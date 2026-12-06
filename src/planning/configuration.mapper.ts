@@ -68,8 +68,14 @@ export function configurationForAnswers(
     };
   else if (style === 'typed') config.documentation.naming.shape = 'typed';
   const selectedCase = decisions['documentation.naming.identifierCase'];
-  if (['camel', 'snake', 'kebab', 'pascal', 'any'].includes(String(selectedCase)))
+  if (['camel', 'snake', 'kebab', 'pascal', 'any'].includes(String(selectedCase))) {
     config.documentation.naming.identifierCase = selectedCase as NamingConvention['identifierCase'];
+    if (
+      selectedCase !== base.documentation?.naming?.identifierCase &&
+      answers.configuration?.documentation?.naming?.identifierPattern === undefined
+    )
+      delete config.documentation.naming.identifierPattern;
+  }
   const generatedCase = decisions['documentation.naming.generatedIdentifierCase'];
   if (['camel', 'snake', 'kebab', 'pascal'].includes(String(generatedCase)))
     config.documentation.naming.generatedIdentifierCase = generatedCase as NonNullable<
@@ -264,10 +270,13 @@ export function configurationForAnswers(
     const generation = stories.generation;
     if (
       Object.keys(stories).some((key) => !['generation', 'template'].includes(key)) ||
-      (generation !== 'ask' && generation !== 'always' && generation !== 'never')
+      (generation !== 'ask-when-relevant' &&
+        generation !== 'ask' &&
+        generation !== 'always' &&
+        generation !== 'never')
     )
       throw new Refused(
-        'workflow.stories requires generation ask, always or never and a template path',
+        'workflow.stories requires generation ask-when-relevant, ask, always or never and a template path',
       );
     if (typeof stories.template !== 'string' || !stories.template.endsWith('.md'))
       throw new Refused(

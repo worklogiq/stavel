@@ -16,7 +16,7 @@ export interface ArchiveReferenceEvent {
 }
 
 export interface SliceExecution {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   packetId: string;
   sliceId: string;
   status: 'planned' | 'in-progress' | 'complete' | 'cancelled';
@@ -25,22 +25,24 @@ export interface SliceExecution {
   review?: { state: 'passed' | 'required'; source: string };
   result?: string;
   sourceHashes?: Record<string, string>;
+  sourceReferences?: Record<string, SourceReference>;
   referenceHistory?: ArchiveReferenceEvent[];
 }
 
 export interface PacketManifest {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   id: string;
   ownerPath: string;
   plan?: string;
-  designs: Array<{ path: string; sha256: string }>;
+  designs: Array<{ path: string; sha256: string; reference?: SourceReference }>;
   review: {
     kind: 'accepted-design' | 'task-exception' | 'design-selection';
     source: string;
     sha256?: string;
+    reference?: SourceReference;
   };
   slices: Array<{ id: string; path: string; dependencies: string[] }>;
-  prerequisiteEvidence: Record<string, { path: string; sha256: string }>;
+  prerequisiteEvidence: Record<string, { path: string; sha256: string; scope?: 'execution-state' }>;
   macro: string;
   stories: string[];
   archive?: { sourceHome: string; sourceHashes: Record<string, string | null> };
@@ -102,8 +104,21 @@ export type ExecutionPacketOptions = {
   facts?: Record<string, string>;
   stories?: boolean;
   storyContent?: string;
+  referenceMode?: 'legacy' | 'versioned';
+  retainSources?: boolean;
   prerequisiteEvidence?: Record<string, string>;
 };
+
+export type SourceReference = {
+  schemaVersion: 1;
+  path: string;
+  sha256: string;
+} & (
+  | { kind: 'file' }
+  | { kind: 'section'; section: string }
+  | { kind: 'git'; commit: string; blob: string; fallback?: string }
+  | { kind: 'object'; object: string }
+);
 
 export type ExecutionPacketResult = {
   state: 'input-required' | 'preview';
@@ -117,6 +132,7 @@ export type ExecutionPacketReadResult = {
   manifest: PacketManifest;
   states: SliceExecution[];
   inputs: Record<string, string | null>;
+  sourceReferences: SourceReference[];
   ready: string[];
   closed: boolean;
 };

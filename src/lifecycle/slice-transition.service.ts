@@ -1,9 +1,11 @@
 import { mutationPlan } from '../effects/effects.service.js';
 import { Refused, fileBytes } from '../filesystem/filesystem.service.js';
 import type { MigrationPlan } from '../framework.types.js';
+import type { MutationChange } from '../effects/effects.types.js';
 import type { SliceTransitionOptions } from './lifecycle.types.js';
 
-import { executionSources } from './execution-evidence.service.js';
+import { executionSources, executionSourceInputs } from './execution-evidence.service.js';
+import { evidenceLocator, prepareSourceReference } from './source-reference.service.js';
 import { validateExecution } from './execution-validation.service.js';
 import type { SliceExecution } from './lifecycle.types.js';
 import { readExecutionPacket } from './packet-reading.service.js';
@@ -62,13 +64,35 @@ export function planSliceTransition(options: SliceTransitionOptions): MigrationP
     ...(packet.manifest.plan ? [packet.manifest.plan] : []),
     ...packet.manifest.slices.map((item) => item.path),
   ]);
-  if (Object.keys(sourceHashes).some((source) => generated.has(source)))
+  if (
+    Object.keys(sourceHashes).some((source) => {
+      if (next.schemaVersion === 1) return generated.has(source);
+      const location = evidenceLocator(source);
+      return generated.has(location.path) && !location.section;
+    })
+  )
     throw new Refused(
       'execution evidence must be a durable result record, not mutable ' +
         'generated execution state',
     );
-  Object.assign(packet.inputs, sourceHashes);
-  if (next.status === 'complete') next.sourceHashes = sourceHashes;
+  const retained: MutationChange[] = [];
+  if (next.status === 'complete') {
+    next.sourceHashes = sourceHashes;
+    if (next.schemaVersion === 2) {
+      const references = { ...next.sourceReferences };
+      for (const source of Object.keys(sourceHashes)) {
+        if (references[source]) continue;
+        const prepared = prepareSourceReference(packet.root, source);
+        references[source] = prepared.reference;
+        Object.assign(packet.inputs, prepared.inputs);
+        retained.push(...prepared.changes);
+      }
+      next.sourceReferences = references;
+    }
+  }
+  if (next.schemaVersion === 1) Object.assign(packet.inputs, sourceHashes);
+  else if (next.status !== 'complete')
+    Object.assign(packet.inputs, executionSourceInputs(packet.root, next));
   const text = fileBytes(packet.root, slice.path)!
     .toString('utf8')
     .replace(/<!-- stavel:execution\s*\n[\s\S]*?\n-->/, executionBlock(next));
@@ -83,6 +107,14 @@ export function planSliceTransition(options: SliceTransitionOptions): MigrationP
     root: packet.root,
     alignment: options.alignment,
     inputs: packet.inputs,
+    ...(packet.sourceReferences.length || next.sourceReferences
+      ? {
+          sourceReferences: [
+            ...packet.sourceReferences,
+            ...Object.values(next.sourceReferences ?? {}),
+          ],
+        }
+      : {}),
     changes: [
       {
         path: slice.path,
@@ -94,6 +126,7 @@ export function planSliceTransition(options: SliceTransitionOptions): MigrationP
         content: macro,
         reason: 'refresh derived tracker while preserving owned surrounding context',
       },
+      ...new Map(retained.map((change) => [change.path, change])).values(),
     ],
   });
 }

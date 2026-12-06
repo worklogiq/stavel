@@ -6,23 +6,33 @@ kind: "policy"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-25"
-acceptance: "user:2026-11-25:framework-v02-implementation"
+updated: "2026-12-05"
+acceptance: "user:2026-12-05:refine-stavel-architecture"
 -->
 
 Use this single phase vocabulary in plans, prompts, and handoffs. Modes describe the activity; phases describe progress. Return to an earlier phase when evidence changes a decision.
 
-IDEA is a lightweight capture posture before deeper work: preserve the thought and register it as planned work in exploration, without starting that exploration or requiring a story/design packet. The capability record owns progress; later modes retain the same identity and original source.
+The owner's December 5 architecture-refinement instruction establishes composable entry points with mandatory implementation discipline. Strongly recommend EXPLORE -> DESIGN -> PLAN -> EXECUTE -> REVIEW -> CLOSE for substantial work. Recognize sufficient authoritative external stories, requirements, designs and plans rather than recreating predecessor artifacts. Native registration and participation in Stavel's storage are not prerequisites for a sufficiently informed development activity. Native project management remains a core capability alongside selected external trackers and repository-owned records.
+
+## Minimum implementation boundary
+
+Before changing implementation, establish a proportionate PLAN and then EXECUTE in STRICT MODE. Assess an existing plan for sufficiency; no new document or separate invocation is needed when authoritative context already supplies adequate planning. A story or issue alone is not automatically a sufficient plan.
+
+Planning establishes outcome, scope, applicable requirements and philosophies, accepted design or clear intent, defining mechanisms, dependencies, implementation boundaries, acceptance, verification and material risks/questions. Small changes can plan concisely within the conversation or an existing record; substantial initiatives need durable design and coherent slices. Proportionality changes planning depth, not whether planning occurs. Planning does not grant implementation or external-action authority.
+
+EXECUTE preserves those sources. Material design/planning conflicts return affected work to DESIGN/PLAN for an explicit amendment before resuming; independent ready work may continue. VIBE composes the same mandatory planning and strict execution activities. Actual verification is required without a separate REVIEW invocation. CLOSE uses the review/closure activity and applicable checked packet operations; it is not permission to merge or publish.
+
+IDEA is a lightweight native capture posture before deeper work: preserve the thought and register it as planned work in exploration, without starting that exploration or requiring a story/design packet. The selected backend determines its canonical owner: legacy capability records retain their accepted role; Markdown-native captures retain identity and transfer delivery authority to an accountable execution plan when selected. Later modes preserve identity and original source. Ordinary external-context engineering activities do not require native capture.
 
 | Phase | Outcome | Typical mode |
 | --- | --- | --- |
 | 0 Recon | Relevant docs, behavior, gaps, and side effects mapped | EXPLORE or REVIEW |
 | 1 Requirements | Accepted behavior, non-goals, and required mechanisms | EXPLORE |
 | 2 Design | Boundaries, alternatives, contracts, risks, and decisions | DESIGN or EXPERIMENT |
-| 3 Slice planning | Execution packet, coherent slices, dependencies, checks and optional output stories | PLAN |
+| 3 Slice planning | Sufficient proportionate plan; coherent slices/dependencies and optional coordination where warranted | PLAN |
 | 4 Implementation | Code or documents implement the authorized slice | EXECUTE using STRICT MODE |
 | 5 Verification | Requirement-level evidence and residual limitations | REVIEW |
-| 6 Close and handoff | Current docs, status, open work, historical record | REVIEW |
+| 6 Close and handoff | Current docs, truthful status/evidence, open work and appropriate archive | CLOSE through REVIEW |
 
 EXPERIMENT can be standalone learning/POC work or support another phase. EXPLORE can begin with a story or an open problem. DESIGN turns that evidence into design docs; PLAN sets up execution from the selected design, including optional story outputs. EXECUTE performs the work. VIBE combines the applicable activities in short loops while preserving philosophies and durable records. A single authorized task can cover explicit transitions without collapsing these responsibilities or requiring a separate user invocation for every phase.
 

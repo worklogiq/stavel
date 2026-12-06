@@ -2,6 +2,8 @@ import { parseMetadata } from '@worklogiq/mdcomposer';
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
+import { leanDelivery } from '../distribution/asset-delivery.service.js';
+import { frameworkReferenceDiagnostics } from '../distribution/framework-references.service.js';
 import {
   Refused,
   digest,
@@ -74,7 +76,14 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
     else validArtifactTemplates.add(artifact.template);
   }
   let validStoryTemplate: string | undefined;
-  if (storyTemplate) {
+  if (
+    storyTemplate &&
+    !(
+      leanDelivery(config) &&
+      storyTemplate === 'docs/internal/templates/design/story.template.md' &&
+      !fileBytes(root, storyTemplate)
+    )
+  ) {
     const bytes = fileBytes(root, storyTemplate);
     if (!bytes || parseMetadata(bytes.toString('utf8')).data.kind !== 'template')
       diagnostics.push({
@@ -124,6 +133,7 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
         message: 'unresolved template token in a canonical document',
       });
     diagnostics.push(...markdownLinks(root, name, text).diagnostics);
+    diagnostics.push(...frameworkReferenceDiagnostics(distribution, name, text));
   }
   const rootAgents = fileBytes(root, 'AGENTS.md');
   const rootTargets = rootAgents

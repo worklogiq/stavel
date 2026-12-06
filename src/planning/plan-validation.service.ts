@@ -1,4 +1,6 @@
 import { AI_EFFECT_WARNING } from '../effects/provenance.service.js';
+import { validateSourceInventories } from '../effects/source-inventory.service.js';
+import { validateSourcePreconditions } from '../effects/source-preconditions.service.js';
 import {
   Refused,
   digest,
@@ -18,12 +20,25 @@ export function validatePlan(plan: MigrationPlan): void {
     );
   if (
     !plan ||
-    plan.schemaVersion !== 2 ||
+    ![2, 3, 4].includes(plan.schemaVersion) ||
     !Array.isArray(plan.operations) ||
     !plan.inputs ||
     typeof plan.inputs !== 'object'
   )
-    throw new Refused('unsupported migration plan; expected schemaVersion 2');
+    throw new Refused('unsupported migration plan; expected schemaVersion 2, 3 or 4');
+  if (plan.sourceInventories !== undefined) {
+    if (![3, 4].includes(plan.schemaVersion))
+      throw new Refused('source inventories require migration plan schemaVersion 3');
+    validateSourceInventories(plan.sourceInventories);
+  } else if (plan.schemaVersion === 3) {
+    throw new Refused('migration plan schemaVersion 3 requires source inventories');
+  }
+  if (plan.sourceReferences !== undefined) {
+    if (plan.schemaVersion !== 4)
+      throw new Refused('historical source preconditions require plan schemaVersion 4');
+    validateSourcePreconditions(plan.sourceReferences);
+  } else if (plan.schemaVersion === 4)
+    throw new Refused('plan schemaVersion 4 requires historical source preconditions');
   if (plan.id !== planDigest(plan))
     throw new Refused(
       'plan checksum does not match; regenerate the plan rather than ' +

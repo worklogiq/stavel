@@ -62,7 +62,7 @@ export const commands: Array<[string, string, string[], string]> = [
   ],
   [
     'work',
-    'Read and manage pointer-indexed capability work records.',
+    'Read and manage the selected native work backend and canonical records.',
     ['list', 'create', 'update', 'migrate', 'apply', 'recover'],
     'stavel work list',
   ],
@@ -127,6 +127,13 @@ export const commands: Array<[string, string, string[], string]> = [
     'Export the complete portable skill and bundled tools.',
     [],
     'stavel export-skill --output exported-skill --dry-run',
+  ],
+  [
+    'update',
+    'Refresh selected complete managed skills from the executing package; ' +
+      'equivalent to skills update, without npm upgrades or repository migration.',
+    [],
+    'stavel update --preview',
   ],
   [
     'skills',
