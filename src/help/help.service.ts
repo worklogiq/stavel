@@ -238,8 +238,9 @@ export function effectiveHelp(options: HelpOptions = {}): EffectiveHelp {
       'Displayed conventions are packaged baseline defaults, not ' +
         'resolved target settings. Repositories can override accepted ' +
         'conventions; use contextual help to explain actual choices.',
-      'PLAN asks about story outputs by default. Init seeds an editable ' +
-        'story template; seeding does not request generation.',
+      'PLAN offers story outputs when relevant under new defaults; explicit ' +
+        'legacy ask/always/never policies retain their meaning. Repository-owned ' +
+        'templates preserve local customization; template availability does not request generation.',
     );
   else
     result.notes.push(

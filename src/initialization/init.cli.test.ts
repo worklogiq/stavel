@@ -157,7 +157,7 @@ test('both explicit name/answers and guided-answer routes preview/dry-run the sa
       (item: any) => item.path === 'docs/internal/product/product.overview.md',
     ),
   );
-  assert(explicit.operations.some((item: any) => item.path === 'docs/internal/work-index.json'));
+  assert(!explicit.operations.some((item: any) => item.path === 'docs/internal/work-index.json'));
   const guided = json(f, ['--answers', f.answerFile, '--agent', 'codex', '--apply', '--dry-run']);
   assert.equal(guided.state, 'preview');
   assert.deepEqual(guided.plan.order, ['repository', 'skills']);

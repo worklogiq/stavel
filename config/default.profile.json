@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "default",
-  "version": 1,
+  "version": 2,
   "documentation": {
     "roots": [
       "docs/internal",
@@ -10,44 +10,79 @@
     "naming": {
       "shape": "typed",
       "identifierCase": "kebab",
-      "generatedIdentifierCase": "kebab"
+      "generatedIdentifierCase": "kebab",
+      "identifierPattern": "^[a-z0-9-]+$",
+      "typePatterns": [
+        "^execution-slice-[a-z0-9-]+\\.prompt$",
+        "^slice-\\d{2}-[a-z0-9-]+\\.execution-prompt$",
+        "^slice-\\d+-execution\\.prompt$",
+        "^[a-z0-9-]+\\.execution-prompt$"
+      ],
+      "archiveKinds": [
+        "execution-script",
+        "execution-macro.prompt",
+        "otel-dev",
+        "debug-events"
+      ],
+      "archiveTypePatterns": [
+        "^phase-\\d{2}\\.execution-script$",
+        "^slice-\\d{2}\\.execution-script$"
+      ]
     },
     "kinds": [
       "accessibility-plan",
+      "api-access-matrix",
+      "api-notes",
+      "app-access-matrix",
       "architecture-diagram",
-      "authorization-matrix",
       "backend-design",
+      "board",
+      "canvas.design",
       "contract",
+      "current",
+      "cutover",
+      "dashboards-and-alerts",
       "decision",
       "design",
       "documentation-plan",
-      "example",
+      "devtool",
+      "draft",
       "execution-plan",
       "execution-prompt",
-      "execution-slice",
       "execution-slices",
-      "experiment",
       "guide",
+      "guidelines",
       "help-documentation",
-      "interface-design",
+      "high-level.design",
+      "iam",
+      "iam-access-matrix",
+      "iam-execution-plan",
+      "integration.contract",
+      "integration-notes",
+      "issues",
       "macro-execution",
-      "observability-plan",
+      "matrix",
+      "otel-instrumentation",
       "overview",
+      "persistence",
       "philosophy",
       "policy",
       "product",
+      "product-ux-requirements",
       "profiles",
       "project-phase-status",
       "prompt",
-      "recon",
-      "requirements",
+      "public-docs.design",
       "roadmap",
+      "recon",
+      "req",
+      "requirements",
       "runbook",
-      "story",
+      "tech-design",
       "template",
       "test-plan",
-      "ui-design",
-      "verification"
+      "testing-guide",
+      "ui-design"
     ],
     "states": [
       "draft",
@@ -108,7 +143,10 @@
       "product": "docs/internal/product",
       "capabilities": "docs/internal/product/capabilities",
       "contracts": "docs/internal/product/contracts",
-      "tasks": "docs/internal/tasks"
+      "tasks": "docs/internal/tasks",
+      "concepts": "docs/internal/product/concepts",
+      "infrastructure": "docs/internal/infrastructure",
+      "tooling": "docs/internal/tooling"
     },
     "owners": [
       {
@@ -116,13 +154,15 @@
         "role": "product",
         "path": "docs/internal/product"
       }
-    ]
+    ],
+    "delivery": "lean"
   },
   "source": {
     "naming": {
       "shape": "typed",
       "identifierCase": "kebab",
-      "generatedIdentifierCase": "kebab"
+      "generatedIdentifierCase": "kebab",
+      "typeSegmentsCase": "kebab"
     },
     "languages": [
       "javascript",
@@ -142,7 +182,97 @@
       "pre-commit",
       "pre-push"
     ],
-    "maxLines": 500
+    "maxLines": 500,
+    "roles": [
+      "adapter",
+      "app",
+      "assert",
+      "client",
+      "component",
+      "config",
+      "constants",
+      "container",
+      "context",
+      "contract",
+      "controller",
+      "client-adapter",
+      "d",
+      "defaults",
+      "derive",
+      "draft-storage",
+      "draft-sync",
+      "dto",
+      "error-codes",
+      "factory",
+      "feature",
+      "generate",
+      "graph-normalize",
+      "guard",
+      "hook",
+      "hooks",
+      "instance",
+      "keys",
+      "logger",
+      "mapper",
+      "manifest",
+      "message",
+      "messages",
+      "middleware",
+      "model",
+      "module",
+      "modules",
+      "mutation",
+      "mutations",
+      "nav",
+      "page",
+      "password-policy",
+      "paths",
+      "permissions",
+      "policy",
+      "popouts",
+      "profile-gates",
+      "provider",
+      "query",
+      "query-keys",
+      "queries",
+      "registry",
+      "registrar",
+      "registrars",
+      "repository",
+      "resolver",
+      "roles",
+      "route",
+      "routes",
+      "router",
+      "schema",
+      "schemas",
+      "selector",
+      "selectors",
+      "service",
+      "setup",
+      "simulation",
+      "snapshot",
+      "runner",
+      "sorting",
+      "state",
+      "storage",
+      "local-cache",
+      "stub",
+      "surface",
+      "synced-definition",
+      "store",
+      "telemetry",
+      "test",
+      "spec",
+      "type",
+      "types",
+      "util",
+      "utils",
+      "view",
+      "view-model",
+      "window-popouts",
+      "worker"
+    ]
   },
   "rules": {
     "doc-naming": {
@@ -222,7 +352,7 @@
   },
   "workflow": {
     "stories": {
-      "generation": "ask",
+      "generation": "ask-when-relevant",
       "template": "docs/internal/templates/design/story.template.md"
     },
     "commits": {
@@ -252,6 +382,157 @@
         "main"
       ],
       "hooksPath": ".stavel-hooks"
+    },
+    "work": {
+      "participation": "on-demand",
+      "backend": "markdown",
+      "roots": [
+        "docs/internal"
+      ]
+    },
+    "definitions": {
+      "artifacts": {
+        "artifact.authorization": {
+          "id": "artifact.authorization",
+          "family": "authorization",
+          "title": "Authorization",
+          "kind": "app-access-matrix",
+          "template": "docs/internal/templates/design/authorization-matrix.template.md",
+          "surfaces": [
+            "backend",
+            "ui"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner"
+          ],
+          "sections": [
+            "section.authorization.scope-and-model",
+            "section.authorization.access-matrix",
+            "section.authorization.visibility-and-audit",
+            "section.authorization.verification-and-decisions"
+          ],
+          "version": 2
+        },
+        "artifact.observability": {
+          "id": "artifact.observability",
+          "family": "observability",
+          "title": "Observability",
+          "kind": "dashboards-and-alerts",
+          "template": "docs/internal/templates/design/observability-plan.template.md",
+          "surfaces": [
+            "backend",
+            "cli",
+            "library",
+            "ui"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner"
+          ],
+          "sections": [
+            "section.observability.questions-and-signals",
+            "section.observability.boundaries-and-privacy",
+            "section.observability.configuration-and-failure-behavior",
+            "section.observability.validation-and-operation"
+          ],
+          "version": 2
+        },
+        "artifact.story": {
+          "id": "artifact.story",
+          "family": "story",
+          "title": "Story",
+          "kind": "requirements",
+          "template": "docs/internal/templates/design/story.template.md",
+          "surfaces": [
+            "any"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner"
+          ],
+          "sections": [
+            "section.story.outcome-and-scope",
+            "section.story.canonical-requirements-and-design",
+            "section.story.acceptance",
+            "section.story.delivery-slices-and-dependencies",
+            "section.story.non-goals-open-decisions-and-status"
+          ],
+          "version": 2,
+          "identifierSuffix": "story"
+        },
+        "artifact.execution-slice": {
+          "id": "artifact.execution-slice",
+          "family": "execution",
+          "title": "Execution slice",
+          "kind": "execution-prompt",
+          "template": "docs/internal/templates/execution/execution-slice.template.md",
+          "surfaces": [
+            "any"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner",
+            "branch"
+          ],
+          "sections": [
+            "section.execution-slice.scope-and-authority",
+            "section.execution-slice.contract-to-preserve",
+            "section.execution-slice.steps-and-verification",
+            "section.execution-slice.result"
+          ],
+          "version": 2,
+          "identifierSuffix": "slice"
+        },
+        "artifact.verification": {
+          "id": "artifact.verification",
+          "family": "execution",
+          "title": "Verification",
+          "kind": "recon",
+          "template": "docs/internal/templates/execution/verification.template.md",
+          "surfaces": [
+            "any"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner",
+            "revision"
+          ],
+          "sections": [
+            "section.verification.requirement-evidence",
+            "section.verification.defining-mechanisms",
+            "section.verification.checks-actually-performed",
+            "section.verification.review-and-next-actions"
+          ],
+          "version": 2,
+          "identifierSuffix": "verification"
+        },
+        "artifact.experiment": {
+          "id": "artifact.experiment",
+          "family": "execution",
+          "title": "Experiment",
+          "kind": "recon",
+          "template": "docs/internal/templates/execution/experiment.template.md",
+          "surfaces": [
+            "any"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner"
+          ],
+          "sections": [
+            "section.experiment.question-and-required-mechanism",
+            "section.experiment.independent-reference-and-protocol",
+            "section.experiment.observations",
+            "section.experiment.interpretation-and-decision"
+          ],
+          "version": 2,
+          "identifierSuffix": "experiment"
+        }
+      }
+    },
+    "packets": {
+      "referenceMode": "versioned"
     }
   }
 }

@@ -16,6 +16,7 @@ import {
 } from '../filesystem/filesystem.service.js';
 import type { Alignment, FrameworkConfig } from '../framework.types.js';
 import { rewriteMarkdownLinks } from '../markdown/markdown.service.js';
+import { matchesDocumentKind } from '../naming/document-kinds.service.js';
 
 import { loadArtifactCatalog, queryArtifacts } from './artifact-catalog.service.js';
 import { artifactTemplateSource } from './artifact-template-source.service.js';
@@ -203,8 +204,11 @@ export function renderArtifactTemplate(
     throw new Refused(`artifact definitions unresolved: ${selection.unresolved.join('; ')}`);
   const artifact = selection.artifacts.find((item) => item.id === options.artifactId);
   if (!artifact) throw new Refused(`unknown or omitted artifact: ${options.artifactId}`);
-  const knownKinds = config.documentation?.kinds ?? distribution.config.documentation?.kinds;
-  if (knownKinds && !knownKinds.includes(artifact.kind))
+  const knownKinds = config.documentation?.kinds;
+  if (
+    knownKinds &&
+    !matchesDocumentKind(artifact.kind, knownKinds, config.documentation?.naming?.typePatterns)
+  )
     throw new Refused(`${artifact.id} requires registering document kind ${artifact.kind}`);
   const missing = artifact.requiredFacts.filter(
     (key) => typeof options.facts[key] !== 'string' || !options.facts[key].trim(),

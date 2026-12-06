@@ -12,6 +12,8 @@ import {
 } from '../filesystem/filesystem.service.js';
 import type { FrameworkConfig } from '../framework.types.js';
 import { rewriteMarkdownLinks } from '../markdown/markdown.service.js';
+import { rebaseMarkdownWorkReferences } from '../work/markdown-record.service.js';
+import { transformOutsideEvidence } from './source-reference.service.js';
 
 export function packetFiles(root: string, home: string): string[] {
   const result: string[] = [];
@@ -129,10 +131,13 @@ export function archiveReferenceChanges(
   )) {
     const bytes = fileBytes(root, name)!;
     inputs[name] = digest(bytes);
-    const text = bytes.toString('utf8');
+    const original = bytes.toString('utf8');
+    const text = rebaseMarkdownWorkReferences(original, mapping, name);
     if (name.startsWith(`${archiveRoot}/`)) {
-      const content = rewriteMarkdownLinks(text, name, name, mapping);
-      if (content !== text)
+      const content = transformOutsideEvidence(text, (outside) =>
+        rewriteMarkdownLinks(outside, name, name, mapping),
+      );
+      if (content !== original)
         changes.push({
           path: name,
           content,
@@ -154,15 +159,24 @@ export function archiveReferenceChanges(
         split < 0 ? -1 : nextHeading ? split + marker![0].length + nextHeading.index : text.length;
     const active = split < 0 ? text : text.slice(0, split) + text.slice(end),
       oldHistory = split < 0 ? '' : text.slice(split, end);
-    const { content: updated, historical } = historicalLinks(active, name, mapping);
-    let history = oldHistory ? rewriteMarkdownLinks(oldHistory, name, name, mapping) : '';
-    if (!historical.length && history === oldHistory) continue;
+    let historical: string[] = [];
+    const updated = transformOutsideEvidence(active, (outside) => {
+      const result = historicalLinks(outside, name, mapping);
+      historical = result.historical;
+      return result.content;
+    });
+    let history = oldHistory
+      ? transformOutsideEvidence(oldHistory, (outside) =>
+          rewriteMarkdownLinks(outside, name, name, mapping),
+        )
+      : '';
+    if (!historical.length && history === oldHistory && text === original) continue;
     if (historical.length)
       history = history
         ? `${history.trimEnd()}\n\n${historical.join('\n')}\n`
         : `## ${heading}\n\n${historical.join('\n')}\n`;
     const content = updated.trimEnd() + (history ? '\n\n' + history : '\n');
-    if (content !== text)
+    if (content !== original)
       changes.push({
         path: name,
         content,

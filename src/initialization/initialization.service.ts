@@ -15,6 +15,7 @@ import type { AnswersDocument, MigrationPlan } from '../framework.types.js';
 import { augmentGitGuardPlan } from '../git-guard/installation.service.js';
 import { planDigest } from '../planning/plan-digest.service.js';
 import { workOptionsForConfiguration } from '../work/configuration.service.js';
+import { nativeParticipation } from '../work/participation.service.js';
 import type {
   AugmentInitializationPlanOptions,
   InitializationProductOptions,
@@ -174,11 +175,17 @@ export function augmentInitializationPlan(
       manifest.generatedBlocks = { 'AGENTS.md#routing': digest(block) };
     }
   }
-  const registry = workOptionsForConfiguration(plan.root, options.config).registryFile!;
+  const selectedWork = workOptionsForConfiguration(plan.root, options.config);
+  const registry = selectedWork.registryFile!;
   // Setup does not invent future capabilities or active initiatives. The work
   // commands add meaningful owners and pointers when actual work is selected.
   const before = fileHash(plan.root, registry);
-  if (before === null && !result.operations.some((operation) => operation.path === registry)) {
+  if (
+    selectedWork.backend !== 'markdown' &&
+    nativeParticipation(plan.root, options.config) &&
+    before === null &&
+    !result.operations.some((operation) => operation.path === registry)
+  ) {
     const content = Buffer.from(jsonText({ schemaVersion: 2, capabilities: [] }));
     result.inputs[registry] = null;
     result.operations.push({

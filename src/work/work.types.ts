@@ -1,5 +1,8 @@
 export interface WorkOptions {
   target: string;
+  backend?: 'legacy-json' | 'markdown';
+  roots?: string[];
+  owners?: Array<{ id: string; path: string; role: string }>;
   registryFile?: string;
   runtimeDirectory?: string;
   modes?: string[];
@@ -42,6 +45,9 @@ export interface WorkRegistry {
 }
 
 export interface WorkReport {
+  sourceReferences?: import('../lifecycle/lifecycle.types.js').SourceReference[];
+  backend?: 'legacy-json' | 'markdown';
+  sourceInventories?: import('../framework.types.js').SourceInventory[];
   state: 'ready' | 'empty' | 'missing' | 'invalid' | 'migration-needed';
   target: string;
   registryFile: string;
@@ -53,6 +59,10 @@ export interface WorkReport {
 }
 
 export interface WorkSummaryItem {
+  dependencies?: unknown[];
+  blockedBy?: unknown[];
+  completedSlices?: number;
+  totalSlices?: unknown;
   capabilityId: string;
   id: string;
   title: string;
@@ -86,10 +96,14 @@ export interface WorkChange {
   beforeHash: string | null;
   afterHash: string;
   content: string;
+  encoding?: 'base64';
 }
 
 export interface WorkPlan {
-  schemaVersion: 1;
+  sourceReferences?: import('../lifecycle/lifecycle.types.js').SourceReference[];
+  schemaVersion: 1 | 2;
+  backend?: 'markdown';
+  sourceInventories?: import('../framework.types.js').SourceInventory[];
   kind: 'stavel-work-plan';
   id: string;
   target: string;
@@ -115,6 +129,7 @@ export interface WorkCreateInput {
   statusFile: string;
   title: string;
   owner: string;
+  recordFile?: string;
   item?: WorkItem;
 }
 
@@ -127,6 +142,8 @@ export interface WorkUpdateInput {
 }
 
 export interface WorkComposition {
+  sourceReferences?: import('../lifecycle/lifecycle.types.js').SourceReference[];
+  sourceInventories?: import('../framework.types.js').SourceInventory[];
   inputs: Record<string, string | null>;
   changes: Array<{ path: string; content: string | Buffer; reason: string }>;
 }

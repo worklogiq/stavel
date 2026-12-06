@@ -23,6 +23,8 @@ For bootstrap, adoption or migration, inspect first and use native Q&A when avai
 
 Choose discovery, experiment, design, strict implementation or review for the actual task. Preserve accepted behavior and required mechanisms. Surface material ambiguity and discrepancies; make routine reversible implementation choices autonomously within the contract. Do not weaken requirements or tests to hide omissions.
 
+Implementation requires sufficient PLAN followed by EXECUTE in STRICT MODE. Reuse authoritative existing plans and external context; native registration is not an entry gate. Small work plans proportionally, while material design conflicts return to DESIGN/PLAN before dependent implementation. The effective repository review policy determines approval requirements; a default recommendation alone is not a gate. Verify actual behavior and report code changes using the selected structured response format.
+
 Follow selected documentation and source naming independently, required filename exceptions, actual test/build commands, archive rules and evidence expectations in the profile. Recognize repeated corrections or failures and suggest existing or minimal tooling when useful. Keep checks proportional and distinguish structural validation from semantic evidence.
 
 Finish substantial work with actual implementation and verification evidence, deviations, open decisions and a durable next step. Canonical docs evolve with authorized behavior changes; preserve historical reasoning and superseded decisions.

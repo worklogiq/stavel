@@ -1,6 +1,7 @@
 import { Refused, relativeName } from '../filesystem/filesystem.service.js';
 
 import type { SliceExecution } from './lifecycle.types.js';
+import { validateSourceReference } from './source-reference.service.js';
 
 export const safeId = (id: string): string => {
   if (typeof id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id))
@@ -45,7 +46,7 @@ export function validateReferenceHistory(value: unknown): void {
 export function validateExecution(value: SliceExecution, packetId: string, sliceId: string): void {
   if (
     !plain(value) ||
-    value.schemaVersion !== 1 ||
+    ![1, 2].includes(value.schemaVersion) ||
     value.packetId !== packetId ||
     value.sliceId !== sliceId ||
     !['planned', 'in-progress', 'complete', 'cancelled'].includes(value.status) ||
@@ -84,6 +85,12 @@ export function validateExecution(value: SliceExecution, packetId: string, slice
   )
     throw new Refused('invalid execution evidence hashes');
   validateReferenceHistory(value.referenceHistory);
+  if (value.sourceReferences !== undefined) {
+    if (value.schemaVersion !== 2 || !plain(value.sourceReferences))
+      throw new Refused('unsupported execution source references');
+    for (const reference of Object.values(value.sourceReferences))
+      validateSourceReference(reference);
+  }
   if (
     value.status === 'complete' &&
     (!meaningful(value.result) ||

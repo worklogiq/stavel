@@ -15,6 +15,10 @@ import { activateGitGuards } from '../git-guard/activation.service.js';
 import { recoverGitGuardInstallation } from '../git-guard/recovery.service.js';
 import { validatePlan } from '../planning/plan-validation.service.js';
 import {
+  plannedSourceObjects,
+  preflightSourceReferences,
+} from '../effects/source-preconditions.service.js';
+import {
   migrationLock,
   recoveryLockName,
   releaseMigrationLock,
@@ -172,6 +176,22 @@ export function recover(
       throw new Refused('migration journal changed while acquiring recovery lock');
     readJournal(root, name);
     preflightJournal(root, journal);
+    if (direction === 'after' && journal.plan.sourceReferences) {
+      const retained = new Map<string, Buffer>(
+        journal.files
+          .filter((file) => file.before !== null)
+          .map((file) => [file.beforePath ?? file.path, Buffer.from(file.before!, 'base64')]),
+      );
+      for (const [name, bytes] of plannedSourceObjects(
+        root,
+        journal.plan.sourceReferences,
+        journal.plan.operations,
+        journal.plan.inputs,
+        retained,
+      ))
+        retained.set(name, bytes);
+      preflightSourceReferences(root, journal.plan.sourceReferences, retained);
+    }
     if (direction === 'before') {
       changed = true;
       journal.state = 'rolling-back';

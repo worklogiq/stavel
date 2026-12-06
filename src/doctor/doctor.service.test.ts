@@ -16,43 +16,8 @@ import {
 import { validatePlan } from '../planning/plan-validation.service.js';
 import { diagnoseRepository } from './diagnosis.service.js';
 import { previewRepairs } from './repair.service.js';
-
-const sourceRoot = process.cwd(),
-  asset = 'docs/internal/dev/change-provenance.guide.md';
-const alignment = { confirmed: true, instruction: 'user:fixture:reviewed-repair' };
-function write(root: string, name: string, text: string | Buffer): void {
-  const file = path.join(root, name);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, text);
-}
-function fixture(expected?: string): string {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-doctor-'));
-  write(
-    root,
-    '.stavel.json',
-    jsonText({
-      product: 'stavel',
-      format: 2,
-      framework_path: 'docs/internal',
-      track: 'greenfield',
-      entrypoint: 'AGENTS.md',
-      files: { [asset]: expected ?? digest(fs.readFileSync(path.join(sourceRoot, asset))) },
-    }),
-  );
-  return root;
-}
-function snapshot(root: string): Record<string, string> {
-  const result: Record<string, string> = {};
-  const visit = (directory: string): void => {
-    for (const item of fs.readdirSync(directory, { withFileTypes: true })) {
-      const file = path.join(directory, item.name);
-      if (item.isDirectory()) visit(file);
-      else result[path.relative(root, file)] = fs.readFileSync(file).toString('base64');
-    }
-  };
-  if (fs.existsSync(root)) visit(root);
-  return result;
-}
+import { sourceRoot, asset, alignment, write, fixture, snapshot } from './doctor.fixture.js';
+import { missingPinnedAssets } from '../initialization/restoration.service.js';
 test('doctor reports uninitialized and unavailable semantic review without adopting or creating target', async () => {
   const root = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-no-doctor-')), 'missing');
   const report = await diagnoseRepository({ root, sourceRoot });
@@ -195,6 +160,16 @@ test('configured unavailable registry remains an explicit failed evidence bounda
   );
   assert.deepEqual(snapshot(root), before);
 });
+test('legacy restoration identifies only exact owned bytes without applying newer filename kinds', () => {
+  const root = fixture();
+  fs.unlinkSync(path.join(root, 'stavel.config.json'));
+  const before = snapshot(root);
+  const restored = missingPinnedAssets({ root, sourceRoot });
+  assert.deepEqual([...restored.keys()], [asset]);
+  assert(restored.get(asset)!.equals(fs.readFileSync(path.join(sourceRoot, asset))));
+  assert.deepEqual(snapshot(root), before);
+});
+
 test('exact missing pinned asset restoration previews, dry-runs and preserves unrelated binary bytes', async () => {
   const root = fixture();
   write(root, 'untouched.bin', Buffer.from([0, 255, 128]));

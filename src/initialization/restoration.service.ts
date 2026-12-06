@@ -1,4 +1,8 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
+import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
+import { assetDelivery, leanDelivery } from '../distribution/asset-delivery.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
 import { mutationPlan } from '../effects/effects.service.js';
 import {
@@ -10,6 +14,10 @@ import {
 } from '../filesystem/filesystem.service.js';
 import { augmentGitGuardPlan } from '../git-guard/installation.service.js';
 import { loadManifest } from '../inspection/manifest.service.js';
+import { fixedFilenames, renameDocument } from '../naming/naming.service.js';
+import { repositoryDeliveryLinks } from '../planning/delivery-links.service.js';
+import { remapAsset, setAudience } from '../planning/documents.service.js';
+import { leanNavigationDocuments } from '../planning/lean-navigation.service.js';
 import { workOptionsForConfiguration } from '../work/configuration.service.js';
 import { planWorkMigration } from '../work/migration.service.js';
 import type {
@@ -28,11 +36,66 @@ export function missingPinnedAssets(options: MissingPinnedAssetsOptions): Map<st
   if (!missing.length) return restorations;
 
   const distribution = locateDistribution(options.sourceRoot);
-  const sources = new Map<string, Buffer>();
+  const resolved = resolveRepositoryConfiguration({
+    root: options.root,
+    packagedBaseline: distribution.config,
+    packagedDefinitions: packagedConfigurationDefinitions(distribution),
+  });
+  const config =
+    manifest?.format === 2
+      ? {
+          ...resolved.config,
+          documentation: { ...resolved.config.documentation, delivery: 'legacy' },
+        }
+      : resolved.config;
+  const mapping: Record<string, string> = {};
   for (const asset of distribution.catalog.assets) {
-    if (asset.role === 'repository-template') continue;
+    const delivery = assetDelivery(distribution.catalog, asset, 'repository', config);
+    if (!delivery) continue;
+    const mapped = remapAsset(delivery.path, String(manifest?.framework_path), config);
+    mapping[asset.source] =
+      mapped.endsWith('.md') && !fixedFilenames.has(path.posix.basename(mapped))
+        ? renameDocument(
+            mapped,
+            config.documentation?.naming ?? { shape: 'typed', identifierCase: 'kebab' },
+            [],
+          )
+        : mapped;
+  }
+  const selectedPaths = Object.values(mapping);
+  const entries = manifest?.entrypoints as Record<string, string> | undefined;
+  for (const [role, source] of Object.entries(distribution.catalog.entrypoints ?? {}))
+    if (entries?.[role]) mapping[source] = entries[role];
+  const sources = new Map<string, Buffer>();
+  if (leanDelivery(config))
+    for (const bytes of leanNavigationDocuments(
+      config,
+      String(manifest?.project_name),
+      String(manifest?.framework_path),
+      selectedPaths,
+      mapping,
+    ).values())
+      sources.set(digest(bytes), bytes);
+  for (const asset of distribution.catalog.assets) {
+    const delivery = assetDelivery(distribution.catalog, asset, 'repository', config);
+    if (!delivery || delivery.ownership === 'seed') continue;
     const bytes = fileBytes(distribution.root, asset.source);
     if (bytes !== null) sources.set(digest(bytes), bytes);
+    if (bytes && leanDelivery(config) && asset.source.endsWith('.md')) {
+      let text = repositoryDeliveryLinks(
+        bytes.toString('utf8'),
+        asset.source,
+        mapping[asset.source],
+        mapping,
+      );
+      if (
+        (config.documentation?.audiences as string[] | undefined)?.length === 1 &&
+        (config.documentation?.audiences as string[])[0] === 'internal'
+      )
+        text = setAudience(text, 'internal');
+      const regenerated = Buffer.from(text);
+      sources.set(digest(regenerated), regenerated);
+    }
   }
   for (const [name, expected] of missing) {
     const bytes = sources.get(expected);

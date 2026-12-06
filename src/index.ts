@@ -56,6 +56,8 @@ export type { DoctorReport, Finding } from './doctor/doctor.types.js';
 export { previewRepairs } from './doctor/repair.service.js';
 export { annotateEffects, bindPlanInputs, mutationPlan } from './effects/effects.service.js';
 export type { MutationChange, MutationPlanOptions } from './effects/effects.types.js';
+export { sourceInventory } from './effects/source-inventory.service.js';
+export type { SourceInventory } from './framework.types.js';
 export { AI_EFFECT_WARNING, effectProvenance } from './effects/provenance.service.js';
 export { assembleSkillExport } from './export/assembly.service.js';
 export { exportSkill } from './export/export.service.js';
@@ -202,7 +204,18 @@ export type {
   ProvisionalPacketMapping,
   ProvisionalSliceMapping,
   SliceExecution,
+  SourceReference,
 } from './lifecycle/lifecycle.types.js';
+export type { SourcePreparation, SourceReadResult } from './lifecycle/source-reference.types.js';
+export {
+  evidenceLocator,
+  evidenceObjectPath,
+  evidenceSection,
+  prepareSourceReference,
+  readSourceReference,
+  validateSourceReference,
+} from './lifecycle/source-reference.service.js';
+export { preflightSourceReferences } from './effects/source-preconditions.service.js';
 export { planPacketArchive } from './lifecycle/packet-archive.service.js';
 export { planPacketMigration } from './lifecycle/packet-migration.service.js';
 export { planExecutionPacket } from './lifecycle/packet-planning.service.js';

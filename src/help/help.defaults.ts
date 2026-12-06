@@ -62,7 +62,7 @@ export const commands: Array<[string, string, string[], string]> = [
   ],
   [
     'work',
-    'Read and manage pointer-indexed capability work records.',
+    'Read and manage the selected native work backend and canonical records.',
     ['list', 'create', 'update', 'migrate', 'apply', 'recover'],
     'stavel work list',
   ],

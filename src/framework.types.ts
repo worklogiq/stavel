@@ -12,6 +12,11 @@ export interface NamingConvention {
   shape: 'plain' | 'typed';
   identifierCase: NamingCase;
   generatedIdentifierCase?: Exclude<NamingCase, 'any'>;
+  identifierPattern?: string;
+  typePatterns?: string[];
+  legacyKinds?: string[];
+  archiveKinds?: string[];
+  archiveTypePatterns?: string[];
 }
 export interface TestLayout {
   placement: 'follow-repository' | 'language-convention' | 'colocated' | 'separate' | 'custom';
@@ -29,7 +34,7 @@ export interface TestLayoutEvidence {
   unclassified: string[];
 }
 export interface StoryConfig {
-  generation: 'ask' | 'always' | 'never';
+  generation: 'ask-when-relevant' | 'ask' | 'always' | 'never';
   template: string;
 }
 export interface FrameworkConfig {
@@ -52,9 +57,19 @@ export interface FrameworkConfig {
   workflow?: { stories?: StoryConfig; [key: string]: unknown };
 }
 export interface Asset {
+  id?: string;
   source: string;
   target: string;
   role: string;
+  deliveries?: AssetDelivery[];
+}
+export interface AssetDelivery {
+  destination: 'skill' | 'repository' | 'runtime';
+  path: string;
+  ownership: 'distribution' | 'managed' | 'seed' | 'runtime';
+  selection: 'core' | 'on-demand' | 'legacy';
+  purpose: string;
+  feature?: string;
 }
 export interface AssetCatalog {
   product: 'stavel';
@@ -147,9 +162,13 @@ export interface PlanOperation {
   encoding?: 'base64';
   reason: string;
 }
+export interface SourceInventory {
+  roots: string[];
+  files: string[];
+}
 export interface MigrationPlan {
   product: 'stavel';
-  schemaVersion: 2;
+  schemaVersion: 2 | 3 | 4;
   id: string;
   root: string;
   frameworkVersion: string;
@@ -160,6 +179,8 @@ export interface MigrationPlan {
   alignment: Alignment;
   decisions: Record<string, unknown>;
   inputs: Record<string, string | null>;
+  sourceInventories?: SourceInventory[];
+  sourceReferences?: import('./lifecycle/lifecycle.types.js').SourceReference[];
   operations: PlanOperation[];
   diagnostics: Diagnostic[];
   createdAt: string;

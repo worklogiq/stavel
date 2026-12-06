@@ -40,6 +40,8 @@ export interface PlanningContext {
   reasons: Map<string, string>;
   origins: Record<string, string>;
   mapping: Record<string, string>;
+  retiredAssets?: Record<string, { source: string; sha256: string; retained: boolean }>;
+  protectedDeliverySources?: Set<string>;
 }
 
 export interface PlannedCatalogAssets {

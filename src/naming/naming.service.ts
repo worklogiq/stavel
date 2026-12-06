@@ -1,6 +1,11 @@
 import path from 'node:path';
 import { Refused } from '../filesystem/filesystem.service.js';
 import type { NamingCase, NamingConvention } from '../framework.types.js';
+import {
+  documentKindSyntax,
+  matchesDocumentKind,
+  splitDocumentStem,
+} from './document-kinds.service.js';
 
 export const fixedFilenames = new Set([
   'README.md',
@@ -33,7 +38,10 @@ export function identifier(value: string, convention: NamingCase): string {
   return pieces[0] + pieces.slice(1).map(capitalize).join('');
 }
 export function documentFilename(id: string, kind: string, convention: NamingConvention): string {
-  if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(kind))
+  if (
+    !documentKindSyntax.test(kind) ||
+    (!/^[a-z0-9]/.test(kind) && !matchesDocumentKind(kind, [], convention.typePatterns))
+  )
     throw new Refused(`document kind must be kebab-case: ${kind}`);
   if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new Refused(`invalid document identifier: ${id}`);
   const name = identifier(
@@ -48,19 +56,32 @@ export function renameDocument(
   name: string,
   convention: NamingConvention,
   knownKinds: string[] = [],
+  inArchive = false,
 ): string {
   const filename = path.posix.basename(name);
   if (fixedFilenames.has(filename)) return name;
   const stem = filename.replace(/\.md$/i, '');
-  const segments = stem.split('.');
-  const kind = segments.length > 1 ? segments.slice(1).join('-') : 'overview';
-  if (knownKinds.length && !knownKinds.includes(kind))
+  const parsed = splitDocumentStem(stem);
+  const kind = parsed.kind || 'overview';
+  const registered = matchesDocumentKind(
+    kind,
+    [...knownKinds, ...(convention.legacyKinds ?? [])],
+    convention.typePatterns,
+  );
+  const historical = matchesDocumentKind(
+    kind,
+    convention.archiveKinds ?? [],
+    convention.archiveTypePatterns,
+  );
+  if (!registered && historical && !inArchive)
+    throw new Refused(`document kind is allowed only beneath the configured archive root: ${name}`);
+  if (knownKinds.length && !registered && !(historical && inArchive))
     throw new Refused(`document kind needs an explicit mapping: ${name} (${kind})`);
   const filenameResult =
     convention.identifierCase === 'any'
       ? convention.shape === 'typed'
-        ? `${segments[0]}.${kind}.md`
-        : `${segments[0]}.md`
-      : documentFilename(segments[0], kind, convention);
+        ? `${parsed.identifier}.${kind}.md`
+        : `${parsed.identifier}.md`
+      : documentFilename(parsed.identifier, kind, convention);
   return path.posix.join(path.posix.dirname(name), filenameResult);
 }

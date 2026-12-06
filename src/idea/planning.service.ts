@@ -79,6 +79,7 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     selectedPolicy = policy(config, kind);
   const work = workOptionsForConfiguration(root, config),
     report = readWork(work);
+  const native = work.backend === 'markdown';
   if (report.state === 'missing' || report.state === 'migration-needed')
     return { ...base, state: 'setup-needed', reason: report.issues.join('; ') };
   if (report.state === 'invalid')
@@ -119,7 +120,7 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
         path: path.posix.dirname(cap.sourceFile),
       });
   const ownerMap = new Map(owners.map((owner) => [owner.id, owner]));
-  const capabilities = owners.filter((owner) => owner.role === 'capability');
+  const capabilities = native ? owners : owners.filter((owner) => owner.role === 'capability');
   let selectedOwner: ConfigurationOwner | undefined;
   if (options.ownerId) selectedOwner = ownerMap.get(options.ownerId);
   else if (options.capabilityId)
@@ -136,7 +137,7 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
         : owners
             .filter(
               (owner) =>
-                ['feature', 'capability'].includes(owner.role) &&
+                (native || ['feature', 'capability'].includes(owner.role)) &&
                 (context === owner.path || context.startsWith(`${owner.path}/`)),
             )
             .sort((a, b) => b.path.length - a.path.length);
@@ -148,16 +149,18 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
   }
   if (!selectedOwner && !options.ownerId && !options.capabilityId && capabilities.length === 1)
     selectedOwner = capabilities[0];
-  if (!selectedOwner || !['feature', 'capability'].includes(selectedOwner.role))
+  if (!selectedOwner || (!native && !['feature', 'capability'].includes(selectedOwner.role)))
     return {
       ...base,
       state: 'input-required',
       questions: [
         {
           id: options.ownerId ? 'owner' : 'capability',
-          prompt: 'Select an existing configured feature/capability owner for this idea.',
+          prompt: native
+            ? 'Select the actual configured owner for this work.'
+            : 'Select an existing configured feature/capability owner for this idea.',
           options: (options.ownerId
-            ? owners.filter((owner) => ['feature', 'capability'].includes(owner.role))
+            ? owners.filter((owner) => native || ['feature', 'capability'].includes(owner.role))
             : capabilities
           ).map((owner) => ({ id: owner.id, path: owner.path })),
         },
@@ -165,7 +168,7 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     };
   let capability: ConfigurationOwner | undefined = selectedOwner;
   const seen = new Set<string>();
-  while (capability && capability.role !== 'capability') {
+  while (!native && capability && capability.role !== 'capability') {
     if (seen.has(capability.id)) throw new Refused('cyclic idea owner ancestry');
     seen.add(capability.id);
     capability = capability.parent ? ownerMap.get(capability.parent) : undefined;
@@ -273,7 +276,9 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     capturedAt,
     ...(requestId ? { requestId } : {}),
   };
-  const recordReference = path.posix.relative(path.posix.dirname(statusFile), recordPath);
+  const recordReference = native
+    ? path.posix.basename(recordPath)
+    : path.posix.relative(path.posix.dirname(statusFile), recordPath);
   const item: WorkItem = {
     id,
     title,
@@ -302,6 +307,7 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
       statusFile: path.posix.relative(path.posix.dirname(work.registryFile!), statusFile),
       title: registered?.record.title ?? capability.id,
       owner: maintainer,
+      ...(native ? { recordFile: recordPath } : {}),
       item,
     },
     { [recordPath]: rendered.content },
@@ -332,6 +338,8 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     alignment: { confirmed: true, instruction: source },
     changes: composition.changes,
     inputs,
+    sourceInventories: composition.sourceInventories,
+    sourceReferences: composition.sourceReferences,
     version: distribution.version,
   });
   return {

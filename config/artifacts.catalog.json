@@ -527,6 +527,49 @@
       "sections": [],
       "version": 1,
       "identifierSuffix": "task"
+    },
+    {
+      "id": "artifact.execution-slices",
+      "family": "execution",
+      "title": "Execution slices",
+      "kind": "execution-slices",
+      "template": "docs/internal/templates/execution/execution-slices.template.md",
+      "surfaces": [
+        "any"
+      ],
+      "requiredFacts": [
+        "title",
+        "owner"
+      ],
+      "sections": [
+        "section.execution-slices.plan-and-scope",
+        "section.execution-slices.slice-map",
+        "section.execution-slices.readiness-and-coordination",
+        "section.execution-slices.progress-and-closure"
+      ],
+      "version": 1
+    },
+    {
+      "id": "artifact.execution-prompt",
+      "family": "execution",
+      "title": "Execution prompt",
+      "kind": "execution-prompt",
+      "template": "docs/internal/templates/execution/execution-prompt.template.md",
+      "surfaces": [
+        "any"
+      ],
+      "requiredFacts": [
+        "title",
+        "owner"
+      ],
+      "sections": [
+        "section.execution-prompt.outcome-and-authoritative-inputs",
+        "section.execution-prompt.readiness-and-boundaries",
+        "section.execution-prompt.strict-execution",
+        "section.execution-prompt.verification-and-result",
+        "section.execution-prompt.handoff"
+      ],
+      "version": 1
     }
   ],
   "sections": [
@@ -993,6 +1036,51 @@
     {
       "id": "section.idea.source",
       "title": "Source",
+      "version": 1
+    },
+    {
+      "id": "section.execution-slices.plan-and-scope",
+      "title": "Plan and scope",
+      "version": 1
+    },
+    {
+      "id": "section.execution-slices.slice-map",
+      "title": "Slice map",
+      "version": 1
+    },
+    {
+      "id": "section.execution-slices.readiness-and-coordination",
+      "title": "Readiness and coordination",
+      "version": 1
+    },
+    {
+      "id": "section.execution-slices.progress-and-closure",
+      "title": "Progress and closure",
+      "version": 1
+    },
+    {
+      "id": "section.execution-prompt.outcome-and-authoritative-inputs",
+      "title": "Outcome and authoritative inputs",
+      "version": 1
+    },
+    {
+      "id": "section.execution-prompt.readiness-and-boundaries",
+      "title": "Readiness and boundaries",
+      "version": 1
+    },
+    {
+      "id": "section.execution-prompt.strict-execution",
+      "title": "Strict execution",
+      "version": 1
+    },
+    {
+      "id": "section.execution-prompt.verification-and-result",
+      "title": "Verification and result",
+      "version": 1
+    },
+    {
+      "id": "section.execution-prompt.handoff",
+      "title": "Handoff",
       "version": 1
     }
   ],

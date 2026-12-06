@@ -3,9 +3,11 @@ import { settings } from './configuration.service.js';
 import { ownerReference, resolveReference } from './references.service.js';
 import { capability, parse, registry } from './work.schema.js';
 import type { WorkOptions, WorkReport } from './work.types.js';
+import { readMarkdownWork } from './markdown-reader.service.js';
 
 /** Read actual owners; invalid/unavailable sources never become a successful empty list. */
 export function readWork(options: WorkOptions): WorkReport {
+  if (options.backend === 'markdown') return readMarkdownWork(options);
   const { target, registryFile } = settings(options);
   const report: WorkReport = {
     state: 'invalid',

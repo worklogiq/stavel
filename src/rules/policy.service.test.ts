@@ -31,9 +31,11 @@ const baseConfig = (): PolicyConfig => ({
   rules: { 'doc-archive': false },
 });
 
-test('public default filename validation agrees with every declared kind, including story', () => {
+test('public default filename validation agrees with exact selected kinds without inventing a story type', () => {
   const profile = JSON.parse(fs.readFileSync(path.resolve('config/default.profile.json'), 'utf8'));
-  assert.ok(profile.documentation.kinds.includes('story'));
+  assert.equal(profile.documentation.kinds.length, 53);
+  assert.ok(profile.documentation.kinds.includes('integration.contract'));
+  assert.equal(profile.documentation.kinds.includes('story'), false);
   for (const kind of profile.documentation.kinds)
     assert.deepEqual(validateDocumentFilename(`sample.${kind}.md`), [], kind);
   assert.notDeepEqual(validateDocumentFilename('sample.unregistered-kind.md'), []);

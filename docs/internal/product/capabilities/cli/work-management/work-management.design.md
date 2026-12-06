@@ -12,7 +12,7 @@ acceptance: "user:2026-11-26:eight-execution-contract-answers"
 
 ## Authority and interfaces
 
-The registry contains only schemaVersion and capability id/statusFile pointers. Capability records own actual work lifecycle, phase, mode, implementation status, canonical record/tracker references, next action, blockers and history. Queries produce transient summaries with source paths/hashes. They do not create another cached status authority.
+For the legacy-json backend, the registry contains only schemaVersion and capability id/statusFile pointers. Capability records own actual work lifecycle, phase, mode, implementation status, canonical record/tracker references, next action, blockers and history. Queries produce transient summaries with source paths/hashes. They do not create another cached status authority. Existing installations retain this backend until an explicit authority migration.
 
 work list/create/update/migrate/apply/recover share effective registry routing and configured vocabularies. Creation can register a meaningful empty capability without inventing an initiative. Updates preserve identities, unrelated fields and actual history; identical updates are no-ops. Completion requires explicit closure evidence. Schema 1 is readable but requires an explicit preview/apply migration to supported schema 2 before writes. Unsupported schemas refuse.
 
@@ -31,6 +31,20 @@ Focused work-service cases cover grouping/counts, canonical references, custom d
 ## Writer and recovery contract
 
 Plans bind selected configuration and all affected source/evidence hashes. Exclusive repository writers recheck under lock and journal transitions; multi-file atomicity is not claimed. Concurrent/stale writes, symlink escapes, invalid records and tampered recovery refuse. Dry-run creates no target records/locks/journals. Recovery never steals an uncertain live lock, and runtime data stays outside committed policy. Deterministic code migration preserves original fields/history and adds only a factual conversion event.
+
+## Selected Markdown-native authority
+
+Source: user:2026-12-06:resolve-remaining-architecture and the owner's explicit choices of derived canonical progress and Git-first references with retained fallback objects. workflow.work.backend selects markdown or legacy-json; workflow.work.participation selects on-demand or native. The new default is Markdown/on-demand. Ordinary read-only reporting and engineering activities do not initialize a store. Actual IDEA/TASK or selected native management writes canonical records through checked operations. Existing JSON authority is not silently ignored when selecting Markdown; incomplete authority migration is reported explicitly.
+
+Markdown discovery uses configured work/document roots, bounded Git inventory including eligible untracked files, and a filesystem fallback limited to those roots. Only a supported stavel:work identity/role section registers native work. The section contains a visible typed Field/Value table, with one authority for coordination facts and stable identity/history. Ordinary designs remain ordinary designs. Duplicate identities, broken authority relationships, invalid owners and dependency cycles refuse rather than producing a successful empty report.
+
+Capture records retain original intent and source identity. Promotion preserves the identity; a linked initiative execution record owns delivery coordination. Its packetFile points to actual execution evidence. Delivery progress, implementation state and slice counts derive from the plan-owned graph and slice execution records; independent status/phase/implementation fields on the packet-backed record refuse. Explicit coordination pause/cancel/closure is distinct from derived slice progress. Optional phase-status records may own useful assignments/milestones without a second lifecycle ledger.
+
+Configured architecture, infrastructure, tooling, concept and product owners can capture work without manufacturing a capability ancestor. The legacy capabilityId API/output field remains a compatibility identifier for the selected actual owner; it is not permission to reclassify that owner. Native records and JSON reports retain source paths and hashes. External story IDs and assignment/sprint state can stay external; the technical execution record links them without recreating their backlog.
+
+Native previews bind the complete discovery inventory as well as contributing bytes. Adding a new identity after preview is a stale input even when every previously read file is unchanged. The same source-inventory contract applies under the shared writer and during recovery, permitting only the operation's own planned path transitions. Historical-reference preconditions preserve proof availability across preview/application. Runtime caches are not authorities.
+
+Explicit work migration validates legacy records and packet proofs, transfers supported current records to their Markdown owner, and retains immutable legacy history/provenance. Unmappable or pinned authority conflicts refuse; no historical hash is rewritten. Completed historical records can remain read-only under the preserved historical source; automatic reactivation is not claimed. A backend flag alone does not constitute a completed migration. Detailed integrated observations and current limitations belong to the active architecture-refinement execution record, not this enduring contract.
 
 ## Evidence and ownership
 

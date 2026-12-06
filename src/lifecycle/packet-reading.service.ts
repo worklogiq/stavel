@@ -1,14 +1,23 @@
-import { Refused, digest, fileBytes, targetRoot } from '../filesystem/filesystem.service.js';
+import {
+  Refused,
+  digest,
+  fileBytes,
+  jsonText,
+  targetRoot,
+} from '../filesystem/filesystem.service.js';
 import type { ExecutionPacketReadResult } from './lifecycle.types.js';
 
 import {
   readPrerequisite,
   requireFile,
   verifyExecutionSources,
+  executionSourceInputs,
 } from './execution-evidence.service.js';
 import { parseExecution } from './execution-validation.service.js';
 import type { PacketManifest, SliceExecution } from './lifecycle.types.js';
 import { validateManifest } from './manifest-validation.service.js';
+import { readPacketGraph } from './packet-graph.service.js';
+import { readSourceReference } from './source-reference.service.js';
 
 export function readExecutionPacket(
   rootValue: string,
@@ -23,6 +32,13 @@ export function readExecutionPacket(
   } catch {
     throw new Refused('packet manifest is invalid JSON');
   }
+  if (manifest.schemaVersion === 2) {
+    if (Object.hasOwn(manifest, 'slices'))
+      throw new Refused('versioned packet graph belongs only to the plan');
+    const plan = typeof manifest.plan === 'string' ? fileBytes(root, manifest.plan) : null;
+    if (!plan) throw new Refused('canonical packet plan is unavailable');
+    manifest.slices = readPacketGraph(plan.toString('utf8'), manifest.plan!);
+  }
   validateManifest(root, manifestFile, manifest);
   const inputs: Record<string, string | null> = { [manifestFile]: digest(bytes) };
   const ids = new Set(manifest.slices.map((slice) => slice.id));
@@ -32,7 +48,8 @@ export function readExecutionPacket(
     if (!text) throw new Refused(`missing slice: ${slice.path}`);
     inputs[slice.path] = digest(text);
     const state = parseExecution(text.toString('utf8'), manifest.id, slice.id);
-    Object.assign(inputs, verifyExecutionSources(root, state));
+    verifyExecutionSources(root, state);
+    Object.assign(inputs, executionSourceInputs(root, state));
     return state;
   });
   for (const name of [
@@ -42,23 +59,41 @@ export function readExecutionPacket(
   ])
     inputs[name] = requireFile(root, name);
   for (const source of manifest.designs) {
+    if (source.reference) {
+      Object.assign(inputs, readSourceReference(root, source.reference).inputs);
+      continue;
+    }
     if (requireFile(root, source.path) !== source.sha256)
       throw new Refused(`design changed since packet preparation: ${source.path}`);
     inputs[source.path] = source.sha256;
   }
   if (manifest.review.sha256) {
-    if (requireFile(root, manifest.review.source) !== manifest.review.sha256)
-      throw new Refused('selected design/review source changed since packet preparation');
-    inputs[manifest.review.source] = manifest.review.sha256;
+    if (manifest.review.reference)
+      Object.assign(inputs, readSourceReference(root, manifest.review.reference).inputs);
+    else {
+      if (requireFile(root, manifest.review.source) !== manifest.review.sha256)
+        throw new Refused('selected design/review source changed since packet preparation');
+      inputs[manifest.review.source] = manifest.review.sha256;
+    }
   }
   const externalStates = new Map<string, SliceExecution>();
+  const sourceReferences = [
+    ...manifest.designs.flatMap((source) => (source.reference ? [source.reference] : [])),
+    ...(manifest.review.reference ? [manifest.review.reference] : []),
+    ...states.flatMap((state) => Object.values(state.sourceReferences ?? {})),
+  ];
   for (const [dependency, evidence] of Object.entries(manifest.prerequisiteEvidence)) {
-    if (requireFile(root, evidence.path) !== evidence.sha256)
-      throw new Refused(`external prerequisite evidence changed: ${dependency}`);
     const prerequisite = readPrerequisite(root, dependency, evidence.path);
+    const file = requireFile(root, evidence.path);
+    if (
+      (evidence.scope === 'execution-state' ? digest(jsonText(prerequisite.state)) : file) !==
+      evidence.sha256
+    )
+      throw new Refused(`external prerequisite evidence changed: ${dependency}`);
     externalStates.set(dependency, prerequisite.state);
-    inputs[evidence.path] = evidence.sha256;
+    inputs[evidence.path] = file;
     Object.assign(inputs, prerequisite.sources);
+    sourceReferences.push(...Object.values(prerequisite.state.sourceReferences ?? {}));
   }
   const dependencyComplete = (dependency: string): boolean =>
     (ids.has(dependency)
@@ -85,6 +120,7 @@ export function readExecutionPacket(
     manifest,
     states,
     inputs,
+    sourceReferences,
     ready,
     closed: states.every((state) => ['complete', 'cancelled'].includes(state.status)),
   };

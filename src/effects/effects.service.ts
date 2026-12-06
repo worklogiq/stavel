@@ -12,6 +12,8 @@ import { planDigest } from '../planning/plan-digest.service.js';
 import { validatePlan } from '../planning/plan-validation.service.js';
 import type { MutationPlanOptions } from './effects.types.js';
 import { effectProvenance } from './provenance.service.js';
+import { preflightSourceInventories } from './source-inventory.service.js';
+import { plannedSourceObjects, preflightSourceReferences } from './source-preconditions.service.js';
 
 export function annotateEffects(
   plan: MigrationPlan,
@@ -50,6 +52,7 @@ export function mutationPlan(options: MutationPlanOptions): MigrationPlan {
   if (!options.alignment?.confirmed || !options.alignment.instruction?.trim())
     throw new Refused('mutation preview requires actual alignment');
   validateDestinations(options.changes.map((change) => change.path));
+  preflightSourceInventories(root, options.sourceInventories);
   const inputs = { ...options.inputs };
   const operations: PlanOperation[] = [];
   for (const change of options.changes) {
@@ -73,7 +76,7 @@ export function mutationPlan(options: MutationPlanOptions): MigrationPlan {
   }
   const plan: MigrationPlan = {
     product: 'stavel',
-    schemaVersion: 2,
+    schemaVersion: options.sourceReferences ? 4 : options.sourceInventories ? 3 : 2,
     id: '',
     root,
     frameworkVersion: options.version ?? locateDistribution().version,
@@ -84,11 +87,22 @@ export function mutationPlan(options: MutationPlanOptions): MigrationPlan {
     alignment: options.alignment,
     decisions: {},
     inputs,
+    ...(options.sourceInventories
+      ? { sourceInventories: structuredClone(options.sourceInventories) }
+      : {}),
+    ...(options.sourceReferences
+      ? { sourceReferences: structuredClone(options.sourceReferences) }
+      : {}),
     operations,
     diagnostics: [],
     createdAt: new Date().toISOString(),
     execution: effectProvenance(options.kind, options.source),
   };
   plan.id = planDigest(plan);
+  preflightSourceReferences(
+    root,
+    plan.sourceReferences,
+    plannedSourceObjects(root, plan.sourceReferences, plan.operations, plan.inputs),
+  );
   return plan;
 }

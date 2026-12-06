@@ -9,7 +9,7 @@ owner: "{{OWNER}}"
 updated: 2026-11-26
 -->
 
-<!-- Repository-owned template: init seeds this file once; customize it here or configure workflow.stories.template to an existing Markdown template. Output: identifier.story.md. When rendering, change kind to story, replace placeholders and retain actual acceptance state. Generating a story never accepts it or creates an external tracker issue. -->
+<!-- Editable template: legacy init seeds it; lean adoption can select it on demand and otherwise uses the complete distribution's copy. A repository-owned copy or explicit workflow.stories.template override remains authoritative. Use the configured artifact kind and identifier suffix (new defaults use requirements with a story identifier), replace placeholders and retain actual acceptance state. Generation never accepts a story or creates an external issue. -->
 
 ## Outcome and scope
 

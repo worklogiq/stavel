@@ -10,16 +10,24 @@ import { locateDistribution } from '../distribution/distribution.service.js';
 import { mutationPlan } from '../effects/effects.service.js';
 import {
   Refused,
+  digest,
   fileHash,
   jsonText,
   relativeName,
   targetRoot,
 } from '../filesystem/filesystem.service.js';
 
-import { prerequisiteState, requireFile } from './execution-evidence.service.js';
+import { prerequisiteState, readPrerequisite, requireFile } from './execution-evidence.service.js';
 import { meaningful, plain, safeId } from './execution-validation.service.js';
-import type { DeliverySlice, PacketManifest, SliceExecution } from './lifecycle.types.js';
+import type {
+  DeliverySlice,
+  PacketManifest,
+  SliceExecution,
+  SourceReference,
+} from './lifecycle.types.js';
 import { validateManifest } from './manifest-validation.service.js';
+import { manifestContent, packetGraph } from './packet-graph.service.js';
+import { preparePacketSources } from './packet-sources.service.js';
 import {
   executionBlock,
   packetFilename,
@@ -43,13 +51,30 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
       explicitConfig: options.config,
     });
   const config = resolution.config;
+  const configuredPackets = config.workflow?.packets;
+  if (configuredPackets !== undefined && !plain(configuredPackets))
+    throw new Refused('workflow.packets must be an object');
+  const referenceMode =
+    options.referenceMode ??
+    (configuredPackets as Record<string, unknown> | undefined)?.referenceMode ??
+    'legacy';
+  if (!['legacy', 'versioned'].includes(String(referenceMode)))
+    throw new Refused('unsupported packet source-reference mode');
+  const versioned = referenceMode === 'versioned';
+  if (options.retainSources !== undefined && typeof options.retainSources !== 'boolean')
+    throw new Refused('retainSources must be an explicit boolean');
   const storyPolicy = config.workflow?.stories?.generation ?? 'ask';
   if (
-    !['ask', 'always', 'never'].includes(storyPolicy) ||
+    !['ask-when-relevant', 'ask', 'always', 'never'].includes(storyPolicy) ||
     (options.stories !== undefined && typeof options.stories !== 'boolean')
   )
     throw new Refused('invalid story-generation decision');
-  if (options.stories === undefined && storyPolicy === 'ask')
+  if (options.substantial !== undefined && typeof options.substantial !== 'boolean')
+    throw new Refused('substantial scope must be an explicit boolean when supplied');
+  if (
+    options.stories === undefined &&
+    (storyPolicy === 'ask' || (storyPolicy === 'ask-when-relevant' && options.substantial === true))
+  )
     return {
       state: 'input-required',
       questions: ['Generate local story documents for this PLAN scope?'],
@@ -64,8 +89,6 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
     !meaningful(options.owner)
   )
     throw new Refused('packet requires designs, owner, title and coherent slices');
-  if (options.substantial !== undefined && typeof options.substantial !== 'boolean')
-    throw new Refused('substantial scope must be an explicit boolean when supplied');
   const configuredReview = config.workflow?.review;
   if (configuredReview !== undefined && !plain(configuredReview))
     throw new Refused('workflow.review must be an object');
@@ -93,30 +116,31 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   )
     throw new Refused('invalid selected design review/selection source');
   const inputs: Record<string, string | null> = { ...resolution.inputs };
-  const designs = options.designs.map((name) => ({
-    path: relativeName(name),
-    sha256: (inputs[name] = requireFile(root, name)),
-  }));
-  const review: PacketManifest['review'] = options.review
-    ? structuredClone(options.review)
-    : { kind: 'design-selection', source: designs[0]!.path, sha256: designs[0]!.sha256 };
-  if (!/^(?:chat:|user:|https?:\/\/)/i.test(review.source)) {
-    const actualHash = requireFile(root, review.source);
-    if (review.sha256 !== undefined && review.sha256 !== actualHash)
-      throw new Refused('selected design/review source changed since explicit selection');
-    review.sha256 = inputs[review.source] = actualHash;
-  } else if (review.kind !== 'task-exception')
-    throw new Refused(
-      'accepted-design review requires a repository-owned evidence ' +
-        'record; external chat review must be an explicit task exception',
-    );
+  const preparedSources = preparePacketSources({
+    root,
+    designs: options.designs,
+    review: options.review,
+    versioned,
+    retainSources: options.retainSources,
+  });
+  const { designs, review, changes: retained } = preparedSources;
+  Object.assign(inputs, preparedSources.inputs);
   const ids = new Set(options.slices.map((slice) => safeId(slice.id)));
   if (ids.size !== options.slices.length) throw new Refused('duplicate slice ID');
   const prerequisiteEvidence: PacketManifest['prerequisiteEvidence'] = {};
+  const prerequisiteReferences: SourceReference[] = [];
   for (const [dependency, evidence] of Object.entries(options.prerequisiteEvidence ?? {})) {
     const hash = (inputs[evidence] = requireFile(root, evidence));
     Object.assign(inputs, prerequisiteState(root, dependency, evidence));
-    prerequisiteEvidence[dependency] = { path: evidence, sha256: hash };
+    const prerequisite = readPrerequisite(root, dependency, evidence);
+    prerequisiteReferences.push(...Object.values(prerequisite.state.sourceReferences ?? {}));
+    prerequisiteEvidence[dependency] = versioned
+      ? {
+          path: evidence,
+          sha256: digest(jsonText(prerequisite.state)),
+          scope: 'execution-state',
+        }
+      : { path: evidence, sha256: hash };
   }
   const graph = new Map(options.slices.map((slice) => [slice.id, slice.dependencies ?? []]));
   const visiting = new Set<string>(),
@@ -192,7 +216,7 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   const macro = `${home}/${packetFilename(id, role('artifact.macro-execution').kind, naming)}`;
   const planFile = `${home}/${packetFilename(id, role('artifact.execution-plan').kind, naming)}`;
   const manifest: PacketManifest = {
-    schemaVersion: 1,
+    schemaVersion: versioned ? 2 : 1,
     id,
     ownerPath,
     plan: planFile,
@@ -318,7 +342,7 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   for (const slice of options.slices) {
     const record = manifest.slices.find((item) => item.id === slice.id)!;
     const state: SliceExecution = {
-      schemaVersion: 1,
+      schemaVersion: versioned ? 2 : 1,
       packetId: id,
       sliceId: slice.id,
       status: 'planned',
@@ -393,16 +417,33 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
       ? 'Selected design baseline; this is not accepted-review evidence.'
       : `Provided ${review.kind} source: ${review.source}.`;
   const planned =
-    render('artifact.execution-plan', planFile, facts(planFile)) +
+    render(
+      'artifact.execution-plan',
+      planFile,
+      facts(
+        planFile,
+        versioned
+          ? {
+              slice_index:
+                'See the canonical delivery graph below; slice results own actual progress.',
+              dependency_index:
+                'Declared dependencies are owned by the canonical delivery graph below.',
+            }
+          : {},
+      ),
+    ) +
     ('\n## Canonical planning inputs\n\n' +
       selection +
       '\n\n' +
       sourceIndex(planFile) +
-      '\n\n## Canonical delivery index\n\n' +
-      sliceIndex(planFile) +
-      '\n\n## Qualified dependencies\n\n' +
-      dependencyIndex(planFile) +
-      '\n');
+      (versioned
+        ? ''
+        : '\n\n## Canonical delivery index\n\n' +
+          sliceIndex(planFile) +
+          '\n\n## Qualified dependencies\n\n' +
+          dependencyIndex(planFile)) +
+      '\n' +
+      (versioned ? '\n## Canonical delivery graph\n\n' + packetGraph(manifest) + '\n' : ''));
   changes.push({
     path: planFile,
     content: planned,
@@ -420,16 +461,27 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   });
   changes.push({
     path: manifestPath,
-    content: jsonText(manifest),
+    content: manifestContent(manifest),
     reason: 'versioned packet identity and selected design/review sources',
   });
   if (changes.some((change) => fileHash(root, change.path) !== null))
     throw new Refused('packet destination already exists; update or explicitly migrate it');
   validatePacketLinks(root, changes, inputs);
+  const sourceReferences = [
+    ...designs.flatMap((source) => (source.reference ? [source.reference] : [])),
+    ...(review.reference ? [review.reference] : []),
+    ...prerequisiteReferences,
+  ];
   return {
     state: 'preview',
     questions: [],
     manifest,
-    plan: mutationPlan({ root, alignment: options.alignment, changes, inputs }),
+    plan: mutationPlan({
+      root,
+      alignment: options.alignment,
+      changes: [...changes, ...new Map(retained.map((change) => [change.path, change])).values()],
+      inputs,
+      ...(sourceReferences.length ? { sourceReferences } : {}),
+    }),
   };
 }

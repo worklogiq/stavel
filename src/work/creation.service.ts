@@ -13,6 +13,7 @@ import type {
   WorkPlan,
   WorkRegistry,
 } from './work.types.js';
+import { createMarkdownWork } from './markdown-mutation.service.js';
 
 /** statusFile is relative to the registry, while item record/tracker paths are relative to the capability file. */
 export function planWorkCreate(options: WorkOptions, input: WorkCreateInput): WorkPlan {
@@ -24,6 +25,7 @@ export function createWorkPlan(
   input: WorkCreateInput,
   projected?: ProjectedWorkFiles,
 ): WorkPlan {
+  if (options.backend === 'markdown') return createMarkdownWork(options, input, projected);
   const { target, registryFile, runtimeDirectory } = settings(options);
   identity(input.capabilityId, 'capabilityId');
   text(input.title, 'title');

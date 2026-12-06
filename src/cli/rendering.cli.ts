@@ -30,7 +30,9 @@ export function humanStatus(report: WorkReport, summary?: WorkSummary): string {
   const output = [
     `Stavel status: ${report.state}`,
     `Repository: ${line(report.target)}`,
-    `Registry: ${line(report.registryFile)}`,
+    report.backend === 'markdown'
+      ? 'Work authority: repository Markdown records'
+      : `Registry: ${line(report.registryFile)}`,
   ];
   if (summary) {
     const { counts } = summary;

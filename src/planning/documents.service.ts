@@ -4,6 +4,7 @@ import { Refused, relativeName, validateDestinations } from '../filesystem/files
 import type { AnswersDocument, FrameworkConfig, NamingConvention } from '../framework.types.js';
 import { rewriteMarkdownLinks } from '../markdown/markdown.service.js';
 import { fixedFilenames, renameDocument } from '../naming/naming.service.js';
+import { splitDocumentStem } from '../naming/document-kinds.service.js';
 
 export function remapAsset(
   name: string,
@@ -97,7 +98,7 @@ export function generateMetadata(
       `legacy state ${state} needs an explicit supported lifecycle mapping: ${name}`,
     );
   const title = content.match(/^#\s+(.+)$/m)?.[1] ?? path.posix.basename(name, '.md');
-  const kind = path.posix.basename(name, '.md').split('.').slice(1).join('-') || 'overview';
+  const kind = splitDocumentStem(path.posix.basename(name, '.md')).kind || 'overview';
   const acceptanceRecord = answers.acceptanceRecords?.[name];
   if ((state === 'accepted' || state === 'active') && !acceptanceRecord?.trim())
     throw new Refused(
@@ -217,6 +218,7 @@ export function migrationMappings(
   answers: AnswersDocument,
   naming: NamingConvention,
   kinds: string[],
+  archiveRoot = 'docs/internal/_archive',
 ): Record<string, string> {
   const mapping: Record<string, string> = {};
   for (const [from, to] of Object.entries(answers.mappings ?? {})) {
@@ -252,7 +254,8 @@ export function migrationMappings(
           `${name}` +
           '; discover its owner and role before generating a typed filename',
       );
-    const typed = renameDocument(proposed, naming, kinds);
+    const archive = relativeName(archiveRoot);
+    const typed = renameDocument(proposed, naming, kinds, proposed.startsWith(`${archive}/`));
     if (typed !== name) mapping[name] = typed;
   }
   validateDestinations(Object.values(mapping));

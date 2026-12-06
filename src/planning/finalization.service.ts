@@ -19,6 +19,20 @@ export function finalizePlan(context: PlanningContext, profileVersion: string): 
     decisions,
   } = context;
   const operations: PlanOperation[] = [];
+  for (const [name, record] of Object.entries(context.retiredAssets ?? {})) {
+    if (record.retained || desired.has(name)) continue;
+    if (fileHash(root, name) !== record.sha256)
+      throw new Refused(`retired asset changed before planning: ${name}`);
+    operations.push({
+      id: `op-${operations.length + 1}`,
+      kind: 'delete',
+      path: name,
+      beforeHash: record.sha256,
+      afterHash: null,
+      reason:
+        'Explicit lean migration retires exact unchanged framework-owned bytes; customized files are retained.',
+    });
+  }
   for (const [name, content] of desired) {
     const from = origins[name];
     const previous = fileBytes(root, name);

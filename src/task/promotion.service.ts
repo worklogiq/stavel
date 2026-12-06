@@ -134,6 +134,8 @@ export function planTaskPromotion(options: TaskPromotionOptions) {
       ...composition.inputs,
       [originalPath]: fileHash(root, originalPath),
     },
+    sourceInventories: composition.sourceInventories,
+    sourceReferences: composition.sourceReferences,
     version: distribution.version,
   });
 }

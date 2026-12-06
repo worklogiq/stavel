@@ -221,7 +221,7 @@ test('relocated portable assets suffice without source checkout code or adopted 
   assert.equal(result.configuration!.kind, 'absent');
   assert.equal(
     result.artifacts.filter((artifact) => artifact.availability === 'available').length,
-    24,
+    26,
   );
   assert(result.modes.every((mode) => mode.availability === 'available'));
   assert.equal(fs.existsSync(path.join(relocatedRoot, 'src')), false);

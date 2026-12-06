@@ -9,7 +9,7 @@ owner: "{{OWNER}}"
 updated: "2026-11-25"
 -->
 
-<!-- Template output: save as identifier.execution-slice.md, replace placeholders, then record real acceptance. -->
+<!-- Template output: use the selected artifact filename kind (legacy execution-slice or the default execution-prompt mapping), replace placeholders, then record real acceptance. -->
 
 execution-status: planned. Mode: STRICT MODE. Branch/revision: {{BRANCH}}.
 

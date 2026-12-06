@@ -10,6 +10,7 @@ import type {
   WorkPlan,
   WorkUpdateInput,
 } from './work.types.js';
+import { updateMarkdownWork } from './markdown-mutation.service.js';
 
 export function planWorkUpdate(options: WorkOptions, input: WorkUpdateInput): WorkPlan {
   return updateWorkPlan(options, input);
@@ -20,6 +21,7 @@ export function updateWorkPlan(
   input: WorkUpdateInput,
   projected?: ProjectedWorkFiles,
 ): WorkPlan {
+  if (options.backend === 'markdown') return updateMarkdownWork(options, input, projected);
   const report = readable(options);
   identity(input.itemId, 'itemId');
   const cap = report.capabilities.find((entry) => entry.record.capabilityId === input.capabilityId);

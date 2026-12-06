@@ -1,5 +1,6 @@
 import { Refused, relativeName } from '../filesystem/filesystem.service.js';
 import type { FrameworkConfig } from '../framework.types.js';
+import { documentKindSyntax } from '../naming/document-kinds.service.js';
 
 import {
   keys,
@@ -105,9 +106,9 @@ export function augmentDocumentationTaxonomy(
     relativeName(root);
   if (
     selected.kinds !== undefined &&
-    (selected.kinds as string[]).some((kind) => !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(kind))
+    (selected.kinds as string[]).some((kind) => !documentKindSyntax.test(kind))
   )
-    throw new Refused('taxonomy document kinds must use kebab-case');
+    throw new Refused('taxonomy document kinds must use lowercase type segments');
   if (selected.ownershipRoots !== undefined) {
     for (const [role, name] of Object.entries(
       object(selected.ownershipRoots, 'taxonomy ownershipRoots'),
@@ -139,6 +140,16 @@ export function merge(
   prefix = '',
 ): Record<string, unknown> {
   const result = structuredClone(base);
+  // A case selection replaces the inherited identifier grammar unless its own grammar is explicit.
+  if (
+    prefix === 'documentation.naming' &&
+    override.identifierCase !== undefined &&
+    override.identifierCase !== base.identifierCase &&
+    override.identifierPattern === undefined
+  ) {
+    delete result.identifierPattern;
+    delete provenance[`${prefix}.identifierPattern`];
+  }
   for (const [key, value] of Object.entries(override)) {
     if (['__proto__', 'prototype', 'constructor'].includes(key))
       throw new Refused(`unsafe configuration key: ${prefix}.${key}`);

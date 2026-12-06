@@ -45,6 +45,11 @@ export function summarizeWork(report: WorkReport): WorkSummary {
       nextAction: item.nextAction,
       record: reference(sourceFile, item.record),
       ...(typeof item.tracker === 'string' ? { tracker: reference(sourceFile, item.tracker) } : {}),
+      ...(Array.isArray(item.dependencies) ? { dependencies: [...item.dependencies] } : {}),
+      ...(Array.isArray(item.blockedBy) ? { blockedBy: [...item.blockedBy] } : {}),
+      ...(typeof item.completedSlices === 'number'
+        ? { completedSlices: item.completedSlices, totalSlices: item.totalSlices }
+        : {}),
     };
     (item.workType === 'idea' ? summary.ideas : summary.initiatives).push(entry);
   }

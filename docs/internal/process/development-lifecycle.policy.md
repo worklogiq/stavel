@@ -22,7 +22,7 @@ Planning establishes outcome, scope, applicable requirements and philosophies, a
 
 EXECUTE preserves those sources. Material design/planning conflicts return affected work to DESIGN/PLAN for an explicit amendment before resuming; independent ready work may continue. VIBE composes the same mandatory planning and strict execution activities. Actual verification is required without a separate REVIEW invocation. CLOSE uses the review/closure activity and applicable checked packet operations; it is not permission to merge or publish.
 
-IDEA is a lightweight capture posture before deeper work: preserve the thought and register it as planned work in exploration, without starting that exploration or requiring a story/design packet. The capability record owns progress; later modes retain the same identity and original source.
+IDEA is a lightweight native capture posture before deeper work: preserve the thought and register it as planned work in exploration, without starting that exploration or requiring a story/design packet. The selected backend determines its canonical owner: legacy capability records retain their accepted role; Markdown-native captures retain identity and transfer delivery authority to an accountable execution plan when selected. Later modes preserve identity and original source. Ordinary external-context engineering activities do not require native capture.
 
 | Phase | Outcome | Typical mode |
 | --- | --- | --- |

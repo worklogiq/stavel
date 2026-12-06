@@ -12,6 +12,6 @@ export function docFiles(context: RuleContext): string[] {
   const roots = context.inputs ??
     context.config.documentation?.roots ?? ['docs/internal', 'docs/public'];
   return collectFiles(context.root, roots, context.config.ignore).filter((file) =>
-    file.endsWith('.md'),
+    file.toLowerCase().endsWith('.md'),
   );
 }

@@ -9,10 +9,12 @@ import {
 } from '../filesystem/filesystem.service.js';
 
 import { executionSources } from './execution-evidence.service.js';
-import { plain } from './execution-validation.service.js';
-import type { ArchiveReferenceEvent } from './lifecycle.types.js';
+import { parseExecution, plain } from './execution-validation.service.js';
+import type { ArchiveReferenceEvent, SourceReference } from './lifecycle.types.js';
 import { readExecutionPacket } from './packet-reading.service.js';
 import { executionBlock } from './packet-rendering.service.js';
+import { evidenceLocator } from './source-reference.service.js';
+import { manifestContent } from './packet-graph.service.js';
 
 export function renderArchiveReferences(
   root: string,
@@ -21,6 +23,7 @@ export function renderArchiveReferences(
   mapping: Record<string, string>,
   contents: Map<string, Buffer>,
   inputs: Record<string, string | null>,
+  sourceReferences: SourceReference[] = [],
 ): void {
   const records = new Map<string, ReturnType<typeof readExecutionPacket>>([
     [manifestFile, current],
@@ -37,7 +40,11 @@ export function renderArchiveReferences(
         throw new Refused(`unsupported dependent manifest references this packet: ${name}`);
       continue;
     }
-    if (!plain(value) || !('slices' in value) || !('prerequisiteEvidence' in value)) {
+    if (
+      !plain(value) ||
+      (!('slices' in value) && !(value.schemaVersion === 2 && typeof value.plan === 'string')) ||
+      !('prerequisiteEvidence' in value)
+    ) {
       if (Object.keys(mapping).some((source) => bytes.toString('utf8').includes(source)))
         throw new Refused(`unsupported dependent manifest references this packet: ${name}`);
       continue;
@@ -53,7 +60,10 @@ export function renderArchiveReferences(
       );
     }
   }
-  for (const record of records.values()) Object.assign(inputs, record.inputs);
+  for (const record of records.values()) {
+    Object.assign(inputs, record.inputs);
+    sourceReferences.push(...record.sourceReferences);
+  }
   const originalBytes = new Map<string, Buffer>(),
     nodes = new Map<string, { dependencies: string[]; render: () => Buffer }>();
   const original = (name: string) => {
@@ -62,6 +72,10 @@ export function renderArchiveReferences(
   };
   const hashAfter = (name: string): string => digest(contents.get(name) ?? original(name));
   const rebase = (name: string) => mapping[name] ?? name;
+  const rebaseEvidence = (name: string) => {
+    const locator = evidenceLocator(name);
+    return rebase(locator.path) + (locator.section ? `#stavel-evidence=${locator.section}` : '');
+  };
   const reference = (
     event: ArchiveReferenceEvent,
     name: string,
@@ -84,16 +98,41 @@ export function renderArchiveReferences(
               packetId: current.manifest.id,
               changes: [],
             };
-          next.evidence = next.evidence.map(rebase);
+          const proofName = (source: string) =>
+            next.sourceReferences?.[source]?.kind === 'git'
+              ? source
+              : next.schemaVersion === 2
+                ? rebaseEvidence(source)
+                : rebase(source);
+          next.evidence = next.evidence.map(proofName);
           next.checks.forEach((check) => {
-            check.evidence = rebase(check.evidence);
+            if (check.state === 'passed') check.evidence = proofName(check.evidence);
           });
-          if (next.review) next.review.source = rebase(next.review.source);
+          if (next.review?.state === 'passed') next.review.source = proofName(next.review.source);
           if (next.sourceHashes)
             next.sourceHashes = Object.fromEntries(
               Object.entries(next.sourceHashes).map(([source, hash]) => {
+                if (next.schemaVersion === 2) {
+                  const after = proofName(source);
+                  if (after !== source)
+                    event.changes.push({
+                      from: { path: source, sha256: hash },
+                      to: { path: after, sha256: hash },
+                    });
+                  return [after, hash];
+                }
                 const after = reference(event, source, hash);
                 return [after.path, after.sha256];
+              }),
+            );
+          if (next.sourceReferences)
+            next.sourceReferences = Object.fromEntries(
+              Object.entries(next.sourceReferences).map(([source, pinned]) => {
+                const after = proofName(source);
+                return [
+                  after,
+                  pinned.kind === 'git' ? pinned : { ...pinned, path: evidenceLocator(after).path },
+                ];
               }),
             );
           if (event.changes.length)
@@ -111,8 +150,12 @@ export function renderArchiveReferences(
     }
     nodes.set(filename, {
       dependencies: [
-        ...record.manifest.designs.map((source) => source.path),
-        ...(record.manifest.review.sha256 ? [record.manifest.review.source] : []),
+        ...record.manifest.designs
+          .filter((source) => !source.reference)
+          .map((source) => source.path),
+        ...(record.manifest.review.sha256 && !record.manifest.review.reference
+          ? [record.manifest.review.source]
+          : []),
         ...Object.values(record.manifest.prerequisiteEvidence).map((source) => source.path),
       ],
       render: () => {
@@ -123,17 +166,63 @@ export function renderArchiveReferences(
             changes: [],
           };
         manifest.designs.forEach((source) => {
+          if (source.reference) {
+            if (source.reference.kind !== 'git') {
+              const after = rebase(source.path);
+              if (after !== source.path)
+                event.changes.push({
+                  from: { path: source.path, sha256: source.sha256 },
+                  to: { path: after, sha256: source.sha256 },
+                });
+              source.path = after;
+              source.reference.path = after;
+            }
+            return;
+          }
           const after = reference(event, source.path, source.sha256);
           source.path = after.path;
           source.sha256 = after.sha256;
         });
         if (manifest.review.sha256) {
-          const after = reference(event, manifest.review.source, manifest.review.sha256);
-          manifest.review.source = after.path;
-          manifest.review.sha256 = after.sha256;
+          if (manifest.review.reference) {
+            if (manifest.review.reference.kind !== 'git') {
+              const after = rebaseEvidence(manifest.review.source);
+              if (after !== manifest.review.source)
+                event.changes.push({
+                  from: { path: manifest.review.source, sha256: manifest.review.sha256 },
+                  to: { path: after, sha256: manifest.review.sha256 },
+                });
+              manifest.review.source = after;
+              manifest.review.reference.path = evidenceLocator(after).path;
+            }
+          } else {
+            const after = reference(event, manifest.review.source, manifest.review.sha256);
+            manifest.review.source = after.path;
+            manifest.review.sha256 = after.sha256;
+          }
         }
-        Object.values(manifest.prerequisiteEvidence).forEach((source) => {
-          const after = reference(event, source.path, source.sha256);
+        Object.entries(manifest.prerequisiteEvidence).forEach(([identity, source]) => {
+          const [packetId, sliceId] = identity.split('/');
+          const after =
+            source.scope === 'execution-state'
+              ? {
+                  path: rebase(source.path),
+                  sha256: digest(
+                    jsonText(
+                      parseExecution(
+                        (contents.get(source.path) ?? original(source.path)).toString('utf8'),
+                        packetId!,
+                        sliceId!,
+                      ),
+                    ),
+                  ),
+                }
+              : reference(event, source.path, source.sha256);
+          if (
+            source.scope === 'execution-state' &&
+            (after.path !== source.path || after.sha256 !== source.sha256)
+          )
+            event.changes.push({ from: { path: source.path, sha256: source.sha256 }, to: after });
           source.path = after.path;
           source.sha256 = after.sha256;
         });
@@ -153,7 +242,7 @@ export function renderArchiveReferences(
           manifest.referenceHistory = [...(manifest.referenceHistory ?? []), event];
         if (filename !== manifestFile && !event.changes.length)
           return contents.get(filename) ?? original(filename);
-        return Buffer.from(jsonText(manifest));
+        return Buffer.from(manifestContent(manifest));
       },
     });
   }

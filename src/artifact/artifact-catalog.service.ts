@@ -1,6 +1,7 @@
 import type { ArtifactBaselineDefinitions } from './artifact.types.js';
 import type { ConfigurationDefinition } from '../configuration/configuration.types.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
+import { documentKindSyntax } from '../naming/document-kinds.service.js';
 import {
   Refused,
   contained,
@@ -44,7 +45,7 @@ function definition(
     typeof item.family !== 'string' ||
     !stableId.test(item.family) ||
     typeof item.kind !== 'string' ||
-    !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(item.kind)
+    !documentKindSyntax.test(item.kind)
   )
     throw new Refused(`invalid artifact family/kind: ${expectedId}`);
   if (typeof item.template !== 'string' || !item.template.endsWith('.md'))

@@ -17,7 +17,17 @@ export function workOptionsForConfiguration(target: string, config: FrameworkCon
   const selected = (work ?? {}) as Record<string, unknown>;
   if (
     Object.keys(selected).some(
-      (key) => !['registryFile', 'runtimeDirectory', 'modes', 'phases', 'statuses'].includes(key),
+      (key) =>
+        ![
+          'registryFile',
+          'runtimeDirectory',
+          'modes',
+          'phases',
+          'statuses',
+          'participation',
+          'backend',
+          'roots',
+        ].includes(key),
     )
   )
     throw new Refused('unsupported workflow.work field; explicit mapping is required');
@@ -39,6 +49,19 @@ export function workOptionsForConfiguration(target: string, config: FrameworkCon
       legacyRegistry ??
       `${config.documentation?.roots?.[0] ?? 'docs/internal'}/work-index.json`) as string,
   };
+  if (selected.backend !== undefined) {
+    if (!['legacy-json', 'markdown'].includes(String(selected.backend)))
+      throw new Refused('workflow.work.backend must be legacy-json or markdown');
+    result.backend = selected.backend as WorkOptions['backend'];
+  }
+  if (result.backend === 'markdown') {
+    const roots = selected.roots ?? config.documentation?.roots ?? ['docs/internal'];
+    if (!Array.isArray(roots) || !roots.length || roots.some((value) => typeof value !== 'string'))
+      throw new Refused('workflow.work.roots must be nonempty repository-relative paths');
+    result.roots = roots.map(relativeName);
+    const owners = config.documentation?.owners;
+    if (Array.isArray(owners)) result.owners = owners as WorkOptions['owners'];
+  }
   if (selected.runtimeDirectory !== undefined) {
     text(selected.runtimeDirectory, 'workflow.work.runtimeDirectory');
     result.runtimeDirectory = selected.runtimeDirectory;

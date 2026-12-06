@@ -62,7 +62,7 @@ function options(root = fixture()): ArtifactPreviewOptions {
 
 test('portable catalog closes real template membership and exposes stable family/section identities', () => {
   const catalog = loadArtifactCatalog(sourceRoot);
-  assert.equal(catalog.artifacts.length, 24);
+  assert.equal(catalog.artifacts.length, 26);
   assert(
     catalog.artifacts.some(
       (artifact) =>

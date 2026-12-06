@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Refused, contained, readJson, targetRoot } from '../filesystem/filesystem.service.js';
 import type { AssetCatalog, Distribution, FrameworkConfig, Question } from '../framework.types.js';
+import { validateAssetCatalog } from './asset-delivery.service.js';
 
 function runtimeAssetRoot(moduleDirectory: string): string {
   const parent = path.resolve(moduleDirectory, '..');
@@ -38,16 +39,7 @@ export function locateDistribution(sourceRoot?: string): Distribution {
     const catalogFile = contained(root, 'config/assets.catalog.json');
     if (!fs.existsSync(catalogFile)) continue;
     const catalog = readJson<AssetCatalog>(catalogFile);
-    if (
-      catalog.product !== 'stavel' ||
-      catalog.schemaVersion !== 1 ||
-      !Array.isArray(catalog.assets)
-    )
-      throw new Refused(
-        'unsupported Stavel assets catalog; expected product "stavel", ' +
-          'schemaVersion 1 and assets array. Use the complete Stavel package ' +
-          'or skill export.',
-      );
+    validateAssetCatalog(catalog);
     for (const asset of catalog.assets) {
       contained(root, asset.source);
       contained(root, asset.target);

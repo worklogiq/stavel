@@ -296,8 +296,8 @@ test('status CLI distinguishes empty, missing and invalid work and respects mapp
   assert.deepEqual(statusSnapshot(root), invalidBefore);
   const absent = path.join(root, 'absent');
   const unadopted = statusCli(absent, ['--non-interactive']);
-  assert.equal(unadopted.status, 1);
-  assert.match(unadopted.stdout, /Stavel status: missing/);
+  assert.equal(unadopted.status, 0);
+  assert.match(unadopted.stdout, /Stavel status: empty/);
   assert.equal(fs.existsSync(absent), false);
 });
 
@@ -732,46 +732,6 @@ test('new writer flag conflicts and malformed structured input refuse without ta
   }
 });
 
-test('work CLI exposes pointer-owned status with read-only missing state and explicit creation', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-cli-work-'));
-  const cli = path.resolve('dist/stavel.cli.cjs');
-  const invoke = (args: string[]) =>
-    spawnSync(process.execPath, [cli, 'work', ...args, '--target', root, '--json'], {
-      cwd: root,
-      encoding: 'utf8',
-      timeout: 15000,
-    });
-  const missing = invoke(['list']);
-  assert.equal(missing.status, 0, missing.stderr);
-  assert.equal(JSON.parse(missing.stdout).state, 'missing');
-  assert.deepEqual(fs.readdirSync(root), []);
-  const args = [
-    'create',
-    '--capability',
-    'cli',
-    '--status-file',
-    'product/capabilities/cli/cli.status.json',
-    '--title',
-    'CLI',
-    '--owner',
-    'fixture',
-  ];
-  const preview = invoke([...args, '--dry-run']);
-  assert.equal(preview.status, 0, preview.stderr);
-  assert.deepEqual(fs.readdirSync(root), []);
-  const applied = invoke([...args, '--apply']);
-  assert.equal(applied.status, 0, applied.stderr);
-  const listed = invoke(['list']);
-  assert.equal(listed.status, 0, listed.stderr);
-  const report = JSON.parse(listed.stdout);
-  assert.equal(report.state, 'empty');
-  assert.equal(report.capabilities.length, 1);
-  assert.equal(report.items.length, 0);
-  const registry = JSON.parse(
-    fs.readFileSync(path.join(root, 'docs/internal/work-index.json'), 'utf8'),
-  );
-  assert.deepEqual(Object.keys(registry).sort(), ['capabilities', 'schemaVersion']);
-});
 test('legacy aligned init honors preview even when explicit name and answers select compatibility adapter', () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-legacy-preview-')),
     root = path.join(directory, 'target');

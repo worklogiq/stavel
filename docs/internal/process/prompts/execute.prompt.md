@@ -16,7 +16,7 @@ Before implementation, verify that [PLAN](plan.prompt.md) responsibilities are s
 
 Do not substitute an easier mechanism, weaken constraints, change acceptance, mock away required integration or invent exceptions. A genuine design/planning defect requires an explicit amendment and reconciliation of affected sources before dependent execution resumes. Verification is mandatory without a separate REVIEW invocation; recommend meaningful independent review for substantial/high-risk work and preserve selected review policy.
 
-Implement dependency-ready scope, verify defining mechanisms and relevant behavior, reconcile canonical slice results and capability-owned status, and review/close the requested boundary. Continue independent authorized work when another portion is blocked. Source edits, conflicting selected plans and stale prerequisites require revalidation before resuming.
+Implement dependency-ready scope, verify defining mechanisms and relevant behavior, reconcile canonical slice results and the selected native or external work authority when participating, and review/close the requested boundary. Do not create a native status record for an activity that uses sufficient external context. Continue independent authorized work when another portion is blocked. Source edits, conflicting selected plans and stale prerequisites require revalidation before resuming.
 
 Result: COMPLETE, PARTIAL or BLOCKED for the actual selected scope, with implementation/check evidence, deviations and next action. Slice/PR readiness is distinct from initiative completion or permission to publish, merge, deploy or contact anyone.
 

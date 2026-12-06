@@ -19,4 +19,8 @@ The [execution coordination plan](../../capabilities/skill/guided-workflows/exec
 
 [Skill capability designs](../../capabilities/skill/guided-workflows/index.md) reference these owners; a feature packet must not silently replace package-wide requirements or manufacture acceptance from generated files.
 
-The [adoption and workflow refinement](adoption-architecture.design.md) records the December 5 revised architectural brief, reconciled reference findings and design proposals. Its owner-relative [implementation plan](execution/architecture-refinement/architecture-refinement.execution-plan.md) owns delivery scope, actual evidence and limitations. Project management and mandatory PLAN/strict EXECUTE remain preserved; proposed storage/adoption changes are distinct from selected user requirements.
+The [adoption and workflow refinement](adoption-architecture.design.md) records the selected and implemented lean delivery, exact naming, canonical work/evidence and workflow architecture. Project management and mandatory PLAN/strict EXECUTE remain preserved. New defaults and explicit migration remain separate from existing pinned policy.
+
+## Historical context (archived)
+
+The [architecture refinement execution record (archived)](../../../_archive/product/contracts/framework/execution/architecture-refinement/architecture-refinement.execution-plan.md) contains actual delivery, verification, independent review and migration/distribution limits.

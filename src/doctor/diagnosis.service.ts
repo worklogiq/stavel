@@ -141,12 +141,15 @@ export async function diagnoseRepository(
     for (const source of work.sources) inputs[source.path] = source.sha256;
     if (work.state === 'migration-needed')
       findings.push({
-        id: 'migrate-work-schema',
+        id: workOptions.backend === 'markdown' ? 'migrate-work-authority' : 'migrate-work-schema',
         state: 'failed',
         severity: 'warning',
-        message: 'Work schema version 1 has a supported preserving migration to version 2.',
+        message:
+          workOptions.backend === 'markdown'
+            ? work.issues.join('; ')
+            : 'Work schema version 1 has a supported preserving migration to version 2.',
         evidence: work.sources.map((source) => source.path),
-        repairable: true,
+        repairable: workOptions.backend !== 'markdown',
       });
     else if (work.state === 'missing')
       findings.push({
