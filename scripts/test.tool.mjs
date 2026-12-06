@@ -41,6 +41,7 @@ const sources = walk('.');
 if (sources.length === 0) throw new Error('No Node tests were found.');
 mkdirSync('.generated/tests', { recursive: true });
 const outputs = [];
+const isolatedOutputs = [];
 for (const [index, source] of sources.entries()) {
   const outfile = `.generated/tests/${index}-${source.split(/[\\/]/).at(-1).replace(/\.ts$/, '.cjs')}`;
   await build({
@@ -53,13 +54,25 @@ for (const [index, source] of sources.entries()) {
     plugins: [markdownDependency],
     define: { 'import.meta.url': 'undefined' },
   });
-  outputs.push(outfile);
+  // These end-to-end init cases share the checkout's large distribution with
+  // other Git/packaging fixtures. Run their file without competing test files;
+  // its individual assertions and subprocess deadlines stay unchanged.
+  if (source.replaceAll('\\', '/') === 'src/cli/stavel.cli.test.ts') isolatedOutputs.push(outfile);
+  else outputs.push(outfile);
 }
 // Real Git/Node fixtures and their journals share machine resources across files.
 const fileConcurrency = Math.max(1, Math.min(4, availableParallelism() - 1));
-const result = spawnSync(
-  process.execPath,
-  ['--test', `--test-concurrency=${fileConcurrency}`, ...outputs],
-  { stdio: 'inherit' },
-);
-process.exitCode = result.status ?? 1;
+let exitCode = 0;
+for (const [files, concurrency] of [
+  [outputs, fileConcurrency],
+  [isolatedOutputs, 1],
+]) {
+  if (!files.length) continue;
+  const result = spawnSync(
+    process.execPath,
+    ['--test', `--test-concurrency=${concurrency}`, ...files],
+    { stdio: 'inherit' },
+  );
+  if (result.status !== 0) exitCode ||= result.status ?? 1;
+}
+process.exitCode = exitCode;
