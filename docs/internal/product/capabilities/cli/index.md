@@ -62,3 +62,5 @@ The [actionable capture extension](idea-capture/actionable-capture.design.md) ow
 The [linting design](checking/linting.design.md) owns optional aggregation and debt policy; the [delivery evidence](checking/readable-code-linting.verification.md) records its focused checks.
 
 - [init integration](../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.execution-plan.md)
+
+- [configured work-path capture repair](../../../_archive/product/capabilities/cli/idea-capture/configured-work-paths.recon.md) records the Fortitune refusal, narrow destination exception, explicit shared-root amendment and actual creation/preservation tests.

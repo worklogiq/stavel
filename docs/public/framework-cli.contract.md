@@ -10,7 +10,7 @@ updated: "2026-12-05"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
-The executable is stavel. From a built checkout use node dist/stavel.cli.cjs; an exported skill uses node scripts/stavel.cli.cjs. The package identity is @worklogiq/stavel; install version 0.2.0 from npm or use a built checkout or local package artifact for testing. The Markdown framework needs no runtime. Use Node satisfying the package's declared range for the tools and each command's --help for the current options.
+The executable is stavel. From a built checkout use node dist/stavel.cli.cjs; an exported skill uses node scripts/stavel.cli.cjs. The package identity is @worklogiq/stavel; install version 0.3.0 from npm or use a built checkout or local package artifact for testing. The Markdown framework needs no runtime. Use Node satisfying the package's declared range for the tools and each command's --help for the current options.
 
 The selected runtime uses its own complete package or standalone skill assets. An incomplete installation refuses; it does not borrow framework data/version from the caller's checkout or working directory. An explicit --source-root selects a deliberate complete source where the command supports that option. Running the global command does not implicitly switch to a project's dependency.
 
@@ -151,11 +151,15 @@ Packet migrate accepts an explicit one-time batch mapping from provisional slice
 
 ## IDEA capture
 
-New default-profile repositories capture ideas in `docs/internal/ideas/`, selected by `documentation.ownershipRoots.ideas`. An explicit `workflow.ideas.directory` retains owner-relative placement and takes precedence. Capability status files remain the lifecycle owners. Existing records and request-ID retries retain their recorded paths unless explicitly migrated; package installation does not move them or upgrade a pinned baseline.
+New default-profile repositories capture ideas in `docs/internal/ideas/`, selected by `documentation.ownershipRoots.ideas`. An explicit `workflow.ideas.directory` retains owner-relative placement and takes precedence. The selected work backend owns lifecycle state; legacy installations retain capability status authority. Existing records and request-ID retries retain their recorded paths unless explicitly migrated; package installation does not move them or upgrade a pinned baseline.
 
 idea "short thought" captures and registers an original idea in an adopted repository. --input FILE supplies structured text/title/source/requestId/capabilityId/ownerId/contextPath instead; conflicting positional/file/flag values refuse. --capability and --owner resolve actual accepted mappings, --target overrides root detection, and --request-id makes retries preserve the original ID/bytes. Missing setup/input exits 2 without waiting under --json/--non-interactive. Successful capture or an unchanged retry exits 0; invalid/conflicting input exits 1.
 
 Capture writes by default within that narrow explicit request. --preview returns its exact checked plan; --dry-run also preflights with zero target changes. Record and capability registration share one writer/journal, rather than leaving an unregistered draft after an interruption. Existing work commands read the result. IDEA records are recon documents rendered through the effective artifact.idea template/sections with a mandatory exact original-text identity block; capture does not accept a design, ask for stories or execute an idea.
+
+Legacy work may use an explicitly selected registry/status route beneath .stavel-config, such as .stavel-config/work/index.json and .stavel-config/work/research.status.json. Only the exact validated work destinations are writable by capture; configuration inputs, their case aliases and unrelated files remain protected. Preview and dry-run do not create records or registration. A successful unchanged retry proves recognition of an existing identity; test a fresh capture through the actual command to verify creation.
+
+An existing pinned baseline without documentation.ownershipRoots.ideas keeps owner-local placement. Select a shared root through a separate explicit configuration amendment; see the [shared-root migration procedure](../internal/dev/repository-migration.guide.md#select-a-shared-ideas-root-without-upgrading-the-baseline). Updating the package or managed skill does not apply that amendment.
 
 ## Selected local Git guards
 
