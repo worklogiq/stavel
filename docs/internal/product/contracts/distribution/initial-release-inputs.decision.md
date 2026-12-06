@@ -19,7 +19,7 @@ The owner instructed us to finish open implementation and get Stavel ready to pu
 - Adoption: preserve default baseline version 1 and its committed hash. Package/skill refresh never silently upgrades repository baselines.
 - Hosts: preserve selected Codex/Claude Code adapters, user scope by default, explicit optional project scope, explicit refresh and no npm install hook. Discovery, invocation and same-name selection still require actual host evidence.
 - Compatibility: preserve Node >=20.19.0 and the declared Windows/Linux checks on Node 20/22/24/26. Record actual patch versions and skips. Local runs are not remote CI evidence, and untested cells remain explicit.
-- Publication preparation: use the [operator runbook](execution/first-npm-release-validation/rel-01.runbook.md). Manual authenticated publication is a viable initial route; automated publishing is not a prerequisite. Authentication, scope rights, final source revision and candidate acceptance remain unestablished by this selection.
+- Publication preparation: use the operator runbook (archived; see historical context). Manual authenticated publication is a viable initial route; automated publishing is not a prerequisite. Authentication, scope rights, final source revision and candidate acceptance remain unestablished by this selection.
 
 ## Scoped dependency amendment
 
@@ -30,3 +30,7 @@ This supersedes the draft [snapshot contract](dependency-snapshots.contract.md)'
 Existing snapshot/runtime trials support this delivery mechanism, not final candidate acceptance. Current audit found incomplete-runtime fallback and optional build-notice defects; both require correction and fresh verification. Public managed-setup documentation is also being reconciled. Freeze the resulting source and exact package after these changes.
 
 This is an agent-authored scoped interpretation of the continuing preparation instruction, preserving the concrete recommended existing inputs. No host/CI gate, unsupported compatibility claim or publication authority is manufactured.
+
+## Historical context (archived)
+
+- [operator runbook](../../../_archive/product/contracts/distribution/execution/first-npm-release-validation/rel-01.runbook.md)

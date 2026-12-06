@@ -15,13 +15,13 @@ AI-assisted migration or repair: the proposed changes involve nondeterministic a
 
 ## Defining problem and selected boundary
 
-The existing [Git attributes](../../../../../../../.gitattributes) default to LF storage and already preserve specified configuration and hash-bound history. The read-only audit used actual git check-attr and git hash-object --stdin --path without -w. Three active formal pins would fail if their current CRLF bytes were stored as LF:
+The existing [Git attributes](../../../../../../../../.gitattributes) default to LF storage and already preserve specified configuration and hash-bound history. The read-only audit used actual git check-attr and git hash-object --stdin --path without -w. Three active formal pins would fail if their current CRLF bytes were stored as LF:
 
 | Pinned file | Current raw SHA-256 retained | Rejected LF SHA-256 |
 | --- | --- | --- |
 | INIT-00 (archived; see historical context), external prerequisite for managed refresh | 74fe9ea624dd79945313823b8398ee29c1351bf130673433830b71ef732c4179 | 2872b3297f2e411d3452fbdef0ad785152941f57f033b9ff408d1c035e515785 |
 | skill-02 (archived; see historical context), external prerequisite for initialization preparation | 015d5baa80a9728fe5704ec5d09c38a58db0279e4574a884c12c04c75cc03703 | 9b143776509bf242f1e43dbf2d04b0c97866df3e3eca25a7b1e4d7b0379f84b0 |
-| [Framework requirements](../../../framework/framework.requirements.md), completed skill-01 check source | e4fab3a5b3206e3d91a33f074196787c8f6b07e9a4948061f57ed8c2c0a48012 | 0b8fcdee0a68d08404e2a39ba4e46e748dd140ec460d3302e7f922ecf17c4d91 |
+| [Framework requirements](../../../../../../product/contracts/framework/framework.requirements.md), completed skill-01 check source | e4fab3a5b3206e3d91a33f074196787c8f6b07e9a4948061f57ed8c2c0a48012 | 0b8fcdee0a68d08404e2a39ba4e46e748dd140ec460d3302e7f922ecf17c4d91 |
 
 The integration owner selected exact -text exceptions for those three files, the other eight already-complete canonical slices and the historical guided-workflows-delivery.verification.md. There are twelve unique exceptions: all ten completed slices, the framework requirements and that historical closed verification. Existing attributes remain intact. No blanket exception for mutable owner documentation was introduced.
 
@@ -58,6 +58,6 @@ The eight-cell matrix retains its original 461-file fingerprint 84380e7c90cb4139
 
 ## Historical context (archived)
 
-- [skill-02](../../../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/skill-02-managed-core.execution-slice.md)
+- [skill-02](../../../../capabilities/cli/skill-export/execution/managed-skill-delivery/skill-02-managed-core.execution-slice.md)
 
-- [INIT-00](../../../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/init-00.execution-slice.md)
+- [INIT-00](../../../../capabilities/cli/initialization/execution/release-init-integration/init-00.execution-slice.md)

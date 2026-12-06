@@ -3,7 +3,7 @@
 <!-- mdcomposer:meta
 title: "First npm release candidate preparation and acceptance: Macro execution"
 kind: macro-execution
-state: draft
+state: complete
 audience: internal
 owner: "repository-maintainer"
 updated: 2026-11-30
@@ -11,7 +11,7 @@ updated: 2026-11-30
 
 ## Scope and navigation
 
-Read the [owning plan](<first-npm-release-validation.execution-plan.md>), [manifest](<packet.manifest.json>) and [cross-packet coordination](<../../../../capabilities/skill/guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md>). These are draft planned records, not implementation authority or evidence of accepted design.
+Read the [owning plan](<./first-npm-release-validation.execution-plan.md>), [manifest](<./packet.manifest.json>) and [cross-packet coordination](<../../../../../../product/capabilities/skill/guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md>). These are draft planned records, not implementation authority or evidence of accepted design.
 
 ## Derived execution state
 
@@ -20,10 +20,10 @@ Derived from canonical slice execution blocks.
 
 | Slice | Status |
 | --- | --- |
-| [rel-01](rel-01.execution-slice.md) | complete |
-| [rel-02](rel-02.execution-slice.md) | complete |
-| [rel-03](rel-03.execution-slice.md) | complete |
-| [rel-04](rel-04.execution-slice.md) | in-progress |
+| [rel-01](./rel-01.execution-slice.md) | complete |
+| [rel-02](./rel-02.execution-slice.md) | complete |
+| [rel-03](./rel-03.execution-slice.md) | complete |
+| [rel-04](./rel-04.execution-slice.md) | complete |
 <!-- /stavel:generated execution-tracker -->
 
 ## Handoff

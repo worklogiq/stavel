@@ -24,7 +24,7 @@ This is a coordination document, not a fifth machine packet or a second progress
 | Current public onboarding, Mermaid and timeout verification | release-onboarding (archived; see historical context) | manifest (archived; see historical context) | 5 |
 | Shared managed skill install/refresh/removal | managed-skill-delivery (archived; see historical context) | manifest (archived; see historical context) | 5 |
 | First/repeat init integration | release-init-integration (archived; see historical context) | manifest (archived; see historical context) | 5, including subsequent INIT-00 qualification |
-| Candidate and separately authorized registry release | [first-npm-release-validation](../../../../../contracts/distribution/execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md) | [manifest](../../../../../contracts/distribution/execution/first-npm-release-validation/packet.manifest.json) | 4 |
+| Candidate and separately authorized registry release | first-npm-release-validation (archived; see historical context) | manifest (archived; see historical context) | 4 |
 
 All 18 canonical slice blocks initially say planned, with required checks unavailable and no completion evidence. Previously delivered status and diagram source are inputs to verification, not new completed slices invented for this PLAN.
 
@@ -127,3 +127,6 @@ Independent INIT-03 assurance and the [current provisional packed checks](curren
 
 - [release-onboarding](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/release-onboarding.execution-plan.md)
 - [manifest](../../../../../../_archive/product/capabilities/skill/guided-workflows/execution/release-onboarding/packet.manifest.json)
+
+- [first-npm-release-validation](../../../../../../_archive/product/contracts/distribution/execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md)
+- [manifest](../../../../../../_archive/product/contracts/distribution/execution/first-npm-release-validation/packet.manifest.json)

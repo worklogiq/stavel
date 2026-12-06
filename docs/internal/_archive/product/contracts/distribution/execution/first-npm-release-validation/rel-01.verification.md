@@ -3,7 +3,7 @@
 <!-- mdcomposer:meta
 title: "Release preflight preparation verification"
 kind: verification
-state: active
+state: deprecated
 audience: internal
 owner: repository-maintainer
 updated: 2026-12-01
@@ -11,7 +11,7 @@ updated: 2026-12-01
 
 ## Scope and result
 
-The owner authorized EXECUTE with subagents; the integration owner assigned [rel-01](rel-01.execution-slice.md) for documentation and isolated provisional-artifact trials. The [runbook](rel-01.runbook.md) supplies the concrete candidate, install, access, refusal and ambiguous-publication procedures. Preparation verification passed for the bounded existing-build artifact below. This is not acceptance of a final release candidate, a support matrix, authentication/access, host discovery or registry publication. Parent review and integrated repository checks remain separate.
+The owner authorized EXECUTE with subagents; the integration owner assigned [rel-01](./rel-01.execution-slice.md) for documentation and isolated provisional-artifact trials. The [runbook](./rel-01.runbook.md) supplies the concrete candidate, install, access, refusal and ambiguous-publication procedures. Preparation verification passed for the bounded existing-build artifact below. This is not acceptance of a final release candidate, a support matrix, authentication/access, host discovery or registry publication. Parent review and integrated repository checks remain separate.
 
 No build, source implementation, version change, Git/npm tag operation, credential inspection, authenticated npm access command, publication or real agent-home installation was performed. npm pack used ignore-scripts to preserve the existing build while other agents edited source. The working tree was dirty and continued changing; the tested archive predates these new rel-01 documents and cannot represent the final integrated tree.
 
@@ -26,7 +26,7 @@ Runtime: Windows 10.0.26300, Node v20.19.6, npm 10.8.2. Source branch was docs/w
 | scripts/build.tool.mjs | 53d60b0a80579c42b4d30aaea0dc5c3260d25cdc14facb4932ef30c93c3ab6c8 |
 | dist/stavel.cli.cjs | 86d318f230b88847fd2b506e1bf0e608e642c8b5b2054f84b125c5fd3ae078ee |
 | worklogiq-stavel-0.1.0.tgz | 168bccc6cb6d5b6aa09cc89732a9aae50bffb8ddf0f143bce0946258fa6bca95 |
-| [Extracted file inventory](rel-01.artifact-inventory.json) | 58b58b640da94e736bbd954ae0f619459f503f0879284b78618f825d71ab7b21 |
+| [Extracted file inventory](./rel-01.artifact-inventory.json) | 58b58b640da94e736bbd954ae0f619459f503f0879284b78618f825d71ab7b21 |
 | dist/THIRD-PARTY-NOTICES.txt | 125a77cb636762d7da4136ed8552aebd464cf146bf079e53725a06a448e449e5 |
 | Export assets/manifest.json | f9c11ce0d6ba613f5ffa148c740a318395fb736b9285f2e2aaf4590ed7029f79 |
 
