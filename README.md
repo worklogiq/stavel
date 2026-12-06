@@ -34,7 +34,7 @@ stavel doctor --target /path/to/project
 stavel help --json
 ~~~
 
-[Daily workflows](docs/public/workflows.guide.md) covers idea capture, source-backed status and delivery; the [CLI contract](docs/public/framework-cli.contract.md) defines exact options and preservation/refusal behavior. Updating the CLI requires an explicit skill update; see [skill setup](docs/public/skill-installation.guide.md).
+[Daily workflows](docs/public/workflows.guide.md) covers idea capture, source-backed status and delivery; the [CLI contract](docs/public/framework-cli.contract.md) defines exact options and preservation/refusal behavior. After upgrading the npm package, run `stavel update` to refresh saved managed skills from that distribution. This also works outside an adopted repository; it does not migrate repository policy or upgrade a project dependency. See [skill setup](docs/public/skill-installation.guide.md).
 
 ## Recommended workflow
 

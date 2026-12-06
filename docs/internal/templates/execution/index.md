@@ -12,6 +12,7 @@ acceptance: "user:2026-11-25:framework-v02-implementation"
 
 - [execution-plan](execution-plan.template.md)
 - [execution-slice](execution-slice.template.md)
+- [execution response](../../process/prompts/strict.prompt.md#response-format): the shared status-first chat format after code changes in STRICT, EXECUTE and VIBE; does not generate a file
 - [experiment](experiment.template.md)
 - [recon](recon.template.md)
 - [idea capture](idea.template.md): a small recon record registered as planned work

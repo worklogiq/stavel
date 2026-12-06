@@ -161,7 +161,7 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
         skills: inspection,
         questions: [],
         findings: [
-          'Use explicit skills update, conflict resolution or the exact ' +
+          'Use stavel update, conflict resolution or the exact ' +
             'owning journal recovery before init; repository work was not ' +
             'applied.',
         ],

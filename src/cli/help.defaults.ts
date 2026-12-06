@@ -2,6 +2,7 @@ export const help =
   'Usage: stavel <command> [options]\n\nGuided commands (detect ' +
   'project root; explicit --target always wins):\n  init              ' +
   '       Align repository setup and ensure selected host skills.\n  ' +
+  'update                   Refresh saved managed skills from this package.\n  ' +
   'lint [baseline]          Run enabled tools or preview explicit ' +
   'debt capture (--tighten).\n  tracking prepare|references|reconcile ' +
   '--input FILE  Prepare optional issues or reference metadata.\n  ' +

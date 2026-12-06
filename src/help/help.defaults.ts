@@ -129,6 +129,13 @@ export const commands: Array<[string, string, string[], string]> = [
     'stavel export-skill --output exported-skill --dry-run',
   ],
   [
+    'update',
+    'Refresh selected complete managed skills from the executing package; ' +
+      'equivalent to skills update, without npm upgrades or repository migration.',
+    [],
+    'stavel update --preview',
+  ],
+  [
     'skills',
     'Inspect or explicitly install, ensure, update, remove and recover ' +
       'complete managed skills before adoption; user scope is default.',

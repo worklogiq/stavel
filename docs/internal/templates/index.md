@@ -26,6 +26,7 @@ Copy the sections that clarify the task, then remove unused guidance. Do not cre
 | [IDEA issue](execution/idea-issue.template.md) / [TASK issue](execution/task-issue.template.md) | Editable optional external issue drafts; [tracking workflow](../dev/issue-tracking.guide.md) |
 | [Plan](execution/execution-plan.template.md) | Sequence multiple reviewable slices |
 | [Slice](execution/execution-slice.template.md) | Execute a small change with explicit acceptance |
+| [Execution response](../process/prompts/strict.prompt.md#response-format) | Report code changes in STRICT/EXECUTE/VIBE using one shared chat structure |
 | [Test plan](design/test-plan.template.md) | Coordinate verification across boundaries |
 | [Verification](execution/verification.template.md) | Show requirement-level evidence and gaps |
 | [Experiment](execution/experiment.template.md) | Evaluate a hypothesis or required mechanism |

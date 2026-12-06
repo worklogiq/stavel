@@ -63,7 +63,7 @@ export function inspectInitOrchestration(
     if (!['ready', 'missing'].includes(item.state)) {
       const action =
         item.state === 'stale'
-          ? 'Run an explicit managed skills update; init does not refresh silently.'
+          ? 'Run stavel update explicitly; init does not refresh silently.'
           : item.findings.join('; ');
       findings.push({
         domain: 'skills',

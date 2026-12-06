@@ -45,16 +45,27 @@ Project scope cannot be combined with `--user-home`. It stores relative project 
 
 ## Explicit updates and preserving removal
 
-After installing the chosen CLI package version, use that runtime to update the matching selected skills:
+After upgrading the CLI package, refresh the previously selected managed skills from that executing distribution:
+
+~~~sh
+npm install --global @worklogiq/stavel@latest
+stavel update
+~~~
+
+`stavel update` is the top-level form of `stavel skills update`; both call the same managed operation. It works outside an adopted repository and reuses saved user-scoped hosts and destinations. With no saved selection, choose hosts explicitly with `--agent` or answer the supported selection prompt; `--json` and `--non-interactive` never prompt and return exit 2 when selection is missing. It does not install another npm package, upgrade a project dependency or migrate a repository's pinned baseline, documents, templates, work state or Git policy.
+
+For an explicit checkout source, first build it, then run `node dist/stavel.cli.cjs update`. Add `--source-root PATH` only to deliberately select another complete distribution. The result identifies the selected source path, package version and content fingerprint; successful mutation results also identify installed versions. Updating disk files does not establish that an already running host has reloaded or invoked the new skill.
+
+Use preview or dry-run before applying when desired; both are read-only. Existing managed command forms remain supported:
 
 ~~~sh
 stavel skills ensure
-stavel skills update --preview --json > /path/to/skills-update.json
-stavel skills update --plan /path/to/skills-update.json
+stavel update --preview --json > /path/to/skills-update.json
+stavel update --plan /path/to/skills-update.json
 stavel skills remove --agent codex --preview
 ~~~
 
-Ensure installs missing bundles and refuses stale bytes. Explicit update detects changed export content even at the same package version; it preserves unrelated additions and refuses edited owned files or new-asset collisions. An older selected package requires the update-only `--allow-downgrade` choice. For project scope, include its `--scope project --target PATH` options when preparing a new operation.
+Ensure installs missing bundles and refuses stale bytes. Explicit update detects changed export content even at the same package version; it preserves unrelated additions and refuses edited owned files or new-asset collisions. An older selected package requires the update-only `--allow-downgrade` choice. For project scope, use `stavel update --scope project --target PATH`; this reads the saved selections in that project anchor and leaves user-scoped skills untouched. Update does not scan other homes or select previously unselected hosts automatically.
 
 Remove applies only when explicitly invoked without preview/dry-run. It removes unchanged owned files and reports retained edits/additions. A manual export, unknown receipt or unrelated same-name skill is not silently adopted as managed ownership. Preserve the installation and ownership evidence. For a manual folder without a managed receipt, deliberately move the complete folder aside before a fresh managed install if that is your chosen migration. Diagnose unknown receipts and active journals instead of deleting them to suppress a refusal. No force-overwrite or automatic legacy takeover is provided.
 

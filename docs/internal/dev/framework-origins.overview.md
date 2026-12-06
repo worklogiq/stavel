@@ -20,6 +20,24 @@ The [code-quality philosophy](../philosophies/code-quality.philosophy.md) now ma
 
 MenuLogiq's filename linter has a legacy allowlist with stale-entry checks, while its file-length command uses a default 500-line warning and optional warning-count budget. These are reference implementations inspected during exploration, not newly copied Stavel tools. Stavel now provides configurable glob limit overrides, file/line-width debt ratcheting and the optional `stavel lint` command, documented in the [portable linting guide](../../public/linting.guide.md). Existing code-quality/catalog membership supplies the portable philosophy; no new asset or application-specific tool was silently added to exports.
 
+## December 5 structured execution-response exploration
+
+Source: user:2026-12-05:explore-structured-execution-responses. At the same clean MenuLogiq commit e01c01e49a40e4565abed3bebae87ce36eb31c98, the owner requested comparison of execution-slice and chat-response templates. Inspected sources are docs/internal/prompts/execution-strict-mode-c.prompt.md, execution-script-executor.prompt.md, execution-script-guide.prompt.md and execution-script-author.prompt.md, plus docs/internal/templates/execution/execution-prompt.template.md, execution-slices.template.md, macro-execution.template.md and project-phase-status.template.md. Their actual response patterns are embedded in the STRICT prompt; the guide prompt explicitly consumes executor replies to propose continuation prompts.
+
+The source-only response exploration at docs/internal/_archive/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md and its owner-local candidate template capture that reporting/handoff concept. They do not import MenuLogiq's app-specific checks or blanket blocking policy. No new portable asset, active prompt change, accepted response configuration or native-agent behavior claim is introduced in this exploration. Portable extraction, skill routing and real host verification remain a subsequent selected slice.
+
+## December 5 architecture-refinement instruction
+
+Source: user:2026-12-05:refine-stavel-architecture. The source-only architecture refinement at docs/internal/product/contracts/framework/adoption-architecture.design.md reconciles actual MenuLogiq/Fortitune evidence and the interrupted implementation. The owner explicitly preserves native project management as a core capability while making participation in its storage optional. Workflow policy and mode/skill guidance now establish sufficient PLAN followed by strict EXECUTE as the minimum implementation boundary, including VIBE, and accept sufficient authoritative external context without duplicate native registration. These are direct user requirements, not claims that MenuLogiq alone establishes the desired framework architecture.
+
+The broader distribution, taxonomy/naming, evidence/storage and adopter-migration proposals remain separately identified in that owner. Existing pinned baselines and historical evidence have not been migrated merely by changing guidance. Framework manuals legitimately remain Stavel-owned; the proposed adoption correction must distinguish those from repository-owned policies instead of deleting the source framework knowledge.
+
+## December 6 execution-response integration
+
+Source: user:2026-12-06:implement-structured-execution-responses. Archived MenuLogiq auth-boundary, core-entity-tag-library, workflow-template-parameters and service-oriented-express-runtime-split execution prompts require a status-first report with changed files, slice-specific results, commands, governing docs/boundaries and actual tracker synchronization. Stavel now keeps that shared chat structure in the already packaged STRICT prompt; the source skill, EXECUTE, VIBE and template navigation route to it. COMPLETE/PARTIAL/BLOCKED retain Stavel's scoped outcome meanings rather than importing OK or a blanket stop policy.
+
+The owner-selected cadence applies after code changes, including incomplete iterations; requirements discussion can remain conversational. No new document kind, runtime schema, catalog entry, adopter file, tracking requirement or per-response artifact was added. The former owner-local candidate is deprecated, leaving one canonical format. Runtime/export checks and observed agent use remain distinct evidence; the actual source-only execution record is docs/internal/_archive/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md.
+
 ## Extraction map
 
 | Source family in MenuLogiq | Portable owner | Deliberately left local |

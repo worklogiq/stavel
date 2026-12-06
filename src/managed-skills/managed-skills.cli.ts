@@ -7,12 +7,12 @@ import { applyManagedSkills } from './managed-skills.service.js';
 import type {
   ManagedSkillHost,
   ManagedSkillScope,
-  ManagedSkillsInspection,
   ManagedSkillsOptions,
   ManagedSkillsPlan,
 } from './managed-skills.types.js';
 import { planManagedSkills } from './planning.service.js';
 import { readManagedSkillsRecovery, recoverManagedSkills } from './recovery.service.js';
+import { humanInspection, renderMutation } from './managed-output.cli.js';
 
 export const actions = [
   'inspect',
@@ -71,41 +71,6 @@ export function hosts(value: string): ManagedSkillHost[] {
       '--agent must select codex and/or claude-code once each, separated by commas',
     );
   return selected as ManagedSkillHost[];
-}
-
-export function line(value: string): string {
-  return value.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
-}
-
-export function humanInspection(report: ManagedSkillsInspection): string {
-  const output = [`Stavel skills (${report.scope}): ${line(report.root)}`];
-  if (report.inputRequired)
-    output.push(
-      'Host selection is required. Use --agent codex,claude-code to ' + 'select one or both hosts.',
-    );
-  for (const item of report.installations) {
-    output.push(`${item.host}: ${item.state} — ${line(item.absoluteDestination)}`);
-    for (const finding of item.findings) output.push(`  Finding: ${line(finding)}`);
-    if (item.additions.length) output.push(`  Unowned additions: ${item.additions.length}`);
-    if (item.state === 'stale')
-      output.push('  Use skills update explicitly to refresh this installation.');
-  }
-  if (report.recovery) {
-    output.push(
-      'Recovery required: ' +
-        line(report.recovery.journal) +
-        '; ' +
-        (report.recovery.managedPlanAvailable
-          ? 'the original managed plan is available in the journal. Use skills ' +
-            'resume or skills rollback with --journal and an explicit ' +
-            '--user-home or project --scope/--target.'
-          : 'use the retained original --plan with skills resume or skills rollback.'),
-    );
-    if (report.recovery.finding)
-      output.push(`  Recovery finding: ${line(report.recovery.finding)}`);
-  }
-  output.push(...report.notes);
-  return output.join('\n') + '\n';
 }
 
 export function verifySelection(wrapper: ManagedSkillsPlan, values: Record<string, string>): void {
@@ -221,16 +186,23 @@ export function applyMutation(
 export async function runManagedSkillsCli(request: ManagedSkillsCliRequest): Promise<number> {
   const { values, flags, out } = request;
   if (flags.has('help') || flags.has('h')) {
+    const update = request.command === 'update';
+    const selectedHelp = update
+      ? 'Usage: stavel update [options]\nRefresh selected complete managed skills ' +
+        'from this Stavel distribution; equivalent to stavel skills update.\n' +
+        'No npm package upgrade or repository migration is performed.' +
+        help.slice(help.indexOf('\n\n'))
+      : help;
     out(
       flags.has('json')
         ? jsonText({
-            command: 'skills',
-            subcommands: actions,
+            command: update ? 'update' : 'skills',
+            subcommands: update ? [] : actions,
             hosts: supportedHosts,
             defaultScope: 'user',
-            help,
+            help: selectedHelp,
           })
-        : help,
+        : selectedHelp,
     );
     return 0;
   }
@@ -397,8 +369,8 @@ export async function runManagedSkillsCli(request: ManagedSkillsCliRequest): Pro
       confirmed: true,
       instruction:
         values.instruction ??
-        'cli:stavel skills ' +
-          action +
+        'cli:stavel ' +
+          (request.command === 'update' ? 'update' : 'skills ' + action) +
           '; scope=' +
           scope +
           '; agents=' +
@@ -426,50 +398,6 @@ export async function runManagedSkillsCli(request: ManagedSkillsCliRequest): Pro
   return applyMutation(action, wrapper, request);
 }
 
-export function renderMutation(
-  action: string,
-  wrapper: ManagedSkillsPlan,
-  result: ReturnType<typeof applyManagedSkills>,
-  out: (text: string) => void,
-  json: boolean,
-): void {
-  const state = wrapper.residuals.length
-    ? 'completed-with-residuals'
-    : result.changed
-      ? 'complete'
-      : 'unchanged';
-  if (json)
-    out(
-      jsonText({
-        state,
-        operation: action,
-        root: wrapper.root,
-        scope: wrapper.request.scope,
-        hosts: wrapper.request.hosts,
-        residuals: wrapper.residuals,
-        result,
-      }),
-    );
-  else
-    out(
-      'Managed skills ' +
-        action +
-        ': ' +
-        state +
-        ' (' +
-        wrapper.request.scope +
-        '); ' +
-        `${result.changed}` +
-        ' file changes.\n' +
-        wrapper.request.hosts.join(', ') +
-        ': ' +
-        line(wrapper.root) +
-        '\n' +
-        (wrapper.residuals.length
-          ? `Preserved residuals:\n${wrapper.residuals.map(line).join('\n')}\n`
-          : '') +
-        'Host discovery and invocation remain unverified.\n',
-    );
-}
+export { line, humanInspection, renderMutation } from './managed-output.cli.js';
 
 export type { ManagedSkillsCliRequest } from './managed-cli.types.js';

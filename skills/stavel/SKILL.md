@@ -1,6 +1,6 @@
 ---
 name: stavel
-description: Bootstrap, adopt, migrate, or apply the Stavel repository workflow with project-aware questions, documentation conventions, packaged checks, and evidence review. Use when the user requests this framework or an adopted repository routes work through it.
+description: Apply Stavel's repository-native engineering and development-management workflows, including adoption, planning, strict execution, project management, and packaged tools. Use when the user requests Stavel or an adopted repository routes work through it.
 ---
 
 # Stavel
@@ -17,10 +17,21 @@ In an exported skill the generic documents are under assets/framework/docs/inter
 - Historical context: read assets/framework/docs/internal/dev/repository-history.guide.md.
 - Questions and project choices: read assets/framework/docs/internal/dev/agent-questions.guide.md and the packaged decision catalog.
 - Implementation/review: follow the adopted repository's actual mode prompts, requirements and verification owners.
+- Managed skill installation/refresh: read assets/framework/docs/public/skill-installation.guide.md.
+
+For an explicitly selected upgrade, npm install --global @worklogiq/stavel@latest updates the CLI package; stavel update then refreshes saved managed skill selections from that executing distribution. Both stavel update and stavel skills update use the same complete-bundle operation. They do not install another npm package, change a project dependency, migrate repository governance or prove a running host reloaded the skill. Preserve conflicts, user additions, source/scope selection and recovery; use preview/dry-run when requested. Do not refresh the real installed skill without actual task authorization.
+
+Stavel provides engineering governance and native project management; using its tracking storage is optional when authoritative external or existing repository context suffices. Accept external stories, requirements, designs, plans and implementations at the relevant workflow entrypoint without requiring duplicate native records. Recommend the complete applicable lifecycle for substantial work.
+
+Before implementation, establish a proportionate PLAN and then EXECUTE in STRICT MODE, including within VIBE or direct STRICT use. Assess sufficient existing plans instead of recreating them. Preserve governing intent and defining mechanisms; material conflicts return affected work to DESIGN/PLAN before resuming. Small changes can plan concisely without a formal packet. Verification is required even without a separate REVIEW invocation. CLOSE uses the REVIEW closure/handoff guidance and applicable checked operations; it does not grant external permissions.
+
+After code changes in STRICT, EXECUTE or VIBE, read and use the Response format section in `assets/framework/docs/internal/process/prompts/strict.prompt.md`, including unfinished work and handoffs. It starts with STATUS and reports changed files, outcomes, governing docs, actual checks, boundaries, tracking, remaining work and next action. Keep the fields concise; requirements-only discussion can remain conversational. Report actual evidence and mark absent tracking not applicable rather than inventing records or verification.
 
 For help, run the packaged node scripts/stavel.cli.cjs help and explain its workflow summary using the host's supported invocation. For a requested mode read assets/framework/docs/internal/process/prompts/index.md and only the relevant prompt. DESIGN produces design documents; PLAN prepares execution; EXECUTE implements with STRICT MODE. EXPERIMENT includes learning/POCs; VIBE combines the activities with contemporaneous records and philosophy fidelity. Stories may enter EXPLORE/DESIGN or emerge from PLAN, as chosen per task or repository.
 
 PHILOSOPHY (case-insensitive) updates the relevant philosophy and indexes under the PHILOSOPHY prompt. TASK captures actionable intent under the TASK prompt, preserving identity when promoting an idea. These workflows honor repository policy and actual user authorization.
+
+An explicitly selected engineering reference takes precedence over generic starting philosophies. Inspect its actual guidance and enforcement, preserve applicable detail and normative strength with necessary adaptations, and establish one coherent local philosophy authority with concise source provenance. Do not create a competing generic hierarchy or default per-file adaptation ledgers.
 
 For IDEA/TASK external tracking, read assets/framework/docs/internal/dev/issue-tracking.guide.md. Ask on first use unless already answered; explicit disabled settles the choice. Local shell capture stays local. Review the separate draft and require scoped authorization before a host transport creates an issue; preserve uncertain receipts rather than retrying creation blindly.
 

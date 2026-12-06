@@ -1525,10 +1525,147 @@
       "status": "planned",
       "title": "Optional best-practice philosophy packs for languages and frameworks",
       "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-06T00:45:01.297Z",
+        "fingerprint": "1ab503561647ebf05fd8a5b0f73667534b0cb451277167a9ee758074643ab435",
+        "ownerId": "guided-workflows",
+        "requestId": "idea-repo-based-philosophy-shareables-2026-12-05",
+        "schemaVersion": 1,
+        "source": "user:2026-12-05:repo-based-philosophy-shareables"
+      },
+      "history": [
+        {
+          "at": "2026-12-06T00:45:01.297Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-06T00:45:01.297Z",
+              "fingerprint": "1ab503561647ebf05fd8a5b0f73667534b0cb451277167a9ee758074643ab435",
+              "ownerId": "guided-workflows",
+              "requestId": "idea-repo-based-philosophy-shareables-2026-12-05",
+              "schemaVersion": 1,
+              "source": "user:2026-12-05:repo-based-philosophy-shareables"
+            },
+            "id": "idea-repository-hosted-shareable-philosophy-packs-962691e1a359",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "../../../ideas/idea-repository-hosted-shareable-philosophy-packs-962691e1a359.recon.md",
+            "sourceIdea": "../../../ideas/idea-repository-hosted-shareable-philosophy-packs-962691e1a359.recon.md",
+            "status": "planned",
+            "title": "Repository-hosted shareable philosophy packs",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-repository-hosted-shareable-philosophy-packs-962691e1a359",
+      "implementationStatus": "not-started",
+      "mode": "IDEA",
+      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+      "phase": "exploration",
+      "record": "../../../ideas/idea-repository-hosted-shareable-philosophy-packs-962691e1a359.recon.md",
+      "sourceIdea": "../../../ideas/idea-repository-hosted-shareable-philosophy-packs-962691e1a359.recon.md",
+      "status": "planned",
+      "title": "Repository-hosted shareable philosophy packs",
+      "workType": "idea"
+    },
+    {
+      "blockers": [],
+      "history": [
+        {
+          "at": "2026-12-06T04:33:47.552Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "not-started",
+            "mode": "EXPLORE",
+            "nextAction": "Review the MenuLogiq comparison and owner-local response-template candidate; select a bounded design/implementation slice for canonical template, mode/skill routing, portable catalog membership and actual agent-response trials. Current skill behavior is unchanged.",
+            "phase": "exploration",
+            "record": "guided-workflows/structured-execution-responses.recon.md",
+            "source": "user:2026-12-05:explore-structured-execution-responses",
+            "status": "active",
+            "title": "Structured STRICT and VIBE execution responses",
+            "workType": "initiative"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-06T04:41:14.342Z",
+          "changes": {
+            "nextAction": "Owner selected structured replies whenever code is changed; requirements-only discussion stays conversational. Review the owner-local template and select its canonical format, mode/skill routing, portable catalog membership and actual agent trials. No runtime or exported skill change has been implemented.",
+            "reportingCadenceSource": "user:2026-12-05:structured-responses-after-code-changes"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-06T06:14:17.000Z",
+          "changes": {
+            "implementationSource": "user:2026-12-06:implement-structured-execution-responses",
+            "implementationStatus": "in-progress",
+            "mode": "VIBE",
+            "nextAction": "Implement the owner-selected archived-slice response structure in the existing STRICT prompt, route skill/EXECUTE/VIBE to it, retire the old draft, then verify complete export and an isolated agent trial.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-06T06:35:41.967Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Status-first response format is implemented in STRICT and routed from skill/EXECUTE/VIBE; source/export/agent checks passed. Full parallel suite timing failures and successful isolated reruns remain explicitly recorded. Installed-skill refresh is separately selected; future override or guide work needs its own scope.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "guided-workflows/structured-execution-responses.recon.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-06T06:38:22.345Z",
+          "changes": {
+            "nextAction": "Canonical status-first response format is implemented and verified; completed delivery record archived. Retain the documented full-suite timing limits and isolated passing reruns. Refresh installed skills only when explicitly selected.",
+            "record": "../../../_archive/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md",
+            "recordArchive": {
+              "from": "docs/internal/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md",
+              "source": "user:2026-12-06:implement-structured-execution-responses",
+              "sourceSha256": "6df8792ce12978195000eef13f8b7a5008a8afa737a8cc5c2d618e0b07ff321e",
+              "to": "docs/internal/_archive/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md"
+            }
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "structured-execution-responses",
+      "implementationSource": "user:2026-12-06:implement-structured-execution-responses",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Canonical status-first response format is implemented and verified; completed delivery record archived. Retain the documented full-suite timing limits and isolated passing reruns. Refresh installed skills only when explicitly selected.",
+      "phase": "closed",
+      "record": "../../../_archive/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md",
+      "recordArchive": {
+        "from": "docs/internal/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md",
+        "source": "user:2026-12-06:implement-structured-execution-responses",
+        "sourceSha256": "6df8792ce12978195000eef13f8b7a5008a8afa737a8cc5c2d618e0b07ff321e",
+        "to": "docs/internal/_archive/product/capabilities/skill/guided-workflows/structured-execution-responses.recon.md"
+      },
+      "reportingCadenceSource": "user:2026-12-05:structured-responses-after-code-changes",
+      "source": "user:2026-12-05:explore-structured-execution-responses",
+      "status": "completed",
+      "title": "Structured STRICT and VIBE execution responses",
+      "workType": "initiative"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-06T00:10:45.395Z"
+  "updated": "2026-12-06T06:38:22.345Z"
 }
