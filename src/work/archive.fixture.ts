@@ -40,7 +40,10 @@ export function fixture(
   custom = false,
   configure?: (config: FrameworkConfig) => void,
 ) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-work-archive-'));
+  // The CLI resolves native path casing before the subprocess hooks compare paths.
+  const root = fs.realpathSync.native(
+    fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-work-archive-')),
+  );
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const config: FrameworkConfig = JSON.parse(
     fs.readFileSync('config/default.profile.json', 'utf8'),
