@@ -30,6 +30,7 @@ The [shared ideas-home amendment](../../../decisions/shared-ideas-home.decision.
 | [CLI help and capability discovery](help/help.design.md) | help; --help; -h |
 | [Diagnosis and reviewed repair](doctor/doctor.design.md) | doctor; bounded preview/repair |
 | [Work records, queries and schema upgrades](work-management/work-management.design.md) | status; work list/create/update/migrate/apply/recover |
+| [Standalone work archival](work-management/standalone-archive.design.md) | work archive; checked physical placement independent of work disposition |
 | [IDEA capture](idea-capture/idea-capture.design.md) | idea; aligned capture, preview and stable retry |
 
 ## Shared services and delivery

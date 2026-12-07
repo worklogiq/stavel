@@ -301,6 +301,12 @@ export { planWorkMigration } from './work/migration.service.js';
 export { readWork } from './work/reader.service.js';
 export { summarizeWork } from './work/summary.service.js';
 export { planWorkUpdate } from './work/update.service.js';
+export { planWorkArchive } from './work/archive.service.js';
+export type {
+  WorkArchiveInput,
+  WorkArchiveOptions,
+  WorkArchiveFacts,
+} from './work/archive.types.js';
 export type {
   WorkApplyResult,
   WorkCapability,

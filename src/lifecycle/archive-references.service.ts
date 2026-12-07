@@ -5,12 +5,12 @@ import {
   digest,
   fileBytes,
   jsonText,
-  walkFiles,
+  repositoryFiles,
 } from '../filesystem/filesystem.service.js';
 
 import { executionSources } from './execution-evidence.service.js';
 import { parseExecution, plain } from './execution-validation.service.js';
-import type { ArchiveReferenceEvent, SourceReference } from './lifecycle.types.js';
+import type { ArchiveOrigin, ArchiveReferenceEvent, SourceReference } from './lifecycle.types.js';
 import { readExecutionPacket } from './packet-reading.service.js';
 import { executionBlock } from './packet-rendering.service.js';
 import { evidenceLocator } from './source-reference.service.js';
@@ -18,17 +18,23 @@ import { manifestContent } from './packet-graph.service.js';
 
 export function renderArchiveReferences(
   root: string,
-  manifestFile: string,
-  current: ReturnType<typeof readExecutionPacket>,
+  manifestFile: string | undefined,
+  current: ReturnType<typeof readExecutionPacket> | undefined,
   mapping: Record<string, string>,
   contents: Map<string, Buffer>,
   inputs: Record<string, string | null>,
   sourceReferences: SourceReference[] = [],
+  origin?: ArchiveOrigin,
 ): void {
+  const selectedOrigin = origin ?? (current ? { packetId: current.manifest.id } : undefined);
+  if (!selectedOrigin)
+    throw new Refused(
+      'archive reference rendering requires an actual packet or qualified work origin',
+    );
   const records = new Map<string, ReturnType<typeof readExecutionPacket>>([
-    [manifestFile, current],
+    ...(manifestFile && current ? [[manifestFile, current] as const] : []),
   ]);
-  for (const name of walkFiles(root).filter(
+  for (const name of repositoryFiles(root).filter(
     (name) => path.posix.basename(name) === 'packet.manifest.json' && name !== manifestFile,
   )) {
     const bytes = fileBytes(root, name)!;
@@ -61,6 +67,18 @@ export function renderArchiveReferences(
     }
   }
   for (const record of records.values()) {
+    if (
+      !manifestFile &&
+      [
+        record.manifest.macro,
+        record.manifest.plan,
+        ...record.manifest.stories,
+        ...record.manifest.slices.map((slice) => slice.path),
+      ].some((name) => name && mapping[name])
+    )
+      throw new Refused(
+        'standalone archive would split packet authority; use packet archive for its delivery documents',
+      );
     Object.assign(inputs, record.inputs);
     sourceReferences.push(...record.sourceReferences);
   }
@@ -95,7 +113,7 @@ export function renderArchiveReferences(
           const next = structuredClone(state),
             event: ArchiveReferenceEvent = {
               kind: 'archive-reference-rebase',
-              packetId: current.manifest.id,
+              ...selectedOrigin,
               changes: [],
             };
           const proofName = (source: string) =>
@@ -162,7 +180,7 @@ export function renderArchiveReferences(
         const manifest = structuredClone(record.manifest),
           event: ArchiveReferenceEvent = {
             kind: 'archive-reference-rebase',
-            packetId: current.manifest.id,
+            ...selectedOrigin,
             changes: [],
           };
         manifest.designs.forEach((source) => {
@@ -226,7 +244,7 @@ export function renderArchiveReferences(
           source.path = after.path;
           source.sha256 = after.sha256;
         });
-        if (filename === manifestFile) {
+        if (manifestFile && filename === manifestFile) {
           manifest.archive = {
             sourceHome: path.posix.dirname(manifestFile),
             sourceHashes: { ...inputs },

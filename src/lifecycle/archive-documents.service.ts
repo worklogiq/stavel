@@ -8,12 +8,13 @@ import {
   contained,
   digest,
   fileBytes,
-  walkFiles,
+  repositoryFiles,
 } from '../filesystem/filesystem.service.js';
 import type { FrameworkConfig } from '../framework.types.js';
 import { rewriteMarkdownLinks } from '../markdown/markdown.service.js';
 import { rebaseMarkdownWorkReferences } from '../work/markdown-record.service.js';
 import { transformOutsideEvidence } from './source-reference.service.js';
+import { outsideCaptureIdentity } from '../work/archive-text.service.js';
 
 export function packetFiles(root: string, home: string): string[] {
   const result: string[] = [];
@@ -32,7 +33,7 @@ export function packetFiles(root: string, home: string): string[] {
   return result;
 }
 
-export function archivedMetadata(text: string, outcome?: 'complete' | 'deprecated'): string {
+export function archivedMetadata(text: string, outcome?: string): string {
   const original = parseMetadata(text).data.state;
   if (typeof original !== 'string') return text;
   const state =
@@ -124,10 +125,11 @@ export function archiveReferenceChanges(
   mapping: Record<string, string>,
   config: FrameworkConfig,
   inputs: Record<string, string | null>,
+  excluded: Set<string> = new Set(),
 ): Array<{ path: string; content: string; reason: string }> {
   const changes: Array<{ path: string; content: string; reason: string }> = [];
-  for (const name of walkFiles(root).filter(
-    (name) => name.endsWith('.md') && !name.startsWith(`${home}/`),
+  for (const name of repositoryFiles(root).filter(
+    (name) => name.endsWith('.md') && !name.startsWith(`${home}/`) && !excluded.has(name),
   )) {
     const bytes = fileBytes(root, name)!;
     inputs[name] = digest(bytes);
@@ -135,7 +137,7 @@ export function archiveReferenceChanges(
     const text = rebaseMarkdownWorkReferences(original, mapping, name);
     if (name.startsWith(`${archiveRoot}/`)) {
       const content = transformOutsideEvidence(text, (outside) =>
-        rewriteMarkdownLinks(outside, name, name, mapping),
+        outsideCaptureIdentity(outside, (body) => rewriteMarkdownLinks(body, name, name, mapping)),
       );
       if (content !== original)
         changes.push({
@@ -160,14 +162,18 @@ export function archiveReferenceChanges(
     const active = split < 0 ? text : text.slice(0, split) + text.slice(end),
       oldHistory = split < 0 ? '' : text.slice(split, end);
     let historical: string[] = [];
-    const updated = transformOutsideEvidence(active, (outside) => {
-      const result = historicalLinks(outside, name, mapping);
-      historical = result.historical;
-      return result.content;
-    });
+    const updated = transformOutsideEvidence(active, (outside) =>
+      outsideCaptureIdentity(outside, (body) => {
+        const result = historicalLinks(body, name, mapping);
+        historical.push(...result.historical);
+        return result.content;
+      }),
+    );
     let history = oldHistory
       ? transformOutsideEvidence(oldHistory, (outside) =>
-          rewriteMarkdownLinks(outside, name, name, mapping),
+          outsideCaptureIdentity(outside, (body) =>
+            rewriteMarkdownLinks(body, name, name, mapping),
+          ),
         )
       : '';
     if (!historical.length && history === oldHistory && text === original) continue;

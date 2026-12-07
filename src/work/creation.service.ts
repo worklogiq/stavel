@@ -25,6 +25,10 @@ export function createWorkPlan(
   input: WorkCreateInput,
   projected?: ProjectedWorkFiles,
 ): WorkPlan {
+  if (input.item && Object.hasOwn(input.item, 'archive'))
+    throw new Refused(
+      'work create cannot import archive facts; use supported archival or a preserving migration',
+    );
   if (options.backend === 'markdown') return createMarkdownWork(options, input, projected);
   const { target, registryFile, runtimeDirectory } = settings(options);
   identity(input.capabilityId, 'capabilityId');

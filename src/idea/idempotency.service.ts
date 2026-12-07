@@ -118,7 +118,12 @@ export function existingRequest(
     root,
     questions: [],
     id: match.item.id,
-    recordPath,
+    recordPath: match.item.archive
+      ? sourceName(root, match.sourceFile, match.item.record)
+      : recordPath,
+    ...(match.item.archive && sourceName(root, match.sourceFile, match.item.record) !== recordPath
+      ? { sourceRecordPath: recordPath }
+      : {}),
     capabilityId: match.capabilityId,
     ownerId: capture.ownerId,
   };

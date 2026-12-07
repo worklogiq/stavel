@@ -123,6 +123,36 @@ Configuration resolves through config explain, using a committed pinned .stavel-
 
 Markdown-native capture owns original intent and stable identity. A linked execution plan becomes the delivery authority; slices own results and progress is derived. Optional coordination does not duplicate slice completion. Architecture, infrastructure, tooling and concepts can own work without a fictitious capability. Reports remain transient human/JSON views. Existing external story/assignment authority can remain external while repository design and execution records own technical intent and evidence.
 
+## Standalone work archival
+
+`stavel work archive --id ID --instruction SOURCE [--capability OWNER] [--companion PATH] [--replacement ID] [--preview|--apply]` archives one existing standalone IDEA/TASK/work record. `--capability` selects its actual legacy capability or Markdown owner when IDs are ambiguous. Default behavior and `--preview` return a non-writing, hash-checked MigrationPlan. `--apply --dry-run` preflights without creating directories, locks or journals. `--apply` writes through the shared journaled migration writer. Do not combine preview and apply.
+
+For multiple companions or an owner-qualified replacement, use `--input FILE` with this shape (paths are literal, repository-relative; no globs):
+
+```json
+{
+  "id": "idea-existing-id",
+  "ownerId": "research",
+  "instruction": "user:archive-duplicate",
+  "companions": ["docs/internal/ideas/unpublished-issue.recon.md"],
+  "replacement": { "id": "idea-replacement-id", "ownerId": "research" }
+}
+```
+
+`id` and `instruction` are required. `ownerId`, `companions`, `replacement` and `documentState` are optional. Direct selection options cannot be mixed with an input file. `--companion` selects one document; use the array for several rather than repeating an option. Configuration, owner authority, another work identity and packet-owned delivery documents cannot be selected as companions. No issue transport runs and no external issue is closed or deleted.
+
+The effective backend, work routing, documentation roots/naming and `documentation.archive` policy govern the operation. The destination mirrors each source relative to its most specific configured documentation/work root beneath the selected archive root. It preserves the filename; incompatible selected naming refuses rather than inventing a migration. The default historical document state is deprecated, or a uniquely configured non-complete historical state; select `documentState` if ambiguous. Archival never changes work status, phase, implementation status, original capture payload/source, stable ID or request ID. It records physical `archive` facts and history separately. An unimplemented archived idea remains unimplemented. Generic work update cannot replace those archive facts.
+
+Legacy JSON retains its registry/status authority, including configured `.stavel-config/work` paths. Markdown retains one native identity at its archived path; the selected archive root participates in discovery. No backend/configuration migration or parallel status authority is created. Current record/sourceIdea/tracker references follow the move. Active Markdown links move into the configured historical heading. Original historical capture/evidence blocks and hashes remain intact; supported mutable whole-file proof pins are rebased only after original validation, with an explicit work-origin reference-history event retaining prior hashes. Git/retained-object proofs retain their original content identity. An explicitly selected replacement's document bytes remain unchanged; conflicting incoming references refuse for separate resolution.
+
+For a promoted task, its original IDEA source is separately verified and bound. It moves only when explicitly selected as a companion; another work's capture cannot be selected. Archived request-ID retries return the current archived `recordPath`; `sourceRecordPath`, when different, identifies the immutable original intent source. Archive facts and proof-rebase events retain the owner-qualified work identity. Archive destinations must remain visible to repository discovery and cannot be Git-ignored; relevant repository ignore files are checked inputs.
+
+Save the preview JSON outside the governed inputs, then use `stavel apply --plan FILE [--dry-run]`. Plans bind the original target, effective configuration, source bytes, Markdown discovery inventory and destination absence. Changed inputs, unsafe paths/symlinks, collisions, ambiguous/shared authority and unsupported proof graphs refuse before application. Preview JSON contains exact create/update/delete operations and content hashes. Saved-plan application remains the generic `apply` command, not `work apply` (which accepts WorkPlans).
+
+After interruption, use the returned journal or `.stavel/runtime/writer.lock` journal pointer with `stavel migrate resume --target PATH --journal FILE` or `migrate rollback`. Do not delete the lock or manually move records to bypass recovery. An already applied archive retry returns an empty plan/zero changes without duplicate history. Archived request-ID capture retries resolve to the archived identity. Explicitly changed companions/replacement refuse on retry; restore/rehome is a separate future workflow. A rolled-back operation can be freshly planned. Frozen historical migration records and live packet-backed work refuse with their preserving workflow requirement; use packet archive for closed delivery packets.
+
+An agent may invoke supported deterministic writers without `--performed-by agent`. That flag denotes AI-authored semantic transformation, not caller identity. Ordinary work create/update/migrate/apply/recover retain the provenance refusal for that flag; it does not expose a general semantic repair workflow. Archive uses the shared migration provenance boundary and, when explicitly selected as agent-assisted, requires its instruction and emits/persists the nondeterminism warning. `doctor --repair` remains allowlisted mechanical repair, not arbitrary record rewriting.
+
 ## Readable work status
 
 stavel status prints a concise read-only summary of the configured work registry: total/open/completed/cancelled counts, open initiatives, and open ideas. Each open item shows its capability-qualified ID, declared status, phase, mode, implementation status, next action, blockers and repository-relative record/tracker/status-source paths. Completed and cancelled items are counted but omitted from the open lists. Other selected status values remain open; a closed phase or checked execution list does not cause inferred completion.

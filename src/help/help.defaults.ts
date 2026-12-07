@@ -63,7 +63,7 @@ export const commands: Array<[string, string, string[], string]> = [
   [
     'work',
     'Read and manage the selected native work backend and canonical records.',
-    ['list', 'create', 'update', 'migrate', 'apply', 'recover'],
+    ['list', 'create', 'update', 'archive', 'migrate', 'apply', 'recover'],
     'stavel work list',
   ],
   [

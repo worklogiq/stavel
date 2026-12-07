@@ -27,11 +27,18 @@ export function validateReferenceHistory(value: unknown): void {
     if (
       !plain(event) ||
       event.kind !== 'archive-reference-rebase' ||
-      !meaningful(event.packetId) ||
+      Object.hasOwn(event, 'packetId') === Object.hasOwn(event, 'workId') ||
       !Array.isArray(event.changes)
     )
       throw new Refused('unsupported archive reference history event');
-    safeId(event.packetId);
+    if (Object.hasOwn(event, 'packetId')) safeId(event.packetId as string);
+    else if (
+      !meaningful(event.workId) ||
+      !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(event.workId) ||
+      !meaningful(event.workOwnerId) ||
+      !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(event.workOwnerId)
+    )
+      throw new Refused('invalid archive work identity');
     for (const change of event.changes) {
       if (!plain(change)) throw new Refused('invalid archive reference history change');
       for (const source of [change.from, change.to]) {

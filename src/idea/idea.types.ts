@@ -31,6 +31,7 @@ export interface IdeaCaptureResult {
   reason?: string;
   id?: string;
   recordPath?: string;
+  sourceRecordPath?: string;
   capabilityId?: string;
   ownerId?: string;
   plan?: MigrationPlan;

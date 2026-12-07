@@ -16,7 +16,7 @@ import { readWork } from '../work/reader.service.js';
 
 import { requireFile } from './execution-evidence.service.js';
 import { plain } from './execution-validation.service.js';
-import type { SourceReference } from './lifecycle.types.js';
+import type { ArchiveOrigin, SourceReference } from './lifecycle.types.js';
 
 export function archiveOwnerReferences(
   root: string,
@@ -24,10 +24,11 @@ export function archiveOwnerReferences(
   mapping: Record<string, string>,
   contents: Map<string, Buffer>,
   inputs: Record<string, string | null>,
-  packetId: string,
+  identity: string | ArchiveOrigin,
   sourceRoot?: string,
   sourceReferences?: SourceReference[],
 ): void {
+  const origin = typeof identity === 'string' ? { packetId: identity } : identity;
   const sourcePath = (
     value: string,
     sourceFile?: string,
@@ -110,7 +111,7 @@ export function archiveOwnerReferences(
         ...((decision.referenceHistory as unknown[]) ?? []),
         {
           operation: 'archive-reference-rebase',
-          packetId,
+          ...origin,
           from: previous,
           to: decision.source,
           sourceSha256: requireFile(root, ref.path),
@@ -136,11 +137,13 @@ export function archiveOwnerReferences(
         'explicitly relocate the authoritative work record first',
     );
   for (const cap of work.capabilities) {
-    const record = structuredClone(cap.record);
+    const record = contents.has(cap.sourceFile)
+      ? (JSON.parse(contents.get(cap.sourceFile)!.toString('utf8')) as typeof cap.record)
+      : structuredClone(cap.record);
     let changed = false;
     for (const item of record.items) {
       const refs: Array<{ field: string; from: string; to: string; sourceSha256: string }> = [];
-      for (const field of ['record', 'tracker']) {
+      for (const field of ['record', 'sourceIdea', 'tracker']) {
         if (typeof item[field] !== 'string') continue;
         const ref = sourcePath(item[field] as string, cap.sourceFile);
         if (!ref || !mapping[ref.path]) continue;
@@ -156,7 +159,7 @@ export function archiveOwnerReferences(
           {
             at: new Date().toISOString(),
             operation: 'archive-reference-rebase',
-            packetId,
+            ...origin,
             references: refs,
           },
         ];

@@ -52,6 +52,9 @@ export function parse(argv: string[]): Parsed {
     'agent',
     'user-home',
     'skill-scope',
+    'id',
+    'companion',
+    'replacement',
   ]);
   while (tokens.length) {
     const token = tokens.shift()!;
@@ -85,6 +88,10 @@ export function parse(argv: string[]): Parsed {
     if (!options.has(name)) throw new Refused(`unknown option: --${name}`);
     const value = equals.length ? equals.join('=') : tokens.shift();
     if (!value || value.startsWith('--')) throw new Refused(`missing value for --${name}`);
+    if (command === 'work' && subcommand === 'archive' && values[name] !== undefined)
+      throw new Refused(
+        `duplicate --${name}; use --input with companions array for multiple documents`,
+      );
     values[name] = value;
   }
   return { command, subcommand, ideaText, values, flags };
