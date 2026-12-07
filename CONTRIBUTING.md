@@ -11,7 +11,7 @@ updated: 2026-12-04
 
 Read [AGENTS.md in the source repository](https://github.com/worklogiq/stavel/blob/main/AGENTS.md) before changing this repository. It routes the framework rules, local profile and current work owners.
 
-The current release preparation is [Stavel 0.2.0](docs/public/release-0-2-0.overview.md). It has not been published. Candidate qualification and a later explicit publication instruction remain separate steps.
+The current package release is [Stavel 0.3.0](docs/public/release-0-3-0.overview.md). Release qualification and registry publication have separate evidence; older release notes retain their historical scope.
 
 Use Node satisfying [package.json](package.json) (currently >=20.19.0), with npm:
 

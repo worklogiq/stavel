@@ -30,6 +30,7 @@ The [shared ideas-home amendment](../../../decisions/shared-ideas-home.decision.
 | [CLI help and capability discovery](help/help.design.md) | help; --help; -h |
 | [Diagnosis and reviewed repair](doctor/doctor.design.md) | doctor; bounded preview/repair |
 | [Work records, queries and schema upgrades](work-management/work-management.design.md) | status; work list/create/update/migrate/apply/recover |
+| [Standalone work archival](work-management/standalone-archive.design.md) | work archive; checked physical placement independent of work disposition |
 | [IDEA capture](idea-capture/idea-capture.design.md) | idea; aligned capture, preview and stable retry |
 
 ## Shared services and delivery
@@ -62,3 +63,5 @@ The [actionable capture extension](idea-capture/actionable-capture.design.md) ow
 The [linting design](checking/linting.design.md) owns optional aggregation and debt policy; the [delivery evidence](checking/readable-code-linting.verification.md) records its focused checks.
 
 - [init integration](../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.execution-plan.md)
+
+- [configured work-path capture repair](../../../_archive/product/capabilities/cli/idea-capture/configured-work-paths.recon.md) records the Fortitune refusal, narrow destination exception, explicit shared-root amendment and actual creation/preservation tests.

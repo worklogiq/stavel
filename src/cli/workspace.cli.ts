@@ -19,6 +19,8 @@ import { planWorkCreate } from '../work/creation.service.js';
 import { planWorkMigration } from '../work/migration.service.js';
 import { readWork } from '../work/reader.service.js';
 import { planWorkUpdate } from '../work/update.service.js';
+import { planWorkArchive } from '../work/archive.service.js';
+import type { WorkArchiveInput } from '../work/archive.types.js';
 import type { WorkCreateInput, WorkPlan, WorkUpdateInput } from '../work/work.types.js';
 import type { CliCommandContext } from './cli.types.js';
 
@@ -56,11 +58,62 @@ export async function runWorkspaceCommand(context: CliCommandContext): Promise<n
       ...workOptionsForConfiguration(selected, resolution.config),
       ...(values.registry ? { registryFile: values.registry } : {}),
     };
+    if (parsed.subcommand === 'archive') {
+      if (values.plan)
+        throw new Refused(
+          'apply a saved archive preview with apply --plan FILE; recover with migrate resume/rollback --journal FILE',
+        );
+      if (flags.has('preview') && flags.has('apply'))
+        throw new Refused('choose --preview or --apply');
+      if (
+        values.registry &&
+        values.registry !== workOptionsForConfiguration(selected, resolution.config).registryFile
+      )
+        throw new Refused(
+          'archive uses the effective work registry; align workflow.work.registryFile rather than overriding authority',
+        );
+      if (
+        values.input &&
+        ['id', 'capability', 'companion', 'replacement'].some((name) => values[name])
+      )
+        throw new Refused('select archive inputs through --input or direct options, not both');
+      const selection = values.input
+        ? input<WorkArchiveInput>()
+        : {
+            id: required('id'),
+            ownerId: values.capability,
+            companions: values.companion ? [values.companion] : undefined,
+            replacement: values.replacement ? { id: values.replacement } : undefined,
+            instruction: required('instruction'),
+          };
+      if (
+        values.instruction &&
+        selection?.instruction &&
+        values.instruction !== selection.instruction
+      )
+        throw new Refused(
+          '--instruction conflicts with archive input.instruction; select one actual source',
+        );
+      applyOrPreview(
+        planWorkArchive({
+          root: selected,
+          resolution,
+          sourceRoot,
+          input: {
+            ...selection,
+            ...(values.instruction ? { instruction: values.instruction } : {}),
+          },
+        }),
+      );
+      return 0;
+    }
     if (authorKind === 'agent-assisted' && parsed.subcommand !== 'list')
       throw new Refused(
         'work writers accept supported deterministic operations; ' +
           'AI-authored semantic changes need an agent-assisted ' +
-          'migration/repair preview with a warning',
+          'migration/repair preview with a warning. Omit --performed-by agent ' +
+          'when invoking an implemented deterministic operation; the flag ' +
+          'describes transformation authorship, not the caller',
       );
     if (parsed.subcommand === 'list' || !parsed.subcommand) {
       const report = readWork(workOptions);

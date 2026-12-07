@@ -171,6 +171,16 @@ export function walkFiles(root: string, relative = '', options: WalkFilesOptions
   return output.sort((a, b) => a.localeCompare(b, 'en'));
 }
 
+/** Whether a path can participate in the standard repository inventory. */
+export function repositoryPathVisible(name: string): boolean {
+  return !relativeName(name)
+    .split('/')
+    .slice(0, -1)
+    .some(
+      (piece) => ignoredDirectories.has(piece) || (piece.startsWith('.') && piece !== '.github'),
+    );
+}
+
 /** Read the working tree, including untracked files, without entering Git-ignored trees. */
 export function repositoryFiles(root: string, roots?: string[]): string[] {
   const scopes = roots?.map(relativeName);
@@ -225,16 +235,7 @@ export function repositoryFiles(root: string, roots?: string[]): string[] {
 
   const output: string[] = [];
   for (const name of new Set(inventory.stdout.split('\0').filter(Boolean))) {
-    const pieces = name.split('/');
-    if (
-      pieces
-        .slice(0, -1)
-        .some(
-          (piece) =>
-            ignoredDirectories.has(piece) || (piece.startsWith('.') && piece !== '.github'),
-        )
-    )
-      continue;
+    if (!repositoryPathVisible(name)) continue;
     const absolute = contained(root, name);
     let stat: fs.Stats;
     try {

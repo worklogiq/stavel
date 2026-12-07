@@ -9,11 +9,14 @@ export interface ExecutionCheck {
   description?: string;
 }
 
-export interface ArchiveReferenceEvent {
+export type ArchiveOrigin =
+  | { packetId: string; workId?: never; workOwnerId?: never }
+  | { workId: string; workOwnerId: string; packetId?: never };
+
+export type ArchiveReferenceEvent = ArchiveOrigin & {
   kind: 'archive-reference-rebase';
-  packetId: string;
   changes: Array<{ from: { path: string; sha256: string }; to: { path: string; sha256: string } }>;
-}
+};
 
 export interface SliceExecution {
   schemaVersion: 1 | 2;

@@ -19,18 +19,24 @@ export const help =
   'available CLI and agent capabilities.\n  config explain           ' +
   'Explain effective configuration and provenance.\n  status          ' +
   '         Summarize open initiatives and ideas; --json includes ' +
-  'source records.\n  work list|create|update|migrate|apply|recover   ' +
+  'source records.\n  work list|create|update|archive|migrate|apply|recover   ' +
   'Manage selected native work records.\n  artifacts list|plan       Inspect ' +
   'templates or preview owner-aware documents.\n  packet ' +
   'plan|migrate|read|update|close|archive|vibe    Manage delivery ' +
-  'records.\n  Use --input FILE for structured work/artifact/packet ' +
+  'records.\n  work archive --id ID --instruction SOURCE [--capability OWNER]\n' +
+  '    [--companion PATH] [--replacement ID] [--preview|--apply]\n' +
+  '    Archive standalone work without changing lifecycle status. For multiple\n' +
+  '    companions use --input FILE; save previews for apply --plan FILE.\n' +
+  '    Recover with migrate resume|rollback --journal FILE.\n  ' +
+  'Use --input FILE for structured work/artifact/packet ' +
   'input, --apply to apply\n  a concrete preview, --preview or ' +
   '--dry-run to inspect without target writes.\n  --json and ' +
   '--non-interactive never wait; unresolved input exits 2.\n  ' +
   '--performed-by agent --instruction SOURCE warns about ' +
   'nondeterministic\n  AI-authored migrations/repairs. A ' +
   'deterministic applicator does not prove\n  that an AI-authored ' +
-  'transformation is deterministic or correct.\n\nRead-only discovery ' +
+  'transformation is deterministic or correct. The flag describes authorship,\n' +
+  '  not agent invocation of an implemented deterministic work operation.\n\nRead-only discovery ' +
   'and planning:\n  inspect --target PATH [--track ' +
   'greenfield|existing|research]\n  questions --target PATH ' +
   '[--answers FILE] [--track TRACK]\n  plan --target PATH --name NAME ' +

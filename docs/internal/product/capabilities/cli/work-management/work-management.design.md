@@ -48,6 +48,8 @@ Explicit work migration validates legacy records and packet proofs, transfers su
 
 ## Evidence and ownership
 
+The [standalone archive amendment](standalone-archive.design.md) adds `work archive` for IDEA/TASK/work records without fabricating delivery packets. It owns checked physical moves, reference preservation and backend integration. Archive location is separate from work status and implementation progress. The [lifecycle audit](standalone-archive.recon.md) distinguishes existing generic updates from missing preservation workflows.
+
 work.service.ts has direct colocated cases for readers, writers, migration, no-op/preservation, locks/recovery and vocabulary/configuration binding. The execution packet (archived; see historical context) owns scoped results. CLI participation is coordinated by the skill initiative; this feature does not duplicate its status.
 
 ## Historical context (archived)

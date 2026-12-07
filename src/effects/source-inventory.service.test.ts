@@ -40,6 +40,21 @@ test('new Markdown after preview refuses before any capture effects', (t) => {
   assert.equal(fs.existsSync(path.join(root, '.stavel')), false);
 });
 
+test('repository-root inventory includes root references and refuses new Markdown anywhere visible', (t) => {
+  const { root, write } = fixture(t);
+  write('README.md', '# Root reference\n');
+  assert(sourceInventory(root, ['.']).includes('README.md'));
+  const plan = mutationPlan({
+    root,
+    alignment: { confirmed: true, instruction: 'user:root-inventory' },
+    sourceInventories: [{ roots: ['.'], files: sourceInventory(root, ['.']) }],
+    changes: [{ path: 'docs/new.recon.md', content: '# Planned\n', reason: 'Capture' }],
+  });
+  write('outside/new.md', '# Added reference\n');
+  assert.throws(() => applyPlan(plan), /stale source inventory/);
+  assert.equal(fs.existsSync(path.join(root, '.stavel')), false);
+});
+
 test('outside-root changes do not stale selected discovery and own recovery effects are allowed', (t) => {
   const { root, write, preview } = fixture(t);
   const plan = preview();

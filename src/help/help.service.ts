@@ -32,6 +32,14 @@ export function effectiveHelp(options: HelpOptions = {}): EffectiveHelp {
       'AI-authored migrations/repairs may be nondeterministic; a ' +
         'deterministic applicator does not prove transformation ' +
         'correctness.',
+      'Standalone IDEA/TASK/work: work archive --id ID --instruction SOURCE ' +
+        '[--capability OWNER] [--companion PATH] [--replacement ID] ' +
+        '[--preview|--apply]. For multiple companions use --input FILE. ' +
+        'Archive preserves work status; save the preview for apply --plan FILE. ' +
+        'Recover with migrate resume/rollback --journal FILE.',
+      '--performed-by agent describes AI-authored semantic transformations, ' +
+        'not who invoked a deterministic command. Ordinary work update uses ' +
+        'deterministic provenance and retains its semantic-repair refusal.',
     ],
   };
   let catalog: ArtifactCatalog | undefined;

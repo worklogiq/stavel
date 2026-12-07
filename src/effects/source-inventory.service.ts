@@ -7,12 +7,12 @@ import {
 } from '../filesystem/filesystem.service.js';
 
 const within = (name: string, roots: string[]): boolean =>
-  roots.some((root) => name.startsWith(`${root}/`));
+  roots.some((root) => root === '.' || name.startsWith(`${root}/`));
 
 /** The same ignore-aware Markdown inventory used for native discovery and checked writes. */
 export function sourceInventory(root: string, roots: string[]): string[] {
-  for (const name of roots) contained(root, name);
-  return repositoryFiles(root, roots)
+  for (const name of roots) if (name !== '.') contained(root, name);
+  return repositoryFiles(root, roots.includes('.') ? undefined : roots)
     .filter((name) => name.toLowerCase().endsWith('.md') && within(name, roots))
     .sort();
 }
@@ -31,7 +31,9 @@ export function validateSourceInventories(inventories: SourceInventory[]): void 
     )
       throw new Refused('invalid source inventory roots/files');
     for (const names of [inventory.roots, inventory.files]) {
-      names.forEach(relativeName);
+      names.forEach((name) => {
+        if (name !== '.' || names === inventory.files) relativeName(name);
+      });
       if (new Set(names).size !== names.length)
         throw new Refused('duplicate source inventory path');
     }

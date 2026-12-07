@@ -312,15 +312,18 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     },
     { [recordPath]: rendered.content },
   );
+  // Validated legacy work routes may share the configuration directory, never its authority.
+  const workDestinations = new Set(native ? [] : [work.registryFile, statusFile]);
+  const configurationInputs = new Set(Object.keys(resolution.inputs).map(fold));
   for (const change of composition.changes) {
     const name = fold(change.path);
     if (
       name.startsWith('.git/') ||
       name === '.git' ||
       name.startsWith('.stavel/') ||
-      name.startsWith('.stavel-config/') ||
+      (name.startsWith('.stavel-config/') && !workDestinations.has(change.path)) ||
       ['.stavel.json', 'stavel.config.json', 'agents.md', 'package.json'].includes(name) ||
-      Object.hasOwn(resolution.inputs, change.path)
+      configurationInputs.has(name)
     )
       throw new Refused(
         `idea capture cannot overwrite repository/configuration authority: ${change.path}`,

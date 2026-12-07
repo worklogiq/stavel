@@ -184,6 +184,10 @@ export function updateMarkdownWork(
       'retained historical work is immutable; an explicit preserving reactivation mapping is required',
     );
   if (!plain(input.changes)) throw new Refused('work changes must be an object');
+  if (entry.item.archive && 'record' in input.changes && input.changes.record !== entry.item.record)
+    throw new Refused(
+      'archived work cannot be relocated through work update; a preserving restore/rehome workflow is required',
+    );
   if (
     !input.closureEvidence &&
     Object.entries(input.changes).every(
@@ -199,6 +203,7 @@ export function updateMarkdownWork(
     'capture',
     'closureReferences',
     'sectionLocations',
+    'archive',
   ])
     if (
       key in input.changes &&

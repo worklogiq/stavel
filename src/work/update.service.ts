@@ -27,12 +27,16 @@ export function updateWorkPlan(
   const cap = report.capabilities.find((entry) => entry.record.capabilityId === input.capabilityId);
   if (!cap) throw new Refused(`unregistered capability: ${input.capabilityId}`);
   if (!plain(input.changes)) throw new Refused('work changes must be an object');
-  for (const key of ['schemaVersion', 'capabilityId', 'history'])
+  for (const key of ['schemaVersion', 'capabilityId', 'history', 'archive'])
     if (key in input.changes) throw new Refused(`work update cannot replace ${key}`);
   if ('id' in input.changes && input.changes.id !== input.itemId)
     throw new Refused('work update cannot change stable item identity');
   const record = structuredClone(cap.record);
   const existing = record.items.find((item) => item.id === input.itemId);
+  if (existing?.archive && 'record' in input.changes && input.changes.record !== existing.record)
+    throw new Refused(
+      'archived work cannot be relocated through work update; a preserving restore/rehome workflow is required',
+    );
   if (
     !existing &&
     record.items.some((item) => item.id.toLowerCase() === input.itemId.toLowerCase())

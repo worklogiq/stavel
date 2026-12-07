@@ -1,6 +1,6 @@
 {
   "name": "@worklogiq/stavel",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Repository-owned development conventions, evidence, Markdown tooling, and agent-guided adoption.",
   "type": "module",
   "license": "MIT",

@@ -17,6 +17,8 @@ The [initial release input selection](initial-release-inputs.decision.md) fixes 
 
 The candidate/release execution packet (archived; see historical context) separates local preparation, real upstream evidence qualification, exact candidate acceptance and separately authorized publication. All slice states begin planned.
 
+The [0.3.0 release record](release-0-3-0.recon.md) owns the current source/tag selection, candidate qualification and actual registry verification.
+
 ## Historical context (archived)
 
 - [candidate/release execution packet](../../../_archive/product/contracts/distribution/execution/first-npm-release-validation/first-npm-release-validation.execution-plan.md)

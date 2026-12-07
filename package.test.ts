@@ -150,7 +150,13 @@ test('packed package installs offline and exports its complete portable asset ca
     run(['pack', '--ignore-scripts', '--json', '--pack-destination', directory]),
   )[0];
   assert.equal(packed.name, '@worklogiq/stavel');
-  assert.equal(packed.version, '0.2.0');
+  const packageVersion = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+  assert.equal(packed.version, packageVersion);
+  assert.equal(fs.readFileSync('VERSION', 'utf8').trim(), packageVersion);
+  assert.equal(
+    JSON.parse(fs.readFileSync('config/assets.catalog.json', 'utf8')).version,
+    packageVersion,
+  );
   assert.equal(
     packed.files.some((file: { path: string }) =>
       /\.(?:test|fixture)(?:\.d)?\.[cm]?[jt]s$/.test(file.path),

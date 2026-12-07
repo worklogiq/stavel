@@ -1,7 +1,7 @@
 {
   "product": "stavel",
   "schemaVersion": 2,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "defaultProfile": "default@2",
   "entrypoints": {
     "index": "docs/internal/index.md",

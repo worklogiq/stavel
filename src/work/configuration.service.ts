@@ -59,6 +59,11 @@ export function workOptionsForConfiguration(target: string, config: FrameworkCon
     if (!Array.isArray(roots) || !roots.length || roots.some((value) => typeof value !== 'string'))
       throw new Refused('workflow.work.roots must be nonempty repository-relative paths');
     result.roots = roots.map(relativeName);
+    const archive = relativeName(
+      String(config.documentation?.archive?.root ?? 'docs/internal/_archive'),
+    );
+    if (!result.roots.some((root) => archive === root || archive.startsWith(`${root}/`)))
+      result.roots.push(archive);
     const owners = config.documentation?.owners;
     if (Array.isArray(owners)) result.owners = owners as WorkOptions['owners'];
   }
