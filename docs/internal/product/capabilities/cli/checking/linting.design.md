@@ -11,6 +11,8 @@ updated: 2026-12-03
 
 ## Source and decisions
 
+The proposed [composition boundary checks](composition-boundaries.design.md) are a separate DESIGN follow-on. They specify bounded symbol/import checks, fixtures and consumer adoption limits; they do not add rules, change current configuration or assert implementation/CI enforcement.
+
 The owner's 2026-12-03 VIBE task authorizes implementation of the open readability/linting and lifecycle-advisory items, including independent subagent work. The earlier [exploration](readable-code-and-optional-linting.recon.md) remains historical evidence. This iteration selects the proposed per-file no-new-or-worse ratchet and configuration disabling as routine reversible implementation choices; it does not claim the owner separately answered the prior alternatives. Physically stripping tool code from custom exports is not implemented.
 
 The portable [lint guide](../../../../../public/linting.guide.md) specifies actual commands, limits, overrides, scope, baseline semantics and staged-byte limitations. `lint.service.ts` resolves the existing configuration/definition amendments, selects registered enabled tools and reuses `checkPolicy`. It supplies no hidden rule defaults. Check retains its structural responsibilities. No external process runner or new runtime dependency is introduced.
