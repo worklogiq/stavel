@@ -29,6 +29,11 @@ test('mutation plans use the runtime distribution version and preserve explicit 
   try {
     process.chdir(root);
     assert.equal(mutationPlan(base).frameworkVersion, expected);
+    assert.equal(mutationPlan(base).profileVersion, 'default@1');
+    assert.equal(
+      mutationPlan({ ...base, profileVersion: 'default@2' }).profileVersion,
+      'default@2',
+    );
     const historical = mutationPlan({ ...base, version: '0.1.0' });
     assert.equal(historical.frameworkVersion, '0.1.0');
     const original = JSON.stringify(historical);

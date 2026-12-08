@@ -499,6 +499,21 @@
       ]
     },
     {
+      "source": "docs/internal/dev/philosophy-packs.guide.md",
+      "target": "docs/internal/dev/philosophy-packs.guide.md",
+      "role": "documentation",
+      "id": "docs-internal-dev-philosophy-packs.guide.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/dev/philosophy-packs.guide.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Offline philosophy pack planning, policy reconciliation and checked recovery."
+        }
+      ]
+    },
+    {
       "source": "docs/internal/dev/story-workflow.guide.md",
       "target": "docs/internal/dev/story-workflow.guide.md",
       "role": "documentation",

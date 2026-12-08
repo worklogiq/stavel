@@ -13,6 +13,26 @@ import type {
   PlanningContext,
 } from './planning.types.js';
 
+/** Record a checked manifest payload without changing its installation decisions. */
+export function recordManifestPayload(
+  desired: Map<string, Buffer>,
+  reasons: Map<string, string>,
+  manifest: Record<string, unknown>,
+  deliveredFiles?: ReadonlyMap<string, Buffer>,
+): void {
+  const payload = deliveredFiles?.size
+    ? {
+        ...manifest,
+        files: {
+          ...(manifest.files as Record<string, string>),
+          ...Object.fromEntries([...deliveredFiles].map(([name, bytes]) => [name, digest(bytes)])),
+        },
+      }
+    : manifest;
+  desired.set('.stavel.json', Buffer.from(jsonText(payload)));
+  reasons.set('.stavel.json', 'versioned adoption record and installed hashes');
+}
+
 export function recordAdoptionManifest(
   context: PlanningContext,
   assets: PlannedCatalogAssets,
@@ -37,12 +57,14 @@ export function recordAdoptionManifest(
   validateDestinations([...desired.keys()]);
   const installedFiles: Record<string, string> = {};
   for (const [name, content] of desired)
-    if (!repositoryTemplates.has(name)) installedFiles[name] = digest(content);
+    if (!repositoryTemplates.has(name) && !context.philosophyOwnedPaths?.has(name))
+      installedFiles[name] = digest(content);
   const previousFiles = priorManifest?.files as Record<string, string> | undefined;
   for (const [name, hash] of Object.entries(previousFiles ?? {}))
     if (
       !(configurationHome === 'directory' && name === 'stavel.config.json') &&
       !repositoryTemplates.has(name) &&
+      !context.philosophyOwnedPaths?.has(name) &&
       !context.retiredAssets?.[name] &&
       !mapping[name] &&
       fileBytes(root, name) &&
@@ -115,7 +137,6 @@ export function recordAdoptionManifest(
     decisions,
     files: installedFiles,
   };
-  desired.set('.stavel.json', Buffer.from(jsonText(manifest)));
-  reasons.set('.stavel.json', 'versioned adoption record and installed hashes');
+  recordManifestPayload(desired, reasons, manifest);
   return manifest.profile_version;
 }

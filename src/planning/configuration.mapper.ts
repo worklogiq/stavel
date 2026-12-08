@@ -7,6 +7,7 @@ import {
 import { Refused, relativeName } from '../filesystem/filesystem.service.js';
 import type { AnswersDocument, FrameworkConfig, NamingConvention } from '../framework.types.js';
 import { resolveTestingConfig } from '../testing/testing.service.js';
+import { validatePhilosophyConfiguration } from '../configuration/philosophy-configuration.service.js';
 
 export const styleCases: Record<string, 'camel' | 'snake' | 'kebab' | 'pascal'> = {
   camelCase: 'camel',
@@ -285,5 +286,7 @@ export function configurationForAnswers(
     stories.template = relativeName(stories.template);
     config.workflow = { ...config.workflow, stories: { generation, template: stories.template } };
   }
+  if (config.philosophies !== undefined)
+    config.philosophies = validatePhilosophyConfiguration(config.philosophies);
   return config;
 }

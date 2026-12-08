@@ -1561,16 +1561,34 @@
             "workType": "idea"
           },
           "operation": "create"
+        },
+        {
+          "at": "2026-12-07T17:33:05.490Z",
+          "changes": {
+            "implementationStatus": "in-progress",
+            "mode": "VIBE",
+            "nextAction": "Complete checked adoption/update planning after read-only inspection and M1 composition integration; preserve canonical authored additions, explicit exceptions and offline recovery. Owner-local plan: philosophy-packs.execution-plan.md.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-08T08:18:55.856Z",
+          "changes": {
+            "nextAction": "Review and deliver the audited feature-branch changes for the completed, independently qualified M2 implementation; then reconcile global M8 and consumer acceptance. Retain the unpublished 0.3.0 candidate separately from the older published package; no public release is authorized. Current verification and exact OS skip counts: ../cli/philosophies/philosophy-packs.execution-plan.md."
+          },
+          "operation": "update"
         }
       ],
       "id": "idea-repository-hosted-shareable-philosophy-packs-962691e1a359",
-      "implementationStatus": "not-started",
-      "mode": "IDEA",
-      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
-      "phase": "exploration",
+      "implementationStatus": "in-progress",
+      "mode": "VIBE",
+      "nextAction": "Review and deliver the audited feature-branch changes for the completed, independently qualified M2 implementation; then reconcile global M8 and consumer acceptance. Retain the unpublished 0.3.0 candidate separately from the older published package; no public release is authorized. Current verification and exact OS skip counts: ../cli/philosophies/philosophy-packs.execution-plan.md.",
+      "phase": "implementation",
       "record": "../../../ideas/idea-repository-hosted-shareable-philosophy-packs-962691e1a359.recon.md",
       "sourceIdea": "../../../ideas/idea-repository-hosted-shareable-philosophy-packs-962691e1a359.recon.md",
-      "status": "planned",
+      "status": "active",
       "title": "Repository-hosted shareable philosophy packs",
       "workType": "idea"
     },
@@ -1667,5 +1685,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-06T06:38:22.345Z"
+  "updated": "2026-12-08T08:18:55.856Z"
 }

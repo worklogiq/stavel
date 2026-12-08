@@ -42,6 +42,13 @@ export interface PlanningContext {
   mapping: Record<string, string>;
   retiredAssets?: Record<string, { source: string; sha256: string; retained: boolean }>;
   protectedDeliverySources?: Set<string>;
+  /** Pack-managed envelopes/cache/lock are not framework full-file installation assets. */
+  philosophyOwnedPaths?: Set<string>;
+  existingPhilosophyOwnedPaths?: Set<string>;
+  packPhilosophyAuthority?: boolean;
+  philosophySourceInventories?: import('../framework.types.js').SourceInventory[];
+  philosophyExecution?: import('../framework.types.js').MigrationPlan['execution'];
+  philosophyOperations?: import('../framework.types.js').MigrationPlan['operations'];
 }
 
 export interface PlannedCatalogAssets {

@@ -302,6 +302,27 @@ export { readWork } from './work/reader.service.js';
 export { summarizeWork } from './work/summary.service.js';
 export { planWorkUpdate } from './work/update.service.js';
 export { planWorkArchive } from './work/archive.service.js';
+export { inspectPhilosophyPack } from './philosophies/philosophy-packs.service.js';
+export { planPhilosophyPack } from './philosophies/philosophy-planning.service.js';
+export { PhilosophyReviewRequired } from './philosophies/philosophy-review.service.js';
+export { inspectPhilosophyStatus } from './philosophies/philosophy-status.service.js';
+export type {
+  PhilosophyPackSource,
+  LockedPhilosophyPack,
+  PhilosophyConsumerLock,
+  PhilosophyPackPlanningOptions,
+  PhilosophyAdoptionRequest,
+  PhilosophyPackPlanningResult,
+  PhilosophyReviewProposal,
+  PhilosophyStatusReport,
+} from './philosophies/philosophy-planning.types.js';
+export type {
+  PhilosophyPackDocument,
+  PhilosophyPackManifest,
+  PhilosophyPackInspection,
+  PhilosophyPackInspectionOptions,
+  PhilosophyConfiguration,
+} from './philosophies/philosophy-packs.types.js';
 export type {
   WorkArchiveInput,
   WorkArchiveOptions,

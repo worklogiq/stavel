@@ -53,6 +53,7 @@ export interface FrameworkConfig {
   source?: Record<string, unknown>;
   rules?: Record<string, unknown>;
   testing?: TestingConfig;
+  philosophies?: import('./philosophies/philosophy-packs.types.js').PhilosophyConfiguration;
   [key: string]: unknown;
   workflow?: { stories?: StoryConfig; [key: string]: unknown };
 }
@@ -213,6 +214,8 @@ export interface CreatePlanOptions {
   frameworkPath?: string;
   configurationHome?: 'root' | 'directory';
   upgradeBaseline?: boolean;
+  /** Explicit aligned local pack request, composed into this repository plan before init preflight. */
+  philosophyPack?: import('./philosophies/philosophy-planning.types.js').PhilosophyAdoptionRequest;
 }
 export interface CheckResult {
   ok: boolean;

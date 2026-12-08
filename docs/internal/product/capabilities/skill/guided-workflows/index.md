@@ -30,6 +30,8 @@ The [draft release requirements](../../../contracts/framework/first-npm-release.
 
 ## IDEA capture and research
 
+The [philosophy pack workflow](philosophy-packs.design.md) reconciles the existing shareable-pack idea with the approved WorkLogiq initiative. Its CLI feature owns read-only pack inspection; composition/adoption/update remain explicit implementation slices.
+
 The [canonical response format](../../../../process/prompts/strict.prompt.md#response-format) now owns status-first code-change reporting for STRICT, EXECUTE and VIBE. The earlier candidate is superseded; source prompts/skill route to the same packaged definition.
 
 The [global installation and multi-agent skill recon](./global-installation-and-skill-availability.recon.md) extends installation/upgrade ideas with npm global use, optional project dependencies and skill discovery for Claude, Codex and other agents.

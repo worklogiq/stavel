@@ -78,6 +78,7 @@ export async function prepareGuidedInit(
     options.mode !== undefined ||
     options.frameworkPath !== undefined ||
     options.configurationHome !== undefined ||
+    options.philosophyPack !== undefined ||
     options.upgradeBaseline;
   // Durable selected setup wins over old pre-apply sessions. A session is only
   // authoritative while the installation itself is still incomplete.
@@ -149,6 +150,7 @@ export async function prepareGuidedInit(
     frameworkPath: options.frameworkPath ?? null,
     configurationHome: options.configurationHome ?? null,
     upgradeBaseline: Boolean(options.upgradeBaseline),
+    philosophyPack: options.philosophyPack ?? null,
   };
   const bindingFor = (): string => {
     const source = locateDistribution(options.sourceRoot);
@@ -399,6 +401,7 @@ export async function prepareGuidedInit(
       options.configurationHome ?? (resolved.kind === 'absent' ? 'directory' : undefined),
     frameworkPath: options.frameworkPath,
     upgradeBaseline: options.upgradeBaseline,
+    philosophyPack: options.philosophyPack,
   });
   effectiveConfig = plannedRepositoryConfiguration(basePlan, effectiveConfig);
   const plan = augmentInitializationPlan(basePlan, {

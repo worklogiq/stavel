@@ -4,6 +4,7 @@ import { packagedConfigurationDefinitions } from '../configuration/configuration
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 import { assetDelivery, leanDelivery } from '../distribution/asset-delivery.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
+import { repositoryFrameworkLicense } from '../distribution/license-provenance.service.js';
 import { mutationPlan } from '../effects/effects.service.js';
 import {
   Refused,
@@ -11,6 +12,7 @@ import {
   digest,
   fileBytes,
   fileHash,
+  relativeName,
 } from '../filesystem/filesystem.service.js';
 import { augmentGitGuardPlan } from '../git-guard/installation.service.js';
 import { loadManifest } from '../inspection/manifest.service.js';
@@ -20,6 +22,7 @@ import { remapAsset, setAudience } from '../planning/documents.service.js';
 import { leanNavigationDocuments } from '../planning/lean-navigation.service.js';
 import { workOptionsForConfiguration } from '../work/configuration.service.js';
 import { planWorkMigration } from '../work/migration.service.js';
+import { philosophyOwnership } from '../philosophies/philosophy-ownership.service.js';
 import type {
   MissingPinnedAssetsOptions,
   PreviewInitializationCompletionOptions,
@@ -29,13 +32,37 @@ import type {
 /** Exact recovery is available only when both installed ownership and source bytes agree. */
 export function missingPinnedAssets(options: MissingPinnedAssetsOptions): Map<string, Buffer> {
   const manifest = loadManifest(options.root);
+  const packOwnership = philosophyOwnership(options.root);
   const missing = Object.entries((manifest?.files as Record<string, string>) ?? {}).filter(
-    ([name]) => !fs.existsSync(contained(options.root, name)),
+    ([name]) => !packOwnership.paths.has(name) && !fs.existsSync(contained(options.root, name)),
   );
   const restorations = new Map<string, Buffer>();
   if (!missing.length) return restorations;
 
   const distribution = locateDistribution(options.sourceRoot);
+  const entrypoints = manifest?.entrypoints;
+  if (
+    entrypoints !== undefined &&
+    (!entrypoints || typeof entrypoints !== 'object' || Array.isArray(entrypoints))
+  )
+    throw new Refused('installed setup has invalid entrypoints');
+  const index = (entrypoints as Record<string, unknown> | undefined)?.index;
+  if (index !== undefined && typeof index !== 'string')
+    throw new Refused('installed setup has invalid index entrypoint');
+  const licenseName = path.posix.join(
+    index === undefined
+      ? String(manifest?.framework_path)
+      : path.posix.dirname(relativeName(index)),
+    'LICENSE',
+  );
+  contained(options.root, licenseName);
+  const sourceLicense = fileBytes(distribution.root, 'LICENSE');
+  const licenseCandidates = sourceLicense
+    ? [
+        repositoryFrameworkLicense(sourceLicense),
+        ...(packOwnership.hasPacks ? [] : [sourceLicense]),
+      ]
+    : [];
   const resolved = resolveRepositoryConfiguration({
     root: options.root,
     packagedBaseline: distribution.config,
@@ -78,7 +105,7 @@ export function missingPinnedAssets(options: MissingPinnedAssetsOptions): Map<st
       sources.set(digest(bytes), bytes);
   for (const asset of distribution.catalog.assets) {
     const delivery = assetDelivery(distribution.catalog, asset, 'repository', config);
-    if (!delivery || delivery.ownership === 'seed') continue;
+    if (!delivery || delivery.ownership === 'seed' || asset.source === 'LICENSE') continue;
     const bytes = fileBytes(distribution.root, asset.source);
     if (bytes !== null) sources.set(digest(bytes), bytes);
     if (bytes && leanDelivery(config) && asset.source.endsWith('.md')) {
@@ -98,6 +125,11 @@ export function missingPinnedAssets(options: MissingPinnedAssetsOptions): Map<st
     }
   }
   for (const [name, expected] of missing) {
+    if (name === licenseName) {
+      const bytes = licenseCandidates.find((candidate) => digest(candidate) === expected);
+      if (bytes) restorations.set(name, bytes);
+      continue;
+    }
     const bytes = sources.get(expected);
     if (bytes !== undefined) restorations.set(name, bytes);
   }

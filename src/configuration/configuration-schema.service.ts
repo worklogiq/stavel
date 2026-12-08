@@ -3,6 +3,7 @@ import { Refused, contained, relativeName } from '../filesystem/filesystem.servi
 import type { FrameworkConfig } from '../framework.types.js';
 import { resolveTestingConfig } from '../testing/testing.service.js';
 import { validateDocumentNaming } from '../naming/document-kinds.service.js';
+import { validatePhilosophyConfiguration } from './philosophy-configuration.service.js';
 
 import type { ConfigurationCollection, ConfigurationOwner } from './configuration.types.js';
 
@@ -23,6 +24,7 @@ const profileFields = [
   'source',
   'rules',
   'testing',
+  'philosophies',
   'workflow',
   'configuration',
   'tooling',
@@ -33,6 +35,7 @@ export const topicFields: Record<string, string[]> = {
   taxonomy: ['documentation'],
   tooling: ['id', 'version', 'source', 'rules', 'testing', 'tooling', 'ignore', 'configuration'],
   workflow: ['workflow'],
+  philosophies: ['philosophies'],
   decisions: ['decisions'],
 };
 
@@ -103,6 +106,7 @@ export function validateProfile(
   for (const field of ['documentation', 'source', 'rules', 'workflow', 'configuration', 'tooling'])
     if (record[field] !== undefined) object(record[field], `${source}.${field}`);
   const docs = value.documentation;
+  if (value.philosophies !== undefined) validatePhilosophyConfiguration(value.philosophies);
   validateDocumentNaming(docs?.naming as unknown as Record<string, unknown>, docs?.kinds, source);
   if (strict && docs)
     keys(

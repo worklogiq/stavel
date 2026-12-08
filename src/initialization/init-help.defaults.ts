@@ -9,6 +9,8 @@ export const help =
   'hosts in their skill scope.\n  --reset-session             Ignore ' +
   'old answers; clear only the bound cache after success.\n  ' +
   '--answers FILE --name NAME  Aligned compatibility automation; ' +
+  'use --with FILE to compose an explicit aligned local philosophy pack request\n  ' +
+  'into the repository child before all-child preflight (no network acquisition).\n  ' +
   'applies unless preview/dry-run.\n  --preview                  Show ' +
   'repository and skill children; no writes, including sessions.\n  ' +
   '--dry-run                  Preflight both children without ' +

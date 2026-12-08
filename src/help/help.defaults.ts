@@ -54,6 +54,13 @@ export const commands: Array<[string, string, string[], string]> = [
     'stavel config explain',
   ],
   [
+    'philosophies',
+    'Inspect or preview explicit local pack adoption/update; --apply and recovery mutate through checked journals. ' +
+      'Status verifies local pinned integrity offline, without upstream queries.',
+    ['inspect', 'adopt', 'update', 'status', 'resume', 'rollback'],
+    'stavel philosophies inspect --source-root ./pack --json',
+  ],
+  [
     'status',
     'Read a concise summary of open initiatives and ideas; --json ' +
       'includes declared records and source hashes.',

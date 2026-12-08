@@ -102,6 +102,10 @@ export function selectRetiredAssets(
     changed = protectedSources.size > before;
   }
   for (const asset of context.distribution.catalog.assets) {
+    // Selecting a pack does not accept deletion of earlier normative subjects.
+    // Reconcile those policies explicitly, even where their seed bytes are unchanged.
+    if (context.packPhilosophyAuthority && asset.source.startsWith('docs/internal/philosophies/'))
+      continue;
     if (
       selected[asset.source] ||
       asset.role === 'git-hook-runtime' ||

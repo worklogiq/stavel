@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { Refused, fileBytes, jsonText } from '../filesystem/filesystem.service.js';
 import type { Track } from '../framework.types.js';
+import { readPhilosophyRequest } from '../philosophies/philosophy-request.service.js';
 import { describeDecisionSessionReset } from '../guided/decision-session.service.js';
 import { prepareGuidedInit as guidedInit } from '../guided/guided.service.js';
 import { discoverScope } from '../guided/scope.service.js';
@@ -42,6 +43,7 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
         'user-home',
         'skill-scope',
         'scope',
+        'with',
       ].includes(name)
     )
       throw new Refused(`init does not support --${name}`);
@@ -186,6 +188,7 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
     frameworkPath: values['framework-path'],
     configurationHome: values['configuration-home'] as 'root' | 'directory' | undefined,
     upgradeBaseline: flags.has('upgrade-baseline'),
+    philosophyPack: values.with ? readPhilosophyRequest(values.with) : undefined,
     ...(values.instruction
       ? { alignment: { confirmed: true, instruction: values.instruction } }
       : {}),
