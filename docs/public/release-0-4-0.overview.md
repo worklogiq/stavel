@@ -60,3 +60,5 @@ Source-language and source-naming choices may be deferred during adoption, inclu
 The npm distribution includes public guides and exactly the catalog-selected portable internal documentation. Local product/work records, private consumer checkpoints, archives and recovery reports remain source-checkout evidence. Complete portable assets, runtimes and legal notices remain included. Contributor links to source-only configuration and verification use the source repository.
 
 Portable `ORIGINS.md` is derived from the catalog-selected public extraction overview, consistently in checkout and packed exports. Local extraction history is excluded; original license and third-party notice bytes remain unchanged.
+
+Hosted profile resolution also supports legacy root configuration. Root fields remain explicit overrides; preview and root/directory serialization retain inheritance through later profile updates. Written-document-only adoption retains its existing behavior.

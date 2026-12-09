@@ -1,5 +1,8 @@
 import { ownConfigurationValue } from '../configuration/configuration-schema.service.js';
-import { directoryConfigurationFiles } from '../configuration/configuration-serialization.service.js';
+import {
+  directoryConfigurationFiles,
+  rootConfigurationFile,
+} from '../configuration/configuration-serialization.service.js';
 import { jsonText } from '../filesystem/filesystem.service.js';
 import { styleCases } from './configuration.mapper.js';
 import type { PlanningContext } from './planning.types.js';
@@ -87,7 +90,16 @@ export function planConfigurationFiles(context: PlanningContext): void {
       reasons.set(name, 'aligned committed configuration with pinned baseline');
     }
   } else {
-    desired.set('stavel.config.json', Buffer.from(jsonText(config)));
+    desired.set(
+      'stavel.config.json',
+      rootConfigurationFile({
+        config,
+        baseline: resolved.baselineProfile,
+        previous: resolved,
+        explicit: normalizedAnswers.configuration,
+        inherited: context.philosophyProfileBase,
+      }),
+    );
     reasons.set('stavel.config.json', 'selected project configuration');
   }
 }

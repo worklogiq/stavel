@@ -100,6 +100,23 @@ export function resolveRepositoryConfiguration(
         path: 'stavel.config.json',
       };
       mark(config, '', { source: 'stavel.config.json', layer: 'repository' }, provenance);
+      if (config.philosophies?.packs.some((pack) => pack.profiles?.length)) {
+        const repository = config;
+        profileBase = composePhilosophyProfiles({
+          root,
+          base: { schemaVersion: 1 },
+          repository,
+          policy: repository.philosophies,
+          inputs,
+          provenance,
+        });
+        config = merge(
+          profileBase,
+          repository,
+          { source: 'stavel.config.json', layer: 'repository' },
+          provenance,
+        ) as FrameworkConfig;
+      }
     } else if (entryBytes) {
       kind = 'configured-directory';
       const entry = parsed(entryBytes, CONFIGURATION_ENTRYPOINT);

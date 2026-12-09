@@ -8,6 +8,7 @@ import {
   validateDestinations,
 } from '../filesystem/filesystem.service.js';
 import type { FrameworkConfig, MigrationPlan } from '../framework.types.js';
+import { REGISTERED_RULE_IDS } from '../rules/rule-catalog.constants.js';
 
 import {
   CONFIGURATION_ENTRYPOINT,
@@ -55,12 +56,43 @@ function configurationDifference(base: unknown, selected: unknown, declared?: un
   return structuredClone(selected);
 }
 
+function serializationInheritance(inherited?: FrameworkConfig): FrameworkConfig {
+  return {
+    schemaVersion: 1,
+    ...inherited,
+    rules: {
+      ...Object.fromEntries(REGISTERED_RULE_IDS.map((id) => [id, false])),
+      ...inherited?.rules,
+    },
+  };
+}
+
+/** Retain authored root choices without turning inherited profile values into local policy. */
+export function rootConfigurationFile(options: DirectoryConfigurationFilesOptions): Buffer {
+  if (!options.previous?.profileBase && !options.inherited)
+    return Buffer.from(jsonText(options.config));
+  const declared = merge(
+    options.previous?.kind === 'legacy-root' ? options.previous.baselineProfile : {},
+    options.explicit ?? {},
+    { source: 'declared root configuration', layer: 'repository' },
+    {},
+  );
+  const policy = configurationDifference(
+    serializationInheritance(options.inherited ?? options.previous?.profileBase),
+    options.config,
+    declared,
+  );
+  return Buffer.from(jsonText({ ...(policy as FrameworkConfig), schemaVersion: 1 }));
+}
+
 export function directoryConfigurationFiles(
   options: DirectoryConfigurationFilesOptions,
 ): Record<string, Buffer> {
   const config = validateProfile(options.config, 'directory migration', true);
   const baseline = validateProfile(options.baseline, 'directory baseline', true);
-  const inherited = options.inherited ?? options.previous?.profileBase ?? baseline;
+  const inherited = serializationInheritance(
+    options.inherited ?? options.previous?.profileBase ?? baseline,
+  );
   const configurationOnly =
     options.previous?.kind === 'configured-directory' && !options.previous.layout?.baseline;
   const baselinePath = options.previous?.layout?.baseline || 'baseline.profile.json';
@@ -78,7 +110,14 @@ export function directoryConfigurationFiles(
     : {
         [`.stavel-config/${relativeName(baselinePath)}`]: snapshot,
       };
-  const declared: Record<string, unknown> = structuredClone(options.explicit ?? {});
+  const declared = merge(
+    options.previous?.kind === 'legacy-root' && (options.previous.profileBase || options.inherited)
+      ? options.previous.baselineProfile
+      : {},
+    options.explicit ?? {},
+    { source: 'declared configuration', layer: 'repository' },
+    {},
+  );
   if (!options.previous || options.previous.kind === 'absent')
     for (const decision of options.decisions ?? []) {
       if (decision.origin !== 'explicit-answer' || !decision.id.startsWith('configuration.'))
@@ -176,12 +215,33 @@ export function plannedRepositoryConfiguration(
     return content;
   };
   const legacy = bytes('stavel.config.json');
-  if (legacy)
-    return validateProfile(
+  if (legacy) {
+    const repository = validateProfile(
       parsed(legacy, 'planned root configuration') as unknown as FrameworkConfig,
       'planned root configuration',
       false,
     );
+    if (!repository.philosophies?.packs.some((pack) => pack.profiles?.length)) return repository;
+    const inherited = composePhilosophyProfiles({
+      root: plan.root,
+      base: { schemaVersion: 1 },
+      repository,
+      policy: repository.philosophies,
+      inputs: {},
+      provenance: {},
+      readFile: bytes,
+    });
+    return validateProfile(
+      merge(
+        inherited,
+        repository,
+        { source: 'planned root configuration', layer: 'repository' },
+        {},
+      ) as FrameworkConfig,
+      'planned root configuration',
+      false,
+    );
+  }
   const entryBytes = bytes(CONFIGURATION_ENTRYPOINT);
   if (!entryBytes) return structuredClone(fallback);
   const entry = parsed(entryBytes, CONFIGURATION_ENTRYPOINT);
