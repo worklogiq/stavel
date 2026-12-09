@@ -6,8 +6,8 @@ kind: "contract"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-12-01"
-acceptance: "user:2026-11-25:framework-v02-implementation"
+updated: "2026-12-09"
+acceptance: "user:2026-12-09:philosophy-driven-governance-and-ecosystem-cutover"
 -->
 
 The versioned default profile records documentation roots, naming shape and identifier case, kebab-case document types, metadata, lifecycle states, archive rules, source conventions and selected rule modules. Documentation and source naming are separate. Mixed identifier cases use any plus an explicit generated-identifier case.
@@ -87,7 +87,7 @@ Current inspection reports heuristic layout evidence; current aligned planning/i
 
 ## Story generation policy and template
 
-The default workflow.stories records generation=ask and the seeded story-template path. Optional workflow.stories.generation selects profile-default, ask, always or never; explicit always/never suppress the PLAN question. The optional workflow.stories.template answer or configuration.workflow.stories.template selects an existing repo-relative Markdown template. The [story guide](story-workflow.guide.md) owns current validation, editable bootstrap ownership and scope behavior. Init configures/seeds the template; it does not generate feature stories or external issues.
+The current default workflow.stories records generation=ask-when-relevant and the seeded story-template path. Optional workflow.stories.generation selects profile-default, ask-when-relevant, ask, always or never; explicit always/never suppress the PLAN question. The optional workflow.stories.template answer or configuration.workflow.stories.template selects an existing repo-relative Markdown template. The [story guide](story-workflow.guide.md) owns current validation, editable bootstrap ownership and scope behavior. Init configures/seeds the template; it does not generate feature stories or external issues.
 
 ## Scoped source conventions
 
@@ -137,3 +137,13 @@ Use config explain for the effective profile/provenance. General help reads dist
 The optional `philosophies` topic stores `{schemaVersion: 1, philosophies: {packs: [{id, source: {repository, ref}, selections: [{id, target, templatePath?}]}]}}`. Profiles use the inner `philosophies` object. Selected targets and optional template paths are relative Markdown paths; arrays replace under the existing merge contract. Unknown fields, invalid IDs and colliding targets refuse. The topic preserves selected baseline and custom topic paths. It expresses desired policy only: accepted versions/revisions/hashes and cache/envelope identities remain in the philosophy lock; personal checkout paths and runtime journals do not belong in standing policy. Merely selecting this topic neither acquires nor accepts a pack. See [the pack guide](philosophy-packs.guide.md) for the separately checked operation and reconciliation boundaries.
 
 For a pinned-directory baseline upgrade, select migrate plan with --upgrade-baseline and complete aligned answers. The planner verifies the old pin, previews old/new defaults, reapplies explicit topic choices and refuses stale inputs. Legacy root configuration first needs an explicit directory migration, because it has no separable prior baseline. Installing a new package alone leaves the pin unchanged.
+
+## Unified configuration in 0.4.0
+
+New adoption selects default@3: philosophy-driven PLAN/EXECUTE workflow, on-demand Markdown work, conventional commits, discovered default-branch guards, metadata, lifecycle, audience, archive, encoding and documentation-impact assessment. Document naming is plain; typed names and source style/length/width/technology rules are optional. All 17 registry rules have explicit baseline selections. A new runtime rule is disabled where an existing pin has no selection. Profile composition precedes repository topics; accepted locks bind immutable profile manifests independently of document update identity. See the [profile contract](philosophy-packs.guide.md).
+
+Baseline is optional only for neutral configuration-only usage through the same schema/resolver. Referenced topics still require schemaVersion:1 and their owning fields. No baseline means no implicit governance checks or framework scaffold. A present baseline always requires valid id/version/path/sha256 and an intact snapshot. Custom topic paths remain relative to the entrypoint directory.
+
+`source`, `rules`, `ignore`, `testing` and `tooling.lint` belong to the tooling topic. Root independent lint discovery and its schema/API (`LintSettings`, `LINT_CONFIGURATION_FILE`) are retired. The resolver refuses a remaining stavel.lint.json instead of applying a competing rule map. `tooling.lint` allows `baseline` and `ratchet` (`no-new-or-worse` or false); debt remains separate operational state. Captured entries retain rule-version bindings and inactive-rule debt. Check and lint use the same final definition/scoped/task selection. Explicitly disabled rules cannot be reenabled by unrelated definition defaults.
+
+Accepted hosted profiles also compose for supported root `stavel.config.json` policy: neutral technical defaults, accepted profiles, then explicit root fields. Root identity and raw baseline bytes remain authoritative, and projected plans use the same accepted-profile reader. Root retention or migration to directory topics preserves declared overrides while leaving inherited values and synthesized unselected-rule defaults unowned, so a later explicit profile update can change them.

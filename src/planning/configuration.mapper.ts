@@ -288,5 +288,11 @@ export function configurationForAnswers(
   }
   if (config.philosophies !== undefined)
     config.philosophies = validatePhilosophyConfiguration(config.philosophies);
+  // Generic question defaults must not overwrite the concrete policy supplied
+  // in the same aligned configuration document.
+  if (answers.configuration?.documentation?.naming)
+    config.documentation.naming = structuredClone(answers.configuration.documentation.naming);
+  if (answers.configuration?.source?.naming)
+    config.source.naming = structuredClone(answers.configuration.source.naming);
   return config;
 }

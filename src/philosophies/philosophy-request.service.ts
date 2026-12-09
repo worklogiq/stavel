@@ -27,6 +27,8 @@ export function readPhilosophyRequest(filename: string): PhilosophyAdoptionReque
         'packRoot',
         'source',
         'selections',
+        'profiles',
+        'profilesOnly',
         'alignment',
         'semanticReviews',
         'selectionMigration',

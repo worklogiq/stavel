@@ -6,7 +6,7 @@ kind: guide
 state: active
 audience: public
 owner: repository-maintainer
-updated: 2026-12-02
+updated: "2026-12-09"
 -->
 
 Repository policy describes this project's choices. Package defaults, installed skill bytes, repository configuration and work state are separate. The [configuration contract](../internal/dev/configuration.contract.md) owns exact schemas, composition and provenance.
@@ -22,7 +22,7 @@ stavel help --json --target /path/to/project
 
 From a built checkout, replace stavel with node /path/to/stavel/dist/stavel.cli.cjs. These are read-only queries. They expose selected configuration and provenance; they do not repair or migrate it.
 
-The committed directory representation starts at .stavel-config/stavel.config.json. It references the pinned baseline and actual topic files, such as taxonomy, tooling and workflow. Root stavel.config.json remains supported. Two active homes conflict; use the supported aligned migration route rather than deleting one and guessing which values mattered.
+The committed directory representation starts at .stavel-config/stavel.config.json. Full framework adoption references an explicit checksum-pinned baseline and actual topic files. Taxonomy owns documentation; tooling owns source conventions, rules, testing, exclusions and ratchet policy; workflow owns development preferences and work references; philosophies owns pack/document/profile selections; decisions owns accepted repository choices. The work registry remains separate operational state. Root stavel.config.json remains supported. Two active homes conflict; use the supported aligned migration route rather than deleting one and guessing which values mattered.
 
 ## Keep skill selection separate
 
@@ -58,3 +58,25 @@ Use the agent-led questions/alignment route when adopting or changing convention
 Package upgrades do not replace the committed baseline pin. A directory-baseline upgrade uses an aligned migrate plan with --upgrade-baseline; inspect the exact preview and dry-run before applying. Legacy root policy requires a supported directory migration before that separable baseline-upgrade path. See the [migration guide](../internal/dev/repository-migration.guide.md) and [CLI contract](framework-cli.contract.md).
 
 Do not reset accepted owners, templates or active work to make a new package version appear initialized. Use [troubleshooting](troubleshooting.guide.md) for conflicting homes, unavailable pinned content and preserved edits.
+
+## Canonical enforcement and configuration-only usage
+
+The resolution order is neutral technical settings, selected pinned baseline, accepted selected philosophy profiles, repository topics, applicable scope, and authorized task amendments. Objects merge and arrays replace. Conflicting profile leaves require an explicit repository override. Omitted newly introduced rules stay disabled for existing pins; explicit false or enabled:false remains disabled through incidental definition defaults. `config explain`, `lint` and `check` consume the same effective selection and provenance.
+
+For lightweight tooling, create only `.stavel-config/stavel.config.json` and the referenced topic:
+
+~~~json
+{"schemaVersion":1,"topics":{"tooling":"tooling.config.json"}}
+~~~
+
+~~~json
+{"schemaVersion":1,"source":{"roots":["src"],"extensions":[".py"]},"rules":{"file-length":{"enabled":true,"maxLines":500}}}
+~~~
+
+Omitting the baseline selects neutral configuration with no implicitly enabled rules, framework hierarchy, work registry or skill installation. Run `stavel lint`; configuration-only `check` does not require framework routing files. Full adoption uses init and an explicitly selected pinned baseline. Source language detection alone never enables semantic rules.
+
+`stavel.lint.json` is retired in 0.4.0 and refuses with an actionable diagnostic. Reconcile its actual selections into the canonical tooling topic before removing it. Keep reviewed captured debt in the file referenced by `tooling.lint.baseline`, with `ratchet: "no-new-or-worse"`; setting ratchet:false disables that gate without deleting state. Normal lint never captures or widens debt. See [linting](linting.guide.md) for explicit capture and tightening.
+
+Documentation metadata keeps the mdcomposer comment format. `documentation.metadata.requiredFields` selects required fields; `documentation.metadata.acceptedRequires` names the authority-reference field for accepted documents (default `acceptance`, with dotted field paths supported). Presence of a reference does not prove semantic acceptance. Source-language and source-naming choices may be deferred during adoption; explicitly supplied invalid choices still require correction.
+
+Supported root `stavel.config.json` files apply accepted hosted profiles before explicit root fields. Explicit local disabling remains authoritative. Preview, retained-root serialization and directory migration preserve profile ownership, including when a later reviewed profile update enables a previously unselected rule.

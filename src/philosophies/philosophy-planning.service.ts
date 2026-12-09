@@ -1,6 +1,11 @@
-import { headings } from '@worklogiq/mdcomposer';
+import {
+  preflightPhilosophyProfiles,
+  philosophyProfileReviews,
+} from './philosophy-profile-planning.service.js';
+import { hasPhilosophyExceptions } from './philosophy-review.service.js';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 import { assertPhilosophySelectionPolicy } from '../configuration/philosophy-selection.service.js';
+import { philosophyProfilePolicyChanges } from '../configuration/philosophy-policy.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
 import { mutationPlan } from '../effects/effects.service.js';
 import type { MutationChange } from '../effects/effects.types.js';
@@ -25,13 +30,15 @@ import {
   philosophyIncludeTarget,
 } from './philosophy-composition.service.js';
 import {
-  comparePhilosophyVersions,
   assertPhilosophyPathCase,
   philosophyCacheRoot,
   philosophyLockPath,
   readPhilosophyLock,
 } from './philosophy-lock.service.js';
-import { readAcceptedPhilosophyCache } from './philosophy-cache.service.js';
+import {
+  readAcceptedPhilosophyCache,
+  readAcceptedPhilosophyProfile,
+} from './philosophy-cache.service.js';
 import {
   capturePhilosophyInstallation,
   projectPhilosophyInstallation,
@@ -40,6 +47,7 @@ import {
 import {
   capturePhilosophySource,
   readPhilosophySourceManifest,
+  assertPhilosophyVersionTransition,
 } from './philosophy-source.service.js';
 import {
   acceptedPhilosophyTargets,
@@ -50,58 +58,11 @@ import {
 } from './selection-migration.service.js';
 import type {
   LockedPhilosophyPack,
+  LockedPhilosophyProfile,
   PhilosophyPackPlanningOptions,
   PhilosophyPackPlanningResult,
   PhilosophyPlanningContext,
 } from './philosophy-planning.types.js';
-
-function hasExceptions(text: string, envelope: { start: number; end: number }): boolean {
-  const outside = text.slice(0, envelope.start) + text.slice(envelope.end);
-  const entries = headings(outside);
-  const exceptionSections = entries.filter((entry) =>
-    /^scoped-exceptions(?:-\d+)?$/.test(entry.slug),
-  );
-  if (exceptionSections.length !== 1) return Boolean(outside.trim());
-  const section = exceptionSections[0];
-  const next = entries.find((entry) => entry.start > section.start && entry.depth <= section.depth);
-  return Boolean(outside.slice(section.end, next?.start).trim());
-}
-
-function versionPreconditions(
-  options: PhilosophyPackPlanningOptions,
-  previous: LockedPhilosophyPack | undefined,
-  version: string,
-  manifestHash: string,
-  contentHashes: Record<string, string>,
-  selectionChanged: boolean,
-): void {
-  if (options.mode === 'update' && !previous)
-    throw new Refused('philosophy update requires an adopted pack');
-  if (!previous) return;
-  if (previous.source.repository !== options.source.repository)
-    throw new Refused('changing philosophy repository requires an explicit source migration');
-  const comparison = comparePhilosophyVersions(version, previous.version);
-  const changed =
-    previous.manifestSha256 !== manifestHash ||
-    Object.entries(previous.contentHashes).some(
-      ([name, hash]) => name in contentHashes && contentHashes[name] !== hash,
-    );
-  if (version === previous.version && changed)
-    throw new Refused('immutable philosophy version changed content; select a new version');
-  if (
-    version === previous.version &&
-    selectionChanged &&
-    options.source.revision !== previous.source.revision
-  )
-    throw new Refused('same-version selection changes require the prior immutable revision');
-  if (
-    options.mode === 'adopt' &&
-    (version !== previous.version || previous.source.revision !== options.source.revision)
-  )
-    throw new Refused('pack is already adopted; use an explicit update');
-  if (comparison < 0 && options.allowDowngrade !== true)
-    throw new Refused('philosophy downgrade requires explicit allowDowngrade selection');
-}
 
 export function planPhilosophyPack(
   options: PhilosophyPackPlanningOptions,
@@ -146,7 +107,7 @@ function preparePhilosophyPack(
       throw new Refused(`stale philosophy configuration input: ${name}`);
   if (
     !Array.isArray(options.selections) ||
-    (!options.selections.length && options.mode !== 'update') ||
+    (!options.selections.length && options.mode !== 'update' && !options.profiles?.length) ||
     options.selections.length > 256
   )
     throw new Refused('philosophy planning requires bounded explicit selections');
@@ -173,15 +134,55 @@ function preparePhilosophyPack(
   if (options.mode === 'update' && !previous)
     throw new Refused('philosophy update requires an adopted pack');
   const oldCache = previous ? readAcceptedPhilosophyCache(root, previous) : undefined;
+  const profilesOnly = options.profilesOnly === true;
+  if (options.profilesOnly !== undefined && typeof options.profilesOnly !== 'boolean')
+    throw new Refused('profilesOnly must be an explicit boolean');
+  if (profilesOnly && (!previous || options.mode !== 'update' || options.profiles === undefined))
+    throw new Refused('profilesOnly requires an explicit profile update of an adopted pack');
+  if (
+    profilesOnly &&
+    jsonText(selections.map(({ id, target }) => ({ id, target }))) !==
+      jsonText(
+        previous!.selections
+          .map(({ id, target }) => ({ id, target }))
+          .sort((a, b) => a.id.localeCompare(b.id, 'en')),
+      )
+  )
+    throw new Refused('profilesOnly must preserve all accepted document IDs and targets');
+  const documentSelections = profilesOnly ? [] : selections;
+  const oldProfiles = new Map(
+    (previous?.profiles ?? []).map((profile) => [
+      profile.id,
+      { pin: profile, ...readAcceptedPhilosophyProfile(root, previous!.id, profile) },
+    ]),
+  );
+  if (
+    options.profiles !== undefined &&
+    (!Array.isArray(options.profiles) ||
+      options.profiles.length > 256 ||
+      new Set(options.profiles).size !== options.profiles.length)
+  )
+    throw new Refused('profile selections must be a bounded unique array');
+  const profileIds = options.profiles
+    ?.map((id) => validatePhilosophyIdentity(id, 'selected profile id'))
+    .sort();
+  const profileSelectionChanged = Boolean(
+    previous &&
+    profileIds !== undefined &&
+    jsonText(profileIds) !== jsonText([...oldProfiles.keys()].sort()),
+  );
+  if (profileSelectionChanged && options.mode !== 'update')
+    throw new Refused('profile selection changes require an explicit update');
   const accepted = acceptedPhilosophyTargets(root, previous, oldCache?.manifest);
   const migration = selectedPhilosophyMigration({ ...options, selections }, previous);
   const retirements = retainedPhilosophyOutputs(migration.removed, accepted);
   const captured = capturePhilosophySource(
     options.packRoot,
     options.source,
-    selections.length
-      ? selections.map((selection) => selection.id)
+    profilesOnly || documentSelections.length || profileIds?.length
+      ? documentSelections.map((selection) => selection.id)
       : sourceManifest.manifest.documents.map((document) => document.id),
+    profileIds,
   );
   const { inspection, files, source } = captured;
   if (inspection.manifestSha256 !== sourceManifest.sha256)
@@ -191,13 +192,13 @@ function preparePhilosophyPack(
     inspection.manifest.id,
     options,
   );
-  versionPreconditions(
+  assertPhilosophyVersionTransition(
     options,
     previous,
     inspection.manifest.version,
     inspection.manifestSha256,
     inspection.contentHashes,
-    migration.changed,
+    migration.changed || profileSelectionChanged,
   );
   validateDestinations([
     ...lock.packs
@@ -207,15 +208,45 @@ function preparePhilosophyPack(
     ...migration.removed.map((selection) => selection.target),
   ]);
   const cachePath = `${philosophyCacheRoot}/${inspection.manifest.id}/${inspection.manifestSha256}`;
+  const policy = philosophyProfilePolicyChanges(
+    root,
+    configuration,
+    inspection.manifest.id,
+    options,
+    context.projectedConfigurationFiles,
+  );
+  const profiles: LockedPhilosophyProfile[] =
+    profileIds === undefined
+      ? [...oldProfiles.values()].map((item) => item.pin)
+      : profileIds.map((id) => ({
+          id,
+          version: inspection.manifest.version,
+          source,
+          manifestSha256: inspection.manifestSha256,
+          cachePath,
+        }));
+  preflightPhilosophyProfiles({
+    root,
+    configuration,
+    lock,
+    previous,
+    inspection,
+    profiles,
+    profileIds,
+    cachePath,
+    allowDowngrade: options.allowDowngrade,
+  });
   const cacheFiles = new Map(
-    selections.length
+    documentSelections.length || profiles.length
       ? [...files].map(([name, bytes]) => [`${cachePath}/${name}`, bytes] as const)
       : [],
   );
   const inputs: Record<string, string | null> = {
     ...configuration.inputs,
+    ...policy.inputs,
     ...installation?.inputs,
     ...oldCache?.inputs,
+    ...Object.assign({}, ...[...oldProfiles.values()].map((item) => item.inputs)),
     ...Object.fromEntries(
       [...accepted.values()].map((item) => [item.selection.target, digest(item.bytes)]),
     ),
@@ -226,6 +257,7 @@ function preparePhilosophyPack(
     content: item.content,
     reason: 'retain complete philosophy as an ordinary local document',
   }));
+  changes.push(...policy.changes);
   for (const [name, bytes] of cacheFiles) {
     assertPhilosophyPathCase(root, name);
     const existing = fileBytes(root, name);
@@ -243,7 +275,7 @@ function preparePhilosophyPack(
   const includeTargets = new Map<string, string>();
   const targetMap: Record<string, string> = {};
   const drafts = new Map<string, string>();
-  for (const selection of selections) {
+  for (const selection of documentSelections) {
     assertPhilosophyPathCase(root, selection.target);
     const document = inspection.manifest.documents.find((item) => item.id === selection.id)!;
     const includeTarget = philosophyIncludeTarget(
@@ -303,12 +335,17 @@ function preparePhilosophyPack(
       throw new Refused(`stale philosophy context input: ${name}`);
     inputs[name] = hash;
   }
-  const lockedSelections: LockedPhilosophyPack['selections'] = [];
+  const lockedSelections: LockedPhilosophyPack['selections'] = profilesOnly
+    ? structuredClone(previous!.selections)
+    : [];
   const reviewCandidates: SelectionReviewCandidate[] = retirements.map((item) => ({
     ...item,
     reason: 'selection-removal-retains-local-policy',
   }));
-  for (const selection of selections) {
+  reviewCandidates.push(
+    ...philosophyProfileReviews(profileIds, previous, oldProfiles, inspection, lockHash),
+  );
+  for (const selection of documentSelections) {
     const content = composition.outputs.get(selection.target)!;
     if (Buffer.byteLength(content, 'utf8') > 1024 * 1024)
       throw new Refused(`composed philosophy target exceeds byte limit: ${selection.target}`);
@@ -329,7 +366,7 @@ function preparePhilosophyPack(
       oldText !== null &&
       oldEnvelope &&
       previous?.manifestSha256 !== inspection.manifestSha256 &&
-      hasExceptions(oldText, oldEnvelope)
+      hasPhilosophyExceptions(oldText, oldEnvelope)
     )
       reason = 'inherited-update-with-local-exceptions';
     reviewCandidates.push({
@@ -370,6 +407,7 @@ function preparePhilosophyPack(
       selectionMigration: options.selectionMigration ?? null,
       previousMappings: previous?.selections.map(({ id, target }) => ({ id, target })) ?? [],
       nextMappings: selections.map(({ id, target }) => ({ id, target })),
+      nextProfiles: profiles,
       retirements: retirements.map(({ id, target, beforeHash, afterHash }) => ({
         id,
         target,
@@ -393,18 +431,23 @@ function preparePhilosophyPack(
   );
   if (proposals.length) return { state: 'review-required', proposals };
   changes.push(...(installationProjection?.changes ?? []));
-  const updatedPack: LockedPhilosophyPack = {
-    id: inspection.manifest.id,
-    version: inspection.manifest.version,
-    source,
-    manifestSha256: inspection.manifestSha256,
-    cachePath,
-    contentHashes: inspection.contentHashes,
-    selections: lockedSelections,
-  };
+  const updatedPack: LockedPhilosophyPack = profilesOnly
+    ? { ...previous!, profiles }
+    : {
+        id: inspection.manifest.id,
+        version: inspection.manifest.version,
+        source,
+        manifestSha256: inspection.manifestSha256,
+        cachePath,
+        contentHashes: selections.length ? inspection.contentHashes : {},
+        selections: lockedSelections,
+        ...(profiles.length || previous?.profiles !== undefined || options.profiles !== undefined
+          ? { profiles }
+          : {}),
+      };
   const packs = [
     ...lock.packs.filter((pack) => pack !== previous),
-    ...(lockedSelections.length ? [updatedPack] : []),
+    ...(lockedSelections.length || profiles.length ? [updatedPack] : []),
   ].sort((a, b) => a.id.localeCompare(b.id, 'en'));
   const updatedLock = jsonText({ schemaVersion: 1, packs });
   if (packs.length > 256 || Buffer.byteLength(updatedLock, 'utf8') > 1024 * 1024)
@@ -416,8 +459,9 @@ function preparePhilosophyPack(
   });
   const cacheRoots = [
     ...new Set([
-      ...(selections.length ? [cachePath] : []),
+      ...(documentSelections.length || profiles.length ? [cachePath] : []),
       ...(previous ? [previous.cachePath] : []),
+      ...[...oldProfiles.values()].map((item) => item.pin.cachePath),
     ]),
   ];
   const plan = mutationPlan({

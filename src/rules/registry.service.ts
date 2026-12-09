@@ -17,6 +17,7 @@ import type {
 } from './policy.types.js';
 import { readmeRule } from './readme.rule.js';
 import { diagnostic } from './shared.service.js';
+import { REGISTERED_RULE_IDS } from './rule-catalog.constants.js';
 
 export const ruleModules: RuleModule[] = [
   namingRule,
@@ -34,19 +35,17 @@ export const ruleModules: RuleModule[] = [
 export function listRules(): RuleDescriptor[] {
   return [
     ...ruleModules.map(({ id, version, applicability }) => ({ id, version, applicability })),
-    ...[
-      'source-naming',
-      'file-length',
-      'line-width',
-      'api-client-usage',
-      'api-error-codes',
-      'frontend-i18n-copy',
-      'frontend-error-surfaces',
-    ].map((id) => ({
-      id,
-      version: 1,
-      applicability: 'Opt-in configured JavaScript/TypeScript source scopes',
-    })),
+    ...REGISTERED_RULE_IDS.filter((id) => !ruleModules.some((rule) => rule.id === id)).map(
+      (id) => ({
+        id,
+        version: 1,
+        applicability: ['source-naming', 'file-length', 'line-width'].includes(id)
+          ? 'Opt-in mechanical checks across configured source extensions and languages'
+          : id === 'frontend-i18n-copy'
+            ? 'Opt-in JSX/TSX Unicode literal-copy heuristic'
+            : 'Opt-in configured JavaScript/TypeScript AST heuristics',
+      }),
+    ),
   ];
 }
 
@@ -61,11 +60,7 @@ export async function checkPolicy(input: PolicyCheckOptions): Promise<PolicyResu
   };
   const diagnostics: PolicyDiagnostic[] = [];
   for (const module of ruleModules) {
-    const options = ruleOptions(
-      config,
-      module.id,
-      !['readme', 'docs-impact', 'image-manifest', 'lifecycle-consistency'].includes(module.id),
-    );
+    const options = ruleOptions(config, module.id, false);
     if (!options) continue;
     try {
       for (const finding of await module.check(context, options)) diagnostics.push(finding);

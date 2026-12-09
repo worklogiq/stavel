@@ -1,4 +1,22 @@
 import test from 'node:test';
+
+test('portable configuration source bytes retain LF across package and managed-skill copies', () => {
+  for (const name of [
+    'config/assets.catalog.json',
+    'config/default.profile.json',
+    'config/decisions.catalog.json',
+  ]) {
+    const bytes = fs.readFileSync(name);
+    assert(
+      !bytes.includes(Buffer.from('\r\n')),
+      `${name} must use the repository LF policy before packaging`,
+    );
+    assert(
+      !bytes.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])),
+      `${name} must be UTF-8 without a BOM`,
+    );
+  }
+});
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -150,6 +168,20 @@ test('packed package installs offline and exports its complete portable asset ca
     run(['pack', '--ignore-scripts', '--json', '--pack-destination', directory]),
   )[0];
   assert.equal(packed.name, '@worklogiq/stavel');
+  const catalog = JSON.parse(fs.readFileSync('config/assets.catalog.json', 'utf8'));
+  const catalogSources = new Set<string>(
+    catalog.assets.map((asset: { source: string }) => asset.source),
+  );
+  const packedPaths = new Set<string>(packed.files.map((file: { path: string }) => file.path));
+  for (const source of catalogSources)
+    assert(packedPaths.has(source), `The package must retain portable asset: ${source}`);
+  assert.deepEqual(
+    [...packedPaths].filter(
+      (name) => name.startsWith('docs/internal/') && !catalogSources.has(name),
+    ),
+    [],
+    'Internal work, private consumer checkpoints and local recovery reports must stay outside npm.',
+  );
   const packageVersion = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
   assert.equal(packed.version, packageVersion);
   assert.equal(fs.readFileSync('VERSION', 'utf8').trim(), packageVersion);

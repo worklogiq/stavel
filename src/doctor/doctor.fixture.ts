@@ -16,7 +16,20 @@ export function write(root: string, name: string, text: string | Buffer): void {
 /** These cases exercise a real legacy-policy repair contract, independent of newer defaults. */
 export function fixture(expected?: string): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-doctor-'));
-  write(root, 'stavel.config.json', fs.readFileSync('.stavel-config/baseline.profile.json'));
+  write(
+    root,
+    'stavel.config.json',
+    jsonText({
+      schemaVersion: 1,
+      id: 'doctor-legacy-fixture',
+      version: 1,
+      documentation: { naming: { shape: 'typed', identifierCase: 'kebab' }, delivery: 'legacy' },
+      workflow: {
+        gitProtection: { enabled: false },
+        work: { backend: 'legacy-json', registryFile: 'docs/internal/work-index.json' },
+      },
+    }),
+  );
   write(
     root,
     '.stavel.json',

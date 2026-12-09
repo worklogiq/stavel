@@ -6,23 +6,31 @@ kind: overview
 state: active
 audience: public
 owner: repository-maintainer
-updated: 2026-12-05
+updated: "2026-12-09"
 -->
 
-Stavel gives developers and coding agents a repository-owned workflow for preserving decisions, delivering reviewable slices and checking actual evidence.
+Stavel is a philosophy-driven engineering governance and development-management framework. It helps developers and coding agents establish repository-owned philosophies, preserve decisions, plan deliberate changes, enforce selected policies and verify actual evidence.
 
 ## Start here
 
-Install Stavel 0.3.0 with Node satisfying package.json (currently >=20.19.0):
+This checkout prepares Stavel 0.4.0 (unpublished). With Node >=20.19.0, build and install the qualified local package:
 
 ~~~sh
-npm install --global @worklogiq/stavel@0.3.0
+npm run build
+npm pack
+npm install --global ./worklogiq-stavel-0.4.0.tgz
 stavel init --target /path/to/project --agent codex,claude-code --save-selection
 ~~~
 
-See [installation](docs/public/installation.guide.md) for checkout builds, local package testing and optional project dependencies, and the [0.3.0 release notes](docs/public/release-0-3-0.overview.md) for changes and upgrade boundaries.
+See [installation](docs/public/installation.guide.md) for checkout builds, local package testing and optional project dependencies, and the [0.4.0 release notes](docs/public/release-0-4-0.overview.md) for changes and upgrade boundaries.
 
 Choose codex, claude-code or both. Init asks project questions, offers a preview and ensures selected complete skills in your user home. Saved choices work across repositories; no project dependency is added. [Skill setup](docs/public/skill-installation.guide.md) also works before repository adoption.
+
+## Philosophy and configuration
+
+Adopt repository-hosted normative documents and selectable enforcement profiles through the [philosophy pack workflow](docs/internal/dev/philosophy-packs.guide.md). Packs retain immutable identities, offline inspection, explicit updates and checked recovery. Consumers own applicable conventions and local adaptations.
+
+One authoritative configuration starts at `.stavel-config/stavel.config.json`, with cohesive taxonomy, tooling, workflow, philosophies and decisions topics. The [configuration guide](docs/public/configuration.guide.md) covers pinned full adoption and lightweight tooling-only usage. Recommended new adoption enables metadata/lifecycle/encoding and documentation-impact assessment; typed filenames and technology-specific rules are explicit choices.
 
 ## Daily use
 
@@ -59,4 +67,4 @@ TASK captures actionable outcomes and acceptance, or promotes an existing idea w
 - [Troubleshooting](docs/public/troubleshooting.guide.md)
 - [Contributing](CONTRIBUTING.md)
 
-Version [0.3.0](VERSION). Licensed under [MIT](LICENSE). Instructions and structural checks support review; they do not prove application correctness or agent compliance.
+Version [0.4.0](VERSION). Licensed under [MIT](LICENSE). Instructions and structural checks support review; they do not prove application correctness or agent compliance.

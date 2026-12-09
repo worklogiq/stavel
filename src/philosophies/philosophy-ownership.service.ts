@@ -14,6 +14,7 @@ export function philosophyLockOwnership(lock: PhilosophyConsumerLock) {
     ...lock.packs.flatMap((pack) => [
       `${pack.cachePath}/philosophy-pack.json`,
       ...Object.keys(pack.contentHashes).map((name) => `${pack.cachePath}/${name}`),
+      ...(pack.profiles ?? []).map((profile) => `${profile.cachePath}/philosophy-pack.json`),
     ]),
   ]);
   return { lock, targets, paths, hasPacks: lock.packs.length > 0 };

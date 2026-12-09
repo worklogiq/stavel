@@ -22,7 +22,7 @@ import {
 test('new adoption previews without target writes and applies a complete pinned offline closure', (t) => {
   const fixture = philosophyPlanningFixture(t);
   const plan = requiredPhilosophyPlan(planPhilosophyPack(fixture.options()));
-  assert.equal(plan.profileVersion, 'default@2');
+  assert.equal(plan.profileVersion, 'default@3');
   assert.deepEqual(fs.readdirSync(fixture.root), []);
   assert.equal(applyPlan(plan, { dryRun: true }).ok, true);
   assert.deepEqual(fs.readdirSync(fixture.root), []);

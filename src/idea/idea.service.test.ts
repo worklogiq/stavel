@@ -172,8 +172,7 @@ test('a pinned baseline without the shared root keeps owner-local placement afte
   delete config.workflow!.ideas;
   const f = fixture(config);
   fs.unlinkSync(path.join(f.root, 'stavel.config.json'));
-  const baseline = read(sourceRoot, '.stavel-config/baseline.profile.json');
-  delete baseline.documentation.ownershipRoots.ideas;
+  const baseline = structuredClone(config);
   for (const [name, bytes] of Object.entries(directoryConfigurationFiles({ config, baseline })))
     put(f.root, name, bytes.toString());
   const pinBefore = fs.readFileSync(path.join(f.root, '.stavel-config/baseline.profile.json'));

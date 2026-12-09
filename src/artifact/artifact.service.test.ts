@@ -213,10 +213,10 @@ test('default owner-aware preview is draft, meaningful and link-valid; dry-run/a
   assert.equal(applyPlan(preview.plan!, { dryRun: true }).changed, preview.plan!.operations.length);
   assert.deepEqual(fs.readdirSync(opts.root), []);
   applyPlan(preview.plan!);
-  const overview = 'docs/internal/product/product.overview.md';
+  const overview = 'docs/internal/product/product.md';
   assert.match(
     fs.readFileSync(path.join(opts.root, 'docs/internal/product/index.md'), 'utf8'),
-    /\[Product overview\]\(product.overview.md\)/,
+    /\[Product overview\]\(product.md\)/,
   );
   const bytes = fs.readFileSync(path.join(opts.root, overview));
   const repeated = previewArtifacts(opts);
@@ -260,7 +260,7 @@ test('retained platform/product/groups and separately located shared contracts u
     preview.plan!.operations.some(
       (item) =>
         item.path ===
-        'docs/internal/platform/products/application/features/commands/guided-setup.design.md',
+        'docs/internal/platform/products/application/features/commands/guided-setup-design.md',
     ),
   );
   assert(!preview.plan!.operations.some((item) => item.path.startsWith('docs/internal/product/')));
@@ -273,7 +273,7 @@ test('retained platform/product/groups and separately located shared contracts u
   });
   assert.equal(
     contract.artifacts[0].path,
-    'docs/internal/platform/products/application/contracts/configuration/guided-setup.requirements.md',
+    'docs/internal/platform/products/application/contracts/configuration/guided-setup-requirements.md',
   );
 });
 

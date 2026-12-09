@@ -16,7 +16,7 @@ export function assertPhilosophySelectionPolicy(
       .sort((left, right) => left.id.localeCompare(right.id, 'en'));
   const desired = selected(options.selections);
   const aligned = configured
-    ? desired.length > 0 &&
+    ? (desired.length > 0 || Boolean(configured.profiles?.length)) &&
       configured.source.repository === options.source.repository &&
       configured.source.ref === options.source.ref &&
       jsonText(selected(configured.selections)) === jsonText(desired)

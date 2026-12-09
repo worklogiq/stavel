@@ -97,7 +97,16 @@ export function fixture(): {
         metadata: { requiredFields: ['title', 'kind', 'state', 'audience', 'owner', 'updated'] },
         states: ['draft', 'accepted', 'active', 'complete', 'deprecated'],
       },
-      rules: { 'documentation-impact': false, 'source-naming': false },
+      rules: {
+        'docs-impact': false,
+        'source-naming': false,
+        'doc-naming': true,
+        'doc-metadata': true,
+        'doc-states': true,
+        'doc-audience': true,
+        'doc-archive': true,
+        encoding: true,
+      },
     }),
   );
   write(

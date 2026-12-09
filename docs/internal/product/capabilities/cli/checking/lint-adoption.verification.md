@@ -31,7 +31,7 @@ The [lifecycle evidence](lifecycle-structure.verification.md) owns its focused d
 
 ## Integrated results
 
-The local root settings enable combo-kebab naming, a 500-line file ceiling and a separate 120-column width ceiling. All three tools are independently selectable; the complete 88-role default and four local additions are visible in naming.suffixes. File/glob overrides, exclusions and -1 exemptions live alongside the embedded debt in [stavel.lint.json](../../../../../../stavel.lint.json). [The public guide](../../../../../public/linting.guide.md) documents editing, precedence, disabling/re-enabling and explicit capture/tightening. Source settings are opt-in; this local adoption does not select Prettier or these filled debt allowances for other repositories.
+The local root settings enable combo-kebab naming, a 500-line file ceiling and a separate 120-column width ceiling. All three tools are independently selectable; the complete 88-role default and four local additions are visible in naming.suffixes. File/glob overrides, exclusions and -1 exemptions live alongside the embedded debt in [the current tooling topic](../../../../../../.stavel-config/tooling.config.json). [The public guide](../../../../../public/linting.guide.md) documents editing, precedence, disabling/re-enabling and explicit capture/tightening. Source settings are opt-in; this local adoption does not select Prettier or these filled debt allowances for other repositories.
 
 The first reviewed baseline contained 96 findings: 24 file-length and 72 line-width entries, with no naming debt. After the [inspection decomposition](../inspection/inspection-structure.verification.md), an explicit checked --tighten application removed the two resolved decisions.service.ts entries. The final baseline contains **94 findings: 23 file-length and 71 line-width**. Normal lint reports zero active findings. These allowances retain real outstanding debt; this delivery does not claim that every repository file is under the selected ceilings. New files and growth beyond retained allowances fail.
 
@@ -54,3 +54,7 @@ Captured [optional best-practice philosophy packs for languages/frameworks](../.
 ## Subsequent source structure correction
 
 This record preserves the earlier bounded lint/formatter increment and its 94-entry snapshot. The owner's later correction reopened the structural portion: [current source structure verification](structure-followup.verification.md) owns the repository-wide directory/type extraction, removed root shims, explicit debt relocation/tightening and current integrated evidence. Do not interpret the older examples or test results here as verification of the later candidate.
+
+## Superseded configuration representation
+
+The verified December 3 representation above is historical. The December 9 consolidation retires independent root lint policy and preserves its actual settings/debt through the canonical tooling topic and referenced operational baseline. The [configuration execution owner](../../../contracts/configuration/repository-configuration.design.md) and [current lint guide](../../../../../public/linting.guide.md) own the resulting contract; earlier source identities and counts remain evidence of their original bytes.

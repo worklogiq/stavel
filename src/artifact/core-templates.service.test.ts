@@ -38,16 +38,16 @@ test('the nine selected core responsibilities render offline using the new profi
   assert.deepEqual(fs.readdirSync(root), [], 'rendering does not activate native tracking');
 });
 
-test('new filename defaults retain specialized semantic responsibilities without new kinds', (t) => {
+test('neutral defaults retain specialized semantic responsibilities independently of filenames', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-specialized-types-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const distribution = locateDistribution(process.cwd());
   for (const [id, kind, suffix] of [
-    ['story', 'requirements', 'story'],
-    ['experiment', 'recon', 'experiment'],
-    ['verification', 'recon', 'verification'],
-    ['authorization', 'app-access-matrix', 'access'],
-    ['observability', 'dashboards-and-alerts', 'operations'],
+    ['story', 'story', 'story'],
+    ['experiment', 'experiment', 'experiment'],
+    ['verification', 'verification', 'verification'],
+    ['authorization', 'authorization-matrix', 'access'],
+    ['observability', 'observability-plan', 'operations'],
   ]) {
     const rendered = renderArtifactTemplate({
       root,

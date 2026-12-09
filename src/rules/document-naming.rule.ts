@@ -72,7 +72,7 @@ export const namingRule: RuleModule = {
       ...docs?.naming,
       allowedNames: [...(docs?.naming?.allowedNames ?? []), ...(docs?.exceptions ?? [])],
     };
-    return docFiles(context).flatMap((file) =>
+    return docFiles(context, options).flatMap((file) =>
       validateDocumentFilename(
         path.basename(file),
         naming,

@@ -116,11 +116,20 @@ test('actual adopters reuse edited default IDEA and TASK templates under a reloc
       frameworkPath: 'handbook',
       answers: {
         useDefaults: true,
+        configuration: {
+          schemaVersion: 1,
+          documentation: {
+            naming: { shape: 'typed', identifierCase: 'kebab' },
+            delivery: 'legacy',
+          },
+          workflow: { gitProtection: { enabled: false } },
+        },
         answers: {
           'project.name': 'Template adopter',
           'project.intent': 'Preserve editable capture templates.',
           'source.languages': ['typescript'],
           'verification.commands': 'node --test',
+          'documentation.naming.style': 'typed',
         },
         alignment: { confirmed: true, instruction: 'user:test:aligned-template-adoption' },
       },

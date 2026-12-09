@@ -37,6 +37,7 @@ export interface PlanningContext {
   inspection: Inspection;
   inputs: Record<string, string | null>;
   desired: Map<string, Buffer>;
+  philosophyProfileBase?: FrameworkConfig;
   reasons: Map<string, string>;
   origins: Record<string, string>;
   mapping: Record<string, string>;

@@ -22,6 +22,8 @@ function fixture(t: test.TestContext) {
   const baseline: FrameworkConfig = JSON.parse(
     fs.readFileSync(path.join(sourceRoot, '.stavel-config/baseline.profile.json'), 'utf8'),
   );
+  delete (baseline.documentation!.ownershipRoots as Record<string, unknown>).ideas;
+  baseline.workflow = { ...baseline.workflow, work: { backend: 'legacy-json' } };
   assert.equal(baseline.documentation?.ownershipRoots?.ideas, undefined);
   const config = structuredClone(baseline);
   config.documentation!.owners = [

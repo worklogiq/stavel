@@ -248,7 +248,11 @@ export function migrationMappings(
     if (!/\.md$/i.test(name) || fixedFilenames.has(path.posix.basename(name))) continue;
     if (!/^(?:docs\/|framework\/|examples\/)/.test(name) && !mapping[name]) continue;
     const proposed = mapping[name] ?? name;
-    if (!path.posix.basename(proposed, '.md').includes('.') && !mapping[name])
+    if (
+      naming.shape === 'typed' &&
+      !path.posix.basename(proposed, '.md').includes('.') &&
+      !mapping[name]
+    )
       throw new Refused(
         'document kind needs an explicit migration mapping: ' +
           `${name}` +

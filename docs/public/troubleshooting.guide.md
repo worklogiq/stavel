@@ -6,7 +6,7 @@ kind: guide
 state: active
 audience: public
 owner: repository-maintainer
-updated: 2026-12-02
+updated: "2026-12-09"
 -->
 
 Start with read-only evidence. From a checkout, replace stavel below with node /path/to/stavel/dist/stavel.cli.cjs. The [CLI contract](framework-cli.contract.md) owns exact options and exit behavior.
@@ -61,3 +61,11 @@ For exact command options, use `stavel init --help` and `stavel skills --help`. 
 ## Reporting a problem
 
 Include the Stavel/Node version, operating system, exact command and exit, selected scope/configuration home, relevant findings and a small reproducible case. Retain the original refusal/failure evidence and redact credentials or private paths before sharing it. Do not post internal work documents or personal receipts just to demonstrate that a check failed.
+
+## Retired lint authority or incomplete documentation assessment
+
+A 0.4.0 `stavel.lint.json is retired` refusal means source/rules/ignore settings and reviewed debt need deliberate reconciliation into the canonical tooling topic plus referenced baseline. Preserve options, exceptions and debt before removing the old file. Inspect `config explain` and compare actual check/lint behavior afterward. Do not widen ratchet allowances to hide a cutover regression.
+
+An enabled documentation-impact rule with no mappings reports incomplete assessment configuration. Add repository-specific mappings and configured native execution/verification attestation sources; a reasoned no-change or tracked deferral can satisfy assessment. Changesets are optional. Matching paths alone cannot prove semantic documentation conformance.
+
+If guard recommendations cannot discover a default branch, select explicit protectedBranches or disable protection. Checking out a task branch does not establish that it is the repository default.

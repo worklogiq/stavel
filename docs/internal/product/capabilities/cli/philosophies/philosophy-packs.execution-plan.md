@@ -6,8 +6,26 @@ kind: execution-plan
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-12-07
+updated: 2026-12-09
 -->
+
+## December 9 hosted configuration profile increment
+
+The maintainer's philosophy-driven governance and ecosystem cutover brief authorizes this increment. Preserve the existing document lifecycle, source verification, managed envelopes, journals and offline cache. Extend the manifest with optional named canonical configuration fragments and standing pack/request selections with explicit profile IDs. The manifest hash pins inline profile bytes; the existing lock/cache and checked mutation plan pin accepted profile selections. No separate lint schema or resolver is introduced.
+
+Implementation order: validate manifest/policy fragments; extend inspection/source/cache/lock/planning; provide one offline profile composition helper for the canonical resolver; exercise profile selection, conflicts, explicit repository overrides, disabling, tampering, updates and recovery. Configuration precedence remains baseline, pinned profiles, repository topics, applicable scope and task amendments. Different profile values at one leaf require an explicit repository resolution; arrays replace. Profiles cannot acquire other profiles or source paths through nested philosophy policy. Private policy adaptation remains a separate explicitly warned consumer reconciliation, never public package input.
+
+Acceptance requires focused behavioral tests and the integrated test/check commands. The coordinator owns canonical resolver integration and final cutover; this paragraph is contemporaneous planning, not a passing verification claim.
+
+### Executed profile and acquisition evidence
+
+The focused profile suite passed ten real/pure cases: canonical profile-only adoption with no-write preview/dry-run and offline rollback; independent document-only and profile-only changes; exact profile reviews and independent version/downgrade controls; unresolved/structural conflicts and explicit local overrides; lock versus standing-policy authority; cached-byte tamper refusal; interruption/resume; projected pending profile policy matching actual Git/commit preferences after apply; and complete written-selection retirement retaining profile policy/pins. The compound initialization regression also passed, proving that inherited profile values are not serialized as local overrides and a later explicitly reviewed profile update remains effective.
+
+Six source-acquisition cases passed against actual temporary Git repositories: declared-only materialization and offline planning; unsafe refs/credential URLs and target-contained caches including `..cache`; sanitized fetch refusal with cleanup; cache-junction refusal; Git symlink-mode refusal; and isolation of ambient reference-transaction hooks without changing source/consumer Git configuration. Two actual CLI cases passed using an isolated freshly bundled command entrypoint: direct adoption without a request file, and explicit acquisition followed by offline inspection plus dry-run refusal before cache writes. An additional actual `--profiles-only` process exercise returned adoption exit 0, exact-review exit 2 and apply exit 0, preserving written bytes/revision/version 1.1.0 while advancing only profile version 1.2.0. These are source/bundled-entrypoint results, not substitutes for the coordinator's exact packed-distribution qualification. TypeScript no-emit checking passed after the increment.
+
+Source planning delegates profile preflight/review and document-exception review to their cohesive existing/new owners, keeping the original service below its selected line bound. No lint debt was captured for this increment. The supported profile-only operation preserves the old written-document manifest/source/cache/selection identity while storing independent new manifest-only profile pins. A profile update cannot be inferred from CLI/skill refresh.
+
+Final full test/check, exact package/skill/runtime identity, actual private consumer cutover and release readiness remain with the central initiative. Private source authoring configuration uses explicit configuration-only topics without claiming a generated full-framework hierarchy. Source checkpoint/adoption provenance and externally changing local files remain separately recorded; no public or private publication is inferred.
 
 ## Scope, selection and readiness
 
@@ -92,3 +110,66 @@ A fresh complete portable export and unpublished public candidate were independe
 Project-local helper installation and reviewed philosophy adoption were qualified in independent consumer repositories. Those consumers own source-pack identities, policy content, local requirements and exceptions, and product-specific acceptance evidence. The generic framework qualification above establishes its own source/portable lifecycle behavior; it does not publish or prescribe consumer policy. Product-specific adoption records remain with their owners.
 
 Next action: retain these qualified source/portable identities, perform any further explicit consumer update through the same reviewed plan/journal path, and integrate final cross-repository acceptance. Do not infer consumer initiative closure from framework tooling acceptance. Public npm delivery remains outside the private release authorization; no public publication is claimed.
+
+## December 9 unified configuration and profile delivery
+
+Outcome: complete for the authorized local configuration/profile ecosystem cutover. The [configuration contract](../../../contracts/configuration/repository-configuration.design.md), [linting design](../checking/linting.design.md) and [release preparation](../../../../../public/release-0-4-0.overview.md) own public responsibilities, all 17 rule defaults/applicability and breaking changes. This owner records observed implementation acceptance; private consumer policy, immutable private revisions and local recovery/handoff details remain in consumer-owned or ignored local evidence.
+
+One canonical resolver composes neutral defaults, an optional pinned baseline, selected immutable philosophy profiles, repository topics, applicable scopes and explicit task amendments. Independent lint configuration/schema/API are retired; policy remains in cohesive topics and reviewed debt remains separate operational state. New full adoption selects neutral-language default@3; existing baselines and explicit choices remain authoritative. Tests cover explicit disabling, future unselected rules, alias conflicts and explicit task enabling without incidental reactivation.
+
+Hosted documents and profiles retain the existing immutable Git/cache/lock/managed-region/checked-plan architecture, independent accepted selections and updates, local overrides, conflict review and interrupted-operation recovery. Acquisition is explicit and bounded; it preserves repository Git authentication and protection. No replacement document copier, profile-specific rule schema or general workflow engine was introduced.
+
+Actual adoption exposed and fixed configuration-only check participation before framework entrypoint resolution, shared manual entrypoints, inherited-profile serialization and projected policy parity. Rule fixes cover naming-independent lifecycle/archive semantics, shared exclusions, accepted metadata selectors, standing verification notes, documentation-impact attestations/deferrals without mandatory Changesets, narrow API-client versus raw transport exceptions, Unicode copy and configurable API/error contexts. Optional technology checks remain scoped heuristics.
+
+### Final source and artifact acceptance
+
+- Final frozen-source npm test returned exit 0: 854 non-isolated cases (853 passed, one existing Windows permission skip), plus all 16 isolated CLI cases passed. Total: 869 passed, one skipped, zero failed. Npm check and the actual installed self-check passed with zero diagnostics and the same 40 reviewed debt findings; no allowance or threshold was widened.
+- Earlier interrupted/failing iterations are retained in local evidence. The resumed review first reproduced an explicit task-enable precedence defect, then the affected configuration/lint suites passed 46/46. An overlong test title was corrected. A previous isolated run correctly refused stale skills when an optional source input changed during execution; the final fully frozen run above passed both batches.
+- Exact unpublished 0.4.0 artifact: 9,071,923 bytes / 398 members; SHA-256 `5ff0dac9b8012a506f9d4b34489554c393d3c6b42944dab090d8d3a262a278e9`. Its proposed publication identity remains `@worklogiq/stavel`.
+- Fresh offline script-disabled installation matched all 398 members. All 112 catalog sources and exactly 97 portable internal documents are included; all 115 packaged Markdown documents have valid local AST links/fragments. No private normative bodies, private source/recovery identities, personal source paths or repository operational state entered the final archive/export. Source LICENSE and all required bundled notices retain their exact bytes.
+- CJS/ESM APIs, configured non-JavaScript mechanics, retired-lint refusal, profile/cache/provenance, 42-operation compound adoption, complete export hashes, relocated Stavel/mdcomposer commands and offline heading success/refusal passed. Self-contained tool/configuration/philosophy operations work with empty PATH; Markdown work discovery additionally requires Git on PATH, without requiring a network.
+- Source and packed exports match all 125 files, including 124 manifest payload entries and portable ORIGINS. Complete skill fingerprint: `6778599c04d64f7c828ab1c0f16edb6460044d55965c3e4839a563e154e87767`. Actual CLI hash: `6a916415da3fccd12917b57d799e420b3add30e3aead0f8e9d63be3b08821c95`; owned guard runtime hash: `7b0f0da6ce602f41daba7c771189bab56f723919f066a1eb4e369633540dcb18`.
+
+### Distribution privacy correction
+
+An earlier candidate was rejected before publication because broad npm docs membership included local operational reports. A real archive-member regression first failed; the package now includes public guides and the exact catalog-selected internal documentation, requiring every catalog source and forbidding unselected internal documents. Historical records remain in source or local evidence as appropriate.
+
+Consumer preparation then exposed an optional ORIGINS source outside the catalog: source and packed export fingerprints diverged. The exporter regression first failed (six of seven cases passed); the correction now derives attribution only from the already catalogued public extraction overview, with no fallback to local history. All eight exporter cases pass, full source/packed parity is measured, and legal bytes are unchanged. Superseded candidate plans were not treated as final acceptance.
+
+### Actual local consumer and installed qualification
+
+Six applicable local repositories resolved their existing canonical entrypoints; unrelated historical/experimental clones were excluded. Stavel preserves its own explicit typed taxonomy, source roles, colocated tests, story preferences, legacy-json work and exact reviewed debt. The public mdcomposer repository selects lightweight configuration-only taxonomy/tooling/workflow, three checks and Markdown work; its own npm workflow/skill and the exact bundled dependency snapshot remain preserved. Three private consumers select appropriate shared document/profile policy while retaining their actual owners, authored additions, exceptions, baseline bytes and work records. A documentation-only private authoring repository selects six appropriate doc checks and historical metadata conventions, with no application enforcement.
+
+All 66 adopted canonical written bodies across the three consumers, their independent profile/document locks, standing topics, baseline snapshots, templates and Git configuration were preserved against pre-rollout hashes. Non-equivalent product-specific tools remain authoritative; duplicate enforcement was disabled only after actual behavior comparison. No unrelated application/domain redesign was performed.
+
+- Global CLI, both saved user skills, three project skills, the pinned application dependency and rebuilt application tooling image use the exact final artifact/runtime above. Global installed files match all 398 members; all managed skills report ready with no additions/conflicts.
+- Four owned guard installations are ready and enabled, preserving protected-branch policy and Git configuration. The foreign hook manager remains intact; no guard bypass or disable was used.
+- The source/packed/global/user/project matrix passes 33 repository/executable combinations, with actual status and work-list calls agreeing on identity/lifecycle for legacy JSON and Markdown backends. The post-closure matrix also confirms the existing initiative is completed through every installed surface. Actual installed narrow configuration-only checks and offline philosophy status pass.
+- Mdcomposer native check passed type checking and all 60 tests; maintained Markdown lint passed. Platform native governance, five package builds and 765 tests / 79 files passed. One application passed its normal documentation gate and five individual source/API/frontend gates, retaining accepted native allowlist warnings. The other passed a fresh tooling-image/workspace build and normal active/archive documentation gates; actual container CLI/vendor hashes match the accepted artifact. Its five source plus eight generated length warnings remain explicit.
+- A pre-existing unrelated full application verification failure remains open under its consumer owner and was not rerun, fixed or waived here. Disk installation/readiness and CLI invocation do not prove host reload, model compliance or comprehensive semantic analysis. Final acceptance was measured on Windows/Node 20.19.6; no new final Linux run is claimed.
+
+The existing native initiative is closed with this owner as explicit evidence; original capture identity and historical records remain intact. Exact logs, private preservation snapshots and recovery journals remain in ignored local evidence and consumer owners. The separate published-mdcomposer adoption task remains planned/unstarted; the selected build snapshot is unchanged. No duplicate tracker or implicit archival was created.
+
+### Authorized commit and PR preparation
+
+The maintainer subsequently authorized commit, push and PR creation first, with publication deferred until a later release instruction. Prepare the existing task branch against main, preserve unrelated staged backlog work and normal Git guards, and retain the qualified tarball unchanged. Npm publication and merging are held. The PR's hosted Windows/Linux Node matrix supplies further release evidence; local qualification above does not claim those jobs already passed.
+
+Public-source preparation generalizes private operational names in display text without changing captured identity, lifecycle values or history count. This is an AI-selected semantic wording repair sourced to the original initiative privacy boundary; the full original evidence remains local, and the generic failure remains explicit. Checked preflight/application and supported work-query validation establish the concrete result, not universal semantic equivalence.
+
+
+### PR qualification follow-up
+
+The maintainer now authorizes including the six staged CLI backlog files and merging PR #14 only after its checks pass; publication remains held. The backlog records retain their existing planned/unstarted status and acceptance rather than being implemented by this delivery.
+
+The first hosted matrix on source `262a1d602273c70d4e640d72fcd6f29ee6020242` (Actions run 48299413733) passed all four Linux jobs but failed all four Windows jobs. Each Windows version failed the same two assertions: inspection/status correctly returned native canonical long roots, while two fixtures retained Windows 8.3 temporary-path aliases. All isolated CLI cases passed. These are fixture expectation failures, not passing release checks or classified timing flakiness.
+
+The bounded correction uses native realpath resolution for the inspection fixture root and planning fixture parent/directory. Test assertions, product behavior, deadlines and skip counts remain unchanged. Both directly failing suites passed locally (31/31); current full-source and hosted checks qualify the new head. The existing exact release artifact is unaffected because only test/fixture and source-only documentation/work files change. Its qualified hash remains retained above; actual publication remains a later explicit action.
+
+
+### Supported root profile composition correction
+
+Automated PR review reproduced a successful legacy-root profile-only adoption whose lock/status were intact but whose effective rule/source settings were inactive. The resolver composed profiles only in its directory branch. The accepted root-configuration support is retained: its selected profiles now compose through the shared accepted-profile reader over neutral defaults before explicit raw root fields. Raw baseline identity and authored overrides remain intact. Planned root projection uses the same reader; root retention and directory migration reuse the shared difference machinery so inherited values remain profile-owned. Technical unselected-rule false defaults are not serialized as authored disables, while raw/explicit false choices remain authoritative.
+
+Five real-filesystem regression cases cover root adoption/projected/application parity and provenance, raw baseline identity, legacy written-document-only preservation, root/directory serialization followed by an explicit profile update, enabling a previously unselected rule, and equal-value authored choices during first pending-profile directory migration. The initial adoption regression failed before the repair; future-rule regressions also failed before inherited technical defaults were normalized. Six affected suites passed 67/67; the final targeted suite after the last bounded condition passed 5/5, with TypeScript, formatting and line bounds passing. Final full source and hosted checks qualify the resulting PR head.
+
+The earlier locally qualified archive at SHA-256 `5ff0dac9b8012a506f9d4b34489554c393d3c6b42944dab090d8d3a262a278e9` predates this production correction and remains historical local-cutover evidence. It is not the proposed final publication artifact. Before the later authorized publication step, build and qualify a fresh exact artifact from the accepted final source, retaining public privacy, licenses, complete portable references and actual installed identity checks. No publication has occurred.

@@ -21,6 +21,22 @@ import {
 import { applicability } from './question-applicability.service.js';
 import { inspectRepository } from './repository-inspection.service.js';
 
+function namingStyle(value: unknown): string | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+  const naming = value as Record<string, unknown>;
+  if (naming.shape === 'typed') return 'typed';
+  if (naming.shape !== 'plain') return;
+  const styles: Record<string, string> = {
+    camel: 'camelCase',
+    snake: 'snake_case',
+    kebab: 'kebab-case',
+    pascal: 'PascalCase',
+  };
+  return styles[
+    String(naming.identifierCase === 'any' ? naming.generatedIdentifierCase : naming.identifierCase)
+  ];
+}
+
 export function getQuestions(options: QuestionsOptions): QuestionsResult {
   const inspection = inspectRepository(options);
   const distribution = locateDistribution(options.sourceRoot);
@@ -95,9 +111,16 @@ export function getQuestions(options: QuestionsOptions): QuestionsResult {
       unanswered.push(question);
       continue;
     }
+    const namingFields: Record<string, string> = {
+      'documentation.naming.style': 'documentation.naming',
+      'documentation.naming.identifierCase': 'documentation.naming.identifierCase',
+      'documentation.naming.generatedIdentifierCase':
+        'documentation.naming.generatedIdentifierCase',
+      'source.naming.identifierCase': 'source.naming.identifierCase',
+    };
     const field = question.id.startsWith('configuration.')
       ? question.id.slice('configuration.'.length)
-      : undefined;
+      : namingFields[question.id];
     const explicitField = field
       ? ownConfigurationValue(suppliedConfiguration, field)
       : { present: false };
@@ -105,11 +128,25 @@ export function getQuestions(options: QuestionsOptions): QuestionsResult {
       field && (configuration.kind !== 'absent' || explicitField.present)
         ? ownConfigurationValue(selectedConfiguration, field)
         : { present: false };
+    const styleQuestion = question.id === 'documentation.naming.style';
+    const explicitValue = styleQuestion
+      ? namingStyle({
+          ...selectedConfiguration.documentation?.naming,
+          ...(explicitField.present ? (explicitField.value as object) : {}),
+        })
+      : explicitField.present
+        ? explicitField.value
+        : undefined;
+    const configuredValue = styleQuestion
+      ? namingStyle(configuredField.present ? configuredField.value : undefined)
+      : configuredField.present
+        ? configuredField.value
+        : undefined;
     const explicitAnswer = expanded.answers?.[question.id];
     if (
       explicitField.present &&
       explicitAnswer !== undefined &&
-      !isDeepStrictEqual(explicitField.value, answerValue(explicitAnswer))
+      !isDeepStrictEqual(explicitValue, answerValue(explicitAnswer))
     ) {
       unanswered.push({
         ...question,
@@ -138,9 +175,57 @@ export function getQuestions(options: QuestionsOptions): QuestionsResult {
       });
       continue;
     }
-    const candidate = configuredField.present
-      ? configuredField.value
-      : (answerValue(answer) ?? (expanded.useDefaults ? question.default : undefined));
+    let candidate =
+      namingFields[question.id] && explicitAnswer !== undefined
+        ? answerValue(explicitAnswer)
+        : configuredField.present
+          ? configuredValue
+          : (answerValue(answer) ?? (expanded.useDefaults ? question.default : undefined));
+    const baselineProtection = selectedConfiguration.workflow?.gitProtection as
+      { enabled?: boolean } | undefined;
+    if (
+      question.id === 'configuration.workflow.gitProtection' &&
+      candidate === undefined &&
+      baselineProtection?.enabled === true
+    ) {
+      unanswered.push({
+        ...question,
+        required: true,
+        prompt:
+          `${question.prompt} This baseline enables guards; select exact ` +
+          'protectedBranches or explicitly disable guards before alignment.',
+      });
+      continue;
+    }
+    if (
+      question.id === 'configuration.workflow.gitProtection' &&
+      candidate &&
+      typeof candidate === 'object' &&
+      !Array.isArray(candidate)
+    ) {
+      const guards = candidate as { enabled?: boolean; protectedBranches?: string[] };
+      if (guards.enabled && !guards.protectedBranches?.length) {
+        const explicitBranches =
+          explicitField.present &&
+          explicitField.value &&
+          typeof explicitField.value === 'object' &&
+          Object.hasOwn(explicitField.value, 'protectedBranches');
+        if (explicitBranches || !inspection.defaultBranch?.branch) {
+          unanswered.push({
+            ...question,
+            required: true,
+            prompt:
+              `${question.prompt} ` +
+              (explicitBranches
+                ? 'Enabled protection cannot select an empty branch list; provide exact '
+                : 'Default branch is inconclusive; provide exact ') +
+              'protectedBranches or explicitly disable local guards.',
+          });
+          continue;
+        }
+        candidate = { ...guards, protectedBranches: [inspection.defaultBranch.branch] };
+      }
+    }
     if (validAnswer(question, candidate)) resolved[question.id] = candidate;
     else unanswered.push(answer === undefined ? question : { ...question, required: true });
   }

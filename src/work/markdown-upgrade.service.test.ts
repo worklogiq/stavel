@@ -16,7 +16,15 @@ test('explicit pinned baseline upgrade cannot silently hide existing legacy work
     fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
     fs.writeFileSync(path.join(root, name), value);
   };
-  const baseline = fs.readFileSync('.stavel-config/baseline.profile.json');
+  const baseline = Buffer.from(
+    JSON.stringify({
+      schemaVersion: 1,
+      id: 'default',
+      version: 1,
+      documentation: { naming: { shape: 'typed', identifierCase: 'kebab' } },
+      workflow: { work: { backend: 'legacy-json', registryFile: 'docs/internal/work-index.json' } },
+    }),
+  );
   write('.stavel-config/baseline.profile.json', baseline);
   write(
     '.stavel-config/stavel.config.json',

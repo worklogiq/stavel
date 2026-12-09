@@ -9,7 +9,8 @@ test('lifecycle checklist review is opt-in advisory, scoped and never edits docu
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-lifecycle-lint-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'docs/templates'), { recursive: true });
-  const document = '<!-- mdcomposer:meta\nstate: active\n-->\n\n- [x] Delivered\n';
+  const document =
+    '<!-- mdcomposer:meta\nkind: execution-plan\nstate: active\n-->\n\n- [x] Delivered\n';
   fs.writeFileSync(path.join(root, 'docs/work.md'), document);
   fs.writeFileSync(
     path.join(root, 'docs/fenced.md'),

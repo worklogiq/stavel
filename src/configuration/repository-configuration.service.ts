@@ -11,6 +11,8 @@ import {
   validateDestinations,
 } from '../filesystem/filesystem.service.js';
 import type { FrameworkConfig } from '../framework.types.js';
+import { REGISTERED_RULE_IDS } from '../rules/rule-catalog.constants.js';
+import { composePhilosophyProfiles } from './philosophy-profiles.service.js';
 
 import {
   amend,
@@ -51,6 +53,11 @@ export function resolveRepositoryConfiguration(
   };
   const legacy = read('stavel.config.json');
   const entryBytes = read(CONFIGURATION_ENTRYPOINT);
+  if (read('stavel.lint.json'))
+    throw new Refused(
+      'stavel.lint.json is retired; reconcile source, rules and ignore into the ' +
+        'canonical tooling topic and captured debt into tooling.lint.baseline before removing it',
+    );
   if (options.upgradeBaseline && (options.explicitConfig || legacy || !entryBytes))
     throw new Refused(
       'baseline upgrade requires one configured-directory pin; migrate legacy root configuration ' +
@@ -62,6 +69,7 @@ export function resolveRepositoryConfiguration(
   let decisions: ConfigurationDecision[] = [];
   let layout: ResolvedRepositoryConfiguration['layout'];
   let baselineUpgrade: ResolvedRepositoryConfiguration['baselineUpgrade'];
+  let profileBase: FrameworkConfig | undefined;
   let baseline: ResolvedRepositoryConfiguration['baseline'] = {
     id: baselineProfile.id ?? 'default',
     version: baselineProfile.version ?? 1,
@@ -92,82 +100,108 @@ export function resolveRepositoryConfiguration(
         path: 'stavel.config.json',
       };
       mark(config, '', { source: 'stavel.config.json', layer: 'repository' }, provenance);
+      if (config.philosophies?.packs.some((pack) => pack.profiles?.length)) {
+        const repository = config;
+        profileBase = composePhilosophyProfiles({
+          root,
+          base: { schemaVersion: 1 },
+          repository,
+          policy: repository.philosophies,
+          inputs,
+          provenance,
+        });
+        config = merge(
+          profileBase,
+          repository,
+          { source: 'stavel.config.json', layer: 'repository' },
+          provenance,
+        ) as FrameworkConfig;
+      }
     } else if (entryBytes) {
       kind = 'configured-directory';
       const entry = parsed(entryBytes, CONFIGURATION_ENTRYPOINT);
       keys(entry, ['schemaVersion', 'baseline', 'topics'], CONFIGURATION_ENTRYPOINT);
       if (entry.schemaVersion !== 1)
         throw new Refused('unsupported configuration entrypoint schemaVersion');
-      const pinned = object(entry.baseline, 'baseline');
-      keys(pinned, ['id', 'version', 'path', 'sha256', 'origin'], 'baseline');
-      if (pinned.origin !== undefined && pinned.origin !== 'legacy-root')
-        throw new Refused('unsupported pinned baseline origin');
-      text(pinned.id, 'baseline.id');
-      if (
-        !Number.isInteger(pinned.version) ||
-        Number(pinned.version) < 1 ||
-        typeof pinned.sha256 !== 'string' ||
-        !/^[a-f0-9]{64}$/.test(pinned.sha256)
-      )
-        throw new Refused('invalid pinned baseline identity or digest');
+      const pinned = entry.baseline === undefined ? undefined : object(entry.baseline, 'baseline');
       const ref = (value: unknown): string => {
         const local = relativeName(text(value, 'configuration reference'));
         const name = `${path.posix.dirname(CONFIGURATION_ENTRYPOINT)}/${local}`;
         contained(root, name);
         return name;
       };
-      const baselinePath = ref(pinned.path);
-      const bytes = read(baselinePath, true)!;
-      if (digest(bytes) !== pinned.sha256)
-        throw new Refused(`pinned baseline checksum mismatch: ${baselinePath}`);
-      baselineProfile = validateProfile(
-        parsed(bytes, baselinePath) as unknown as FrameworkConfig,
-        baselinePath,
-        true,
-      );
-      if (
-        (baselineProfile.id ?? 'default') !== pinned.id ||
-        (baselineProfile.version ?? 1) !== pinned.version
-      )
-        throw new Refused(`pinned baseline identity does not match snapshot: ${baselinePath}`);
-      baseline = {
-        id: String(pinned.id),
-        version: Number(pinned.version),
-        sha256: pinned.sha256,
-        path: baselinePath,
-        ...(pinned.origin === 'legacy-root' ? { origin: 'legacy-root' as const } : {}),
-      };
-      if (options.upgradeBaseline) {
-        if (pinned.origin === 'legacy-root')
-          throw new Refused(
-            'legacy snapshot has no separable default/override history; review and map its standing ' +
-              'choices to a selected baseline before upgrading',
-          );
-        const previous = baselineProfile;
-        const from = baseline;
+      let baselinePath: string | undefined;
+      if (pinned) {
+        keys(pinned, ['id', 'version', 'path', 'sha256', 'origin'], 'baseline');
+        if (pinned.origin !== undefined && pinned.origin !== 'legacy-root')
+          throw new Refused('unsupported pinned baseline origin');
+        text(pinned.id, 'baseline.id');
+        if (
+          !Number.isInteger(pinned.version) ||
+          Number(pinned.version) < 1 ||
+          typeof pinned.sha256 !== 'string' ||
+          !/^[a-f0-9]{64}$/.test(pinned.sha256)
+        )
+          throw new Refused('invalid pinned baseline identity or digest');
+        baselinePath = ref(pinned.path);
+        const bytes = read(baselinePath, true)!;
+        if (digest(bytes) !== pinned.sha256)
+          throw new Refused(`pinned baseline checksum mismatch: ${baselinePath}`);
         baselineProfile = validateProfile(
-          options.packagedBaseline,
-          'explicit packaged baseline upgrade',
+          parsed(bytes, baselinePath) as unknown as FrameworkConfig,
+          baselinePath,
           true,
         );
+        if (
+          (baselineProfile.id ?? 'default') !== pinned.id ||
+          (baselineProfile.version ?? 1) !== pinned.version
+        )
+          throw new Refused(`pinned baseline identity does not match snapshot: ${baselinePath}`);
         baseline = {
-          id: baselineProfile.id ?? 'default',
-          version: baselineProfile.version ?? 1,
-          sha256: digest(jsonText(baselineProfile)),
+          id: String(pinned.id),
+          version: Number(pinned.version),
+          sha256: pinned.sha256,
           path: baselinePath,
+          ...(pinned.origin === 'legacy-root' ? { origin: 'legacy-root' as const } : {}),
         };
-        baselineUpgrade = {
-          from,
-          to: baseline,
-          changes: baselineChanges(previous, baselineProfile),
-        };
+        if (options.upgradeBaseline) {
+          if (pinned.origin === 'legacy-root')
+            throw new Refused(
+              'legacy snapshot has no separable default/override history; review and map its standing ' +
+                'choices to a selected baseline before upgrading',
+            );
+          const previous = baselineProfile;
+          const from = baseline;
+          baselineProfile = validateProfile(
+            options.packagedBaseline,
+            'explicit packaged baseline upgrade',
+            true,
+          );
+          baseline = {
+            id: baselineProfile.id ?? 'default',
+            version: baselineProfile.version ?? 1,
+            sha256: digest(jsonText(baselineProfile)),
+            path: baselinePath,
+          };
+          baselineUpgrade = {
+            from,
+            to: baseline,
+            changes: baselineChanges(previous, baselineProfile),
+          };
+        }
+      } else {
+        if (options.upgradeBaseline) throw new Refused('baseline upgrade requires an existing pin');
+        baselineProfile = { schemaVersion: 1, id: 'neutral', version: 1, rules: {} };
+        baseline = { id: 'neutral', version: 1, sha256: digest(jsonText(baselineProfile)) };
       }
       config = structuredClone(baselineProfile);
       mark(
         config,
         '',
         {
-          source: options.upgradeBaseline ? 'explicit packaged baseline upgrade' : baselinePath,
+          source: options.upgradeBaseline
+            ? 'explicit packaged baseline upgrade'
+            : (baselinePath ?? 'neutral technical defaults'),
           layer: 'baseline',
         },
         provenance,
@@ -175,10 +209,11 @@ export function resolveRepositoryConfiguration(
       const topics = object(entry.topics ?? {}, 'topics');
       keys(topics, Object.keys(topicFields), 'topics');
       layout = {
-        baseline: String(pinned.path),
+        baseline: pinned ? String(pinned.path) : '',
         topics: structuredClone(topics) as Record<string, string>,
       };
-      const seen = [baselinePath];
+      const seen = baselinePath ? [baselinePath] : [];
+      const overlays: Array<{ name: string; fields: Record<string, unknown> }> = [];
       for (const [topic, reference] of Object.entries(topics)) {
         const name = ref(reference);
         seen.push(name);
@@ -192,15 +227,31 @@ export function resolveRepositoryConfiguration(
           decisions = structuredClone(record.decisions) as ConfigurationDecision[];
         } else {
           const { schemaVersion: _schemaVersion, ...fields } = record;
-          config = merge(
-            config,
-            fields,
-            { source: name, layer: 'repository' },
-            provenance,
-          ) as FrameworkConfig;
+          overlays.push({ name, fields });
         }
       }
       validateDestinations(seen);
+      const repository = overlays.reduce<Record<string, unknown>>(
+        (aggregate, { fields }) =>
+          merge(aggregate, fields, { source: CONFIGURATION_ENTRYPOINT, layer: 'repository' }, {}),
+        { schemaVersion: 1 },
+      ) as FrameworkConfig;
+      config = composePhilosophyProfiles({
+        root,
+        base: config,
+        repository,
+        policy: repository.philosophies ?? config.philosophies,
+        inputs,
+        provenance,
+      });
+      profileBase = structuredClone(config);
+      for (const { name, fields } of overlays)
+        config = merge(
+          config,
+          fields,
+          { source: name, layer: 'repository' },
+          provenance,
+        ) as FrameworkConfig;
       config = validateProfile(config, CONFIGURATION_ENTRYPOINT, true);
     } else {
       config = validateProfile(baselineProfile, 'packaged baseline', false);
@@ -225,11 +276,19 @@ export function resolveRepositoryConfiguration(
       { id, version: 1, ruleId: id, options: value },
     ]),
   );
+  const packaged = structuredClone(options.packagedDefinitions ?? {});
+  for (const definition of Object.values(packaged.checks ?? {})) {
+    const ruleId = String(definition.ruleId ?? definition.id);
+    definition.options = config.rules?.[ruleId] ?? false;
+  }
   let definitions = overlayDefinitions(
-    overlayDefinitions({ checks: checkSeeds }, options.packagedDefinitions ?? {}),
+    overlayDefinitions({ checks: checkSeeds }, packaged),
     definitionsFor(config),
   );
-  amend(definitions, config.workflow?.amendments, 'repository', provenance, options.scope);
+  config.rules = {
+    ...config.rules,
+    ...amend(definitions, config.workflow?.amendments, 'repository', provenance, options.scope),
+  };
   const scopes = config.workflow?.scopes ?? [];
   if (!Array.isArray(scopes)) throw new Refused('workflow.scopes must be an array');
   const scopeIds = new Set<string>();
@@ -279,10 +338,66 @@ export function resolveRepositoryConfiguration(
       overlayDefinitions(definitions, { checks: scopeChecks }),
       definitionsFor(scope.configuration),
     );
-    amend(definitions, scope.amendments, 'scope', provenance, options.scope);
+    config.rules = {
+      ...config.rules,
+      ...amend(definitions, scope.amendments, 'scope', provenance, options.scope),
+    };
   }
-  amend(definitions, options.taskAmendments, 'task', provenance, options.scope);
+  config.rules = {
+    ...config.rules,
+    ...amend(definitions, options.taskAmendments, 'task', provenance, options.scope),
+  };
   dependencies(definitions);
+  // Finalize once so every capability sees the same check selections. New rules
+  // never inherit activation from a runtime fallback or an unrelated definition.
+  config.rules ??= {};
+  const disabled = (value: unknown) =>
+    value === false ||
+    Boolean(
+      value && typeof value === 'object' && (value as { enabled?: boolean }).enabled === false,
+    );
+  const selectedCheckIds = new Set(
+    Object.values(definitions.checks ?? {}).map((definition) =>
+      String(definition.ruleId ?? definition.id),
+    ),
+  );
+  for (const id of Object.keys(config.rules))
+    if (!selectedCheckIds.has(id)) config.rules[id] = false;
+  const effectiveChecks = new Map<string, string>();
+  const explicitlyDisabled = new Set(
+    Object.entries(config.rules)
+      .filter(([, value]) => disabled(value))
+      .map(([id]) => id),
+  );
+  for (const definition of Object.values(definitions.checks ?? {})) {
+    const id = String(definition.ruleId ?? definition.id);
+    if (explicitlyDisabled.has(id)) continue;
+    const options = definition.options ?? { enabled: true };
+    const identity = jsonText(options);
+    if (effectiveChecks.has(id) && effectiveChecks.get(id) !== identity)
+      throw new Refused(
+        `conflicting check definitions for rule: ${id}; replace or omit the prior stable check explicitly`,
+      );
+    effectiveChecks.set(id, identity);
+    config.rules[id] = options;
+    const definitionPath = `workflow.definitions.checks.${definition.id}`;
+    const copyOrigins = (value: unknown, suffix = ''): void => {
+      const origin = provenance[`${definitionPath}.options${suffix}`] ?? provenance[definitionPath];
+      if (origin) provenance[`rules.${id}${suffix}`] = origin;
+      if (value && typeof value === 'object' && !Array.isArray(value))
+        for (const [key, child] of Object.entries(value)) copyOrigins(child, `${suffix}.${key}`);
+    };
+    copyOrigins(options);
+  }
+  for (const id of REGISTERED_RULE_IDS)
+    if (!Object.hasOwn(config.rules, id)) {
+      config.rules[id] = false;
+      provenance[`rules.${id}`] = {
+        source: 'unselected registered rule (disabled)',
+        layer: 'baseline',
+      };
+    }
+  config = validateProfile(config, 'resolved configuration', false);
   return {
     root,
     kind,
@@ -296,6 +411,7 @@ export function resolveRepositoryConfiguration(
     definitions,
     ...(layout ? { layout } : {}),
     ...(baselineUpgrade ? { baselineUpgrade } : {}),
+    ...(profileBase ? { profileBase } : {}),
   };
 }
 

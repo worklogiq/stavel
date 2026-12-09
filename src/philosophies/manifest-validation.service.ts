@@ -1,5 +1,7 @@
 import { Refused, relativeName, validateDestinations } from '../filesystem/filesystem.service.js';
 import type { PhilosophyPackDocument, PhilosophyPackManifest } from './philosophy-packs.types.js';
+import { validateProfile } from '../configuration/configuration-schema.service.js';
+import type { FrameworkConfig } from '../framework.types.js';
 
 const identityPattern = /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/;
 const versionNumber = '(?:0|[1-9][0-9]*)';
@@ -92,15 +94,41 @@ function document(value: unknown, index: number): PhilosophyPackDocument {
 export function validatePhilosophyPackManifest(value: unknown): PhilosophyPackManifest {
   const result = record(
     value,
-    ['schemaVersion', 'id', 'version', 'ownership', 'documents'],
+    ['schemaVersion', 'id', 'version', 'ownership', 'documents', 'profiles'],
     'manifest',
   );
   if (result.schemaVersion !== 1) throw new Refused('unsupported philosophy pack schemaVersion');
   const version = validatePhilosophyVersion(result.version);
   const ownership = record(result.ownership, ['notice', 'license'], 'ownership');
-  if (!Array.isArray(result.documents) || !result.documents.length || result.documents.length > 256)
-    throw new Refused('philosophy pack requires between 1 and 256 documents');
+  if (!Array.isArray(result.documents) || result.documents.length > 256)
+    throw new Refused('philosophy pack requires a bounded documents array');
   const documents = result.documents.map(document);
+  let profiles: PhilosophyPackManifest['profiles'];
+  if (result.profiles !== undefined) {
+    if (!Array.isArray(result.profiles) || result.profiles.length > 256)
+      throw new Refused('philosophy profiles must be a bounded array');
+    profiles = result.profiles.map((item, index) => {
+      const profile = record(item, ['id', 'configuration'], `profiles[${index}]`);
+      const configuration = validateProfile(
+        profile.configuration as FrameworkConfig,
+        `philosophy profile ${index}`,
+        true,
+      );
+      if (
+        configuration.philosophies !== undefined ||
+        configuration.id !== undefined ||
+        configuration.version !== undefined
+      )
+        throw new Refused(
+          'philosophy profile fragments cannot select sources or replace baseline identity',
+        );
+      return { id: validatePhilosophyIdentity(profile.id, 'profile id'), configuration };
+    });
+    if (new Set(profiles.map((item) => item.id)).size !== profiles.length)
+      throw new Refused('duplicate philosophy profile identity');
+  }
+  if (!documents.length && !profiles?.length)
+    throw new Refused('philosophy pack requires documents or profiles');
   const ids = documents.map((item) => item.id);
   if (new Set(ids).size !== ids.length) throw new Refused('duplicate philosophy document identity');
   validateDestinations(documents.map((item) => item.path));
@@ -118,5 +146,6 @@ export function validatePhilosophyPackManifest(value: unknown): PhilosophyPackMa
         : { license: nonemptyText(ownership.license, 'ownership.license') }),
     },
     documents,
+    ...(profiles === undefined ? {} : { profiles }),
   };
 }

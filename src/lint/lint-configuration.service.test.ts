@@ -3,176 +3,145 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import type { FrameworkConfig } from '../framework.types.js';
 import { applyPlan } from '../migration/migration.service.js';
-import { LINT_CONFIGURATION_FILE, resolveLintConfiguration } from './lint-configuration.service.js';
-import type { LintSettings } from './lint-settings.types.js';
+import { resolveLintConfiguration } from './lint-configuration.service.js';
 import { lintRepository, planLintBaseline } from './lint.service.js';
 
+const alignment = { confirmed: true, instruction: 'user:test:reviewed-canonical-debt' };
 function fixture(t: { after(fn: () => void): void }) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-lint-settings-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-canonical-lint-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  fs.mkdirSync(path.join(root, 'src'));
-  const write = (name: string, text: string) => {
-    const target = path.join(root, name);
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, text);
+  const write = (name: string, contents: string) => {
+    const file = path.join(root, name);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, contents);
   };
-  const settings = (value: LintSettings) =>
-    write(LINT_CONFIGURATION_FILE, JSON.stringify(value, null, 2));
-  return { root, write, settings };
-}
-const alignment = { confirmed: true, instruction: 'user:test:reviewed-single-file-debt' };
-
-test('one-file defaults use the exact MenuLogiq terminals and selected strict combo-kebab style', async (t) => {
-  const { root, write, settings } = fixture(t);
-  settings({ schemaVersion: 1, rules: { 'source-naming': true } });
-  write('src/order.client-adapter.ts', 'export {};\n');
-  write('src/index.ts', 'export {};\n');
-  write('src/order.query-keys.ts', 'export {};\n');
-  let resolved = resolveLintConfiguration({ root });
-  assert.equal(resolved.config.source?.roles?.length, 88);
-  assert(resolved.config.source?.roles?.includes('window-popouts'));
-  assert(!resolved.config.source?.roles?.includes('cli'));
-  assert.equal((await lintRepository({ root })).ok, true);
-  write('src/Order.service.ts', 'export {};\n');
-  write('src/order.Upper.service.ts', 'export {};\n');
-  const bad = await lintRepository({ root });
-  assert.equal(bad.diagnostics.length, 2);
-  assert(bad.diagnostics.some((item) => item.message.includes('identifier')));
-  assert(bad.diagnostics.some((item) => item.message.includes('suffix segments')));
-  settings({
-    schemaVersion: 1,
-    naming: { style: 'typed', identifierCase: 'pascal', suffixes: ['service', 'cli'] },
-    rules: { 'source-naming': { roots: ['src/Order.service.ts'] } },
-  });
-  assert.equal((await lintRepository({ root })).ok, true);
-  resolved = resolveLintConfiguration({ root });
-  assert.deepEqual(resolved.config.source?.roles, ['service', 'cli']);
-  assert.equal(resolved.configurationPath, LINT_CONFIGURATION_FILE);
-  assert(resolved.configInputs[LINT_CONFIGURATION_FILE]);
-});
-
-test('root settings select tools authoritatively and reject invalid, unavailable or conflicting settings', async (t) => {
-  const { root, write, settings } = fixture(t);
-  write('src/bad_name.ts', 'x'.repeat(200));
-  settings({
-    schemaVersion: 1,
-    rules: { 'source-naming': false, 'line-width': { enabled: false } },
-  });
-  assert.equal((await lintRepository({ root })).ok, true);
-  assert.deepEqual((await lintRepository({ root })).enabledRules, []);
-  settings({
-    schemaVersion: 1,
-    naming: { style: 'combo-kebab', identifierCase: 'pascal' },
-    rules: {},
-  });
-  await assert.rejects(lintRepository({ root }), /combo-kebab requires kebab/);
-  write(LINT_CONFIGURATION_FILE, '{"schemaVersion":1,"rachet":{}}');
-  await assert.rejects(lintRepository({ root }), /unsupported lint settings fields/);
-  settings({ schemaVersion: 1, rules: { 'unknown-tool': true } });
-  await assert.rejects(lintRepository({ root }), /unavailable/);
-  settings({ schemaVersion: 1, rules: { 'line-width': { maxColumns: 0 } } });
-  assert.equal((await lintRepository({ root })).ok, false);
-});
-
-test('same-file ratchets capture both numeric metrics explicitly, refuse growth, and tighten without accepting replacements', async (t) => {
-  const { root, write, settings } = fixture(t);
-  const selected: LintSettings = {
-    schemaVersion: 1,
-    rules: { 'file-length': { maxLines: 3 }, 'line-width': { maxColumns: 5 } },
-    ratchet: { enabled: true },
-  };
-  settings(selected);
-  write('src/debt.service.ts', 'abcdef\none\ntwo\nthree\n');
-  await assert.rejects(lintRepository({ root }), /baseline missing/);
-  const before = fs.readFileSync(path.join(root, LINT_CONFIGURATION_FILE), 'utf8');
-  const preview = await planLintBaseline({ root, alignment });
-  assert.equal(preview.operations.length, 1);
-  assert.equal(preview.operations[0].path, LINT_CONFIGURATION_FILE);
-  assert.equal(fs.readFileSync(path.join(root, LINT_CONFIGURATION_FILE), 'utf8'), before);
-  applyPlan(preview);
-  const captured = JSON.parse(fs.readFileSync(path.join(root, LINT_CONFIGURATION_FILE), 'utf8'));
-  assert.equal(captured.ratchet.baseline.entries.length, 2);
-  assert.equal(fs.existsSync(path.join(root, '.stavel-config/lint-baseline.json')), false);
-  assert.equal((await lintRepository({ root })).accepted.length, 2);
-  write('src/debt.service.ts', 'abcdefg\none\ntwo\nthree\n');
-  assert.equal((await lintRepository({ root })).ok, false);
-  await assert.rejects(planLintBaseline({ root, alignment, tighten: true }), /tighten refuses/);
-  write('src/debt.service.ts', 'abc\n');
-  applyPlan(await planLintBaseline({ root, alignment, tighten: true }));
-  assert.equal((await lintRepository({ root })).accepted.length, 0);
-  write('src/new.service.ts', '123456\n');
-  assert.equal((await lintRepository({ root })).ok, false);
-});
-
-test('settings edits, policy changes and malformed debt refuse without replacing reviewed inputs', async (t) => {
-  const { root, write, settings } = fixture(t);
-  settings({
-    schemaVersion: 1,
-    rules: { 'line-width': { maxColumns: 5 } },
-    ratchet: { enabled: true },
-  });
-  write('src/debt.service.ts', 'abcdef\n');
-  const preview = await planLintBaseline({ root, alignment });
-  fs.appendFileSync(path.join(root, LINT_CONFIGURATION_FILE), ' ');
-  assert.throws(() => applyPlan(preview), /changed|stale/);
-  applyPlan(await planLintBaseline({ root, alignment }));
-  const captured = JSON.parse(fs.readFileSync(path.join(root, LINT_CONFIGURATION_FILE), 'utf8'));
-  captured.rules['line-width'].maxColumns = 7;
-  settings(captured);
-  assert.equal((await lintRepository({ root })).ok, true);
-  captured.ratchet.baseline.ruleVersions['line-width'] = 999;
-  settings(captured);
-  await assert.rejects(lintRepository({ root }), /rule version mismatch/);
-  delete captured.ratchet.baseline.ruleVersions['line-width'];
-  captured.rules['line-width'].maxColumns = 5;
-  settings(captured);
-  await assert.rejects(lintRepository({ root }), /missing lint baseline rule version/);
-  captured.ratchet.baseline.ruleVersions['line-width'] = 1;
-  captured.rules['line-width'].maxColumns = 5;
-  captured.ratchet.baseline.entries.push(captured.ratchet.baseline.entries[0]);
-  settings(captured);
-  await assert.rejects(lintRepository({ root }), /duplicate lint baseline/);
-});
-
-test('embedded debt survives rule toggles and suffix edits without rewriting or losing growth gates', async (t) => {
-  const { root, write, settings } = fixture(t);
-  settings({
-    schemaVersion: 1,
-    rules: { 'source-naming': true, 'line-width': { maxColumns: 5 } },
-    ratchet: { enabled: true },
-  });
-  write('src/order.new-role.ts', 'abcdef\n');
-  applyPlan(await planLintBaseline({ root, alignment }));
-  const captured = JSON.parse(fs.readFileSync(path.join(root, LINT_CONFIGURATION_FILE), 'utf8'));
-  const baselineBefore = JSON.stringify(captured.ratchet.baseline);
-  captured.rules['line-width'] = false;
-  captured.rules['source-naming'] = false;
-  settings(captured);
-  let result = await lintRepository({ root });
-  assert.equal(result.ok, true);
-  assert.equal(result.resolved.length, 0);
-  assert.equal(result.accepted.length, 0);
-  assert.equal(
-    JSON.stringify(
-      JSON.parse(fs.readFileSync(path.join(root, LINT_CONFIGURATION_FILE), 'utf8')).ratchet
-        .baseline,
-    ),
-    baselineBefore,
+  write(
+    '.stavel-config/stavel.config.json',
+    JSON.stringify({ schemaVersion: 1, topics: { tooling: 'custom/tools.json' } }),
   );
-  applyPlan(await planLintBaseline({ root, alignment, tighten: true }));
-  const disabled = JSON.parse(fs.readFileSync(path.join(root, LINT_CONFIGURATION_FILE), 'utf8'));
-  assert.equal(disabled.ratchet.baseline.entries.length, 2);
-  disabled.rules['line-width'] = { maxColumns: 5 };
-  disabled.rules['source-naming'] = true;
-  disabled.naming = { suffixes: ['service', 'new-role'] };
-  settings(disabled);
-  result = await lintRepository({ root });
-  assert.equal(result.ok, true);
-  assert.equal(result.accepted.length, 1);
-  write('src/order.new-role.ts', 'abcdefg\n');
-  result = await lintRepository({ root });
-  assert.equal(result.ok, false);
-  assert.match(result.diagnostics[0].message, /worsened/);
-  await assert.rejects(planLintBaseline({ root, alignment, tighten: true }), /tighten refuses/);
+  const configure = (value: Partial<FrameworkConfig>) =>
+    write('.stavel-config/custom/tools.json', JSON.stringify({ schemaVersion: 1, ...value }));
+  const debt = () =>
+    JSON.parse(fs.readFileSync(path.join(root, '.stavel-config/debt.json'), 'utf8'));
+  return { root, write, configure, debt };
+}
+const ratchet = { lint: { baseline: '.stavel-config/debt.json', ratchet: 'no-new-or-worse' } };
+
+test('configuration-only lint follows configurable topic paths with no implicit rules or target generation', async (t) => {
+  const f = fixture(t);
+  f.configure({
+    source: {
+      roots: ['src'],
+      roles: ['service'],
+      naming: { shape: 'typed', identifierCase: 'kebab' },
+    },
+    rules: { 'source-naming': { enabled: true, allowedNames: ['index'] } },
+  });
+  f.write('src/order.service.ts', 'export {};\n');
+  f.write('src/index.ts', 'export {};\n');
+  f.write('README.md', '# Ungoverned existing readme\n');
+  const selected = resolveLintConfiguration({ root: f.root });
+  assert.equal(selected.resolved.baseline.id, 'neutral');
+  assert.deepEqual(selected.enabledRules, ['source-naming']);
+  assert.equal(
+    selected.resolved.provenance['source.roles'].source,
+    '.stavel-config/custom/tools.json',
+  );
+  assert.equal((await lintRepository({ root: f.root })).ok, true);
+  f.write('src/BadCase.service.ts', 'export {};\n');
+  assert.equal((await lintRepository({ root: f.root })).ok, false);
+  assert.equal(fs.existsSync(path.join(f.root, 'AGENTS.md')), false);
+  assert.equal(fs.existsSync(path.join(f.root, 'docs')), false);
+});
+
+test('retired independent lint authority refuses across canonical configuration instead of shadowing it', async (t) => {
+  const f = fixture(t);
+  f.configure({ rules: { 'line-width': false } });
+  f.write('stavel.lint.json', '{"schemaVersion":1,"rules":{"line-width":true}}');
+  await assert.rejects(lintRepository({ root: f.root }), /stavel.lint.json is retired/);
+});
+
+test('invalid topic selections and unavailable rules refuse actionably', async (t) => {
+  const f = fixture(t);
+  f.configure({ rules: { 'line-width': { enabled: 'yes' } } });
+  await assert.rejects(lintRepository({ root: f.root }), /enabled must be boolean/);
+  f.configure({ rules: { 'unknown-tool': true } });
+  await assert.rejects(lintRepository({ root: f.root }), /unavailable/);
+  f.configure({ rules: { 'line-width': { maxColumns: 0 } } });
+  assert.equal((await lintRepository({ root: f.root })).ok, false);
+  f.configure({ tooling: { lint: { ratchet: 'no-new-or-worse' } } });
+  await assert.rejects(lintRepository({ root: f.root }), /requires an explicit baseline/);
+});
+
+test('separate operational debt captures numeric metrics, preserves previews and refuses stale inputs/growth', async (t) => {
+  const f = fixture(t);
+  f.configure({
+    source: { roots: ['src'] },
+    rules: { 'file-length': { maxLines: 3 }, 'line-width': { maxColumns: 5 } },
+    tooling: ratchet,
+  });
+  f.write('src/debt.service.ts', 'abcdef\none\ntwo\nthree\n');
+  await assert.rejects(lintRepository({ root: f.root }), /baseline missing/);
+  const plan = await planLintBaseline({ root: f.root, alignment });
+  assert.equal(plan.operations[0].path, '.stavel-config/debt.json');
+  assert.equal(fs.existsSync(path.join(f.root, '.stavel-config/debt.json')), false);
+  f.write(
+    '.stavel-config/custom/tools.json',
+    fs.readFileSync(path.join(f.root, '.stavel-config/custom/tools.json'), 'utf8') + ' ',
+  );
+  assert.throws(() => applyPlan(plan), /changed|stale/);
+  applyPlan(await planLintBaseline({ root: f.root, alignment }));
+  assert.equal(f.debt().entries.length, 2);
+  assert.equal((await lintRepository({ root: f.root })).accepted.length, 2);
+  f.write('src/debt.service.ts', 'abcdefg\none\ntwo\nthree\n');
+  assert.equal((await lintRepository({ root: f.root })).ok, false);
+  await assert.rejects(
+    planLintBaseline({ root: f.root, alignment, tighten: true }),
+    /tighten refuses/,
+  );
+});
+
+test('disabled-rule debt survives tightening and restores the previous gate when reenabled', async (t) => {
+  const f = fixture(t);
+  const config = {
+    source: { roots: ['src'] },
+    rules: { 'line-width': { maxColumns: 5 } } as Record<string, unknown>,
+    tooling: ratchet,
+  };
+  f.configure(config);
+  f.write('src/debt.ts', 'abcdef\n');
+  applyPlan(await planLintBaseline({ root: f.root, alignment }));
+  config.rules['line-width'] = false;
+  f.configure(config);
+  let result = await lintRepository({ root: f.root });
+  assert.equal(result.accepted.length, 0);
+  assert.equal(result.resolved.length, 0);
+  applyPlan(await planLintBaseline({ root: f.root, alignment, tighten: true }));
+  assert.equal(f.debt().entries.length, 1);
+  config.rules['line-width'] = { maxColumns: 5 };
+  f.configure(config);
+  assert.equal((await lintRepository({ root: f.root })).accepted.length, 1);
+  f.write('src/debt.ts', 'abcdefg\n');
+  assert.equal((await lintRepository({ root: f.root })).ok, false);
+});
+
+test('rule-version mismatches and duplicate debt refuse without accepting replacements', async (t) => {
+  const f = fixture(t);
+  f.configure({
+    source: { roots: ['src'] },
+    rules: { 'line-width': { maxColumns: 5 } },
+    tooling: ratchet,
+  });
+  f.write('src/debt.ts', 'abcdef\n');
+  applyPlan(await planLintBaseline({ root: f.root, alignment }));
+  const captured = f.debt();
+  captured.ruleVersions['line-width'] = 999;
+  f.write('.stavel-config/debt.json', JSON.stringify(captured));
+  await assert.rejects(lintRepository({ root: f.root }), /rule version mismatch/);
+  captured.ruleVersions['line-width'] = 1;
+  captured.entries.push(captured.entries[0]);
+  f.write('.stavel-config/debt.json', JSON.stringify(captured));
+  await assert.rejects(lintRepository({ root: f.root }), /duplicate lint baseline/);
 });

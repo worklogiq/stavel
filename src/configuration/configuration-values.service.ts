@@ -154,6 +154,15 @@ export function merge(
     if (['__proto__', 'prototype', 'constructor'].includes(key))
       throw new Refused(`unsafe configuration key: ${prefix}.${key}`);
     const name = prefix ? `${prefix}.${key}` : key;
+    // An option-only overlay does not select a previously disabled rule.
+    const retainDisabled =
+      (prefix === 'rules' || /^source\.scopes\..+\.rules$/.test(prefix)) &&
+      result[key] === false &&
+      value &&
+      typeof value === 'object' &&
+      !Array.isArray(value) &&
+      !Object.hasOwn(value, 'enabled');
+    const disabledOrigin = retainDisabled ? provenance[name] : undefined;
     if (
       value &&
       typeof value === 'object' &&
@@ -170,10 +179,13 @@ export function merge(
         name,
       );
     else {
-      result[key] = structuredClone(value);
+      result[key] = retainDisabled
+        ? { enabled: false, ...structuredClone(value) }
+        : structuredClone(value);
       for (const old of Object.keys(provenance))
         if (old.startsWith(`${name}.`)) delete provenance[old];
-      mark(value, name, origin, provenance);
+      mark(result[key], name, origin, provenance);
+      if (disabledOrigin) provenance[`${name}.enabled`] = disabledOrigin;
     }
   }
   return result;

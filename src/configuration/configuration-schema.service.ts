@@ -132,6 +132,8 @@ export function validateProfile(
     );
   if (docs?.delivery !== undefined && !['lean', 'legacy'].includes(String(docs.delivery)))
     throw new Refused(`documentation.delivery must be lean or legacy at ${source}`);
+  if (docs?.metadata?.acceptedRequires !== undefined)
+    text(docs.metadata.acceptedRequires, `${source}.documentation.metadata.acceptedRequires`);
   if (
     docs?.selectedTemplates !== undefined &&
     (!Array.isArray(docs.selectedTemplates) ||
@@ -154,6 +156,36 @@ export function validateProfile(
       ],
       `${source}.source`,
     );
+  for (const [id, raw] of Object.entries(value.rules ?? {})) {
+    if (typeof raw === 'boolean') continue;
+    const rule = object(raw, `${source}.rules.${id}`);
+    if (rule.enabled !== undefined && typeof rule.enabled !== 'boolean')
+      throw new Refused(`rule ${id}.enabled must be boolean at ${source}`);
+    if (rule.severity !== undefined && !['error', 'warning'].includes(String(rule.severity)))
+      throw new Refused(`rule ${id}.severity must be error or warning at ${source}`);
+    for (const field of ['roots', 'exclude', 'allowlist', 'extensions'])
+      if (
+        rule[field] !== undefined &&
+        (!Array.isArray(rule[field]) ||
+          (rule[field] as unknown[]).some((item) => typeof item !== 'string' || !item.trim()))
+      )
+        throw new Refused(`rule ${id}.${field} must be nonempty strings at ${source}`);
+  }
+  if (value.tooling !== undefined) {
+    const tooling = object(value.tooling, `${source}.tooling`);
+    if (tooling.lint !== undefined) {
+      const lint = object(tooling.lint, `${source}.tooling.lint`);
+      keys(lint, ['baseline', 'ratchet'], `${source}.tooling.lint`);
+      if (lint.baseline !== undefined) relativeName(text(lint.baseline, 'tooling.lint.baseline'));
+      if (
+        lint.ratchet !== undefined &&
+        !['no-new-or-worse', false].includes(lint.ratchet as string | false)
+      )
+        throw new Refused('tooling.lint.ratchet must be no-new-or-worse or false');
+      if (lint.ratchet === 'no-new-or-worse' && !lint.baseline)
+        throw new Refused('lint ratchet requires an explicit baseline path');
+    }
+  }
   if (strict && value.workflow)
     keys(
       value.workflow,

@@ -161,11 +161,11 @@ test('lean init creates local authority and nine core templates without native t
   const manifest = JSON.parse(fs.readFileSync(path.join(f.root, '.stavel.json'), 'utf8'));
   assert.equal(manifest.format, 3);
   assert.equal(Object.keys(manifest.repository_templates).length, 9);
-  assert.equal(manifest.files['docs/internal/templates/design/design.template.md'], undefined);
+  assert.equal(manifest.files['docs/internal/templates/design/design.md'], undefined);
   assert.equal(initializationReadiness({ root: f.root, sourceRoot }).state, 'ready');
   const checked = await checkRepository({ root: f.root, sourceRoot });
   assert.equal(checked.ok, true, JSON.stringify(checked.diagnostics));
-  const policy = 'docs/internal/process/development-constitution.policy.md';
+  const policy = 'docs/internal/process/development-constitution.md';
   const originalPolicy = fs.readFileSync(path.join(f.root, policy));
   fs.unlinkSync(path.join(f.root, policy));
   const restored = missingPinnedAssets({ root: f.root, sourceRoot });
@@ -211,7 +211,7 @@ test('selected templates are customizable seeds; unselected templates remain off
     selectedTemplates: ['docs/internal/templates/design/accessibility-plan.template.md'],
   };
   const { config } = initialize(f);
-  const name = 'docs/internal/templates/design/design.template.md';
+  const name = 'docs/internal/templates/design/design.md';
   const file = path.join(f.root, name);
   const original = fs.readFileSync(file, 'utf8');
   fs.writeFileSync(
@@ -240,9 +240,7 @@ test('selected templates are customizable seeds; unselected templates remain off
     false,
   );
   assert.equal(
-    fs.existsSync(
-      path.join(f.root, 'docs/internal/templates/design/accessibility-plan.template.md'),
-    ),
+    fs.existsSync(path.join(f.root, 'docs/internal/templates/design/accessibility-plan.md')),
     true,
   );
   const exported = assembleSkillExport({ sourceRoot });
@@ -262,6 +260,18 @@ test('lean migration preserves customizations and historical sources while retir
     fs.readFileSync('.stavel-config/baseline.profile.json', 'utf8'),
   ) as FrameworkConfig;
   legacy.documentation!.delivery = 'legacy';
+  legacy.documentation!.naming = { shape: 'typed', identifierCase: 'kebab' };
+  legacy.documentation!.kinds = [
+    ...new Set([
+      ...(legacy.documentation!.kinds ?? []),
+      'integration.contract',
+      'canvas.design',
+      'high-level.design',
+      'public-docs.design',
+      'example',
+    ]),
+  ];
+  f.answers.answers['documentation.naming.style'] = 'typed';
   legacy.workflow = {
     ...legacy.workflow,
     gitProtection: { enabled: false },

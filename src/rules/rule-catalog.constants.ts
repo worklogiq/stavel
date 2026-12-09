@@ -1,0 +1,20 @@
+/** Lightweight identities shared by configuration and executable rule adapters. */
+export const REGISTERED_RULE_IDS = [
+  'doc-naming',
+  'doc-metadata',
+  'doc-states',
+  'doc-audience',
+  'doc-archive',
+  'readme',
+  'encoding',
+  'docs-impact',
+  'image-manifest',
+  'lifecycle-consistency',
+  'source-naming',
+  'file-length',
+  'line-width',
+  'api-client-usage',
+  'api-error-codes',
+  'frontend-i18n-copy',
+  'frontend-error-surfaces',
+] as const;

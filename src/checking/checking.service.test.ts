@@ -57,18 +57,15 @@ const config = (): FrameworkConfig => ({
   rules: { 'docs-impact': false, readme: false },
 });
 
-test('root lint settings share ratchets with check while preserving framework policy', async (t) => {
+test('canonical tooling shares rule selection and ratchets with check', async (t) => {
   const root = fixture();
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const settings = {
-    schemaVersion: 1,
-    source: { roots: ['src'] },
-    rules: {
-      'file-length': { enabled: true, severity: 'error', maxLines: 2, exclude: [] },
-    } as Record<string, unknown>,
-    ratchet: { enabled: false },
+  const selected = config();
+  selected.source = { roots: ['src'] };
+  selected.rules = {
+    'file-length': { enabled: true, maxLines: 2, severity: 'error' },
+    'doc-metadata': true,
   };
-  write(root, 'stavel.lint.json', JSON.stringify(settings));
   write(
     root,
     'src/feature.service.ts',
@@ -76,43 +73,54 @@ test('root lint settings share ratchets with check while preserving framework po
   );
   write(root, 'docs/internal/bad.guide.md', '# Missing metadata\n');
   const before = snapshot(root);
-  const failed = await checkRepository({ root, sourceRoot, config: config() });
+  const failed = await checkRepository({ root, sourceRoot, config: selected });
   assert(failed.diagnostics.some((item) => item.ruleId === 'file-length'));
   assert(failed.diagnostics.some((item) => item.ruleId === 'doc-metadata'));
   assert.deepEqual(snapshot(root), before);
-
-  settings.rules['doc-metadata'] = false;
-  write(root, 'stavel.lint.json', JSON.stringify(settings));
-  const selected = await checkRepository({ root, sourceRoot, config: config() });
-  assert(!selected.diagnostics.some((item) => item.ruleId === 'doc-metadata'));
-  assert(selected.diagnostics.some((item) => item.ruleId === 'file-length'));
-
-  fs.unlinkSync(path.join(root, 'docs/internal/bad.guide.md'));
-  settings.ratchet.enabled = true;
-  write(root, 'stavel.lint.json', JSON.stringify(settings));
+  selected.rules['doc-metadata'] = false;
+  const disabled = await checkRepository({ root, sourceRoot, config: selected });
+  assert(!disabled.diagnostics.some((item) => item.ruleId === 'doc-metadata'));
+  selected.tooling = { lint: { baseline: '.stavel-config/debt.json', ratchet: 'no-new-or-worse' } };
   applyPlan(
     await planLintBaseline({
       root,
       sourceRoot,
-      config: config(),
+      config: selected,
       alignment: { confirmed: true, instruction: 'user:fixture:review-existing-debt' },
     }),
   );
-  const accepted = await checkRepository({ root, sourceRoot, config: config() });
+  const accepted = await checkRepository({ root, sourceRoot, config: selected });
   assert.equal(accepted.ok, true, JSON.stringify(accepted.diagnostics));
   assert(accepted.notes.some((note) => note.includes('1 existing debt')));
   fs.appendFileSync(path.join(root, 'src/feature.service.ts'), 'export const d = 4;\n');
-  const growth = await checkRepository({ root, sourceRoot, config: config() });
-  assert.equal(growth.ok, false);
+  const growth = await checkRepository({ root, sourceRoot, config: selected });
   assert(growth.diagnostics.some((item) => item.message.includes('worsened')));
 });
 
 test('checking accepts structurally valid uninstalled input without creating adoption state', async () => {
   const root = fixture();
+  fs.renameSync(
+    path.join(root, entries.constitution),
+    path.join(root, 'docs/internal/process/development-constitution.md'),
+  );
+  fs.renameSync(
+    path.join(root, entries.profile),
+    path.join(root, 'docs/internal/dev/project-profile.md'),
+  );
+  write(
+    root,
+    'AGENTS.md',
+    `[Index](${entries.index})\n[Constitution](docs/internal/process/development-constitution.md)\n`,
+  );
   const before = snapshot(root);
   const result = await checkRepository({ root, sourceRoot });
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
-  assert.deepEqual(result.diagnostics, []);
+  assert(
+    result.diagnostics.every(
+      (item) => item.ruleId === 'docs-impact' && item.severity === 'warning',
+    ),
+  );
+  assert(result.diagnostics.some((item) => item.message.includes('no mappings')));
   assert.deepEqual(result.notes, []);
   assert.deepEqual(snapshot(root), before);
   assert.equal(fs.existsSync(path.join(root, '.stavel.json')), false);

@@ -6,18 +6,29 @@ kind: guide
 state: draft
 audience: public
 owner: repository-maintainer
-updated: 2026-12-03
+updated: 2026-12-09
 -->
 
 `stavel lint --target .` runs the repository's enabled registered checks. It does not install tools, change configuration or create a baseline. The rule catalog is shared with `check`; `check` additionally verifies framework structure, routing and installed assets. `stavel rules list` lists bundled tools. Disable a tool with `false` or `enabled: false`; definition amendments can omit a check. Disabled implementations remain bundled and execute no checks.
 
-Create an opt-in **stavel.lint.json** at the repository root to keep naming suffixes, tool switches, file/glob limits and reviewed ratchet data together. Its rules map selects the tools for `lint`; omitted tools are off. `check` also honors these explicit selections while retaining its separate framework integrity and other existing document checks. Existing layered configuration and separate baseline files remain supported when this root file is absent.
+The canonical entry point `.stavel-config/stavel.config.json` references cohesive topic files. Put source conventions, rule selections, exclusions and lint debt references in its tooling topic. Both `lint` and `check` use the same effective configuration. A configuration-only consumer can omit the baseline and select just applicable tools; omitted rules stay off. A pinned adopted baseline supplies its explicitly selected rules until deliberately updated. The retired independent `stavel.lint.json` refuses with migration guidance; it never overrides topics.
+
+An entry point selecting a custom tooling path can contain:
+
+```json
+{ "schemaVersion": 1, "topics": { "tooling": "policy/tooling.config.json" } }
+```
+
+The referenced tooling topic can contain:
 
 ```json
 {
   "schemaVersion": 1,
-  "source": { "roots": ["src"] },
-  "naming": { "style": "combo-kebab" },
+  "source": {
+    "roots": ["src"],
+    "naming": { "shape": "typed", "identifierCase": "kebab" },
+    "roles": ["service", "types", "test", "cli"]
+  },
   "rules": {
     "source-naming": true,
     "file-length": {
@@ -42,14 +53,11 @@ Create an opt-in **stavel.lint.json** at the repository root to keep naming suff
         { "files": ["src/vendor/**"], "maxColumns": -1 }
       ]
     }
-  },
-  "ratchet": { "enabled": false }
+  }
 }
 ```
 
-The default combo-kebab style means `<kebab-name>.<role>.ts` (or the selected language extension), including lowercase kebab segments for compound dotted roles. For example, `order-reader.client-adapter.ts` and `order-detail.integration.test.ts` are valid. The terminal role must appear in the suffix list. MenuLogiq's actual naming tool supplies the 88 default terminal suffixes; its own first-segment convention also permits camel/Pascal names. Stavel's stricter combo-kebab default is a selected convention, not a claim about MenuLogiq's casing requirement.
-
-Set `naming.suffixes` to the complete desired list to add or remove roles, and `naming.allowedNames` for basename exceptions (defaults: `index`, `main`, `vite-env.d`). For example, `"suffixes": ["service", "types", "test", "cli"]` selects those four roles. The supplied 88 defaults are adapter, app, assert, client, component, config, constants, container, context, contract, controller, client-adapter, d, defaults, derive, draft-storage, draft-sync, dto, error-codes, factory, feature, generate, graph-normalize, guard, hook, hooks, instance, keys, logger, mapper, manifest, message, messages, middleware, model, module, modules, mutation, mutations, nav, page, password-policy, paths, permissions, policy, popouts, profile-gates, provider, query, query-keys, queries, registry, registrar, registrars, repository, resolver, roles, route, routes, router, schema, schemas, selector, selectors, service, setup, simulation, snapshot, runner, sorting, state, storage, local-cache, stub, surface, synced-definition, store, telemetry, test, spec, type, types, util, utils, view, view-model, window-popouts and worker. Repository-specific additions stay visible in this one list. Alternative `style: typed` or `style: plain` plus `identifierCase` preserves other selected source conventions; document naming is independent.
+Source naming is disabled in the recommended baseline. When selecting typed naming, set `source.roles` to the applicable vocabulary and rule `allowedNames` for basename exceptions. The neutral fallback roles are config, types, service, adapter, test and tool; fixed source basenames default to index and main. Compound roles such as `client-adapter` are supported when explicitly listed. `source.naming.shape: plain` and independent `identifierCase` preserve other conventions. Documentation naming is configured separately in taxonomy.
 
 File length uses physical lines: an empty file has zero lines and a terminal newline adds no extra line. The default is 500, with `rules.file-length.maxLines` taking precedence (legacy layered configuration also supports a `source.maxLines` fallback). Positive integer limits and `-1` are supported; `-1` excludes the matched file from the length check. Other nonpositive or noninteger limits refuse. Without explicit severity, length and width findings are warnings. Line count measures file size; line width measures the widest individual line in Unicode code points with tabs advancing to the selected tab stop. It defaults to 120 columns and tab width 2. An editor/formatter print-width target is a separate soft wrapping setting, not the mechanical width ceiling. Both metrics support positive integers, ordered file/glob overrides, exclusions and `-1` to skip matched files.
 
@@ -61,7 +69,7 @@ Git inventories include tracked and untracked nonignored files, skipping tracked
 
 ## Explicit debt baseline
 
-In stavel.lint.json set `ratchet.enabled: true` when introducing a reviewed debt gate. A missing or invalid embedded baseline refuses; normal lint never creates or refreshes one. Explicit capture stores numeric debt and rule-version bindings under `ratchet.baseline` in the same file. Legacy configurations can continue selecting a separate `tooling.lint.baseline` path and `ratchet: no-new-or-worse`.
+Select `tooling.lint.baseline` and `tooling.lint.ratchet: no-new-or-worse` in the tooling topic when introducing a reviewed debt gate. The baseline path is repository-relative and remains separate from policy. A missing or invalid selected baseline refuses; normal lint never creates or refreshes one. Explicit capture stores numeric debt and rule-version bindings at that selected path.
 
 ```text
 stavel lint baseline --target . --instruction "Owner reviewed the existing lint debt"
@@ -72,12 +80,22 @@ stavel lint --target .
 
 The baseline command outputs a standard mutation plan. Its source/configuration hashes protect the preview from changed inputs. Use the checked `--apply --dry-run` and `--apply` paths after review, or save the printed plan as UTF-8 JSON and use the normal `apply --plan FILE` workflow. Keep the resulting baseline in version control when that matches repository policy; plan previews and journals retain their ordinary ownership.
 
-A baseline stores length/maximum width per rule/file and other findings by rule/file/message/count. Embedded baselines bind rule versions and retain their policy hash as capture provenance. The legacy separate baseline retains its strict policy-hash contract. Existing 640-line debt can remain at 640 under a 500-line limit, while 641 lines or a newly violating file fails the selected gate. An explicitly selected baseline makes new/worsened findings errors, including findings whose underlying severity is warning. Accepted debt, active diagnostics and resolved entries are reported separately.
+A baseline stores length/maximum width per rule/file and other findings by rule/file/message/count. Baselines bind active rule versions and effective policy. Existing 640-line debt can remain at 640 under a 500-line limit, while 641 lines or a newly violating file fails the selected gate. An explicitly selected baseline makes new/worsened findings errors, including findings whose underlying severity is warning. Accepted debt, active diagnostics and resolved entries are reported separately.
 
-`stavel lint baseline --tighten --target . --instruction "Owner reviewed reduced debt"` previews reduced allowances and removes resolved debt. It refuses new or worsened findings. In the root file, turning off a rule or adding an allowed suffix takes effect immediately without rewriting debt. Disabled-rule debt is not reported as resolved; explicit tightening preserves it so re-enabling the tool restores the previous gate. Settings remain reviewable edits, while source growth still fails against retained allowances. A rule-version change requires reviewed recapture. Legacy separate baselines still require recapture for policy changes. Normal lint never silently accepts growth or rewrites either baseline format. Tool/configuration failures cannot become accepted baseline debt.
+`stavel lint baseline --tighten --target . --instruction "Owner reviewed reduced debt"` previews reduced allowances and removes resolved debt. It refuses new or worsened findings. Policy and rule-version changes require deliberate reconciliation with the selected baseline. Normal lint never silently accepts growth or rewrites debt. Tool/configuration failures cannot become accepted baseline debt.
 
 ## Staged review and lifecycle advice
 
 `stavel lint --staged --target .` selects added/modified/copied/renamed staged paths. Current tools inspect working bytes, so the command refuses when selected paths also have unstaged changes. Partial scans do not mark unrelated baseline entries resolved, and baseline capture/tightening requires a full scan.
 
-The opt-in `lifecycle-consistency` tool warns when an active document has a nonempty fully checked checklist, or a draft/planned document has checked items. It ignores fenced examples and template directories. It never edits state, approves work, closes a packet or infers completion from checkboxes. Review the actual evidence before changing lifecycle records.
+The `lifecycle-consistency` tool warns when an active governed artifact has a nonempty fully checked checklist, or a draft/planned artifact has checked items. Metadata `kind` must match its configurable `kinds` selection; ordinary guides do not acquire execution semantics from checkboxes. It ignores fenced examples and template directories. It never edits state, approves work, closes a packet or infers completion from checkboxes. Review the actual evidence before changing lifecycle records.
+
+## Documentation and semantic source rules
+
+Documentation rules share taxonomy roots, `documentation.exceptions` (basenames or repository-relative globs), global `ignore` and rule `exclude` globs. Metadata checks skip configured template roots and fixed README/index files. Archive delivery semantics use metadata kind; only legacy documents without kind fall back to a typed suffix. Disabling typed naming therefore preserves lifecycle enforcement.
+
+`docs-impact` needs mappings of `{domain, source: [globs], docs: [globs]}`; an enabled rule without mappings reports incomplete configuration. Supply changed paths through the API/options or select a valid `baseRef`. Mapped document changes satisfy the mechanical assessment; otherwise a changed review record can attest `Docs-reviewed`, `Docs-needed` (`yes`, `no`, or `deferred`), `Docs-updated`, `Reason` and `Tracking`. No/deferred needs rationale; deferred also needs tracking. `attestationSources` selects Markdown globs, defaulting to `.changeset/**` and `docs/**`. Native mdcomposer metadata can instead declare `docsImpact: {domains: [domain], needed: no, reason: rationale}`. This checks recorded assessment, not its semantic truth, and requires no Changesets installation.
+
+`api-client-usage` supports `apiClientModule`, `queryModules`, `queryHooks`, `allowedExports`, `forbiddenTransports`, `forbidRawFetch` and `requireQueryCallbacks`. Query modules are explicitly selected; React Query is one supported choice. `callbackAllowlist` excuses callback placement only. The previous `allowlist` option also has this narrow meaning for this rule. `transportAllowlist` independently permits raw fetch/forbidden transports for matching files. Rule `exclude` deliberately excludes every concern. Import/callback analysis is a bounded AST heuristic, not complete interprocedural analysis.
+
+`frontend-i18n-copy` detects Unicode letters in JSX text and selected literal attributes; punctuation, digits and translated expressions are ignored. `copyAttributes` selects attribute names. Technical strings containing letters may still need scoped exclusions; this is not universal localization validation. `api-error-codes` requires explicit `roots` or `include` globs identifying API error contexts and supports `properties` (or singular `property`) to detect literal error codes. It does not infer that arbitrary domain properties named code are API failures. `frontend-error-surfaces` supports `errorIdentifiers`, `errorProperties`, `forbiddenHelpers` and `forbidStringCoercion`; defaults inspect err/error, message, toErrorMessage/getErrorMessage and String(error). Select applicable scopes and patterns; these checks do not claim comprehensive data-flow analysis.

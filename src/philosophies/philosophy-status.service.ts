@@ -1,5 +1,9 @@
 import { Refused, targetRoot } from '../filesystem/filesystem.service.js';
-import { PhilosophyCacheError, readAcceptedPhilosophyCache } from './philosophy-cache.service.js';
+import {
+  PhilosophyCacheError,
+  readAcceptedPhilosophyCache,
+  readAcceptedPhilosophyProfile,
+} from './philosophy-cache.service.js';
 import { philosophyEnvelope, philosophyIncludeTarget } from './philosophy-composition.service.js';
 import {
   philosophyLockPath,
@@ -68,7 +72,29 @@ export function inspectPhilosophyStatus(options: { root: string }): PhilosophySt
       }
       return { id: selection.id, target: selection.target, intact };
     });
-    report.packs.push({ id: pack.id, version: pack.version, source: { ...pack.source }, targets });
+    const profiles = pack.profiles?.map((profile) => {
+      let intact = false;
+      try {
+        readAcceptedPhilosophyProfile(root, pack.id, profile);
+        intact = true;
+      } catch (error) {
+        report.state = 'modified';
+        report.diagnostics.push({
+          ruleId: 'philosophy-profile',
+          severity: 'error',
+          path: `${profile.cachePath}/philosophy-pack.json`,
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+      return { id: profile.id, version: profile.version, intact };
+    });
+    report.packs.push({
+      id: pack.id,
+      version: pack.version,
+      source: { ...pack.source },
+      targets,
+      ...(profiles === undefined ? {} : { profiles }),
+    });
   }
   return report;
 }

@@ -8,7 +8,9 @@ import { inspectPhilosophyPack } from './philosophy-packs.service.js';
 import type { PhilosophyPackManifest } from './philosophy-packs.types.js';
 
 function fixture(t: TestContext) {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-pack-inspect-')));
+  const root = fs.realpathSync.native(
+    fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-pack-inspect-')),
+  );
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const write = (name: string, content: string) => {
     const target = path.join(root, name);

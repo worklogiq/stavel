@@ -6,7 +6,7 @@ kind: "contract"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-12-05"
+updated: "2026-12-09"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -28,7 +28,11 @@ Ordinary preview stdout is the raw `MigrationPlan`, suitable for saving outside 
 
 The optional `philosophies` configuration topic expresses desired source/ref and canonical selections without acquiring or accepting them. `stavel init --with FILE` uses the same bounded request reader and adopter, composing checked pack effects into its repository child under projected configuration before existing all-child preflight. It omits new generic philosophy seeds for the selected reference, preserves prior accepted policy, refuses reserved instruction/framework targets, and excludes pack-owned envelopes/cache/lock from framework full-file ownership. Concrete reconciliation proposals exit 2 before either repository or skill writes. Retained compound previews remain offline-capable and use existing repository/skill recovery. Init does not update an already adopted source implicitly.
 
-Private release acquisition, selection preservation migrations and complete packaged lifecycle qualification remain unfinished slices. Configuration pins and `stavel update` / `stavel skills update` retain their existing meanings.
+Explicit `--acquire --repository OWNER/REPO --ref REF --cache-root PATH` contacts Git with existing authentication and writes an external source cache; optional `--remote` selects a credential-free HTTPS, SSH or local Git transport. This flag is available on philosophy inspect/adopt/update, refuses `--dry-run`, and never implicitly runs during ordinary inspection/status. It fetches one shallow ref, validates the manifest and materializes only bounded declared Markdown from immutable blobs, without checkout, source scripts or dependency installation. Git servers lacking blob filtering can transport additional objects; the materialized closure limit is not an object-stream bound. Acquisition rejects unsafe refs, credentials in URLs, source symlinks/submodules and cache junctions. Returned local cache/source identities reuse the existing planner and work offline afterward.
+
+Without `--input`, adoption/update accept `--source-root`, `--repository`, `--ref`, `--revision`, `--instruction`, optional comma-separated `--select ID=TARGET` with an explicit authored `--template FILE`, and `--profiles ID,ID`. Acquisition flags can replace local source/revision. Update may reuse accepted document targets; profile-only first adoption requires no authored document. Structured input remains available for full selections, preservation migrations and exact semantic-review receipts. Input and direct selection/source flags conflict. Configuration pins and skill refresh retain their independent meanings; release-archive acquisition is outside this interface.
+
+Update-only `profilesOnly: true` or `--profiles-only` changes explicitly selected profile pins while retaining all accepted written-document IDs, targets, source identity, content hashes and current bytes. Omitted `profiles` on an ordinary document update retains existing enforcement pins. Profile changes require applicable exact reviews and independent immutable-version/downgrade checks. These distinct choices preserve independent document and enforcement update lifecycles.
 
 Stavel uses stavel.config.json, .stavel.json and .stavel/journals. Installation manifests and plans identify product: stavel; journal recovery validates its embedded plan. Old branded installations and predecessor plans without Stavel's product identity are refused without writing. There are no predecessor command aliases or automatic legacy migration route.
 
@@ -231,3 +235,9 @@ git -c stavel.allow=true commit|push supplies an exception for that invocation a
 `tracking references --input FILE [--apply]` prepares an existing comment-metadata Markdown amendment from path, references, source and optional field (default externalIssues). Each reference has provider, id, HTTP(S) url and optional relationship. The local work tracker remains a repository path. Unknown metadata/body bytes are retained; reserved lifecycle fields and credential-bearing URLs refuse. The caller supplies the field mapping explicitly.
 
 Through the skill, PHILOSOPHY and TASK are case-insensitive postures. PHILOSOPHY updates the relevant philosophy and indexes; it does not automatically implement the changed policy.
+
+## Unified 0.4.0 policy boundary
+
+Every repository capability resolves the canonical `.stavel-config/stavel.config.json` topics and selected pinned profiles. Independent `stavel.lint.json` is retired and refuses instead of shadowing effective rule selection. Lint is a typed view of this same resolver, and check uses its same policy/ratchet result once. Configuration-only entries may omit baseline and scaffolding; no rule is implicitly enabled. Captured debt is referenced operational state, not embedded standing policy. Newly registered rules remain disabled for existing pins.
+
+Recommended full adoption pins default@3. Guard recommendations use existing accepted policy, local remote HEAD, unambiguous primary-branch evidence or explicit selection; the current task branch is not assumed to be a default. An inconclusive branch requires explicit protectedBranches or disabling guards. Existing foreign hooks remain a conflict, with no silent replacement. Source/profile/skill/baseline updates remain separate explicit operations.

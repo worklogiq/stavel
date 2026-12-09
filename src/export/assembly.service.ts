@@ -97,8 +97,9 @@ export function assembleSkillExport(options: SkillExportOptions = {}): Assembled
     if (name.endsWith('.LEGAL.txt') || path.posix.basename(name) === 'THIRD-PARTY-NOTICES.txt')
       files.set(`scripts/${path.posix.basename(name)}`, read(name)!);
   }
-  const originsPath = 'docs/internal/dev/framework-origins.overview.md';
-  const origins = read(originsPath);
+  // Export declared portable attribution, never the checkout's local work history.
+  const originsPath = 'docs/internal/dev/philosophy-extraction.overview.md';
+  const origins = mapping[originsPath] ? read(originsPath) : null;
   if (origins)
     files.set(
       'ORIGINS.md',

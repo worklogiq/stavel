@@ -64,6 +64,6 @@ test('portable path validation rejects ambiguous normalization and reserved Wind
 test('manifest count and path depth limits are explicit refusals', () => {
   const input = manifest();
   input.documents = Array.from({ length: 257 }, () => input.documents[0]);
-  assert.throws(() => validatePhilosophyPackManifest(input), /between 1 and 256/);
+  assert.throws(() => validatePhilosophyPackManifest(input), /bounded documents array/);
   assert.throws(() => philosophyMarkdownPath('x/'.repeat(32) + 'file.md', 'fixture'), /portable/);
 });

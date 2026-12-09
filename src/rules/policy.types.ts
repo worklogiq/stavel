@@ -34,7 +34,7 @@ export interface PolicyConfig {
     naming?: NamingPolicy;
     kinds?: string[];
     states?: string[];
-    metadata?: { required?: string[]; requiredFields?: string[] };
+    metadata?: { required?: string[]; requiredFields?: string[]; acceptedRequires?: string };
     archive?: {
       root?: string;
       historicalHeading?: string;
@@ -45,6 +45,7 @@ export interface PolicyConfig {
     publication?: { requirePublicMarkerForCrossRoot?: boolean };
     audiences?: string[];
     exceptions?: string[];
+    templateRoots?: string[];
   };
   source?: {
     roots?: string[];

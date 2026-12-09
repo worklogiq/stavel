@@ -18,6 +18,9 @@ function fixture(t: test.TestContext) {
   );
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const config = structuredClone(locateDistribution().config);
+  // Qualify retained versioned packets with their explicitly selected typed roles.
+  config.documentation!.naming = { shape: 'typed', identifierCase: 'kebab' };
+  config.workflow!.definitions!.artifacts!['artifact.execution-slice'].kind = 'execution-prompt';
   config.workflow = {
     ...config.workflow,
     work: { participation: 'on-demand', backend: 'markdown' },

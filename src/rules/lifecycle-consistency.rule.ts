@@ -2,28 +2,42 @@ import { parseMetadata } from '@worklogiq/mdcomposer';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { RuleModule } from './policy.types.js';
-import { collectFiles, diagnostic, stringList } from './shared.service.js';
+import { docFiles } from './document-context.service.js';
+import { diagnostic, stringList } from './shared.service.js';
 
 export const lifecycleConsistencyRule: RuleModule = {
   id: 'lifecycle-consistency',
   version: 1,
-  applicability: 'Opt-in advisory review of document state and visible checklist progress',
+  applicability: 'Advisory review of governed lifecycle artifacts with explicit metadata kinds',
   check(context, options) {
-    const files = context.changedFiles
-      ? collectFiles(
-          context.root,
-          context.changedFiles.filter((name) => name.endsWith('.md')),
-          context.config.ignore,
-        )
-      : collectFiles(
-          context.root,
+    const files = docFiles(
+      {
+        ...context,
+        inputs:
+          context.changedFiles ??
+          context.inputs ??
           stringList(options.roots, context.config.documentation?.roots ?? ['docs']),
-          context.config.ignore,
-        );
+      },
+      options,
+    );
+    const kinds = stringList(options.kinds, [
+      'execution-plan',
+      'execution-slices',
+      'execution-prompt',
+      'execution-slice',
+      'macro-execution',
+      'project-phase-status',
+      'task',
+      'story',
+      'verification',
+      'experiment',
+    ]);
     return files.flatMap((file) => {
       if (!file.endsWith('.md') || /(?:^|[\\/])templates[\\/]/.test(file)) return [];
       const text = fs.readFileSync(file, 'utf8');
-      const state = String(parseMetadata(text).data.state ?? '');
+      const metadata = parseMetadata(text).data;
+      if (!kinds.includes(String(metadata.kind ?? ''))) return [];
+      const state = String(metadata.state ?? '');
       const visible = text.replace(/^\s*(`{3,}|~{3,}).*\r?\n[\s\S]*?^\s*\1\s*$/gm, '');
       const checklist = [...visible.matchAll(/^\s*[-*+]\s+\[([ xX])\]\s+/gm)];
       const checked = checklist.filter((item) => item[1].toLowerCase() === 'x').length;

@@ -24,8 +24,10 @@ export const philosophyTemplate =
   '<!-- stavel:philosophy-source -->\n\n## Local additions\n\n## Scoped exceptions\n';
 
 export function philosophyPlanningFixture(t: TestContext) {
-  const parent = fs.realpathSync(os.tmpdir());
-  const directory = fs.realpathSync(fs.mkdtempSync(path.join(parent, 'stavel-philosophy-plan-')));
+  const parent = fs.realpathSync.native(os.tmpdir());
+  const directory = fs.realpathSync.native(
+    fs.mkdtempSync(path.join(parent, 'stavel-philosophy-plan-')),
+  );
   assert.equal(path.dirname(directory), parent);
   t.after(() => {
     assert.equal(path.dirname(directory), parent);

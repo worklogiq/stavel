@@ -222,11 +222,7 @@ export { planExecutionPacket } from './lifecycle/packet-planning.service.js';
 export { readExecutionPacket } from './lifecycle/packet-reading.service.js';
 export { planSliceTransition } from './lifecycle/slice-transition.service.js';
 export { planVibeCheckpoint } from './lifecycle/vibe-checkpoint.service.js';
-export {
-  LINT_CONFIGURATION_FILE,
-  resolveLintConfiguration,
-} from './lint/lint-configuration.service.js';
-export type { LintSettings } from './lint/lint-settings.types.js';
+export { resolveLintConfiguration } from './lint/lint-configuration.service.js';
 export { lintRepository, planLintBaseline } from './lint/lint.service.js';
 export type {
   LintBaseline,
@@ -303,12 +299,16 @@ export { summarizeWork } from './work/summary.service.js';
 export { planWorkUpdate } from './work/update.service.js';
 export { planWorkArchive } from './work/archive.service.js';
 export { inspectPhilosophyPack } from './philosophies/philosophy-packs.service.js';
+export { acquirePhilosophySource } from './philosophies/philosophy-acquisition.service.js';
 export { planPhilosophyPack } from './philosophies/philosophy-planning.service.js';
 export { PhilosophyReviewRequired } from './philosophies/philosophy-review.service.js';
 export { inspectPhilosophyStatus } from './philosophies/philosophy-status.service.js';
 export type {
   PhilosophyPackSource,
   LockedPhilosophyPack,
+  LockedPhilosophyProfile,
+  PhilosophyAcquisitionOptions,
+  PhilosophyAcquisitionResult,
   PhilosophyConsumerLock,
   PhilosophyPackPlanningOptions,
   PhilosophyAdoptionRequest,

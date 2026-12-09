@@ -152,11 +152,7 @@ test('both explicit name/answers and guided-answer routes preview/dry-run the sa
   assert.equal(explicit.plan.kind, 'stavel-init-plan');
   assert(explicit.operations.length > 0);
   assert(explicit.plan.skills.plan.operations.length > 0);
-  assert(
-    explicit.operations.some(
-      (item: any) => item.path === 'docs/internal/product/product.overview.md',
-    ),
-  );
+  assert(explicit.operations.some((item: any) => item.path === 'docs/internal/product/product.md'));
   assert(!explicit.operations.some((item: any) => item.path === 'docs/internal/work-index.json'));
   const guided = json(f, ['--answers', f.answerFile, '--agent', 'codex', '--apply', '--dry-run']);
   assert.equal(guided.state, 'preview');
@@ -383,7 +379,7 @@ test('a skill activation failure reports the completed repository and owning rec
     progress,
     'partial child application must not erase progress',
   );
-  assert(fs.existsSync(path.join(f.root, 'docs/internal/product/product.overview.md')));
+  assert(fs.existsSync(path.join(f.root, 'docs/internal/product/product.md')));
   const repo = snapshot(f.root),
     journal = result.children.skills.recovery.journal;
   const managed = readManagedSkillsRecovery({ root: f.home, journal });

@@ -18,6 +18,7 @@ import type { Inspection } from '../framework.types.js';
 import { inspectTestLayout } from '../testing/testing.service.js';
 
 import { loadManifest } from './manifest.service.js';
+import { discoverDefaultBranch } from './default-branch.service.js';
 
 export function inspectRepository(options: InspectRepositoryOptions): RepositoryInspection {
   const root = targetRoot(options.root);
@@ -158,6 +159,7 @@ export function inspectRepository(options: InspectRepositoryOptions): Repository
     documentRoots,
     languages: [...languages].sort(),
     packageScripts,
+    defaultBranch: discoverDefaultBranch(root),
     manifest,
     historySources,
     gitHistory,

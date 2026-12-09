@@ -57,6 +57,14 @@ export function parse(argv: string[]): Parsed {
     'companion',
     'replacement',
     'with',
+    'repository',
+    'ref',
+    'revision',
+    'cache-root',
+    'remote',
+    'profiles',
+    'select',
+    'template',
   ]);
   while (tokens.length) {
     const token = tokens.shift()!;
@@ -80,6 +88,8 @@ export function parse(argv: string[]): Parsed {
         '--progress',
         '--tighten',
         '--staged',
+        '--acquire',
+        '--profiles-only',
       ].includes(token)
     ) {
       flags.add(token.replace(/^--?/, ''));

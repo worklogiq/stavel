@@ -1,3 +1,4 @@
+import { resolveFrameworkEntrypoints } from './framework-entrypoints.service.js';
 import { extractMarkdownLinks, parseMetadata } from '@worklogiq/mdcomposer';
 import path from 'node:path';
 import { leanDelivery } from '../distribution/asset-delivery.service.js';
@@ -241,45 +242,14 @@ export function initializationReadiness(
     constitution: 'docs/internal/process/development-constitution.policy.md',
     profile: 'docs/internal/dev/project-profile.overview.md',
   };
-  const entries = manifest?.entrypoints;
-  if (entries !== undefined && (!entries || typeof entries !== 'object' || Array.isArray(entries)))
-    throw new Refused('installed setup has invalid entrypoints');
+  const entries = resolveFrameworkEntrypoints({
+    config,
+    defaults: defaultEntries,
+    declared: manifest?.entrypoints,
+    routes: allRoutes,
+  });
   let frameworkLicenseName: string | undefined;
-  for (const [role, original] of Object.entries(defaultEntries)) {
-    const match =
-      role === 'index'
-        ? /index|framework home/i
-        : role === 'constitution'
-          ? /constitution|charter/i
-          : /profile|adoption record|local conventions/i;
-    let filename = (entries as Record<string, unknown> | undefined)?.[role];
-    if (filename !== undefined && (typeof filename !== 'string' || !filename.trim()))
-      throw new Refused(`installed setup has invalid ${role} entrypoint`);
-    if (!filename)
-      filename = allRoutes.find((route) => route.valid && match.test(route.label))?.target;
-    if (!filename) {
-      const owners = config.documentation?.ownershipRoots as Record<string, string> | undefined;
-      const home =
-        role === 'constitution'
-          ? owners?.process
-          : role === 'profile'
-            ? owners?.developerGuides
-            : undefined;
-      const internal = config.documentation?.roots?.[0] ?? 'docs/internal';
-      const mapped = home
-        ? `${home}/${path.posix.basename(original)}`
-        : original.startsWith('docs/internal/')
-          ? `${internal}/${original.slice('docs/internal/'.length)}`
-          : original;
-      filename =
-        path.posix.basename(mapped) === 'index.md'
-          ? mapped
-          : renameDocument(
-              mapped,
-              config.documentation?.naming ?? { shape: 'typed', identifierCase: 'kebab' },
-              config.documentation?.kinds ?? [],
-            );
-    }
+  for (const [role, filename] of Object.entries(entries)) {
     const selected = relativeName(String(filename));
     if (role === 'index')
       frameworkLicenseName = path.posix.join(path.posix.dirname(selected), 'LICENSE');

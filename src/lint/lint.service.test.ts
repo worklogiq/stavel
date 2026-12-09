@@ -71,7 +71,11 @@ test('tighten removes resolved debt, binds policy, and never writes before apply
   applyPlan(plan);
   assert.equal((await lintRepository({ root, config })).resolved.length, 0);
   (config.rules!['file-length'] as Record<string, unknown>).maxLines = 4;
-  await assert.rejects(lintRepository({ root, config }), /policy\/version mismatch/);
+  assert.equal(
+    (await lintRepository({ root, config })).ok,
+    true,
+    'reviewed rule-version debt survives setting edits',
+  );
 });
 
 test('unconfigured lint remains read-only and respects selected tool removal', async (t) => {

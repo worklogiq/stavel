@@ -1,55 +1,7 @@
 import path from 'node:path';
+import { NEUTRAL_SOURCE_ROLES } from './source-naming.defaults.js';
 import type { PolicyDiagnostic, RuleContext, RuleOptions } from './policy.types.js';
 import { diagnostic, stringList } from './shared.service.js';
-
-const defaultRoles = [
-  'adapter',
-  'app',
-  'assert',
-  'cli',
-  'client',
-  'component',
-  'config',
-  'constants',
-  'container',
-  'context',
-  'contract',
-  'controller',
-  'd',
-  'dto',
-  'error-codes',
-  'factory',
-  'feature',
-  'guard',
-  'hook',
-  'index',
-  'mapper',
-  'messages',
-  'middleware',
-  'model',
-  'module',
-  'page',
-  'policy',
-  'provider',
-  'query',
-  'registry',
-  'repository',
-  'route',
-  'routes',
-  'rule',
-  'runner',
-  'schema',
-  'service',
-  'setup',
-  'spec',
-  'store',
-  'test',
-  'tool',
-  'types',
-  'util',
-  'view',
-  'worker',
-];
 
 export function inspectMechanicalSource(
   context: RuleContext,
@@ -117,10 +69,9 @@ export function inspectMechanicalSource(
 
   if (ruleId === 'source-naming') {
     const name = path.basename(file, path.extname(file));
-    if (stringList(options.allowedNames, ['index', 'main', 'vite-env.d']).includes(name))
-      return result;
+    if (stringList(options.allowedNames, ['index', 'main']).includes(name)) return result;
     const role = name.split('.').at(-1) ?? '';
-    const roles = stringList(options.roles, context.config.source?.roles ?? defaultRoles);
+    const roles = stringList(options.roles, context.config.source?.roles ?? NEUTRAL_SOURCE_ROLES);
     const shape = options.shape ?? context.config.source?.naming?.shape ?? 'typed';
     if (shape === 'typed' && (!name.includes('.') || !roles.includes(role)))
       record(`Source filename must declare a configured role (${roles.join(', ')}).`);
