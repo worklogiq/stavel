@@ -48,6 +48,8 @@ export function fixture(
   const config: FrameworkConfig = JSON.parse(
     fs.readFileSync('config/default.profile.json', 'utf8'),
   );
+  // These archival fixtures retain authored typed companion filenames.
+  config.documentation!.naming = { shape: 'typed', identifierCase: 'kebab' };
   config.documentation!.owners = [
     { id: 'product', role: 'product', path: 'docs/internal/product' },
     {

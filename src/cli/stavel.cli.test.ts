@@ -740,6 +740,7 @@ test('legacy aligned init honors preview even when explicit name and answers sel
     answerFile,
     JSON.stringify({
       useDefaults: true,
+      configuration: { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } },
       answers: {
         'project.name': 'Preview fixture',
         'project.intent': 'Test preview preservation.',

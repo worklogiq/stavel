@@ -1,3 +1,5 @@
+import { plannedRepositoryConfiguration } from './configuration/configuration-serialization.service.js';
+import { resolveRepositoryConfiguration } from './configuration/repository-configuration.service.js';
 import { parseMetadata } from '@worklogiq/mdcomposer';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -630,12 +632,7 @@ test('aligned answers configure source languages and casing without renaming sou
     'project.owner': 'Demo Maintainer',
   };
   const plan = planFor(f);
-  const selected = JSON.parse(
-    Buffer.from(
-      plan.operations.find((operation) => operation.path === 'stavel.config.json')!.content!,
-      'base64',
-    ).toString('utf8'),
-  );
+  const selected = plannedRepositoryConfiguration(plan, { schemaVersion: 1 });
   assert.deepEqual(selected.source.languages, ['python']);
   assert.equal(selected.source.naming.identifierCase, 'snake');
   assert.equal(
@@ -925,9 +922,10 @@ test('mapped taxonomy requires actual roots and owners and relocates executable 
   applyPlan(plan);
   const check = await checkRepository({ root: f.root, sourceRoot: f.sourceRoot });
   assert.equal(check.ok, true, jsonText(check));
-  const configuration = JSON.parse(
-    fs.readFileSync(path.join(f.root, 'stavel.config.json'), 'utf8'),
-  );
+  const configuration = resolveRepositoryConfiguration({
+    root: f.root,
+    packagedBaseline: { schemaVersion: 1 },
+  }).config;
   assert.deepEqual(configuration.documentation.roots, ['handbook']);
   const constitution = path.join(f.root, 'handbook/process/development-constitution.policy.md');
   assert.equal(fs.existsSync(constitution), true);
@@ -1037,9 +1035,10 @@ test('JavaScript tooling choices produce executable checks and ask for domain bo
   write(f.root, 'src/client.service.ts', 'export const load = () => fetch("/data");\n');
   const plan = planFor(f);
   applyPlan(plan);
-  const configuration = JSON.parse(
-    fs.readFileSync(path.join(f.root, 'stavel.config.json'), 'utf8'),
-  );
+  const configuration = resolveRepositoryConfiguration({
+    root: f.root,
+    packagedBaseline: { schemaVersion: 1 },
+  }).config;
   assert.equal(configuration.rules['source-naming'].enabled, true);
   assert.equal(configuration.rules['api-client-usage'].enabled, true);
   const checked = await checkRepository({ root: f.root, sourceRoot: f.sourceRoot });
@@ -1107,12 +1106,7 @@ test('blank text and invalid direct source scope configuration are refused', () 
     },
   };
   const plan = planFor(f);
-  const config = JSON.parse(
-    Buffer.from(
-      plan.operations.find((operation) => operation.path === 'stavel.config.json')!.content!,
-      'base64',
-    ).toString('utf8'),
-  );
+  const config = plannedRepositoryConfiguration(plan, { schemaVersion: 1 });
   assert.equal(config.source.scopes.src.naming.identifierCase, 'snake');
 });
 

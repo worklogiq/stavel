@@ -1,88 +1,46 @@
 {
   "schemaVersion": 1,
   "id": "default",
-  "version": 2,
+  "version": 3,
   "documentation": {
     "roots": [
       "docs/internal",
       "docs/public"
     ],
     "naming": {
-      "shape": "typed",
+      "shape": "plain",
       "identifierCase": "kebab",
-      "generatedIdentifierCase": "kebab",
-      "identifierPattern": "^[a-z0-9-]+$",
-      "typePatterns": [
-        "^execution-slice-[a-z0-9-]+\\.prompt$",
-        "^slice-\\d{2}-[a-z0-9-]+\\.execution-prompt$",
-        "^slice-\\d+-execution\\.prompt$",
-        "^[a-z0-9-]+\\.execution-prompt$"
-      ],
-      "archiveKinds": [
-        "execution-script",
-        "execution-macro.prompt",
-        "otel-dev",
-        "debug-events"
-      ],
-      "archiveTypePatterns": [
-        "^phase-\\d{2}\\.execution-script$",
-        "^slice-\\d{2}\\.execution-script$"
-      ]
+      "generatedIdentifierCase": "kebab"
     },
     "kinds": [
-      "accessibility-plan",
-      "api-access-matrix",
-      "api-notes",
-      "app-access-matrix",
-      "architecture-diagram",
-      "backend-design",
-      "board",
-      "canvas.design",
-      "contract",
-      "current",
-      "cutover",
-      "dashboards-and-alerts",
-      "decision",
+      "overview",
+      "philosophy",
+      "policy",
+      "requirements",
       "design",
-      "documentation-plan",
-      "devtool",
-      "draft",
+      "decision",
+      "contract",
+      "guide",
+      "experiment",
+      "recon",
       "execution-plan",
       "execution-prompt",
       "execution-slices",
-      "guide",
-      "guidelines",
-      "help-documentation",
-      "high-level.design",
-      "iam",
-      "iam-access-matrix",
-      "iam-execution-plan",
-      "integration.contract",
-      "integration-notes",
-      "issues",
+      "execution-slice",
       "macro-execution",
-      "matrix",
-      "otel-instrumentation",
-      "overview",
-      "persistence",
-      "philosophy",
-      "policy",
+      "verification",
+      "test-plan",
+      "story",
+      "template",
+      "prompt",
+      "roadmap",
+      "runbook",
       "product",
-      "product-ux-requirements",
       "profiles",
       "project-phase-status",
-      "prompt",
-      "public-docs.design",
-      "roadmap",
-      "recon",
-      "req",
-      "requirements",
-      "runbook",
-      "tech-design",
-      "template",
-      "test-plan",
-      "testing-guide",
-      "ui-design"
+      "authorization-matrix",
+      "observability-plan",
+      "documentation-plan"
     ],
     "states": [
       "draft",
@@ -114,18 +72,15 @@
         "complete",
         "deprecated"
       ],
-      "historicalHeading": "Historical context (archived)",
-      "buckets": [
-        "delivery",
-        "recon",
-        "cutover"
-      ]
+      "historicalHeading": "Historical context (archived)"
     },
     "exceptions": [
       "AGENTS.md",
       "SKILL.md",
       "README.md",
-      "index.md"
+      "CONTRIBUTING.md",
+      "index.md",
+      "**/third-party/**"
     ],
     "templateRoots": [
       "docs/internal/templates"
@@ -159,124 +114,24 @@
   },
   "source": {
     "naming": {
-      "shape": "typed",
-      "identifierCase": "kebab",
-      "generatedIdentifierCase": "kebab",
-      "typeSegmentsCase": "kebab"
+      "shape": "plain",
+      "identifierCase": "any",
+      "generatedIdentifierCase": "kebab"
     },
-    "languages": [
-      "javascript",
-      "typescript"
-    ],
     "exceptions": [
-      "package.json",
-      "package-lock.json",
-      "tsconfig.json",
       "LICENSE",
       "VERSION",
       "AGENTS.md",
       "SKILL.md",
       "README.md",
       "index.md",
-      "openai.yaml",
       "pre-commit",
       "pre-push"
-    ],
-    "maxLines": 500,
-    "roles": [
-      "adapter",
-      "app",
-      "assert",
-      "client",
-      "component",
-      "config",
-      "constants",
-      "container",
-      "context",
-      "contract",
-      "controller",
-      "client-adapter",
-      "d",
-      "defaults",
-      "derive",
-      "draft-storage",
-      "draft-sync",
-      "dto",
-      "error-codes",
-      "factory",
-      "feature",
-      "generate",
-      "graph-normalize",
-      "guard",
-      "hook",
-      "hooks",
-      "instance",
-      "keys",
-      "logger",
-      "mapper",
-      "manifest",
-      "message",
-      "messages",
-      "middleware",
-      "model",
-      "module",
-      "modules",
-      "mutation",
-      "mutations",
-      "nav",
-      "page",
-      "password-policy",
-      "paths",
-      "permissions",
-      "policy",
-      "popouts",
-      "profile-gates",
-      "provider",
-      "query",
-      "query-keys",
-      "queries",
-      "registry",
-      "registrar",
-      "registrars",
-      "repository",
-      "resolver",
-      "roles",
-      "route",
-      "routes",
-      "router",
-      "schema",
-      "schemas",
-      "selector",
-      "selectors",
-      "service",
-      "setup",
-      "simulation",
-      "snapshot",
-      "runner",
-      "sorting",
-      "state",
-      "storage",
-      "local-cache",
-      "stub",
-      "surface",
-      "synced-definition",
-      "store",
-      "telemetry",
-      "test",
-      "spec",
-      "type",
-      "types",
-      "util",
-      "utils",
-      "view",
-      "view-model",
-      "window-popouts",
-      "worker"
     ]
   },
   "rules": {
     "doc-naming": {
-      "enabled": true,
+      "enabled": false,
       "severity": "error"
     },
     "doc-metadata": {
@@ -295,17 +150,25 @@
       "enabled": true,
       "severity": "error"
     },
+    "readme": {
+      "enabled": false,
+      "severity": "error"
+    },
     "encoding": {
       "enabled": true,
       "severity": "error"
     },
     "docs-impact": {
-      "enabled": false,
+      "enabled": true,
       "severity": "warning"
     },
-    "readme": {
+    "image-manifest": {
       "enabled": false,
       "severity": "error"
+    },
+    "lifecycle-consistency": {
+      "enabled": true,
+      "severity": "warning"
     },
     "source-naming": {
       "enabled": false,
@@ -313,7 +176,11 @@
     },
     "file-length": {
       "enabled": false,
-      "severity": "warning"
+      "severity": "error"
+    },
+    "line-width": {
+      "enabled": false,
+      "severity": "error"
     },
     "api-client-usage": {
       "enabled": false,
@@ -378,9 +245,7 @@
     },
     "gitProtection": {
       "enabled": true,
-      "protectedBranches": [
-        "main"
-      ],
+      "protectedBranches": [],
       "hooksPath": ".stavel-hooks"
     },
     "work": {
@@ -396,7 +261,7 @@
           "id": "artifact.authorization",
           "family": "authorization",
           "title": "Authorization",
-          "kind": "app-access-matrix",
+          "kind": "authorization-matrix",
           "template": "docs/internal/templates/design/authorization-matrix.template.md",
           "surfaces": [
             "backend",
@@ -418,7 +283,7 @@
           "id": "artifact.observability",
           "family": "observability",
           "title": "Observability",
-          "kind": "dashboards-and-alerts",
+          "kind": "observability-plan",
           "template": "docs/internal/templates/design/observability-plan.template.md",
           "surfaces": [
             "backend",
@@ -442,7 +307,7 @@
           "id": "artifact.story",
           "family": "story",
           "title": "Story",
-          "kind": "requirements",
+          "kind": "story",
           "template": "docs/internal/templates/design/story.template.md",
           "surfaces": [
             "any"
@@ -465,7 +330,7 @@
           "id": "artifact.execution-slice",
           "family": "execution",
           "title": "Execution slice",
-          "kind": "execution-prompt",
+          "kind": "execution-slice",
           "template": "docs/internal/templates/execution/execution-slice.template.md",
           "surfaces": [
             "any"
@@ -488,7 +353,7 @@
           "id": "artifact.verification",
           "family": "execution",
           "title": "Verification",
-          "kind": "recon",
+          "kind": "verification",
           "template": "docs/internal/templates/execution/verification.template.md",
           "surfaces": [
             "any"
@@ -511,7 +376,7 @@
           "id": "artifact.experiment",
           "family": "execution",
           "title": "Experiment",
-          "kind": "recon",
+          "kind": "experiment",
           "template": "docs/internal/templates/execution/experiment.template.md",
           "surfaces": [
             "any"

@@ -9,7 +9,7 @@ owner: repository-maintainer
 updated: 2026-11-26
 -->
 
-The [repository-owned configuration design](repository-configuration.design.md) drafts committed taxonomy/workflow/tooling choices, decision references, startup resolution and upgrades. It supplements the [shipped configuration contract](../../../dev/configuration.contract.md) when implemented; proposed .stavel-config files are not yet a supported interface.
+The [repository-owned configuration design](repository-configuration.design.md) owns committed taxonomy/workflow/tooling choices, decision references, startup resolution and upgrades. It supplements the [shipped configuration contract](../../../dev/configuration.contract.md) with the implemented canonical entrypoint and shared resolver. The December 9 execution section records the current consolidation plan and acceptance.
 
 The [work status design](work-status.design.md) defines pointer-only registration, capability-owned state, transient query output and proposed CLI management/schema migrations.
 

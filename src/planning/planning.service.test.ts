@@ -20,7 +20,10 @@ const fixture = () => {
     configuration: {
       schemaVersion: 1,
       documentation: { selectedTemplates: [templateName] },
-      workflow: { stories: { generation: 'ask', template: templateName } },
+      workflow: {
+        stories: { generation: 'ask', template: templateName },
+        gitProtection: { enabled: false },
+      },
     },
     useDefaults: true,
     alignment: {
@@ -32,6 +35,7 @@ const fixture = () => {
       'project.intent': 'Verify story policy and editable bootstrap templates.',
       'source.languages': ['typescript'],
       'verification.commands': 'npm test',
+      'documentation.naming.style': 'typed',
     },
   };
   return { directory, root, answers };
@@ -44,6 +48,7 @@ const plan = (f: ReturnType<typeof fixture>, frameworkPath?: string) =>
     track: 'existing',
     answers: f.answers,
     frameworkPath,
+    configurationHome: 'root',
   });
 
 test('configuration normalization keeps documentation, source and scoped conventions independent without changing the baseline', () => {

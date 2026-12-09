@@ -1,8 +1,8 @@
 {
   "product": "stavel",
   "schemaVersion": 2,
-  "version": "0.3.0",
-  "defaultProfile": "default@2",
+  "version": "0.4.0",
+  "defaultProfile": "default@3",
   "entrypoints": {
     "index": "docs/internal/index.md",
     "constitution": "docs/internal/process/development-constitution.policy.md",

@@ -4,12 +4,88 @@ import { preparePhilosophyPackInContext } from '../philosophies/philosophy-plann
 import { PhilosophyReviewRequired } from '../philosophies/philosophy-review.service.js';
 import { philosophyMarkdownPath } from '../philosophies/manifest-validation.service.js';
 import type { PlanningContext } from './planning.types.js';
+import { validatePhilosophyConfiguration } from '../configuration/philosophy-configuration.service.js';
+import { capturePhilosophySource } from '../philosophies/philosophy-source.service.js';
+import { philosophyCacheRoot } from '../philosophies/philosophy-lock.service.js';
+import {
+  mergePhilosophyProfileConfigurations,
+  repositoryProfileOverrides,
+} from '../configuration/philosophy-profiles.service.js';
+import { merge } from '../configuration/configuration-values.service.js';
 
 /** Select the existing authority before framework defaults can seed competing policies. */
 export function preparePhilosophyOwnership(context: PlanningContext): void {
   const request = context.options.philosophyPack;
   if (request !== undefined && (!request || typeof request !== 'object' || Array.isArray(request)))
     throw new Refused('init philosophy selection must be an explicit request object');
+  if (request?.profiles !== undefined) {
+    const captured = capturePhilosophySource(
+      request.packRoot,
+      request.source,
+      request.selections.map((item) => item.id),
+      request.profiles,
+    );
+    const packId = captured.inspection.manifest.id;
+    const previous = context.config.philosophies?.packs ?? [];
+    const selected = {
+      id: packId,
+      source: { repository: request.source.repository, ref: request.source.ref },
+      selections: request.selections.map(({ id, target }) => ({ id, target })),
+      profiles: [...request.profiles].sort(),
+    };
+    const policy = validatePhilosophyConfiguration({
+      packs: [...previous.filter((item) => item.id !== packId), selected].sort((a, b) =>
+        a.id.localeCompare(b.id, 'en'),
+      ),
+    });
+    const repository = merge(
+      repositoryProfileOverrides(context.resolved),
+      context.normalizedAnswers.configuration ?? {},
+      { source: 'aligned init configuration', layer: 'explicit' },
+      {},
+    ) as typeof context.config;
+    const profiled = mergePhilosophyProfileConfigurations({
+      base: context.config,
+      repository,
+      profiles: request.profiles.map((id) => ({
+        packId,
+        profile: {
+          id,
+          version: captured.inspection.manifest.version,
+          source: request.source,
+          manifestSha256: captured.inspection.manifestSha256,
+          cachePath: `${philosophyCacheRoot}/${packId}/${captured.inspection.manifestSha256}`,
+        },
+        configuration: captured.inspection.manifest.profiles!.find((item) => item.id === id)!
+          .configuration,
+      })),
+      provenance: {},
+    });
+    context.philosophyProfileBase = mergePhilosophyProfileConfigurations({
+      base: context.resolved.profileBase ?? context.resolved.baselineProfile,
+      repository,
+      profiles: request.profiles.map((id) => ({
+        packId,
+        profile: {
+          id,
+          version: captured.inspection.manifest.version,
+          source: request.source,
+          manifestSha256: captured.inspection.manifestSha256,
+          cachePath: `${philosophyCacheRoot}/${packId}/${captured.inspection.manifestSha256}`,
+        },
+        configuration: captured.inspection.manifest.profiles!.find((item) => item.id === id)!
+          .configuration,
+      })),
+      provenance: {},
+    });
+    context.config = merge(
+      profiled,
+      repository,
+      { source: 'aligned init repository overrides', layer: 'repository' },
+      {},
+    ) as typeof context.config;
+    context.config.philosophies = policy;
+  }
   const owned = philosophyOwnership(context.root);
   context.inputs['.stavel-config/philosophies.lock.json'] = fileHash(
     context.root,
@@ -75,9 +151,20 @@ export function planRepositoryPhilosophies(
       ([name]) => name.endsWith('.md') && !context.philosophyOwnedPaths?.has(name),
     ),
   );
+  const projectedConfigurationFiles = new Map(
+    [...context.desired].filter(
+      ([name]) =>
+        name === 'stavel.config.json' ||
+        (name.startsWith('.stavel-config/') && name.endsWith('.json')),
+    ),
+  );
   const result = preparePhilosophyPackInContext(
     { ...request, root: context.root, mode: 'adopt' },
-    { configuration: { ...context.resolved, config: context.config }, projectedFiles },
+    {
+      configuration: { ...context.resolved, config: context.config },
+      projectedFiles,
+      projectedConfigurationFiles,
+    },
   );
   if (result.state === 'review-required') throw new PhilosophyReviewRequired(result.proposals);
   const { plan } = result;

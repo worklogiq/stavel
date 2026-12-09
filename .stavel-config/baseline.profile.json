@@ -1,118 +1,46 @@
 {
-  "configuration": {
-    "defaultTrack": "greenfield",
-    "generatedRoot": ".generated",
-    "requiredHostFiles": [
-      "AGENTS.md",
-      "SKILL.md",
-      "README.md",
-      "LICENSE",
-      "VERSION",
-      "package.json"
-    ]
-  },
+  "schemaVersion": 1,
+  "id": "default",
+  "version": 3,
   "documentation": {
-    "archive": {
-      "allowedStates": [
-        "complete",
-        "deprecated"
-      ],
-      "buckets": [
-        "delivery",
-        "recon",
-        "cutover"
-      ],
-      "historicalHeading": "Historical context (archived)",
-      "root": "docs/internal/_archive"
-    },
-    "audiences": [
-      "public",
-      "internal"
-    ],
-    "defaultAudience": "internal",
-    "exceptions": [
-      "AGENTS.md",
-      "SKILL.md",
-      "README.md",
-      "index.md"
-    ],
-    "kinds": [
-      "accessibility-plan",
-      "architecture-diagram",
-      "authorization-matrix",
-      "backend-design",
-      "contract",
-      "decision",
-      "design",
-      "documentation-plan",
-      "example",
-      "execution-plan",
-      "execution-prompt",
-      "execution-slice",
-      "execution-slices",
-      "experiment",
-      "guide",
-      "help-documentation",
-      "interface-design",
-      "macro-execution",
-      "observability-plan",
-      "overview",
-      "philosophy",
-      "policy",
-      "product",
-      "profiles",
-      "project-phase-status",
-      "prompt",
-      "recon",
-      "requirements",
-      "roadmap",
-      "runbook",
-      "story",
-      "template",
-      "test-plan",
-      "ui-design",
-      "verification"
-    ],
-    "metadata": {
-      "acceptedRequires": "acceptance",
-      "format": "comment",
-      "requiredFields": [
-        "title",
-        "kind",
-        "state",
-        "audience",
-        "owner",
-        "updated"
-      ]
-    },
-    "naming": {
-      "generatedIdentifierCase": "kebab",
-      "identifierCase": "kebab",
-      "shape": "typed"
-    },
-    "owners": [
-      {
-        "id": "product",
-        "path": "docs/internal/product",
-        "role": "product"
-      }
-    ],
-    "ownershipRoots": {
-      "architecture": "docs/internal/architecture",
-      "capabilities": "docs/internal/product/capabilities",
-      "contracts": "docs/internal/product/contracts",
-      "decisions": "docs/internal/decisions",
-      "developerGuides": "docs/internal/dev",
-      "edge": "docs/internal/edge",
-      "modules": "docs/internal/modules",
-      "philosophies": "docs/internal/philosophies",
-      "process": "docs/internal/process",
-      "product": "docs/internal/product",
-      "public": "docs/public"
-    },
     "roots": [
       "docs/internal",
       "docs/public"
+    ],
+    "naming": {
+      "shape": "plain",
+      "identifierCase": "kebab",
+      "generatedIdentifierCase": "kebab"
+    },
+    "kinds": [
+      "overview",
+      "philosophy",
+      "policy",
+      "requirements",
+      "design",
+      "decision",
+      "contract",
+      "guide",
+      "experiment",
+      "recon",
+      "execution-plan",
+      "execution-prompt",
+      "execution-slices",
+      "execution-slice",
+      "macro-execution",
+      "verification",
+      "test-plan",
+      "story",
+      "template",
+      "prompt",
+      "roadmap",
+      "runbook",
+      "product",
+      "profiles",
+      "project-phase-status",
+      "authorization-matrix",
+      "observability-plan",
+      "documentation-plan"
     ],
     "states": [
       "draft",
@@ -121,12 +49,139 @@
       "complete",
       "deprecated"
     ],
+    "audiences": [
+      "public",
+      "internal"
+    ],
+    "defaultAudience": "internal",
+    "metadata": {
+      "format": "comment",
+      "requiredFields": [
+        "title",
+        "kind",
+        "state",
+        "audience",
+        "owner",
+        "updated"
+      ],
+      "acceptedRequires": "acceptance"
+    },
+    "archive": {
+      "root": "docs/internal/_archive",
+      "allowedStates": [
+        "complete",
+        "deprecated"
+      ],
+      "historicalHeading": "Historical context (archived)"
+    },
+    "exceptions": [
+      "AGENTS.md",
+      "SKILL.md",
+      "README.md",
+      "CONTRIBUTING.md",
+      "index.md",
+      "**/third-party/**"
+    ],
     "templateRoots": [
       "docs/internal/templates"
+    ],
+    "ownershipRoots": {
+      "architecture": "docs/internal/architecture",
+      "philosophies": "docs/internal/philosophies",
+      "process": "docs/internal/process",
+      "developerGuides": "docs/internal/dev",
+      "decisions": "docs/internal/decisions",
+      "ideas": "docs/internal/ideas",
+      "modules": "docs/internal/modules",
+      "edge": "docs/internal/edge",
+      "public": "docs/public",
+      "product": "docs/internal/product",
+      "capabilities": "docs/internal/product/capabilities",
+      "contracts": "docs/internal/product/contracts",
+      "tasks": "docs/internal/tasks",
+      "concepts": "docs/internal/product/concepts",
+      "infrastructure": "docs/internal/infrastructure",
+      "tooling": "docs/internal/tooling"
+    },
+    "owners": [
+      {
+        "id": "product",
+        "role": "product",
+        "path": "docs/internal/product"
+      }
+    ],
+    "delivery": "lean"
+  },
+  "source": {
+    "naming": {
+      "shape": "plain",
+      "identifierCase": "any",
+      "generatedIdentifierCase": "kebab"
+    },
+    "exceptions": [
+      "LICENSE",
+      "VERSION",
+      "AGENTS.md",
+      "SKILL.md",
+      "README.md",
+      "index.md",
+      "pre-commit",
+      "pre-push"
     ]
   },
-  "id": "default",
   "rules": {
+    "doc-naming": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "doc-metadata": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "doc-states": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "doc-audience": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "doc-archive": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "readme": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "encoding": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "docs-impact": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "image-manifest": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "lifecycle-consistency": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "source-naming": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "file-length": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "line-width": {
+      "enabled": false,
+      "severity": "error"
+    },
     "api-client-usage": {
       "enabled": false,
       "severity": "error"
@@ -135,89 +190,40 @@
       "enabled": false,
       "severity": "error"
     },
-    "doc-archive": {
-      "enabled": true,
-      "severity": "error"
-    },
-    "doc-audience": {
-      "enabled": true,
-      "severity": "error"
-    },
-    "doc-metadata": {
-      "enabled": true,
-      "severity": "error"
-    },
-    "doc-naming": {
-      "enabled": true,
-      "severity": "error"
-    },
-    "doc-states": {
-      "enabled": true,
-      "severity": "error"
-    },
-    "docs-impact": {
-      "enabled": false,
-      "severity": "warning"
-    },
-    "encoding": {
-      "enabled": true,
-      "severity": "error"
-    },
-    "file-length": {
-      "enabled": false,
-      "severity": "warning"
-    },
-    "frontend-error-surfaces": {
-      "enabled": false,
-      "severity": "error"
-    },
     "frontend-i18n-copy": {
       "enabled": false,
       "severity": "error"
     },
-    "readme": {
-      "enabled": false,
-      "severity": "error"
-    },
-    "source-naming": {
+    "frontend-error-surfaces": {
       "enabled": false,
       "severity": "error"
     }
   },
-  "schemaVersion": 1,
-  "source": {
-    "exceptions": [
-      "package.json",
-      "package-lock.json",
-      "tsconfig.json",
-      "LICENSE",
-      "VERSION",
+  "configuration": {
+    "requiredHostFiles": [
       "AGENTS.md",
       "SKILL.md",
       "README.md",
-      "index.md",
-      "openai.yaml"
+      "LICENSE",
+      "VERSION",
+      "package.json",
+      "pre-commit",
+      "pre-push"
     ],
-    "languages": [
-      "javascript",
-      "typescript"
-    ],
-    "maxLines": 500,
-    "naming": {
-      "generatedIdentifierCase": "kebab",
-      "identifierCase": "kebab",
-      "shape": "typed"
-    }
+    "generatedRoot": ".generated",
+    "defaultTrack": "greenfield"
   },
   "testing": {
-    "fallback": "language-convention",
-    "placement": "follow-repository"
+    "placement": "follow-repository",
+    "fallback": "language-convention"
   },
-  "version": 1,
   "workflow": {
+    "stories": {
+      "generation": "ask-when-relevant",
+      "template": "docs/internal/templates/design/story.template.md"
+    },
     "commits": {
       "convention": "conventional",
-      "requireScope": false,
       "types": [
         "feat",
         "fix",
@@ -230,15 +236,168 @@
         "ci",
         "chore",
         "revert"
-      ]
+      ],
+      "requireScope": false
     },
     "review": {
-      "allowTaskException": true,
-      "design": "recommended-for-substantial"
+      "design": "recommended-for-substantial",
+      "allowTaskException": true
     },
-    "stories": {
-      "generation": "ask",
-      "template": "docs/internal/templates/design/story.template.md"
+    "gitProtection": {
+      "enabled": true,
+      "protectedBranches": [],
+      "hooksPath": ".stavel-hooks"
+    },
+    "work": {
+      "participation": "on-demand",
+      "backend": "markdown",
+      "roots": [
+        "docs/internal"
+      ]
+    },
+    "definitions": {
+      "artifacts": {
+        "artifact.authorization": {
+          "id": "artifact.authorization",
+          "family": "authorization",
+          "title": "Authorization",
+          "kind": "authorization-matrix",
+          "template": "docs/internal/templates/design/authorization-matrix.template.md",
+          "surfaces": [
+            "backend",
+            "ui"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner"
+          ],
+          "sections": [
+            "section.authorization.scope-and-model",
+            "section.authorization.access-matrix",
+            "section.authorization.visibility-and-audit",
+            "section.authorization.verification-and-decisions"
+          ],
+          "version": 2
+        },
+        "artifact.observability": {
+          "id": "artifact.observability",
+          "family": "observability",
+          "title": "Observability",
+          "kind": "observability-plan",
+          "template": "docs/internal/templates/design/observability-plan.template.md",
+          "surfaces": [
+            "backend",
+            "cli",
+            "library",
+            "ui"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner"
+          ],
+          "sections": [
+            "section.observability.questions-and-signals",
+            "section.observability.boundaries-and-privacy",
+            "section.observability.configuration-and-failure-behavior",
+            "section.observability.validation-and-operation"
+          ],
+          "version": 2
+        },
+        "artifact.story": {
+          "id": "artifact.story",
+          "family": "story",
+          "title": "Story",
+          "kind": "story",
+          "template": "docs/internal/templates/design/story.template.md",
+          "surfaces": [
+            "any"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner"
+          ],
+          "sections": [
+            "section.story.outcome-and-scope",
+            "section.story.canonical-requirements-and-design",
+            "section.story.acceptance",
+            "section.story.delivery-slices-and-dependencies",
+            "section.story.non-goals-open-decisions-and-status"
+          ],
+          "version": 2,
+          "identifierSuffix": "story"
+        },
+        "artifact.execution-slice": {
+          "id": "artifact.execution-slice",
+          "family": "execution",
+          "title": "Execution slice",
+          "kind": "execution-slice",
+          "template": "docs/internal/templates/execution/execution-slice.template.md",
+          "surfaces": [
+            "any"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner",
+            "branch"
+          ],
+          "sections": [
+            "section.execution-slice.scope-and-authority",
+            "section.execution-slice.contract-to-preserve",
+            "section.execution-slice.steps-and-verification",
+            "section.execution-slice.result"
+          ],
+          "version": 2,
+          "identifierSuffix": "slice"
+        },
+        "artifact.verification": {
+          "id": "artifact.verification",
+          "family": "execution",
+          "title": "Verification",
+          "kind": "verification",
+          "template": "docs/internal/templates/execution/verification.template.md",
+          "surfaces": [
+            "any"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner",
+            "revision"
+          ],
+          "sections": [
+            "section.verification.requirement-evidence",
+            "section.verification.defining-mechanisms",
+            "section.verification.checks-actually-performed",
+            "section.verification.review-and-next-actions"
+          ],
+          "version": 2,
+          "identifierSuffix": "verification"
+        },
+        "artifact.experiment": {
+          "id": "artifact.experiment",
+          "family": "execution",
+          "title": "Experiment",
+          "kind": "experiment",
+          "template": "docs/internal/templates/execution/experiment.template.md",
+          "surfaces": [
+            "any"
+          ],
+          "requiredFacts": [
+            "title",
+            "owner"
+          ],
+          "sections": [
+            "section.experiment.question-and-required-mechanism",
+            "section.experiment.independent-reference-and-protocol",
+            "section.experiment.observations",
+            "section.experiment.interpretation-and-decision"
+          ],
+          "version": 2,
+          "identifierSuffix": "experiment"
+        }
+      }
+    },
+    "packets": {
+      "referenceMode": "versioned"
     }
   }
 }

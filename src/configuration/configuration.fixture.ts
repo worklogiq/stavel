@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -21,4 +23,35 @@ export function copiedSource(directory: string, sourceRoot = process.cwd()): str
   }
   fs.writeFileSync(path.join(source, 'VERSION'), '0.2.0');
   return source;
+}
+
+export const fixture = () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-config-'));
+  return { directory, root: path.join(directory, 'target') };
+};
+export const sha = (bytes: Buffer | string): string =>
+  crypto.createHash('sha256').update(bytes).digest('hex');
+export function write(root: string, name: string, value: unknown): void {
+  const file = path.join(root, name);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(
+    file,
+    Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value),
+  );
+}
+export function snapshot(root: string): Record<string, string> {
+  const result: Record<string, string> = {};
+  if (!fs.existsSync(root)) return result;
+  const visit = (directory: string): void => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const file = path.join(directory, entry.name);
+      const name = path.relative(root, file).replace(/\\/g, '/');
+      if (entry.isDirectory()) {
+        result[`${name}/`] = 'directory';
+        visit(file);
+      } else if (!entry.isSymbolicLink()) result[name] = fs.readFileSync(file).toString('base64');
+    }
+  };
+  visit(root);
+  return result;
 }

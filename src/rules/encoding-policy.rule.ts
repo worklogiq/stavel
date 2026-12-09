@@ -13,7 +13,7 @@ export const encodingRule: RuleModule = {
     const files = collectFiles(
       context.root,
       context.inputs ?? stringList(options.roots, context.config.documentation?.roots ?? ['docs']),
-      context.config.ignore,
+      [...(context.config.ignore ?? []), ...stringList(options.exclude)],
     );
     for (const file of files) {
       if (!/\.(?:md|json|ya?ml|[cm]?[jt]sx?|txt|html|css|sh|ps1)$/.test(file)) continue;

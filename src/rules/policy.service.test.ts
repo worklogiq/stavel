@@ -28,17 +28,26 @@ const baseConfig = (): PolicyConfig => ({
     kinds: ['guide', 'philosophy'],
     states: ['draft', 'accepted', 'active', 'complete', 'deprecated'],
   },
-  rules: { 'doc-archive': false },
+  rules: {
+    'doc-archive': false,
+    'doc-naming': true,
+    'doc-metadata': true,
+    'doc-states': true,
+    'doc-audience': true,
+    encoding: true,
+  },
 });
 
-test('public default filename validation agrees with exact selected kinds without inventing a story type', () => {
+test('neutral default taxonomy is explicit and typed naming remains selectable', () => {
   const profile = JSON.parse(fs.readFileSync(path.resolve('config/default.profile.json'), 'utf8'));
-  assert.equal(profile.documentation.kinds.length, 53);
-  assert.ok(profile.documentation.kinds.includes('integration.contract'));
-  assert.equal(profile.documentation.kinds.includes('story'), false);
+  assert.ok(profile.documentation.kinds.includes('guide'));
+  assert.equal(profile.documentation.kinds.includes('iam-access-matrix'), false);
   for (const kind of profile.documentation.kinds)
-    assert.deepEqual(validateDocumentFilename(`sample.${kind}.md`), [], kind);
-  assert.notDeepEqual(validateDocumentFilename('sample.unregistered-kind.md'), []);
+    assert.deepEqual(validateDocumentFilename(`sample.${kind}.md`, { shape: 'typed' }), [], kind);
+  assert.notDeepEqual(
+    validateDocumentFilename('sample.unregistered-kind.md', { shape: 'typed' }),
+    [],
+  );
 });
 
 test('typed and plain naming represent casing independently and preserve fixed host names', () => {
@@ -330,7 +339,13 @@ test('API transport checks support aliased imports and named query callbacks', a
   const root = fixture();
   const config: PolicyConfig = {
     documentation: { roots: [] },
-    rules: { 'api-client-usage': { apiClientModule: '@example/api', requireQueryCallbacks: true } },
+    rules: {
+      'api-client-usage': {
+        apiClientModule: '@example/api',
+        requireQueryCallbacks: true,
+        queryModules: ['@tanstack/react-query'],
+      },
+    },
   };
   write(
     root,

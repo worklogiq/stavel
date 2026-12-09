@@ -18,6 +18,7 @@ import {
   validateProfile,
 } from './configuration-schema.service.js';
 import { merge } from './configuration-values.service.js';
+import { composePhilosophyProfiles } from './philosophy-profiles.service.js';
 import type {
   ConfigurationDecision,
   ResolvedRepositoryConfiguration,
@@ -59,7 +60,10 @@ export function directoryConfigurationFiles(
 ): Record<string, Buffer> {
   const config = validateProfile(options.config, 'directory migration', true);
   const baseline = validateProfile(options.baseline, 'directory baseline', true);
-  const baselinePath = options.previous?.layout?.baseline ?? 'baseline.profile.json';
+  const inherited = options.inherited ?? options.previous?.profileBase ?? baseline;
+  const configurationOnly =
+    options.previous?.kind === 'configured-directory' && !options.previous.layout?.baseline;
+  const baselinePath = options.previous?.layout?.baseline || 'baseline.profile.json';
   const existing =
     options.previous?.kind === 'configured-directory'
       ? fileBytes(options.previous.root, `.stavel-config/${relativeName(baselinePath)}`)
@@ -69,9 +73,11 @@ export function directoryConfigurationFiles(
   );
   const snapshot = existing && sameBaseline ? existing : Buffer.from(jsonText(baseline));
   const topics: Record<string, string> = {};
-  const files: Record<string, Buffer> = {
-    [`.stavel-config/${relativeName(baselinePath)}`]: snapshot,
-  };
+  const files: Record<string, Buffer> = configurationOnly
+    ? {}
+    : {
+        [`.stavel-config/${relativeName(baselinePath)}`]: snapshot,
+      };
   const declared: Record<string, unknown> = structuredClone(options.explicit ?? {});
   if (!options.previous || options.previous.kind === 'absent')
     for (const decision of options.decisions ?? []) {
@@ -113,7 +119,7 @@ export function directoryConfigurationFiles(
                   [
                     field,
                     configurationDifference(
-                      baseline[field],
+                      inherited[field],
                       config[field],
                       selectedDeclarations[field],
                     ),
@@ -135,13 +141,17 @@ export function directoryConfigurationFiles(
   files[CONFIGURATION_ENTRYPOINT] = Buffer.from(
     jsonText({
       schemaVersion: 1,
-      baseline: {
-        id: baseline.id ?? 'default',
-        version: baseline.version ?? 1,
-        path: baselinePath,
-        sha256: digest(snapshot),
-        ...(legacySnapshot ? { origin: 'legacy-root' } : {}),
-      },
+      ...(!configurationOnly
+        ? {
+            baseline: {
+              id: baseline.id ?? 'default',
+              version: baseline.version ?? 1,
+              path: baselinePath,
+              sha256: digest(snapshot),
+              ...(legacySnapshot ? { origin: 'legacy-root' } : {}),
+            },
+          }
+        : {}),
       topics,
     }),
   );
@@ -175,17 +185,36 @@ export function plannedRepositoryConfiguration(
   const entryBytes = bytes(CONFIGURATION_ENTRYPOINT);
   if (!entryBytes) return structuredClone(fallback);
   const entry = parsed(entryBytes, CONFIGURATION_ENTRYPOINT);
-  const pinned = object(entry.baseline, 'planned baseline');
-  const snapshot = bytes(`.stavel-config/${relativeName(String(pinned.path))}`);
-  if (!snapshot || digest(snapshot) !== pinned.sha256)
+  const pinned =
+    entry.baseline === undefined ? undefined : object(entry.baseline, 'planned baseline');
+  const snapshot = pinned
+    ? bytes(`.stavel-config/${relativeName(String(pinned.path))}`)
+    : undefined;
+  if (pinned && (!snapshot || digest(snapshot) !== pinned.sha256))
     throw new Refused('planned baseline checksum mismatch');
-  let config = parsed(snapshot, 'planned baseline');
+  const baseline = snapshot ? parsed(snapshot, 'planned baseline') : { schemaVersion: 1 };
+  let repository: Record<string, unknown> = { schemaVersion: 1 };
   for (const [topic, ref] of Object.entries(object(entry.topics, 'planned topics'))) {
     if (topic === 'decisions') continue;
     const content = bytes(`.stavel-config/${relativeName(String(ref))}`);
     if (!content) throw new Refused(`planned topic is missing: ${ref}`);
     const { schemaVersion: _version, ...fields } = parsed(content, String(ref));
-    config = merge(config, fields, { source: `planned:${ref}`, layer: 'repository' }, {});
+    repository = merge(repository, fields, { source: `planned:${ref}`, layer: 'repository' }, {});
   }
+  const inherited = composePhilosophyProfiles({
+    root: plan.root,
+    base: baseline as FrameworkConfig,
+    repository: repository as FrameworkConfig,
+    policy: (repository.philosophies ?? baseline.philosophies) as FrameworkConfig['philosophies'],
+    inputs: {},
+    provenance: {},
+    readFile: bytes,
+  });
+  const config = merge(
+    inherited,
+    repository,
+    { source: 'planned repository topics', layer: 'repository' },
+    {},
+  );
   return validateProfile(config as FrameworkConfig, 'planned directory configuration', true);
 }

@@ -6,7 +6,7 @@ kind: "guide"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-25"
+updated: "2026-12-09"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -31,7 +31,7 @@ stavel apply --plan /outside-target/plan.json
 stavel check --target /path/to/project
 ~~~
 
-New default@2 lean adoption establishes local philosophies/policies, project instructions/profile, taxonomy navigation and the selected core templates. Generic Stavel manuals, examples, questionnaires, unselected profiles and supporting catalogs remain in the complete offline distribution. The one asset catalog distinguishes skill, repository and selected runtime destinations. A custom relative framework path remaps local destinations consistently. All destinations remain in the target and avoid symlink/junction escapes. Differing managed files refuse before planned writes; identical planned bytes can be reused. An OS write failure can leave partial state and must be reported.
+New default@3 lean adoption establishes local philosophies/policies, project instructions/profile, taxonomy navigation and the selected core templates. Generic Stavel manuals, examples, questionnaires, unselected profiles and supporting catalogs remain in the complete offline distribution. The one asset catalog distinguishes skill, repository and selected runtime destinations. A custom relative framework path remaps local destinations consistently. All destinations remain in the target and avoid symlink/junction escapes. Differing managed files refuse before planned writes; identical planned bytes can be reused. An OS write failure can leave partial state and must be reported.
 
 Core repository templates cover product specification, requirements, design, decision, test plan, execution plan, execution slices, macro execution and execution prompt. Select specialized template source paths or asset IDs through documentation.selectedTemplates in an aligned plan. Repository-owned copies remain editable and authoritative; an ordinary skill update does not overwrite them. Unselected templates stay available offline to the renderer and skill. References beginning stavel://framework/ identify registered supporting sources inside the complete distribution; they are checked there, with fragments, rather than copied locally or tied to a personal installation path.
 
@@ -46,3 +46,9 @@ Use a new versioned plan for upgrades; compare source versions, hashes and local
 Review installed records and local changes before removal; update entrypoint links and preserve dependent requirements/decisions. Removal never authorizes deletion of application state.
 
 A repository shipping an archive is a distribution artifact. Installing this framework does not regenerate embedded code, alter seed/live state, train a model or change runtime worker policy. Development in extracted source needs its own reviewed routing and adoption record.
+
+## Product-neutral adoption and hosted profiles
+
+Default@3 uses plain document filenames with metadata-owned semantic kinds, explicit rule selections and no assumed implementation language or application stack. Preserve accepted local naming independently. Inspect the complete effective configuration before applying, including discovered default-branch protection and foreign-hook conflicts. Progressive lint adoption offers report-only findings, explicitly reviewed debt capture or immediate conformance; no mode silently accepts debt.
+
+Select repository-hosted documents and canonical configuration profiles with the existing `init --with`/philosophies checked plan, not a second adoption engine. Repository topic overrides remain authoritative; conflicting profiles need an explicit resolution. Profiles and documents have independent accepted immutable pins. CLI, skill, baseline and philosophy updates each retain their separate explicit review boundary.

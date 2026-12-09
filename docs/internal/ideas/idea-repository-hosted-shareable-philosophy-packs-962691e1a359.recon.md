@@ -7,6 +7,7 @@ state: draft
 audience: internal
 owner: "repository-maintainer"
 updated: 2026-12-06
+externalIssues: [{"provider":"github","id":"11","url":"https://github.com/worklogiq/stavel/issues/11","relationship":"tracks"}]
 -->
 
 
@@ -40,3 +41,7 @@ This captures an idea, not an accepted requirement or design. Its capability wor
   "requestId": "idea-repo-based-philosophy-shareables-2026-12-05"
 }
 -->
+
+## Current repository story
+
+[Configuration and profile cutover qualification](../product/capabilities/skill/guided-workflows/configuration-profile-ecosystem-cutover.story.md) records the audit's installed-runtime work-discovery acceptance and links the active implementation plan. The existing registered initiative retains its identity, status and execution ownership.

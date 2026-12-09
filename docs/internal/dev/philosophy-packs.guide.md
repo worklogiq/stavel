@@ -22,6 +22,20 @@ stavel philosophies status --target /path/to/project --json
 
 Inspect validates a local manifest and declared Markdown closure without adoption. Status reads `.stavel-config/philosophies.lock.json`, its selected cache and managed envelopes offline. `not-adopted` means no accepted local pack; `intact` means those pinned bytes/pointers match; `modified` means source/target verification failed; `invalid` means the lock cannot be read or validated. Authored-only changes outside the managed envelope are allowed. These states do not describe upstream freshness or semantic policy acceptance. Damaged/invalid status exits 1; otherwise status exits 0.
 
+## Explicit repository acquisition
+
+Acquisition uses existing Git authentication and an explicit cache outside the consumer. Ordinary local inspection and status remain offline and read-only:
+
+```sh
+stavel philosophies inspect --acquire --repository example/engineering --ref v1.0.0 --cache-root /external/cache/philosophies
+```
+
+This flag contacts Git and writes the selected cache, including during a consumer preview. It conflicts with `--dry-run`; acquire first, then inspect or plan against the returned `acquired.packRoot` and immutable `acquired.source`. Credential-free `--remote` can select another HTTPS host, Git SSH remote or existing local Git repository. Credentials remain in the existing Git authentication mechanism. Ref/transport errors are sanitized; URLs with credentials, query strings or fragments refuse.
+
+The service fetches one shallow ref with blob filtering, then materializes only the validated manifest and bounded declared Markdown closure from immutable Git blobs. A server without filtering may transport additional Git objects; the materialized-content bound does not claim to bound that complete object stream. Source scripts, checkout hooks and dependency installation are not invoked. Symlink/submodule inputs and cache junctions refuse. The external cache is a source input, not accepted consumer policy. Saved plans and later inspection work offline.
+
+Direct adoption can omit a request file: supply `--source-root`, `--repository`, `--ref`, `--revision`, `--instruction`, and `--select ID=TARGET` with an authored `--template FILE`. Multiple pairs and profile IDs use comma-separated `--select` / `--profiles`; unusual path spellings and review receipts retain the structured request route. Explicit acquisition flags can replace local source/revision. Profile-only adoption needs `--profiles` and no document template. Update can reuse existing canonical targets.
+
 ## Prepare adoption or an explicit update
 
 Supply an input JSON file with these actual command fields:
@@ -33,6 +47,8 @@ Supply an input JSON file with these actual command fields:
 | `selections` | Stable document IDs and canonical root-relative Markdown targets. First adoption supplies the complete authored Markdown `template` string for each target. |
 | `alignment` | `{confirmed: true, instruction: ...}` naming actual task/owner authorization, not fabricated acceptance. |
 | `semanticReviews` | Optional exact `{id, target, sha256, source}` records after applicable concrete semantic review. |
+| `profiles` | Optional selected canonical configuration profile IDs. Omission on document update preserves accepted profile pins. |
+| `profilesOnly` | Update-only boolean retaining every written document pin, cache and authored/managed target byte while explicitly updating selected profiles. |
 
 Keep runtime checkout paths out of standing repository policy. Retain actual copyright/ownership notices and complete applicable engineering content. New templates supply the repository's required metadata and exactly one standalone insertion marker:
 
@@ -52,6 +68,8 @@ stavel philosophies update --target /path/to/project --input /path/to/update-req
 ```
 
 Default behavior is the same no-target-write preview. Preparation uses bounded temporary staging and verifies immutable Git objects; it performs no network acquisition or source code execution. A source checkout matching only a branch name or repository label is insufficient. An explicit downgrade adds `--allow-downgrade`; do not put `allowDowngrade`, `root` or `mode` in the input file. Existing baseline pins and unrelated work remain protected. Selection addition/removal/retargeting and source-repository changes currently require a separate preservation migration; do not simulate them by editing the lock.
+
+Document updates omit `profiles` to retain existing enforcement pins. To update only configuration profiles, select `profilesOnly: true` in the request or `--profiles-only` with direct CLI selections. Document IDs/targets must match accepted selections; their source/version/cache and complete current bytes remain unchanged. Profile version immutability and downgrade controls apply independently. Profile changes still require their exact review proposals when applicable; preserving documents does not accept new enforcement automatically.
 
 ## Resolve semantic review and retain a checked plan
 
@@ -93,4 +111,4 @@ The optional `philosophies` profile/topic stores desired pack source/ref and exp
 
 Init keeps the existing repository-then-skills result and owning recovery journals. It creates no independent post-init adopter or cross-root atomicity promise. Existing unmanaged target conflicts return the same concrete review proposals with exit 2. A saved complete init envelope retains all effects and can preflight/apply offline; ordinary init without `--with` honors existing pack ownership rather than restoring generic bytes over managed policy. Pack updates remain explicit `philosophies update` operations.
 
-Shared improvements remain explicit upstream proposals with separate authorized delivery. Normal `stavel update` and `stavel skills update` refresh managed skills; they do not move philosophy pins. Network release acquisition and selection addition/removal/retarget migrations remain unfinished; do not infer those effects from these local commands.
+Shared improvements remain explicit upstream proposals with separate authorized delivery. Normal `stavel update` and `stavel skills update` refresh managed skills; they do not move philosophy pins. Direct Git acquisition is explicit; release-archive acquisition remains outside this interface. Selection addition/removal uses the checked preservation migration described by command help; retargeting and source-repository changes still require separate preservation work.

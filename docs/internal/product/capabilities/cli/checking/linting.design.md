@@ -35,13 +35,25 @@ AI-assisted repair warning: this decomposition and the selected rule semantics i
 
 [Current evidence](readable-code-linting.verification.md) maps focused checks and integration boundaries. Integrated npm tests/check and packed runtime qualification remain root integration work until actual results are recorded there.
 
+## Unified-governance rule correction plan
+
+Source: user:2026-12-09:philosophy-driven-governance-ecosystem-cutover. The attached initiative selects product-neutral defaults and canonical topic resolution; the configuration contract owner coordinates that shared pipeline. This slice corrects reusable rule behavior without a second resolver. Preserve individually selected rules, explicit disabling, scoped source settings, ordered overrides, measured ratchets and read-only checks.
+
+Implementation order: unify governed-document exclusions; identify archive and lifecycle artifacts through metadata independently of typed filenames; expose missing documentation-impact mappings and read native review attestations; narrow API callback exceptions independently of transport exceptions; recognize Unicode literal copy and configurable error heuristics; qualify these contracts with real temporary fixtures. Mechanical source rules retain multilingual applicability. Source naming uses a small neutral fallback vocabulary; consumers retain explicit role lists. Semantic rules remain JavaScript/TypeScript heuristics rather than comprehensive data-flow analysis.
+
+Acceptance requires observable refusal or diagnostics for incomplete configuration, unchanged authored content, independent API callback/transport behavior, plain-name lifecycle enforcement, Unicode detection and configurable error contexts. Focused tests precede root-owned full tests/check and packed-consumer qualification. This plan does not claim integrated or ecosystem acceptance.
+
 
 ## Owner-selected single-file controls
 
-Source: user:2026-12-03:lint-config-ratchet-prettier. An opt-in root stavel.lint.json owns naming.suffixes, source scopes/extensions, tool enablement, exclusions, ordered file/glob overrides and embedded ratchet.baseline. Combo-kebab selects the exact 88 MenuLogiq terminals with strict kebab identifiers/type segments; other styles and custom suffix lists remain configurable. Filename suffixes are independent of language extensions and documentation taxonomy.
+Historical source: user:2026-12-03:lint-config-ratchet-prettier. That iteration introduced an independent root lint file and MenuLogiq-derived suffix defaults. The December 9 unified-governance initiative supersedes that authority: the canonical tooling topic owns source roles/scopes/extensions, rule selections, exclusions, ordered overrides and the separate debt reference. The generic typed-source fallback now contains only config/types/service/adapter/test/tool; selected consumer vocabularies remain explicit local policy. Filename suffixes remain independent of language extensions and documentation taxonomy.
 
 The line-width tool measures the longest line in code points with configured tab stops; file-length measures physical lines. Each can be disabled independently or excluded through -1/per-file settings. Prettier printWidth is a formatting preference, not a hard column guarantee. Stavel chooses Prettier locally; the reusable CLI requires no formatter dependency.
 
 Embedded baselines bind active rule versions and retain policyHash as provenance. Explicit settings edits (including suffix additions and tool toggles) do not force a broad allowance recapture. Disabled debt/bindings are retained across explicit tightening so re-enablement cannot erase a gate; inactive tools do not appear falsely resolved. Active growth/new violations still fail. Legacy separate baselines retain strict global policy binding. Preparation/application hashes protect actual input bytes in both layouts.
 
-With the root file selected, check shares its optional tool/ratchet results, retains inherited documentation checks and required framework structure/routing/links, and honors explicit root-file doc-tool overrides without duplicate execution. Local adoption, formatter and decomposition results belong to [this verification](lint-adoption.verification.md).
+The canonical resolver supplies the same rule selections to lint/check. The retired root lint file refuses rather than overriding topic policy. Historical local adoption, formatter and decomposition results belong to [this verification](lint-adoption.verification.md); they do not establish the current iteration's acceptance.
+
+## December 9 focused rule evidence
+
+The five changed rule suites ran 36 cases with 36 passes. Eight new real-filesystem governance cases independently exercised explicit rule activation, shared exclusions, plain-filename archive semantics, lifecycle applicability, native documentation-impact attestations, deferred tracking, narrow API exceptions, Unicode copy and configurable error contexts. Physical-line/width, prior document/lifecycle policies, explicit legacy filename patterns and query callback fixtures continue to pass. Full repository tests/check and final distribution qualification remain integration responsibilities. mdcomposer's unchanged implementation passed its own 60 tests and byte comparison against the selected dependency archive; its local canonical topics passed the source-built Stavel lint operation.

@@ -13,7 +13,7 @@ export const statesRule: RuleModule = {
   applicability: 'Documents declaring lifecycle state',
   check(context, options) {
     const states = context.config.documentation?.states ?? defaultStates;
-    return docFiles(context).flatMap((file) => {
+    return docFiles(context, options).flatMap((file) => {
       const { data } = parseMetadata(fs.readFileSync(file, 'utf8'));
       if (data.state === undefined || (typeof data.state === 'string' && data.state.includes('{{')))
         return [];
@@ -50,7 +50,7 @@ export const audienceRule: RuleModule = {
       const audience = parseMetadata(fs.readFileSync(file, 'utf8')).data.audience ?? 'internal';
       return typeof audience === 'string' ? audience : 'invalid non-scalar audience';
     };
-    for (const file of docFiles(context)) {
+    for (const file of docFiles(context, options)) {
       const content = fs.readFileSync(file, 'utf8');
       const audience = audienceFor(file);
       if (!(context.config.documentation?.audiences ?? ['public', 'internal']).includes(audience))
@@ -99,7 +99,7 @@ export const audienceRule: RuleModule = {
     }
     const composition = planCompose({
       root: context.root,
-      inputs: docFiles(context).map((file) => posix(path.relative(context.root, file))),
+      inputs: docFiles(context, options).map((file) => posix(path.relative(context.root, file))),
       operations: ['include', 'embed'],
       config: {
         roots: context.config.documentation?.roots,
@@ -128,10 +128,11 @@ export const archiveRule: RuleModule = {
       'deprecated',
     ]);
     const label = archive?.historicalHeading ?? 'Historical context (archived)';
-    for (const file of docFiles(context)) {
+    for (const file of docFiles(context, options)) {
       const content = fs.readFileSync(file, 'utf8');
       const relative = posix(path.relative(context.root, file));
-      const state = parseMetadata(content).data.state;
+      const metadata = parseMetadata(content).data;
+      const state = metadata.state;
       if (inside(archiveRoot, file)) {
         if (state && !allowed.includes(String(state)))
           result.push(
@@ -174,10 +175,23 @@ export const archiveRule: RuleModule = {
             ),
           );
       }
-      const execution = new RegExp(
-        '\\.(?:execution-plan|execution-slices|execution-prompt|macro-execution|' +
-          'project-phase-status|recon|cutover|issues)\\.md$',
-      ).test(file);
+      const executionKinds = stringList(options.executionKinds, [
+        'execution-plan',
+        'execution-slices',
+        'execution-prompt',
+        'execution-slice',
+        'macro-execution',
+        'project-phase-status',
+        'recon',
+        'cutover',
+        'issues',
+      ]);
+      // Metadata owns semantics. A suffix is only a legacy identity when kind is absent.
+      const kind =
+        typeof metadata.kind === 'string'
+          ? metadata.kind
+          : path.basename(file, '.md').split('.').slice(1).join('.');
+      const execution = executionKinds.includes(kind);
       if (execution && state === 'complete')
         result.push(
           diagnostic(

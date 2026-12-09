@@ -1579,16 +1579,59 @@
             "nextAction": "Review and deliver the audited feature-branch changes for the completed, independently qualified M2 implementation; then reconcile global M8 and consumer acceptance. Retain the unpublished 0.3.0 candidate separately from the older published package; no public release is authorized. Current verification and exact OS skip counts: ../cli/philosophies/philosophy-packs.execution-plan.md."
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-09T10:03:20.579Z",
+          "changes": {
+            "implementationStatus": "in-progress",
+            "mode": "VIBE",
+            "nextAction": "Complete the December 9 unified-configuration/profile ecosystem cutover on the existing feature branch. Shared resolver, rule corrections and consumer canonical policy changes are implemented; source/packed/installed-runtime qualification and private immutable profile checkpoint remain active. The configuration design and philosophy execution plan own actual evidence; do not infer completion from initial focused tests.",
+            "phase": "implementation"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-09T11:23:02.998Z",
+          "changes": {
+            "implementationStatus": "in-progress",
+            "mode": "VIBE",
+            "nextAction": "User resumed after reboot. Finish explicit task-enable precedence correction, verify current source, freeze and independently qualify one exact 0.4.0 artifact, then replace all candidate1/candidate2 local runtimes through checked operations. Preserve external consumer checkpoints and existing offline document/profile pins. Execution owner: ../cli/philosophies/philosophy-packs.execution-plan.md.",
+            "phase": "verification"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-09T11:50:09.584Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Local unified-configuration/profile ecosystem cutover is complete and independently qualified at artifact5ff0dac9b8012a506f9d4b34489554c393d3c6b42944dab090d8d3a262a278e9. Review the preserved task-branch diff and exact0.4.0 artifact. Commit/push/merge/public npm publication and mdcomposer dependency publication retain separate authorization; Unrelated consumer verification failure remains with its own owning task. Final source, installed and six-consumer evidence: ../cli/philosophies/philosophy-packs.execution-plan.md.",
+            "phase": "closed",
+            "status": "completed"
+          },
+          "closureEvidence": [
+            "../cli/philosophies/philosophy-packs.execution-plan.md"
+          ],
+          "operation": "update",
+          "semanticAcceptance": "caller-reviewed"
+        },
+        {
+          "at": "2026-12-09T12:10:29.371Z",
+          "changes": {
+            "nextAction": "Local0.4.0 configuration/profile cutover is complete. Maintainer now authorizes commit, push and PR creation on the existing task branch; hold npm publication and merging until a later instruction. Retain exact qualified artifact5ff0dac9b8012a506f9d4b34489554c393d3c6b42944dab090d8d3a262a278e9 and actual source/installed/consumer evidence in ../cli/philosophies/philosophy-packs.execution-plan.md. Unrelated consumer verification remains with its owning task."
+          },
+          "operation": "update"
         }
       ],
       "id": "idea-repository-hosted-shareable-philosophy-packs-962691e1a359",
-      "implementationStatus": "in-progress",
-      "mode": "VIBE",
-      "nextAction": "Review and deliver the audited feature-branch changes for the completed, independently qualified M2 implementation; then reconcile global M8 and consumer acceptance. Retain the unpublished 0.3.0 candidate separately from the older published package; no public release is authorized. Current verification and exact OS skip counts: ../cli/philosophies/philosophy-packs.execution-plan.md.",
-      "phase": "implementation",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Local0.4.0 configuration/profile cutover is complete. Maintainer now authorizes commit, push and PR creation on the existing task branch; hold npm publication and merging until a later instruction. Retain exact qualified artifact5ff0dac9b8012a506f9d4b34489554c393d3c6b42944dab090d8d3a262a278e9 and actual source/installed/consumer evidence in ../cli/philosophies/philosophy-packs.execution-plan.md. Unrelated consumer verification remains with its owning task.",
+      "phase": "closed",
       "record": "../../../ideas/idea-repository-hosted-shareable-philosophy-packs-962691e1a359.recon.md",
       "sourceIdea": "../../../ideas/idea-repository-hosted-shareable-philosophy-packs-962691e1a359.recon.md",
-      "status": "active",
+      "status": "completed",
       "title": "Repository-hosted shareable philosophy packs",
       "workType": "idea"
     },
@@ -1685,5 +1728,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-08T08:18:55.856Z"
+  "updated": "2026-12-09T12:10:29.371Z"
 }

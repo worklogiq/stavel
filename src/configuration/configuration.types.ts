@@ -1,4 +1,11 @@
 import type { FrameworkConfig } from '../framework.types.js';
+import type { LockedPhilosophyProfile } from '../philosophies/philosophy-planning.types.js';
+
+export interface AcceptedProfileConfiguration {
+  packId: string;
+  profile: LockedPhilosophyProfile;
+  configuration: FrameworkConfig;
+}
 
 export interface ConfigurationOwner {
   id: string;
@@ -52,7 +59,7 @@ export interface ConfigurationScope {
 
 export interface ConfigurationOrigin {
   source: string;
-  layer: 'baseline' | 'repository' | 'scope' | 'task' | 'explicit';
+  layer: 'baseline' | 'philosophy' | 'repository' | 'scope' | 'task' | 'explicit';
 }
 
 export interface ResolvedRepositoryConfiguration {
@@ -61,6 +68,8 @@ export interface ResolvedRepositoryConfiguration {
   config: FrameworkConfig;
   baseline: { id: string; version: number; sha256: string; path?: string; origin?: 'legacy-root' };
   baselineProfile: FrameworkConfig;
+  /** Accepted baseline plus selected pinned profiles, before repository overrides. */
+  profileBase?: FrameworkConfig;
   provenance: Record<string, ConfigurationOrigin>;
   inputs: Record<string, string | null>;
   decisions: ConfigurationDecision[];
@@ -95,6 +104,7 @@ export type DirectoryConfigurationFilesOptions = {
   decisions?: ConfigurationDecision[];
   previous?: ResolvedRepositoryConfiguration;
   explicit?: FrameworkConfig;
+  inherited?: FrameworkConfig;
 };
 
 export type ConfigurationValue = { present: boolean; value?: unknown };

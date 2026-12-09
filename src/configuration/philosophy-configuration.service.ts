@@ -27,7 +27,11 @@ export function validatePhilosophyConfiguration(value: unknown): PhilosophyConfi
   const ids = new Set<string>();
   const targets: string[] = [];
   for (const candidate of packs) {
-    const pack = record(candidate, ['id', 'source', 'selections'], 'philosophy pack policy');
+    const pack = record(
+      candidate,
+      ['id', 'source', 'selections', 'profiles'],
+      'philosophy pack policy',
+    );
     const id = validatePhilosophyIdentity(pack.id, 'configured pack id');
     if (ids.has(id)) throw new Refused(`duplicate configured philosophy pack: ${id}`);
     ids.add(id);
@@ -43,7 +47,18 @@ export function validatePhilosophyConfiguration(value: unknown): PhilosophyConfi
     )
       throw new Refused(`invalid configured philosophy source: ${id}`);
     const selected = new Set<string>();
-    for (const entry of boundedList(pack.selections, 'philosophy selections')) {
+    const selections = boundedList(pack.selections, 'philosophy selections', true);
+    const profiles =
+      pack.profiles === undefined
+        ? []
+        : boundedList(pack.profiles, 'philosophy profiles', true).map((id) =>
+            validatePhilosophyIdentity(id, 'configured profile id'),
+          );
+    if (new Set(profiles).size !== profiles.length)
+      throw new Refused('duplicate configured profile');
+    if (!selections.length && !profiles.length)
+      throw new Refused('philosophy policy requires documents or profiles');
+    for (const entry of selections) {
       const selection = record(entry, ['id', 'target', 'templatePath'], 'philosophy selection');
       const document = validatePhilosophyIdentity(selection.id, 'configured document id');
       if (selected.has(document)) throw new Refused(`duplicate configured document: ${document}`);

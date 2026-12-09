@@ -16,6 +16,7 @@ import type {
   LockedPhilosophyPack,
   PhilosophyConsumerLock,
   PhilosophyPackSource,
+  LockedPhilosophyProfile,
 } from './philosophy-planning.types.js';
 
 export const philosophyLockPath = '.stavel-config/philosophies.lock.json';
@@ -59,7 +60,16 @@ export function validatePhilosophySource(value: unknown): PhilosophyPackSource {
 function packRecord(value: unknown): LockedPhilosophyPack {
   const pack = record(
     value,
-    ['id', 'version', 'source', 'manifestSha256', 'cachePath', 'contentHashes', 'selections'],
+    [
+      'id',
+      'version',
+      'source',
+      'manifestSha256',
+      'cachePath',
+      'contentHashes',
+      'selections',
+      'profiles',
+    ],
     'pack',
   );
   const id = validatePhilosophyIdentity(pack.id, 'locked pack id');
@@ -79,10 +89,10 @@ function packRecord(value: unknown): LockedPhilosophyPack {
       philosophyHash(hash, name),
     ]),
   );
-  if (!Object.keys(contentHashes).length || Object.keys(contentHashes).length > 2048)
+  if (Object.keys(contentHashes).length > 2048)
     throw new Refused('invalid philosophy closure file count');
   validateDestinations(Object.keys(contentHashes));
-  if (!Array.isArray(pack.selections) || !pack.selections.length || pack.selections.length > 256)
+  if (!Array.isArray(pack.selections) || pack.selections.length > 256)
     throw new Refused('philosophy lock requires bounded selections');
   const selections = pack.selections.map((value) => {
     const selection = record(value, ['id', 'target', 'managedSha256'], 'selection');
@@ -94,6 +104,35 @@ function packRecord(value: unknown): LockedPhilosophyPack {
   });
   if (new Set(selections.map((selection) => selection.id)).size !== selections.length)
     throw new Refused('duplicate philosophy lock selection');
+  let profiles: LockedPhilosophyProfile[] | undefined;
+  if (pack.profiles !== undefined) {
+    if (!Array.isArray(pack.profiles) || pack.profiles.length > 256)
+      throw new Refused('locked profiles must be a bounded array');
+    profiles = pack.profiles.map((item) => {
+      const profile = record(
+        item,
+        ['id', 'version', 'source', 'manifestSha256', 'cachePath'],
+        'profile pin',
+      );
+      const manifestSha256 = philosophyHash(profile.manifestSha256, 'profile manifestSha256');
+      const cachePath = `${philosophyCacheRoot}/${id}/${manifestSha256}`;
+      if (profile.cachePath !== cachePath)
+        throw new Refused('profile cache path does not match its identity');
+      return {
+        id: validatePhilosophyIdentity(profile.id, 'locked profile id'),
+        version: validatePhilosophyVersion(profile.version),
+        source: validatePhilosophySource(profile.source),
+        manifestSha256,
+        cachePath,
+      };
+    });
+    if (new Set(profiles.map((item) => item.id)).size !== profiles.length)
+      throw new Refused('duplicate locked profile');
+  }
+  if (!selections.length && !profiles?.length)
+    throw new Refused('philosophy lock requires documents or profiles');
+  if (selections.length && !Object.keys(contentHashes).length)
+    throw new Refused('document philosophy closure cannot be empty');
   return {
     id,
     version: validatePhilosophyVersion(pack.version),
@@ -102,6 +141,7 @@ function packRecord(value: unknown): LockedPhilosophyPack {
     cachePath,
     contentHashes,
     selections,
+    ...(profiles === undefined ? {} : { profiles }),
   };
 }
 

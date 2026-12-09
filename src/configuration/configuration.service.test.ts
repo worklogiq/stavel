@@ -1,7 +1,6 @@
+import { listRules } from '../rules/registry.service.js';
 import assert from 'node:assert/strict';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { checkRepository } from '../checking/checking.service.js';
@@ -19,43 +18,15 @@ import { CONFIGURATION_ENTRYPOINT } from './configuration-schema.service.js';
 import { directoryConfigurationFiles } from './configuration-serialization.service.js';
 import type { ConfigurationAmendment } from './configuration.types.js';
 import { resolveRepositoryConfiguration } from './repository-configuration.service.js';
-import { copiedSource } from './configuration.fixture.js';
+import { copiedSource, fixture, sha, write, snapshot } from './configuration.fixture.js';
 
 const sourceRoot = process.cwd();
-const fixture = () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-config-'));
-  return { directory, root: path.join(directory, 'target') };
-};
-const sha = (bytes: Buffer | string): string =>
-  crypto.createHash('sha256').update(bytes).digest('hex');
-function write(root: string, name: string, value: unknown): void {
-  const file = path.join(root, name);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(
-    file,
-    Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value),
-  );
-}
-function snapshot(root: string): Record<string, string> {
-  const result: Record<string, string> = {};
-  if (!fs.existsSync(root)) return result;
-  const visit = (directory: string): void => {
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      const file = path.join(directory, entry.name);
-      const name = path.relative(root, file).replace(/\\/g, '/');
-      if (entry.isDirectory()) {
-        result[`${name}/`] = 'directory';
-        visit(file);
-      } else if (!entry.isSymbolicLink()) result[name] = fs.readFileSync(file).toString('base64');
-    }
-  };
-  visit(root);
-  return result;
-}
+const disabledRules = () => Object.fromEntries(listRules().map(({ id }) => [id, false]));
 const baseline = (): FrameworkConfig => ({
   schemaVersion: 1,
   id: 'fixture',
   version: 2,
+  rules: disabledRules(),
   documentation: { roots: ['handbook'], naming: { shape: 'typed', identifierCase: 'kebab' } },
   source: { languages: ['typescript'] },
   testing: {
@@ -98,6 +69,8 @@ const answers = (): AnswersDocument => ({
   configuration: {
     schemaVersion: 1,
     documentation: { selectedTemplates: ['docs/internal/templates/design/story.template.md'] },
+    workflow: { gitProtection: { enabled: false } },
+    rules: { 'doc-naming': true },
   },
   useDefaults: true,
   alignment: {
@@ -105,6 +78,8 @@ const answers = (): AnswersDocument => ({
     instruction: 'Fixture owner aligns the concrete repository configuration and migration.',
   },
   answers: {
+    'documentation.naming.style': 'typed',
+    'configuration.workflow.gitProtection': { enabled: false },
     'project.name': 'Config fixture',
     'project.intent': 'Preserve accepted configuration through adoption and migration.',
     'source.languages': ['typescript'],
@@ -129,7 +104,11 @@ test('absent configuration is read-only and records both absent authorities', ()
   assert.equal(result.kind, 'absent');
   assert.deepEqual(result.config, before);
   assert.deepEqual(input, before);
-  assert.deepEqual(result.inputs, { 'stavel.config.json': null, [CONFIGURATION_ENTRYPOINT]: null });
+  assert.deepEqual(result.inputs, {
+    'stavel.config.json': null,
+    'stavel.lint.json': null,
+    [CONFIGURATION_ENTRYPOINT]: null,
+  });
   assert.equal(result.provenance['testing.placement'].layer, 'baseline');
   assert.equal(fs.existsSync(f.root), false);
 });
@@ -890,7 +869,10 @@ test('legacy root remains exact and explicit API config bypasses malformed JSON 
   write(f.root, 'stavel.config.json', legacy);
   const result = resolveRepositoryConfiguration({ root: f.root, packagedBaseline: baseline() });
   assert.equal(result.kind, 'legacy-root');
-  assert.deepEqual(result.config, legacy);
+  assert.deepEqual(result.config, {
+    ...legacy,
+    rules: disabledRules(),
+  });
   write(f.root, 'stavel.config.json', '{ invalid');
   const before = snapshot(f.root);
   assert.throws(
@@ -903,7 +885,10 @@ test('legacy root remains exact and explicit API config bypasses malformed JSON 
     explicitConfig: { schemaVersion: 1 },
   });
   assert.equal(explicit.kind, 'explicit');
-  assert.deepEqual(explicit.config, { schemaVersion: 1 });
+  assert.deepEqual(explicit.config, {
+    schemaVersion: 1,
+    rules: disabledRules(),
+  });
   assert.deepEqual(snapshot(f.root), before);
   assert.throws(
     () => directoryConfigurationFiles({ config: legacy, baseline: legacy }),
@@ -1150,7 +1135,7 @@ test('directory bootstrap and repeated adoption preserve editable template bytes
 
 test('root-to-directory migration is explicit, hash-bound and recoverable while preserving user templates', () => {
   const f = fixture();
-  applyPlan(plan(f.root));
+  applyPlan(plan(f.root, { configurationHome: 'root' }));
   const template = 'docs/internal/templates/design/story.template.md';
   fs.appendFileSync(path.join(f.root, template), '\nLocal owner template.\n');
   const original = fs.readFileSync(path.join(f.root, 'stavel.config.json'));
@@ -1211,7 +1196,7 @@ test('hidden config edits and newly competing homes invalidate plan precondition
 
 test('interrupted configuration migration resumes only against unchanged inspected policy', () => {
   const f = fixture();
-  applyPlan(plan(f.root));
+  applyPlan(plan(f.root, { configurationHome: 'root' }));
   const migration = plan(f.root, { mode: 'migrate', configurationHome: 'directory' });
   assert.throws(() => applyPlan(migration, { failAfterOperations: 2 }), /apply stopped/);
   const journal = `.stavel/journals/${migration.id}.json`;
@@ -1310,7 +1295,7 @@ test('selected check amendments alter mechanical findings and unsupported checks
         },
       ],
     }),
-    /check is unavailable/,
+    /(?:check|lint tool) is unavailable/,
   );
 });
 

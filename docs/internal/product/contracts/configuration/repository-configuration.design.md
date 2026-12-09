@@ -12,6 +12,18 @@ acceptance: "user:2026-11-26:eight-execution-contract-answers"
 
 ## Intent and current boundary
 
+### December 9 unified configuration execution
+
+Source and authorization: user:2026-12-09:philosophy-driven-governance-and-ecosystem-cutover (the attached implementation brief). Continue the existing philosophy-pack branch and lifecycle. The directory entrypoint remains authoritative; topic references remain configurable. No independent root lint reader survives this breaking iteration.
+
+Plan: (A) inspect existing mechanisms and consumer policy; (B) resolve tooling through the canonical resolver and move reviewed lint debt into referenced operational state; (C) introduce a neutral pinned default@3 with explicit rule selections while preserving this checkout's explicit typed taxonomy and source roles; (D) compose immutable hosted philosophy profiles between baseline and repository topics using the existing pack cache/lock/recovery; (E) reconcile the private policy pack; (F) cut over consumers on their existing branches, preserving unrelated edits; (G) qualify version 0.4.0 package/portable skills and actual installed runtimes. The existing philosophy execution owner retains initiative continuity; this section owns the shared configuration contract.
+
+Required properties: objects compose, arrays replace, explicit rule disabling dominates incidental definition defaults, and a new registered rule is off in existing pins. Optional baseline omission selects a neutral configuration-only contract with no framework scaffolding or implicitly enabled rules. Topic validation and provenance remain shared. Tooling owns source/rules/testing/ignore and `tooling.lint`; `tooling.lint.baseline` references separate captured debt and `ratchet` selects `no-new-or-worse`. Rule-version bindings and inactive-rule debt survive toggles and tightening. Normal checks do not rewrite policy or debt.
+
+Acceptance: focused real-filesystem cases for custom topic paths, no-baseline tooling, invalid settings, explicit false, check/lint parity, stale mutation plans, separate debt capture/tightening and preservation; hosted profile conflicts/overrides/offline integrity/recovery; representative adoption fixtures and repository checks; exact packed artifact and relocated skill operation. Run npm test and npm run check after integration. Source checks alone cannot establish consumer or distribution acceptance.
+
+AI-selected policy cutover mappings are nondeterministic. Hash-checked application/recovery protects the selected concrete changes, not their semantic correctness. Compare preserved and intentional policy changes in each consumer's owning records. No commit, push, merge or public publication is authorized by this execution plan.
+
 The owner requested a repository-committed configuration home that stores selected defaults, taxonomy overrides and decision information, and that Stavel references from the beginning of every relevant workflow. The proposed directory is .stavel-config with topic files such as taxonomy.config.json. This document defines a draft integration contract, not an implemented file format or a namespace already read by the CLI.
 
 Current [configuration](../../../dev/configuration.contract.md) supports selected conventions and ownership mappings. However, [checking](../../../../../src/checking/checking.service.ts) reads a root stavel.config.json while [planning](../../../../../src/planning/planning.service.ts) starts from distribution defaults and supplied answers. The skill routes through root instructions and the local profile. A shared early resolver is needed so those entrypoints consistently use the repository's actual accepted conventions.

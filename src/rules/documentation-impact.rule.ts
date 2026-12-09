@@ -1,12 +1,34 @@
 import type { DocsAttestation, ImpactOptions } from './documentation-impact.types.js';
 import { matchesAny, posix } from './shared.service.js';
+import { parseMetadata } from '@worklogiq/mdcomposer';
 
 export function parseChangesetAttestation(filePath: string, contents: string): DocsAttestation {
   const fields: Record<string, string> = {};
   const errors: string[] = [];
-  const body = contents.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*/, '');
+  const body = contents
+    .replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*/, '')
+    .replace(/<!--\s*mdcomposer:meta\b[\s\S]*?-->/g, '');
+  const native = parseMetadata(contents).data.docsImpact;
+  if (native && typeof native === 'object' && !Array.isArray(native)) {
+    const record = native as Record<string, unknown>;
+    for (const [key, value] of Object.entries(record)) {
+      const field = (
+        {
+          domains: 'docs-reviewed',
+          needed: 'docs-needed',
+          updated: 'docs-updated',
+          reason: 'reason',
+          tracking: 'tracking',
+        } as Record<string, string>
+      )[key];
+      if (field && (typeof value === 'string' || Array.isArray(value)))
+        fields[field] = Array.isArray(value) ? value.join(', ') : value;
+    }
+  }
   for (const line of body.split(/\r?\n/)) {
-    const match = line.match(/^\s*(Docs-reviewed|Docs-needed|Docs-updated|Reason):\s*(.*?)\s*$/i);
+    const match = line.match(
+      /^\s*(Docs-reviewed|Docs-needed|Docs-updated|Reason|Tracking):\s*(.*?)\s*$/i,
+    );
     if (!match) continue;
     const key = match[1].toLowerCase();
     if (Object.hasOwn(fields, key))
@@ -27,6 +49,8 @@ export function parseChangesetAttestation(filePath: string, contents: string): D
       errors.push(`${filePath}: Docs-updated is required when Docs-needed is yes.`);
     if (['no', 'deferred'].includes(needed ?? '') && !fields.reason)
       errors.push(`${filePath}: Reason is required when documentation is not updated.`);
+    if (needed === 'deferred' && !fields.tracking)
+      errors.push(`${filePath}: Tracking is required when documentation is deferred.`);
   }
   return { filePath, domains, fields, errors };
 }
@@ -71,7 +95,7 @@ export function analyzeDocumentationImpact(changedFiles: string[], options: Impa
           mapping.domain +
           ': changed ' +
           sources.join(', ') +
-          ' but no mapped docs changed and no Changeset attestation was ' +
+          ' but no mapped docs changed and no valid documentation-impact attestation was ' +
           'found.',
       );
     }

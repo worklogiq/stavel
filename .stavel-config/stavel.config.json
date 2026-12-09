@@ -1,9 +1,9 @@
 {
   "baseline": {
     "id": "default",
+    "version": 3,
     "path": "baseline.profile.json",
-    "sha256": "172c71ed3b25ab789d743c9e039dc2394e96a91b536f308fb034f2835298940d",
-    "version": 1
+    "sha256": "9c203754b284d5bc40fbdd6d34a90cc50ec9022e6f3d89e2c5804b228070bbbe"
   },
   "schemaVersion": 1,
   "topics": {

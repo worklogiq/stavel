@@ -228,7 +228,7 @@
         "PascalCase",
         "typed"
       ],
-      "default": "typed"
+      "default": "kebab-case"
     },
     {
       "id": "documentation.naming.identifierCase",
@@ -272,14 +272,14 @@
       "group": "source",
       "prompt": "List language identifiers for applicable source scopes, for example [\"python\"] or [\"typescript\", \"javascript\"].",
       "type": "list",
-      "required": true
+      "required": false
     },
     {
       "id": "source.naming.identifierCase",
       "group": "source",
       "prompt": "Choose source identifier casing independently of documentation naming. Language-required filenames remain exceptions.",
       "type": "choice",
-      "required": true,
+      "required": false,
       "options": [
         "camel",
         "snake",
@@ -287,7 +287,7 @@
         "pascal",
         "any"
       ],
-      "default": "kebab"
+      "default": "any"
     },
     {
       "id": "source.scopes",
@@ -396,7 +396,7 @@
       "group": "delivery",
       "prompt": "Which environments, runtime/deploy owners, configuration, secrets and recovery paths apply?",
       "type": "text",
-      "required": true,
+      "required": false,
       "applicability": {
         "capability": "deployment"
       }
@@ -512,9 +512,7 @@
       "required": false,
       "default": {
         "enabled": true,
-        "protectedBranches": [
-          "main"
-        ],
+        "protectedBranches": [],
         "hooksPath": ".stavel-hooks"
       }
     }

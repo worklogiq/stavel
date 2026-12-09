@@ -9,7 +9,7 @@ owner: "{{OWNER}}"
 updated: 2026-11-26
 -->
 
-<!-- Editable template: legacy init seeds it; lean adoption can select it on demand and otherwise uses the complete distribution's copy. A repository-owned copy or explicit workflow.stories.template override remains authoritative. Use the configured artifact kind and identifier suffix (new defaults use requirements with a story identifier), replace placeholders and retain actual acceptance state. Generation never accepts a story or creates an external issue. -->
+<!-- Editable template: legacy init seeds it; lean adoption can select it on demand and otherwise uses the complete distribution's copy. A repository-owned copy or explicit workflow.stories.template override remains authoritative. Use the configured artifact kind and identifier suffix (the neutral baseline selects kind story), replace placeholders and retain actual acceptance state. Generation never accepts a story or creates an external issue. -->
 
 ## Outcome and scope
 

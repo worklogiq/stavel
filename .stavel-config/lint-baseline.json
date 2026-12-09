@@ -1,0 +1,211 @@
+{
+  "entries": [
+    {
+      "metric": 916,
+      "path": "src/artifact/artifact.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 906,
+      "path": "src/cli/stavel.cli.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 1355,
+      "path": "src/configuration/configuration.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 937,
+      "path": "src/guided/guided.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 745,
+      "path": "src/idea/idea.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 1294,
+      "path": "src/index.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 687,
+      "path": "src/initialization/init-orchestration.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 1625,
+      "path": "src/lifecycle/lifecycle.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 804,
+      "path": "src/managed-skills/managed-skills.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 661,
+      "path": "src/migration/migration.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 901,
+      "path": "src/work/work.service.test.ts",
+      "ruleId": "file-length"
+    },
+    {
+      "metric": 342,
+      "path": "scripts/build.tool.mjs",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 188,
+      "path": "src/artifact/artifact.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 169,
+      "path": "src/checking/checking.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 134,
+      "path": "src/cli/stavel.cli.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 162,
+      "path": "src/configuration/configuration.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 201,
+      "path": "src/distribution/distribution.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 189,
+      "path": "src/doctor/doctor.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 140,
+      "path": "src/git-guard/activation.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 134,
+      "path": "src/git-guard/controls.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 133,
+      "path": "src/git-guard/hook.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 150,
+      "path": "src/git-guard/installation.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 131,
+      "path": "src/guided/guided.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 123,
+      "path": "src/help/help.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 181,
+      "path": "src/idea/idea.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 182,
+      "path": "src/index.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 165,
+      "path": "src/initialization/init-orchestration.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 204,
+      "path": "src/initialization/init.cli.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 133,
+      "path": "src/initialization/initialization.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 170,
+      "path": "src/issue-tracking/issue-tracking.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 546,
+      "path": "src/lifecycle/lifecycle.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 140,
+      "path": "src/lint/lint-configuration.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 144,
+      "path": "src/managed-skills/managed-skills.cli.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 139,
+      "path": "src/managed-skills/managed-skills.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 339,
+      "path": "src/markdown/markdown.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 121,
+      "path": "src/migration/migration.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 136,
+      "path": "src/planning/planning.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 174,
+      "path": "src/rules/policy.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 122,
+      "path": "src/rules/shared.service.test.ts",
+      "ruleId": "line-width"
+    },
+    {
+      "metric": 202,
+      "path": "src/work/work.service.test.ts",
+      "ruleId": "line-width"
+    }
+  ],
+  "policyHash": "811e7b2950fba162384d626988afb95f0a10f13ab2c54bd6bd9c0a6e9cf01cb7",
+  "ruleVersions": {
+    "file-length": 1,
+    "line-width": 1,
+    "source-naming": 1
+  },
+  "schemaVersion": 1
+}

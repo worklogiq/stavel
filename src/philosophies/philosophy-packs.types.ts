@@ -1,3 +1,5 @@
+import type { FrameworkConfig } from '../framework.types.js';
+
 export interface PhilosophyPackDocument {
   id: string;
   path: string;
@@ -12,11 +14,13 @@ export interface PhilosophyPackManifest {
   version: string;
   ownership: { notice: string; license?: string };
   documents: PhilosophyPackDocument[];
+  profiles?: Array<{ id: string; configuration: FrameworkConfig }>;
 }
 
 export interface PhilosophyPackInspectionOptions {
   root: string;
   selectedIds?: string[];
+  selectedProfiles?: string[];
 }
 
 export interface PhilosophyPackInspection {
@@ -25,6 +29,7 @@ export interface PhilosophyPackInspection {
   manifestSha256: string;
   contentHashes: Record<string, string>;
   selectedIds: string[];
+  selectedProfiles?: string[];
 }
 /** Standing source/selection policy; immutable acceptance and cache identities belong to the lock. */
 export interface PhilosophyConfiguration {
@@ -32,5 +37,6 @@ export interface PhilosophyConfiguration {
     id: string;
     source: { repository: string; ref: string };
     selections: Array<{ id: string; target: string; templatePath?: string }>;
+    profiles?: string[];
   }>;
 }

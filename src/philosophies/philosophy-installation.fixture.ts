@@ -29,6 +29,7 @@ export function installedFixture(t: Parameters<typeof philosophyPlanningFixture>
       `# Local ${selection.id}\n\nAccepted local rule.\n`,
     );
   const profile = JSON.parse(fs.readFileSync('.stavel-config/baseline.profile.json', 'utf8'));
+  profile.version = 1;
   profile.documentation.owners = [
     { id: 'platform-status', role: 'capability', path: 'docs/shared-owner' },
     { id: 'platform-status-presentation', role: 'feature', path: 'docs/shared-owner' },

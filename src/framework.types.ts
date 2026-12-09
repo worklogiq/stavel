@@ -128,6 +128,7 @@ export interface Inspection {
   documentRoots: string[];
   languages: string[];
   packageScripts: Record<string, string>;
+  defaultBranch?: { branch?: string; source: string };
   manifest: Record<string, unknown> | null;
   historySources: string[];
   notes: string[];

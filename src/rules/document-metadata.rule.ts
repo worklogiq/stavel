@@ -25,10 +25,17 @@ export const metadataRule: RuleModule = {
     const docs = context.config.documentation;
     const required = docs?.metadata?.requiredFields ??
       docs?.metadata?.required ?? ['title', 'kind', 'state', 'audience', 'owner', 'updated'];
-    for (const file of docFiles(context)) {
+    const acceptanceField = docs?.metadata?.acceptedRequires ?? 'acceptance';
+    if (typeof acceptanceField !== 'string' || !acceptanceField.trim())
+      throw new Error(
+        'documentation.metadata.acceptedRequires must name a nonempty authority field',
+      );
+    for (const file of docFiles(context, options)) {
       const name = path.basename(file);
       const relative = posix(path.relative(context.root, file));
       if (fixedDocNames.has(name)) continue;
+      const templates = docs?.templateRoots ?? [];
+      if (templates.some((root) => relative === root || relative.startsWith(`${root}/`))) continue;
       const parsed = parseMetadata(fs.readFileSync(file, 'utf8'));
       for (const issue of parsed.issues)
         result.push(diagnostic('doc-metadata', relative, issue, options));
@@ -41,13 +48,15 @@ export const metadataRule: RuleModule = {
       }
       if (
         parsed.data.state === 'accepted' &&
-        (typeof parsed.data.acceptance !== 'string' || !parsed.data.acceptance.trim())
+        (typeof metadataAt(parsed.data, acceptanceField) !== 'string' ||
+          !String(metadataAt(parsed.data, acceptanceField)).trim())
       )
         result.push(
           diagnostic(
             'doc-metadata',
             relative,
-            'Accepted authority must reference an actual acceptance record.',
+            'Accepted authority must reference an actual acceptance record.' +
+              (acceptanceField === 'acceptance' ? '' : ` Field: ${acceptanceField}.`),
             options,
           ),
         );

@@ -1,7 +1,7 @@
-import { jsonText, Refused } from '../filesystem/filesystem.service.js';
+import { jsonText, Refused, contained, digest } from '../filesystem/filesystem.service.js';
 import { validatePhilosophyPackManifest } from './manifest-validation.service.js';
 import { requiredPhilosophyBytes } from './philosophy-lock.service.js';
-import type { LockedPhilosophyPack } from './philosophy-planning.types.js';
+import type { LockedPhilosophyPack, LockedPhilosophyProfile } from './philosophy-planning.types.js';
 
 export class PhilosophyCacheError extends Refused {
   constructor(
@@ -12,8 +12,25 @@ export class PhilosophyCacheError extends Refused {
   }
 }
 
-function cacheBytes(root: string, name: string, expected: string): Buffer {
+function cacheBytes(
+  root: string,
+  name: string,
+  expected: string,
+  reader?: (name: string) => Buffer | null,
+): Buffer {
   try {
+    if (reader) {
+      contained(root, name);
+      const bytes = reader(name);
+      if (
+        !bytes ||
+        bytes.length > 1024 * 1024 ||
+        !Buffer.from(bytes.toString('utf8')).equals(bytes) ||
+        digest(bytes) !== expected
+      )
+        throw new Refused(`philosophy source/cache integrity mismatch: ${name}`);
+      return bytes;
+    }
     return requiredPhilosophyBytes(root, name, expected);
   } catch (error) {
     throw new PhilosophyCacheError(name, error instanceof Error ? error.message : String(error));
@@ -69,4 +86,32 @@ export function readAcceptedPhilosophyCache(root: string, pack: LockedPhilosophy
     inputs[fullName] = expected;
   }
   return { manifest, inputs };
+}
+
+/** A profile pin may intentionally reference an older manifest than its written documents. */
+export function readAcceptedPhilosophyProfile(
+  root: string,
+  packId: string,
+  profile: LockedPhilosophyProfile,
+  reader?: (name: string) => Buffer | null,
+) {
+  const name = `${profile.cachePath}/philosophy-pack.json`;
+  const bytes = cacheBytes(root, name, profile.manifestSha256, reader);
+  let manifest;
+  try {
+    manifest = validatePhilosophyPackManifest(
+      JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, '')),
+    );
+  } catch (error) {
+    throw new PhilosophyCacheError(
+      name,
+      error instanceof Error ? error.message : 'invalid profile manifest',
+    );
+  }
+  if (manifest.id !== packId || manifest.version !== profile.version)
+    throw new PhilosophyCacheError(name, 'profile pin does not match cached manifest identity');
+  const selected = manifest.profiles?.find((item) => item.id === profile.id);
+  if (!selected)
+    throw new PhilosophyCacheError(name, 'locked profile is absent from cached manifest');
+  return { configuration: selected.configuration, inputs: { [name]: profile.manifestSha256 } };
 }

@@ -41,10 +41,18 @@ function fixture(t: test.TestContext) {
 
 test('lean migration preserves a historically pinned index and its required local dependencies', (t) => {
   const f = fixture(t);
-  const legacyKinds = JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), '.stavel-config/baseline.profile.json'), 'utf8'),
-  ).documentation.kinds as string[];
-  f.answers.configuration!.documentation = { delivery: 'legacy', kinds: legacyKinds };
+  const legacyKinds = [
+    ...(JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), '.stavel-config/baseline.profile.json'), 'utf8'),
+    ).documentation.kinds as string[]),
+    'example',
+  ];
+  f.answers.configuration!.documentation = {
+    delivery: 'legacy',
+    kinds: legacyKinds,
+    naming: { shape: 'typed', identifierCase: 'kebab' },
+  };
+  f.answers.answers['documentation.naming.style'] = 'typed';
   applyPlan(f.plan());
   const index = 'docs/internal/index.md';
   const bytes = fs.readFileSync(path.join(f.root, index));
@@ -79,7 +87,7 @@ test('lean migration preserves a historically pinned index and its required loca
 test('repeat adoption refuses to replace a missing customized repository-owned template with a seed', (t) => {
   const f = fixture(t);
   applyPlan(f.plan());
-  const template = 'docs/internal/templates/design/design.template.md';
+  const template = 'docs/internal/templates/design/design.md';
   fs.appendFileSync(path.join(f.root, template), '\nCustom review boundary.\n');
   fs.unlinkSync(path.join(f.root, template));
   const manifest = fs.readFileSync(path.join(f.root, '.stavel.json'));

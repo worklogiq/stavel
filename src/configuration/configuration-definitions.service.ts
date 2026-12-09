@@ -127,8 +127,9 @@ export function amend(
   layer: ConfigurationOrigin['layer'],
   provenance: Record<string, ConfigurationOrigin>,
   scope?: string,
-): void {
-  if (amendments === undefined) return;
+): Record<string, unknown> {
+  const ruleSelections: Record<string, unknown> = {};
+  if (amendments === undefined) return ruleSelections;
   if (!Array.isArray(amendments)) throw new Refused('workflow amendments must be an array');
   const touched = new Set<string>();
   const ids = new Set<string>();
@@ -176,6 +177,27 @@ export function amend(
       if (!amendment.value || amendment.value.id !== amendment.target)
         throw new Refused(`amendment value must retain stable target ID: ${key}`);
       records[amendment.target] = structuredClone(amendment.value);
+      if (amendment.collection === 'checks' && existing) {
+        const prior = existing.options;
+        const next = records[amendment.target].options;
+        const wasDisabled =
+          prior === false ||
+          Boolean(
+            prior &&
+            typeof prior === 'object' &&
+            (prior as { enabled?: boolean }).enabled === false,
+          );
+        const selectsEnabled =
+          next === true ||
+          Boolean(
+            next && typeof next === 'object' && (next as { enabled?: boolean }).enabled === true,
+          );
+        if (wasDisabled && !selectsEnabled)
+          records[amendment.target].options =
+            next && typeof next === 'object' && !Array.isArray(next)
+              ? { ...next, enabled: false }
+              : false;
+      }
     }
     const prefix = `workflow.definitions.${key}`;
     for (const old of Object.keys(provenance))
@@ -186,7 +208,23 @@ export function amend(
       { source: amendment.source, layer },
       provenance,
     );
+    const options = amendment.value?.options;
+    if (
+      amendment.collection === 'checks' &&
+      amendment.action !== 'omit' &&
+      (typeof options === 'boolean' ||
+        (options &&
+          typeof options === 'object' &&
+          typeof (options as { enabled?: unknown }).enabled === 'boolean'))
+    ) {
+      const ruleId = String(amendment.value!.ruleId ?? amendment.target);
+      ruleSelections[ruleId] = structuredClone(options);
+      for (const old of Object.keys(provenance))
+        if (old.startsWith(`rules.${ruleId}.`)) delete provenance[old];
+      mark(options, `rules.${ruleId}`, { source: amendment.source, layer }, provenance);
+    }
   }
+  return ruleSelections;
 }
 
 export function dependencies(definitions: ConfigurationDefinitions): void {

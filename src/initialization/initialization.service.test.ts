@@ -29,7 +29,10 @@ function answers(): AnswersDocument {
     configuration: {
       schemaVersion: 1,
       documentation: { selectedTemplates: ['docs/internal/templates/design/story.template.md'] },
-      workflow: { work: { participation: 'native', backend: 'legacy-json' } },
+      workflow: {
+        gitProtection: { enabled: false },
+        work: { participation: 'native', backend: 'legacy-json' },
+      },
     },
     useDefaults: true,
     alignment: { confirmed: true, instruction: 'user:fixture:aligned-init' },
@@ -106,9 +109,9 @@ test('initialization preserves custom instructions, adds owned routing and seeds
   const manifest = JSON.parse(fs.readFileSync(path.join(root, '.stavel.json'), 'utf8'));
   assert.equal(manifest.integration_at_install, 'owned-routing-block');
   assert.ok(manifest.generatedBlocks['AGENTS.md#routing']);
-  assert.ok(fs.existsSync(path.join(root, 'docs/internal/product/product.overview.md')));
+  assert.ok(fs.existsSync(path.join(root, 'docs/internal/product/product.md')));
   assert.equal(
-    manifest.files['docs/internal/product/product.overview.md'],
+    manifest.files['docs/internal/product/product.md'],
     undefined,
     'editable product records do not become immutable upstream assets',
   );
@@ -125,11 +128,17 @@ test('mapped documentation home and plain naming route through actual persisted 
   const document = answers();
   document.configuration = structuredClone(locateDistribution(sourceRoot).config);
   document.configuration.workflow!.work = { participation: 'native', backend: 'legacy-json' };
+  document.configuration.workflow!.gitProtection = { enabled: false };
   document.configuration.documentation!.roots = ['handbook'];
   document.configuration.documentation!.owners = [
     { id: 'product', role: 'product', path: 'handbook/product' },
   ];
   document.answers['documentation.naming.style'] = 'camelCase';
+  document.configuration.documentation!.naming = {
+    shape: 'plain',
+    identifierCase: 'camel',
+    generatedIdentifierCase: 'camel',
+  };
   const base = createPlan({
     root,
     name: 'Example',
@@ -196,7 +205,7 @@ test('multi-product setup asks for an actual selected product and does not creat
   document.answers['product.purpose'] = 'Serve the selected beta consumers.';
   const selected = initializationProduct({ root, config, answers: document, sourceRoot });
   assert.equal(selected.ready, true, selected.unresolved.join('; '));
-  assert.equal(selected.artifacts[0].path, 'docs/internal/products/beta/product.overview.md');
+  assert.equal(selected.artifacts[0].path, 'docs/internal/products/beta/product.md');
   assert.ok(!selected.plan!.operations.some((operation) => operation.path.includes('/alpha/')));
   assert.deepEqual(fs.readdirSync(root), []);
 });
@@ -308,7 +317,7 @@ test('guard-only completion reuses the shared preserving installer after Git bec
 test('partial init previews exact missing owned assets and preserves amendments through apply and rollback', async () => {
   const root = rootFixture(),
     document = answers();
-  const legacy = JSON.parse(fs.readFileSync('.stavel-config/baseline.profile.json', 'utf8'));
+  const legacy = JSON.parse(fs.readFileSync('.stavel-config/taxonomy.config.json', 'utf8'));
   document.configuration = {
     schemaVersion: 1,
     documentation: {
@@ -337,10 +346,10 @@ test('partial init previews exact missing owned assets and preserves amendments 
   });
   const config = plannedRepositoryConfiguration(base, locateDistribution(sourceRoot).config);
   applyPlan(augmentInitializationPlan(base, { config, answers: document, sourceRoot }));
-  const asset = 'docs/internal/dev/change-provenance.guide.md';
+  const asset = 'docs/internal/dev/change-provenance.md';
   const expected = fs.readFileSync(path.join(root, asset));
   fs.unlinkSync(path.join(root, asset));
-  const amended = path.join(root, 'docs/internal/dev/bootstrap.guide.md');
+  const amended = path.join(root, 'docs/internal/dev/bootstrap.md');
   fs.appendFileSync(amended, '\nPreserve this accepted local amendment.\n');
   const amendmentBytes = fs.readFileSync(amended);
   const readiness = initializationReadiness({ root, sourceRoot });
@@ -423,7 +432,7 @@ test('missing editable owner documents and templates remain explicit reconstruct
   applyPlan(augmentInitializationPlan(base, { config, answers: document, sourceRoot }));
   const template = config.workflow!.stories!.template;
   fs.unlinkSync(path.join(root, template));
-  fs.unlinkSync(path.join(root, 'docs/internal/product/product.overview.md'));
+  fs.unlinkSync(path.join(root, 'docs/internal/product/product.md'));
   const readiness = initializationReadiness({ root, sourceRoot });
   assert.ok(readiness.gaps.some((gap) => gap.component === 'product' && !gap.repairable));
   assert.ok(readiness.gaps.some((gap) => gap.component === 'templates' && !gap.repairable));

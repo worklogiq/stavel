@@ -5,6 +5,8 @@ description: Apply Stavel's repository-native engineering and development-manage
 
 # Stavel
 
+Stavel is a philosophy-driven engineering governance and development-management framework. Philosophies establish applicable intent; deterministic configuration enforces selected mechanical concerns, and review/behavioral evidence establishes the remaining obligations.
+
 Invoke this skill in Claude Code with `/stavel` followed by the request. In Codex, use `$stavel`, or select `@stavel` in clients that expose skill mentions. These are host skill invocations; shell commands use `stavel <command>`. Keep the native skill name `stavel` rather than installing a second slash-command copy.
 
 Start with the target's actual root instructions, local project profile, owning task documents and current work. Preserve accepted requirements, required mechanisms and existing authorization. Read only relevant references.
@@ -66,3 +68,5 @@ Finish substantial work with actual evidence, deviations, open decisions and a d
 Read the target's .stavel-config/stavel.config.json (or supported root configuration) through the packaged configuration resolver before applying defaults, owner paths or workflow overrides. Keep distribution assets independent of local policy. Use packaged work and packet operations for supported record changes; distinguish deterministic CLI operations from agent judgment. For any AI-assisted migration or repair, read assets/framework/docs/internal/dev/change-provenance.guide.md and visibly warn before changes and in evidence. Follow the effective commit convention from assets/framework/docs/internal/dev/commit-conventions.guide.md; conventional commits are the overridable default and do not grant commit authorization.
 
 Design PRs are a configurable recommendation, not a forced workflow. Respect actual required team gates; otherwise let the user choose direct DESIGN-to-PLAN or small-story design and record that selection without inventing approval. A workflow preference is not an extra permission gate.
+
+Resolve one canonical modular configuration before using a capability: baseline, accepted selected philosophy profiles, repository topics, applicable scopes and authorized task amendments. Repository topics own policy; locks, caches, debt, journals and work own operational state. Root stavel.lint.json is retired. Configuration-only usage may omit a baseline without creating framework scaffolding or selecting implicit checks. Preserve explicit disabling and inherited profile ownership when serializing changes. CLI/skill/baseline/document/profile updates remain independent.

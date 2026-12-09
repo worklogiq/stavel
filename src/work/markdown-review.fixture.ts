@@ -20,6 +20,8 @@ export function reviewFixture(t: test.TestContext, packet = true) {
   const config = JSON.parse(
     fs.readFileSync('config/default.profile.json', 'utf8'),
   ) as FrameworkConfig;
+  // Historical JSON trackers explicitly name typed packet documents.
+  config.documentation!.naming = { shape: 'typed', identifierCase: 'kebab' };
   config.workflow!.stories!.generation = 'never';
   config.documentation!.owners = [
     { id: 'architecture', role: 'grouping', path: 'docs/internal/architecture' },

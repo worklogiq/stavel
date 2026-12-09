@@ -24,7 +24,10 @@ export function ownerMap(raw: ArtifactOwner[]): Map<string, ArtifactOwner> {
     relativeName(owner.path);
     result.set(owner.id, owner);
   }
-  validateDestinations(raw.map((item) => `${item.path}/.owner`));
+  // Several explicitly configured feature owners may share one document home.
+  // Validate distinct physical paths for aliases; actual artifact destinations
+  // are checked by the preview rather than inventing exclusive .owner files.
+  validateDestinations([...new Set(raw.map((item) => `${item.path}/.owner`))]);
   for (const owner of raw) {
     const seen = new Set([owner.id]);
     let current = owner;
@@ -33,7 +36,12 @@ export function ownerMap(raw: ArtifactOwner[]): Map<string, ArtifactOwner> {
       seen.add(current.parent);
       const parent = result.get(current.parent);
       if (!parent) throw new Refused(`unknown parent owner: ${current.parent}`);
-      if (!current.path.startsWith(`${parent.path}/`))
+      const distinctCanonical =
+        current.path === parent.path &&
+        Object.values(current.canonical ?? {}).some(
+          (name) => !Object.values(parent.canonical ?? {}).includes(name),
+        );
+      if (!current.path.startsWith(`${parent.path}/`) && !distinctCanonical)
         throw new Refused(`owner path is outside its semantic parent: ${current.id}`);
       current = parent;
     }

@@ -1,3 +1,8 @@
+import { comparePhilosophyVersions } from './philosophy-lock.service.js';
+import type {
+  LockedPhilosophyPack,
+  PhilosophyPackPlanningOptions,
+} from './philosophy-planning.types.js';
 import { spawnSync } from 'node:child_process';
 import { digest, Refused, targetRoot } from '../filesystem/filesystem.service.js';
 import { readSourceReference } from '../lifecycle/source-reference.service.js';
@@ -41,9 +46,10 @@ export function capturePhilosophySource(
   root: string,
   identity: PhilosophyPackSource,
   selectedIds: string[],
+  selectedProfiles?: string[],
 ) {
   const source = validatePhilosophySource(identity);
-  const inspection = inspectPhilosophyPack({ root, selectedIds });
+  const inspection = inspectPhilosophyPack({ root, selectedIds, selectedProfiles });
   const repositoryRoot = spawnSync('git', ['-C', inspection.root, 'rev-parse', '--show-toplevel'], {
     encoding: 'utf8',
     timeout: 10000,
@@ -71,4 +77,40 @@ export function capturePhilosophySource(
     );
   }
   return { inspection, files, source };
+}
+
+export function assertPhilosophyVersionTransition(
+  options: PhilosophyPackPlanningOptions,
+  previous: LockedPhilosophyPack | undefined,
+  version: string,
+  manifestHash: string,
+  contentHashes: Record<string, string>,
+  selectionChanged: boolean,
+): void {
+  if (options.mode === 'update' && !previous)
+    throw new Refused('philosophy update requires an adopted pack');
+  if (!previous) return;
+  if (previous.source.repository !== options.source.repository)
+    throw new Refused('changing philosophy repository requires an explicit source migration');
+  const comparison = comparePhilosophyVersions(version, previous.version);
+  const changed =
+    previous.manifestSha256 !== manifestHash ||
+    Object.entries(previous.contentHashes).some(
+      ([name, hash]) => name in contentHashes && contentHashes[name] !== hash,
+    );
+  if (version === previous.version && changed)
+    throw new Refused('immutable philosophy version changed content; select a new version');
+  if (
+    version === previous.version &&
+    selectionChanged &&
+    options.source.revision !== previous.source.revision
+  )
+    throw new Refused('same-version selection changes require the prior immutable revision');
+  if (
+    options.mode === 'adopt' &&
+    (version !== previous.version || previous.source.revision !== options.source.revision)
+  )
+    throw new Refused('pack is already adopted; use an explicit update');
+  if (comparison < 0 && options.allowDowngrade !== true)
+    throw new Refused('philosophy downgrade requires explicit allowDowngrade selection');
 }

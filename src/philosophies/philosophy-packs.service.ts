@@ -63,12 +63,16 @@ function parsedManifest(bytes: Buffer): unknown {
   }
 }
 
-function selectedDocumentIds(documents: PhilosophyPackDocument[], selection?: string[]): string[] {
+function selectedDocumentIds(
+  documents: PhilosophyPackDocument[],
+  selection?: string[],
+  allowEmpty = false,
+): string[] {
   const available = new Set(documents.map((item) => item.id));
   if (selection === undefined) return [...available].sort();
   if (
     !Array.isArray(selection) ||
-    !selection.length ||
+    (!selection.length && !allowEmpty) ||
     selection.some((id) => typeof id !== 'string' || !available.has(id)) ||
     new Set(selection).size !== selection.length
   )
@@ -149,7 +153,19 @@ export function inspectPhilosophyPack(
   const root = targetRoot(options.root);
   const manifestBytes = exactFileBytes(root, manifestName);
   const manifest = validatePhilosophyPackManifest(parsedManifest(manifestBytes));
-  const selectedIds = selectedDocumentIds(manifest.documents, options.selectedIds);
+  const profileIds = new Set((manifest.profiles ?? []).map((item) => item.id));
+  const selectedProfiles = options.selectedProfiles ?? [];
+  if (
+    !Array.isArray(selectedProfiles) ||
+    selectedProfiles.some((id) => !profileIds.has(id)) ||
+    new Set(selectedProfiles).size !== selectedProfiles.length
+  )
+    throw new Refused('selected philosophy profiles must be a unique subset of the manifest');
+  const selectedIds = selectedDocumentIds(
+    manifest.documents,
+    options.selectedIds,
+    options.selectedProfiles !== undefined || !manifest.documents.length,
+  );
   const names = [
     ...new Set(manifest.documents.flatMap((item) => [item.path, ...item.supportingDocuments])),
   ].sort();
@@ -180,5 +196,8 @@ export function inspectPhilosophyPack(
       [...selectedNames].sort().map((name) => [name, digest(sourceBytes.get(name)!)]),
     ),
     selectedIds,
+    ...(options.selectedProfiles === undefined
+      ? {}
+      : { selectedProfiles: [...selectedProfiles].sort() }),
   };
 }

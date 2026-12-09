@@ -6,5 +6,204 @@
       "**/*.test.ts"
     ],
     "placement": "colocated"
+  },
+  "source": {
+    "roots": [
+      "src",
+      "scripts",
+      "package.test.ts"
+    ],
+    "extensions": [
+      ".ts",
+      ".js",
+      ".mjs",
+      ".cjs"
+    ],
+    "naming": {
+      "shape": "typed",
+      "identifierCase": "kebab",
+      "typeSegmentsCase": "kebab"
+    },
+    "roles": [
+      "adapter",
+      "app",
+      "assert",
+      "cli",
+      "client",
+      "client-adapter",
+      "component",
+      "config",
+      "constants",
+      "container",
+      "context",
+      "contract",
+      "controller",
+      "d",
+      "defaults",
+      "derive",
+      "draft-storage",
+      "draft-sync",
+      "dto",
+      "error-codes",
+      "factory",
+      "feature",
+      "fixture",
+      "generate",
+      "graph-normalize",
+      "guard",
+      "hook",
+      "hooks",
+      "instance",
+      "keys",
+      "local-cache",
+      "logger",
+      "manifest",
+      "mapper",
+      "message",
+      "messages",
+      "middleware",
+      "model",
+      "module",
+      "modules",
+      "mutation",
+      "mutations",
+      "nav",
+      "page",
+      "password-policy",
+      "paths",
+      "permissions",
+      "policy",
+      "popouts",
+      "profile-gates",
+      "provider",
+      "queries",
+      "query",
+      "query-keys",
+      "registrar",
+      "registrars",
+      "registry",
+      "repository",
+      "resolver",
+      "roles",
+      "route",
+      "router",
+      "routes",
+      "rule",
+      "runner",
+      "schema",
+      "schemas",
+      "selector",
+      "selectors",
+      "service",
+      "setup",
+      "simulation",
+      "snapshot",
+      "sorting",
+      "spec",
+      "state",
+      "storage",
+      "store",
+      "stub",
+      "surface",
+      "synced-definition",
+      "telemetry",
+      "test",
+      "tool",
+      "type",
+      "types",
+      "util",
+      "utils",
+      "view",
+      "view-model",
+      "window-popouts",
+      "worker"
+    ]
+  },
+  "rules": {
+    "api-client-usage": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "api-error-codes": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "doc-archive": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "doc-audience": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "doc-metadata": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "doc-naming": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "doc-states": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "docs-impact": {
+      "enabled": false,
+      "severity": "warning"
+    },
+    "encoding": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "file-length": {
+      "enabled": true,
+      "exclude": [],
+      "maxLines": 500,
+      "overrides": [],
+      "severity": "error"
+    },
+    "frontend-error-surfaces": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "frontend-i18n-copy": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "readme": {
+      "enabled": false,
+      "severity": "error"
+    },
+    "source-naming": {
+      "shape": "typed",
+      "identifierCase": "kebab",
+      "typeSegmentsCase": "kebab",
+      "allowedNames": [
+        "index",
+        "main",
+        "vite-env.d"
+      ],
+      "enabled": true,
+      "exclude": [],
+      "severity": "error"
+    },
+    "line-width": {
+      "enabled": true,
+      "exclude": [],
+      "maxColumns": 120,
+      "overrides": [],
+      "severity": "error",
+      "tabWidth": 2
+    },
+    "image-manifest": false,
+    "lifecycle-consistency": false
+  },
+  "ignore": [],
+  "tooling": {
+    "lint": {
+      "baseline": ".stavel-config/lint-baseline.json",
+      "ratchet": "no-new-or-worse"
+    }
   }
 }

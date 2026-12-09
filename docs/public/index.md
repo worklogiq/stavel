@@ -10,7 +10,7 @@ updated: "2026-12-04"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
-Start with [installation and first use](installation.guide.md) for Stavel 0.3.0, checkout builds and local package testing. Init includes selected managed skill setup; standalone setup also works before adoption.
+Start with [installation and first use](installation.guide.md) for the unpublished Stavel 0.4.0 candidate, checkout builds and local package testing. Init includes selected managed skill setup; standalone setup also works before adoption.
 
 | Route | Guide |
 | --- | --- |
@@ -25,3 +25,5 @@ Start with [installation and first use](installation.guide.md) for Stavel 0.3.0,
 The [framework index](../internal/index.md) routes portable engineering guidance. Documentation and structural checks support review; they do not prove implementation correctness or agent compliance.
 
 The [optional linting guide](linting.guide.md) explains limits, exclusions, ordered overrides and explicit debt ratchets.
+
+- [0.4.0 release preparation](release-0-4-0.overview.md)

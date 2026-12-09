@@ -42,6 +42,11 @@ function fixture(omit: string[] = []): { sourceRoot: string; output: string } {
           target: 'docs/internal/example.guide.md',
           role: 'documentation',
         },
+        {
+          source: 'docs/internal/dev/philosophy-extraction.overview.md',
+          target: 'docs/internal/dev/philosophy-extraction.overview.md',
+          role: 'documentation',
+        },
       ],
       skill: { source: 'skills/stavel' },
     }),
@@ -58,7 +63,9 @@ function fixture(omit: string[] = []): { sourceRoot: string; output: string } {
     'dist/THIRD-PARTY-NOTICES.txt': 'Fixture notices\n',
     'docs/internal/example.guide.md': '# Portable example\n',
     'docs/internal/dev/framework-origins.overview.md':
-      '# Origins\n\n[Portable guide](../example.guide.md)\n',
+      '# Private local origin history\n\nLocal recovery: C:/Users/private-owner/temporary-work.\n',
+    'docs/internal/dev/philosophy-extraction.overview.md':
+      '# Portable source attribution\n\n[Portable guide](../example.guide.md)\n',
     'docs/internal/private.overview.md':
       'Private source content must not escape the asset catalog.\n',
   };
@@ -72,6 +79,7 @@ function fixture(omit: string[] = []): { sourceRoot: string; output: string } {
 }
 const expected = [
   'assets/framework/docs/internal/example.guide.md',
+  'assets/framework/docs/internal/dev/philosophy-extraction.overview.md',
   'assets/framework/config/default.profile.json',
   'assets/framework/config/decisions.catalog.json',
   'assets/framework/config/assets.catalog.json',
@@ -143,6 +151,14 @@ test('export copies only its declared artifact set and produces verifiable integ
     fs.readFileSync(path.join(f.output, 'ORIGINS.md'), 'utf8'),
     /\]\((?:\.\/)?assets\/framework\/docs\/internal\/example\.guide\.md\)/,
   );
+  assert.match(
+    fs.readFileSync(path.join(f.output, 'ORIGINS.md'), 'utf8'),
+    /Portable source attribution/,
+  );
+  assert.doesNotMatch(
+    fs.readFileSync(path.join(f.output, 'ORIGINS.md'), 'utf8'),
+    /private-owner|local origin history/,
+  );
   const manifest = JSON.parse(fs.readFileSync(path.join(f.output, 'assets/manifest.json'), 'utf8'));
   assert.equal(manifest.product, 'stavel');
   assert.equal(manifest.framework_version, '0.1.0');
@@ -169,8 +185,37 @@ test('export copies only its declared artifact set and produces verifiable integ
       target: 'docs/internal/example.guide.md',
       role: 'documentation',
     },
+    {
+      source: 'docs/internal/dev/philosophy-extraction.overview.md',
+      target: 'docs/internal/dev/philosophy-extraction.overview.md',
+      role: 'documentation',
+    },
   ]);
   assert.deepEqual(snapshot(f.sourceRoot), before);
+});
+
+test('undeclared attribution cannot fall back to local origin history', () => {
+  const f = fixture();
+  const catalogFile = path.join(f.sourceRoot, 'config/assets.catalog.json');
+  const catalog = JSON.parse(fs.readFileSync(catalogFile, 'utf8'));
+  catalog.assets = catalog.assets.filter(
+    (asset: { source: string }) =>
+      asset.source !== 'docs/internal/dev/philosophy-extraction.overview.md',
+  );
+  fs.writeFileSync(catalogFile, JSON.stringify(catalog));
+  exportSkill(f);
+  assert.equal(fs.existsSync(path.join(f.output, 'ORIGINS.md')), false);
+  assert.equal(
+    fs.existsSync(path.join(f.output, 'assets/framework/docs/internal/private.overview.md')),
+    false,
+  );
+  assert.match(
+    fs.readFileSync(
+      path.join(f.sourceRoot, 'docs/internal/dev/framework-origins.overview.md'),
+      'utf8',
+    ),
+    /Private local origin history/,
+  );
 });
 
 test('identical repeat and repeat preview reuse every byte without rewriting the export', () => {

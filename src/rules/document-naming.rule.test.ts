@@ -30,78 +30,14 @@ const kinds = [
   'guide',
 ];
 
-test('new baseline retains the complete MenuLogiq document registry and archive pattern policy', () => {
-  const expected = [
-    'accessibility-plan',
-    'api-access-matrix',
-    'api-notes',
-    'app-access-matrix',
-    'architecture-diagram',
-    'backend-design',
-    'board',
-    'canvas.design',
-    'contract',
-    'current',
-    'cutover',
-    'dashboards-and-alerts',
-    'decision',
-    'design',
-    'documentation-plan',
-    'devtool',
-    'draft',
-    'execution-plan',
-    'execution-prompt',
-    'execution-slices',
-    'guide',
-    'guidelines',
-    'help-documentation',
-    'high-level.design',
-    'iam',
-    'iam-access-matrix',
-    'iam-execution-plan',
-    'integration.contract',
-    'integration-notes',
-    'issues',
-    'macro-execution',
-    'matrix',
-    'otel-instrumentation',
-    'overview',
-    'persistence',
-    'philosophy',
-    'policy',
-    'product',
-    'product-ux-requirements',
-    'profiles',
-    'project-phase-status',
-    'prompt',
-    'public-docs.design',
-    'roadmap',
-    'recon',
-    'req',
-    'requirements',
-    'runbook',
-    'tech-design',
-    'template',
-    'test-plan',
-    'testing-guide',
-    'ui-design',
-  ];
-  assert.equal(defaultProfile.version, 2);
-  assert.deepEqual([...defaultProfile.documentation.kinds].sort(), expected.sort());
-  const selected = defaultProfile.documentation.naming as NamingConvention;
-  assert.deepEqual(selected.typePatterns, naming.typePatterns);
-  assert.deepEqual(selected.archiveKinds, naming.archiveKinds);
-  assert.deepEqual(selected.archiveTypePatterns, naming.archiveTypePatterns);
-  for (const kind of [
-    ...expected,
-    'execution-slice-setup.prompt',
-    'slice-02-jobs.execution-prompt',
-    'slice-12-execution.prompt',
-    'jobs.execution-prompt',
-  ])
-    assert.deepEqual(validateDocumentFilename(`topic.${kind}.md`), [], kind);
+test('neutral baseline leaves consumer document kinds and archive patterns configurable', () => {
+  assert.equal(defaultProfile.version, 3);
+  assert.equal(defaultProfile.documentation.naming.shape, 'plain');
+  assert.ok(defaultProfile.documentation.kinds.includes('guide'));
+  assert.equal(defaultProfile.documentation.kinds.includes('iam-access-matrix'), false);
+  for (const kind of kinds)
+    assert.deepEqual(validateDocumentFilename(`topic.${kind}.md`, naming, kinds), []);
 });
-
 test('first-dot types and every selected execution pattern validate without flattening or suffix guessing', () => {
   for (const type of [
     ...kinds,

@@ -7,7 +7,7 @@ import {
 } from './documentation-impact.rule.js';
 import type { ImpactMapping } from './documentation-impact.types.js';
 import type { RuleModule } from './policy.types.js';
-import { diagnostic, inside, stringList } from './shared.service.js';
+import { diagnostic, inside, matchesAny, stringList } from './shared.service.js';
 
 export const impactRule: RuleModule = {
   id: 'docs-impact',
@@ -15,7 +15,16 @@ export const impactRule: RuleModule = {
   applicability: 'Changed source files with configured documentation owners',
   check(context, options) {
     const mappings = (Array.isArray(options.mappings) ? options.mappings : []) as ImpactMapping[];
-    if (!mappings.length) return [];
+    if (!mappings.length)
+      return [
+        diagnostic(
+          'docs-impact',
+          '.',
+          'Documentation-impact assessment is enabled but no mappings are configured. ' +
+            'Select source/document owners or explicitly disable this rule.',
+          { severity: options.severity ?? 'warning' },
+        ),
+      ];
     let changedFiles = context.changedFiles ?? stringList(options.files);
     if (!changedFiles.length && options.baseRef) {
       try {
@@ -39,10 +48,17 @@ export const impactRule: RuleModule = {
       }
     }
     const attestations = changedFiles
-      .filter((file) => file.startsWith('.changeset/') && file.endsWith('.md'))
+      .filter(
+        (file) =>
+          file.endsWith('.md') &&
+          matchesAny(file, stringList(options.attestationSources, ['.changeset/**', 'docs/**'])),
+      )
       .flatMap((file) => {
         const target = path.resolve(context.root, file);
-        return inside(context.root, target) && fs.existsSync(target)
+        return inside(context.root, target) &&
+          fs.existsSync(target) &&
+          !fs.lstatSync(target).isSymbolicLink() &&
+          inside(fs.realpathSync(context.root), fs.realpathSync(target))
           ? [parseChangesetAttestation(file, fs.readFileSync(target, 'utf8'))]
           : [];
       });

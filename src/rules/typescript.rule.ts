@@ -39,6 +39,18 @@ const copyAttributes = new Set([
   'children',
 ]);
 
+function hasLiteralCopy(value: string): boolean {
+  const visible = value
+    .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (entity, digits: string) => {
+      const code = digits.toLowerCase().startsWith('x')
+        ? Number.parseInt(digits.slice(1), 16)
+        : Number.parseInt(digits, 10);
+      return code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+    })
+    .replace(/&(?:amp|lt|gt|quot|apos|nbsp|hellip|mdash|ndash|bull|middot|copy|reg|trade);/gi, '');
+  return /\p{L}/u.test(visible);
+}
+
 function inspectSource(
   context: RuleContext,
   file: string,
@@ -70,7 +82,9 @@ function inspectSource(
   const hookNames = new Set<string>();
   const hookNamespaces = new Set<string>();
   const apiModule = typeof options.apiClientModule === 'string' ? options.apiClientModule : '';
-  const queryModules = stringList(options.queryModules, ['@tanstack/react-query']);
+  const queryModules = stringList(options.queryModules);
+  const callbackException = matchesAny(relative, stringList(options.callbackAllowlist));
+  const transportException = matchesAny(relative, stringList(options.transportAllowlist));
   const safeExports = new Set(stringList(options.allowedExports));
   const callbackNodes = new Set<ts.Node>();
   const initializers = new Map<string, ts.Expression>();
@@ -175,10 +189,12 @@ function inspectSource(
       if (ts.isCallExpression(node)) {
         const expr = node.expression;
         if (
-          (ts.isIdentifier(expr) && expr.text === 'fetch') ||
-          (ts.isPropertyAccessExpression(expr) &&
-            expr.name.text === 'fetch' &&
-            ['window', 'globalThis', 'self'].includes(expr.expression.getText(source)))
+          !transportException &&
+          options.forbidRawFetch !== false &&
+          ((ts.isIdentifier(expr) && expr.text === 'fetch') ||
+            (ts.isPropertyAccessExpression(expr) &&
+              expr.name.text === 'fetch' &&
+              ['window', 'globalThis', 'self'].includes(expr.expression.getText(source))))
         )
           record('Use the configured API transport instead of direct fetch.', node);
         const apiCall = ts.isIdentifier(expr)
@@ -187,9 +203,15 @@ function inspectSource(
             ts.isIdentifier(expr.expression) &&
             apiNamespaces.has(expr.expression.text) &&
             !safeExports.has(expr.name.text);
-        if (apiCall && options.requireQueryCallbacks === true && !inCallback(node))
+        if (
+          apiCall &&
+          options.requireQueryCallbacks === true &&
+          !callbackException &&
+          !inCallback(node)
+        )
           record('Configured API client calls belong in queryFn/mutationFn callbacks.', node);
         if (
+          !transportException &&
           ts.isIdentifier(expr) &&
           expr.text === 'require' &&
           node.arguments[0] &&
@@ -204,6 +226,7 @@ function inspectSource(
           record('Import the configured API transport.', node);
       }
       if (
+        !transportException &&
         ts.isImportDeclaration(node) &&
         ts.isStringLiteral(node.moduleSpecifier) &&
         stringList(options.forbiddenTransports, [
@@ -218,20 +241,20 @@ function inspectSource(
     if (
       ruleId === 'api-error-codes' &&
       ts.isPropertyAssignment(node) &&
-      node.name.getText(source).replace(/^['"]|['"]$/g, '') ===
-        String(options.property ?? 'code') &&
+      stringList(options.properties, [String(options.property ?? 'code')]).includes(
+        node.name.getText(source).replace(/^['"]|['"]$/g, ''),
+      ) &&
       (ts.isStringLiteral(node.initializer) || ts.isNoSubstitutionTemplateLiteral(node.initializer))
     )
       record('Use a shared error-code constant instead of a literal.', node.initializer);
     if (ruleId === 'frontend-i18n-copy') {
-      if (ts.isJsxText(node) && /[A-Za-z]/.test(node.getText(source)))
+      if (ts.isJsxText(node) && hasLiteralCopy(node.getText(source)))
         record('Route user-facing JSX copy through the configured translation boundary.', node);
       if (
         ts.isJsxAttribute(node) &&
-        (stringList(options.copyAttributes).length
-          ? stringList(options.copyAttributes)
-          : [...copyAttributes]
-        ).includes(node.name.getText(source)) &&
+        stringList(options.copyAttributes, [...copyAttributes]).includes(
+          node.name.getText(source),
+        ) &&
         node.initializer
       ) {
         const value = ts.isStringLiteral(node.initializer)
@@ -242,29 +265,37 @@ function inspectSource(
                 ts.isNoSubstitutionTemplateLiteral(node.initializer.expression))
             ? node.initializer.expression.text
             : '';
-        if (/[A-Za-z]/.test(value)) record('Translate the user-facing attribute value.', node);
+        if (hasLiteralCopy(value)) record('Translate the user-facing attribute value.', node);
       }
     }
     if (ruleId === 'frontend-error-surfaces') {
       if (
         ts.isPropertyAccessExpression(node) &&
-        node.name.text === 'message' &&
+        stringList(options.errorProperties, ['message']).includes(node.name.text) &&
         ts.isIdentifier(node.expression) &&
-        ['err', 'error'].includes(node.expression.text)
+        stringList(options.errorIdentifiers, ['err', 'error']).includes(node.expression.text)
       )
-        record('Use the configured user-facing error mapper instead of raw error.message.', node);
+        record(
+          'Use the configured user-facing error mapper instead of the raw error property.',
+          node,
+        );
       if (
         ts.isCallExpression(node) &&
         ts.isIdentifier(node.expression) &&
-        ['toErrorMessage', 'getErrorMessage'].includes(node.expression.text)
+        stringList(options.forbiddenHelpers, ['toErrorMessage', 'getErrorMessage']).includes(
+          node.expression.text,
+        )
       )
         record('Use the shared user-facing error mapper.', node);
       if (
         ts.isCallExpression(node) &&
         ts.isIdentifier(node.expression) &&
+        options.forbidStringCoercion !== false &&
         node.expression.text === 'String' &&
         node.arguments[0] &&
-        ['err', 'error'].includes(node.arguments[0].getText(source))
+        stringList(options.errorIdentifiers, ['err', 'error']).includes(
+          node.arguments[0].getText(source),
+        )
       )
         record('Use the shared user-facing error mapper instead of String(error).', node);
     }
@@ -307,19 +338,46 @@ export function checkTypeScriptRules(context: RuleContext): PolicyDiagnostic[] {
               )
             : mechanicalExtensions.test(file)
           : sourceExtensions.test(file);
-        if (!applicable || matchesAny(relative, excluded) || matchesAny(relative, allowed))
+        if (
+          !applicable ||
+          matchesAny(relative, excluded) ||
+          (id !== 'api-client-usage' && matchesAny(relative, allowed))
+        )
           continue;
         if (id === 'frontend-i18n-copy' && !/\.[jt]sx$/.test(file)) continue;
         const scoped = scopedOptions(context, relative, id, options);
         if (
           !scoped ||
           matchesAny(relative, stringList(scoped.exclude)) ||
-          matchesAny(relative, stringList(scoped.allowlist))
+          (id !== 'api-client-usage' && matchesAny(relative, stringList(scoped.allowlist)))
         )
           continue;
         validateSourceOptions(context, id, scoped);
         try {
-          for (const finding of inspectSource(context, file, id, scoped)) result.push(finding);
+          if (
+            id === 'api-error-codes' &&
+            !Array.isArray(scoped.roots) &&
+            !stringList(scoped.include).length
+          )
+            throw new Error(
+              'api-error-codes requires explicit roots or include globs for API error contexts.',
+            );
+          if (
+            stringList(scoped.include).length &&
+            !matchesAny(relative, stringList(scoped.include))
+          )
+            continue;
+          const selected =
+            id === 'api-client-usage'
+              ? {
+                  ...scoped,
+                  callbackAllowlist: [
+                    ...stringList(scoped.callbackAllowlist),
+                    ...stringList(scoped.allowlist),
+                  ],
+                }
+              : scoped;
+          for (const finding of inspectSource(context, file, id, selected)) result.push(finding);
         } catch (error) {
           result.push(
             diagnostic(id, relative, error instanceof Error ? error.message : String(error), {

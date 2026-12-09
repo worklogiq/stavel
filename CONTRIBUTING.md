@@ -11,7 +11,7 @@ updated: 2026-12-04
 
 Read [AGENTS.md in the source repository](https://github.com/worklogiq/stavel/blob/main/AGENTS.md) before changing this repository. It routes the framework rules, local profile and current work owners.
 
-The current package release is [Stavel 0.3.0](docs/public/release-0-3-0.overview.md). Release qualification and registry publication have separate evidence; older release notes retain their historical scope.
+This checkout prepares [Stavel 0.4.0](docs/public/release-0-4-0.overview.md), an unpublished local candidate. Release qualification and registry publication have separate evidence; older release notes retain their historical scope.
 
 Use Node satisfying [package.json](package.json) (currently >=20.19.0), with npm:
 
@@ -39,10 +39,10 @@ Follow the selected [commit convention](docs/internal/dev/commit-conventions.gui
 
 ## Local source tooling
 
-This repository selects Prettier through [.prettierrc.json](.prettierrc.json); it is a local development choice rather than an adopter requirement. Run npm run format to format source/tooling and npm run format:check to verify it. Historical documentation/pins are excluded.
+This repository selects Prettier through [.prettierrc.json](https://github.com/worklogiq/stavel/blob/main/.prettierrc.json); it is a local development choice rather than an adopter requirement. Run npm run format to format source/tooling and npm run format:check to verify it. Historical documentation/pins are excluded.
 
-Edit [stavel.lint.json](stavel.lint.json) for source suffixes, per-tool enablement, file/pattern limits, exclusions and ratchet debt. npm run lint runs selected checks; npm run check includes formatting and the same source ratchet while retaining framework health checks. The [public lint guide](docs/public/linting.guide.md) describes portable optional behavior, and the [local profile](docs/internal/dev/project-profile.overview.md) records this repo choice.
+Edit [the canonical tooling topic](https://github.com/worklogiq/stavel/blob/main/.stavel-config/tooling.config.json) for source suffixes, per-tool enablement, file/pattern limits, exclusions and ratchet debt. npm run lint runs selected checks; npm run check includes formatting and the same source ratchet while retaining framework health checks. The [public lint guide](docs/public/linting.guide.md) describes portable optional behavior, and the [local profile](https://github.com/worklogiq/stavel/blob/main/docs/internal/dev/project-profile.overview.md) records this repo choice.
 
 After reducing an over-limit file, preview npm run lint:tighten -- --instruction "Actual reviewed source"; add --apply only for the reviewed update, then run npm run format. Normal lint/check never grows or rewrites debt.
 
-Keep production implementations and tests in the existing src/<owner>/ directory. Put stable domain and operation input/output contracts in its canonical *.types.ts file; import shared contracts rather than copying matching shapes. The source root holds the package index, its API tests and the shared framework.types.ts boundary. See the [local source ownership policy](docs/internal/dev/project-profile.overview.md#local-source-ownership-and-type-contracts) and [structure evidence](docs/internal/product/capabilities/cli/checking/structure-followup.verification.md).
+Keep production implementations and tests in the existing src/<owner>/ directory. Put stable domain and operation input/output contracts in its canonical *.types.ts file; import shared contracts rather than copying matching shapes. The source root holds the package index, its API tests and the shared framework.types.ts boundary. See the [local source ownership policy](https://github.com/worklogiq/stavel/blob/main/docs/internal/dev/project-profile.overview.md#local-source-ownership-and-type-contracts) and [structure evidence](https://github.com/worklogiq/stavel/blob/main/docs/internal/product/capabilities/cli/checking/structure-followup.verification.md).

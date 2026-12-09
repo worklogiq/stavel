@@ -1,8 +1,82 @@
 {
   "documentation": {
-    "ownershipRoots": {
-      "ideas": "docs/internal/ideas",
-      "tasks": "docs/internal/tasks"
+    "archive": {
+      "allowedStates": [
+        "complete",
+        "deprecated"
+      ],
+      "buckets": [
+        "delivery",
+        "recon",
+        "cutover"
+      ],
+      "historicalHeading": "Historical context (archived)",
+      "root": "docs/internal/_archive"
+    },
+    "audiences": [
+      "public",
+      "internal"
+    ],
+    "defaultAudience": "internal",
+    "exceptions": [
+      "AGENTS.md",
+      "SKILL.md",
+      "README.md",
+      "index.md"
+    ],
+    "kinds": [
+      "accessibility-plan",
+      "architecture-diagram",
+      "authorization-matrix",
+      "backend-design",
+      "contract",
+      "decision",
+      "design",
+      "documentation-plan",
+      "example",
+      "execution-plan",
+      "execution-prompt",
+      "execution-slice",
+      "execution-slices",
+      "experiment",
+      "guide",
+      "help-documentation",
+      "interface-design",
+      "macro-execution",
+      "observability-plan",
+      "overview",
+      "philosophy",
+      "policy",
+      "product",
+      "profiles",
+      "project-phase-status",
+      "prompt",
+      "recon",
+      "requirements",
+      "roadmap",
+      "runbook",
+      "story",
+      "template",
+      "test-plan",
+      "ui-design",
+      "verification"
+    ],
+    "metadata": {
+      "acceptedRequires": "acceptance",
+      "format": "comment",
+      "requiredFields": [
+        "title",
+        "kind",
+        "state",
+        "audience",
+        "owner",
+        "updated"
+      ]
+    },
+    "naming": {
+      "generatedIdentifierCase": "kebab",
+      "identifierCase": "kebab",
+      "shape": "typed"
     },
     "owners": [
       {
@@ -37,6 +111,35 @@
         "path": "docs/internal/product/contracts/configuration",
         "role": "contract-topic"
       }
+    ],
+    "ownershipRoots": {
+      "architecture": "docs/internal/architecture",
+      "capabilities": "docs/internal/product/capabilities",
+      "contracts": "docs/internal/product/contracts",
+      "decisions": "docs/internal/decisions",
+      "developerGuides": "docs/internal/dev",
+      "edge": "docs/internal/edge",
+      "modules": "docs/internal/modules",
+      "philosophies": "docs/internal/philosophies",
+      "process": "docs/internal/process",
+      "product": "docs/internal/product",
+      "public": "docs/public",
+      "ideas": "docs/internal/ideas",
+      "tasks": "docs/internal/tasks"
+    },
+    "roots": [
+      "docs/internal",
+      "docs/public"
+    ],
+    "states": [
+      "draft",
+      "accepted",
+      "active",
+      "complete",
+      "deprecated"
+    ],
+    "templateRoots": [
+      "docs/internal/templates"
     ]
   },
   "schemaVersion": 1

@@ -40,6 +40,7 @@ const partial = (): AnswersDocument => ({
 });
 const complete = (): AnswersDocument => ({
   useDefaults: true,
+  configuration: { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } },
   answers: {
     'project.name': 'Guided fixture',
     'project.intent': 'Keep repository conventions explicit and reviewable.',
@@ -98,6 +99,7 @@ const terminal =
       'product.audience': 'Repository contributors',
       'product.scope': 'The initial skill and CLI',
       'product.outcomes': 'A clear, inspectable repository workflow',
+      'configuration.workflow.gitProtection': '{"enabled":false}',
     };
     if (!id || !facts[id]) throw new Error(`Unexpected fixture prompt: ${prompt}`);
     return facts[id];
@@ -315,7 +317,7 @@ test('validated manual adoption requires no installer registration and partial d
   assert.equal(manual.readiness!.adoption, 'manual');
   assert.deepEqual(snapshot(f.root), before);
   assert.equal(fs.existsSync(f.cache), false);
-  fs.unlinkSync(path.join(f.root, 'docs/internal/product/product.overview.md'));
+  fs.unlinkSync(path.join(f.root, 'docs/internal/product/product.md'));
   const partialBefore = snapshot(f.root);
   const partialResult = await guidedInit({
     target: f.root,
@@ -337,7 +339,7 @@ test('incomplete installed setup preserves stale-session refusal instead of igno
     record = complete();
   record.configuration = { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } };
   applyPlan((await guidedInit({ target: f.root, sourceRoot, answers: record })).plan!);
-  fs.unlinkSync(path.join(f.root, 'docs/internal/product/product.overview.md'));
+  fs.unlinkSync(path.join(f.root, 'docs/internal/product/product.md'));
   saveDecisionSession(f.root, 'old-pre-apply-input-identity', partial(), f.cache);
   const before = snapshot(f.root),
     cached = snapshot(f.cache);
@@ -605,7 +607,7 @@ test('aligned defaults preview bootstrap overview and core templates without nat
   assert.equal(result.plan!.track, 'greenfield');
   assert.equal(fs.existsSync(f.root), false);
   const overview = result.plan!.operations.find(
-    (operation) => operation.path === 'docs/internal/product/product.overview.md',
+    (operation) => operation.path === 'docs/internal/product/product.md',
   )!;
   assert.ok(overview);
   assert.match(
@@ -614,7 +616,7 @@ test('aligned defaults preview bootstrap overview and core templates without nat
   );
   assert.ok(
     result.plan!.operations.some(
-      (operation) => operation.path === 'docs/internal/templates/design/design.template.md',
+      (operation) => operation.path === 'docs/internal/templates/design/design.md',
     ),
   );
   const registry = result.plan!.operations.find(
@@ -623,7 +625,7 @@ test('aligned defaults preview bootstrap overview and core templates without nat
   assert.equal(registry, undefined);
   assert(
     !result.plan!.operations.some(
-      (operation) => operation.path === 'docs/internal/templates/design/story.template.md',
+      (operation) => operation.path === 'docs/internal/templates/design/story.md',
     ),
   );
   const config = plannedRepositoryConfiguration(result.plan!, { schemaVersion: 1 });
@@ -647,12 +649,12 @@ test('mapped framework home preserves local owners and packaged story guidance',
   assert.equal(result.state, 'preview');
   assert.ok(
     result.plan!.operations.some(
-      (operation) => operation.path === 'engineering/product/product.overview.md',
+      (operation) => operation.path === 'engineering/product/product.md',
     ),
   );
   assert.ok(
     result.plan!.operations.some(
-      (operation) => operation.path === 'engineering/templates/design/design.template.md',
+      (operation) => operation.path === 'engineering/templates/design/design.md',
     ),
   );
   assert.equal(
@@ -676,6 +678,7 @@ test('mapped canonical overview preserves existing bytes and does not ask for re
   delete record.answers['product.outcomes'];
   record.configuration = {
     schemaVersion: 1,
+    workflow: { gitProtection: { enabled: false } },
     documentation: {
       owners: [
         {
@@ -793,7 +796,7 @@ test('explicit mode and layout arguments reach the preview while conflicting sup
   assert.ok(result.plan!.operations.some((operation) => operation.path === 'stavel.config.json'));
   assert.ok(
     result.plan!.operations.some(
-      (operation) => operation.path === 'engineering/product/product.overview.md',
+      (operation) => operation.path === 'engineering/product/product.md',
     ),
   );
   assert.equal(

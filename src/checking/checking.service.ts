@@ -1,4 +1,5 @@
-import { parseMetadata } from '@worklogiq/mdcomposer';
+import { extractMarkdownLinks, parseMetadata } from '@worklogiq/mdcomposer';
+import path from 'node:path';
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
@@ -13,14 +14,10 @@ import {
 } from '../filesystem/filesystem.service.js';
 import type { CheckResult, Diagnostic } from '../framework.types.js';
 import { loadManifest } from '../inspection/manifest.service.js';
-import {
-  LINT_CONFIGURATION_FILE,
-  resolveLintConfiguration,
-} from '../lint/lint-configuration.service.js';
 import { lintRepository } from '../lint/lint.service.js';
 import { markdownLinks } from '../markdown/markdown.service.js';
 import { DEFAULT_ENTRYPOINTS } from '../planning/planning.defaults.js';
-import { checkPolicy, listRules } from '../rules/registry.service.js';
+import { resolveFrameworkEntrypoints } from '../initialization/framework-entrypoints.service.js';
 import type { CheckRepositoryOptions } from './checking.types.js';
 
 export async function checkRepository(options: CheckRepositoryOptions): Promise<CheckResult> {
@@ -41,24 +38,6 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
     taskAmendments: options.taskAmendments,
   });
   const config = structuredClone(resolved.config);
-  config.rules ??= {};
-  for (const id of Object.keys(config.rules))
-    if (!resolved.definitions.checks?.[id]) config.rules[id] = false;
-  const available = new Set(listRules().map((rule) => rule.id));
-  for (const definition of Object.values(resolved.definitions.checks ?? {})) {
-    const id = String(definition.ruleId ?? definition.id);
-    if (
-      !available.has(id) &&
-      definition.options !== false &&
-      !(
-        definition.options &&
-        typeof definition.options === 'object' &&
-        (definition.options as { enabled?: boolean }).enabled === false
-      )
-    )
-      throw new Refused(`configured check is unavailable: ${id}`);
-    config.rules[id] = definition.options ?? { enabled: true };
-  }
   const diagnostics: Diagnostic[] = [];
   const notes: string[] = [];
   const storyTemplate = config.workflow?.stories?.template;
@@ -94,13 +73,49 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
       });
     else validStoryTemplate = storyTemplate;
   }
-  const entrypoints =
-    (manifest?.entrypoints as typeof DEFAULT_ENTRYPOINTS | undefined) ??
-    distribution.catalog.entrypoints ??
-    DEFAULT_ENTRYPOINTS;
+  const framework = Boolean(
+    manifest || resolved.kind !== 'configured-directory' || resolved.layout?.baseline,
+  );
+  const rootAgents = framework ? fileBytes(root, 'AGENTS.md') : null;
+  const rootText = rootAgents?.toString('utf8') ?? '';
+  const rootLinks = markdownLinks(root, 'AGENTS.md', rootText);
+  const rootTargets = rootLinks.targets;
+  const routes = extractMarkdownLinks(rootText).flatMap((link) => {
+    if (
+      !['link', 'reference'].includes(link.kind) ||
+      /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(link.destination)
+    )
+      return [];
+    try {
+      const target = path.posix.normalize(
+        decodeURIComponent(link.destination.split(/[?#]/)[0]).replace(/\\/g, '/'),
+      );
+      return [
+        {
+          target,
+          label: rootText.slice(link.start, link.end).match(/^\[([^\]]+)\]/)?.[1] ?? '',
+          valid:
+            rootTargets.includes(target) &&
+            !rootLinks.diagnostics.some((issue) => issue.line === link.line),
+        },
+      ];
+    } catch {
+      return [];
+    }
+  });
+  const entrypoints = framework
+    ? resolveFrameworkEntrypoints({
+        config,
+        routes,
+        defaults: distribution.catalog.entrypoints ?? DEFAULT_ENTRYPOINTS,
+        declared: manifest?.entrypoints,
+      })
+    : DEFAULT_ENTRYPOINTS;
   if (manifest && options.frameworkPath && options.frameworkPath !== manifest.framework_path)
     throw new Refused('--framework-path conflicts with the installed manifest');
-  const required = [entrypoints.index, entrypoints.constitution, entrypoints.profile];
+  const required = framework
+    ? [entrypoints.index, entrypoints.constitution, entrypoints.profile]
+    : [];
   for (const name of required)
     if (!fileBytes(root, name))
       diagnostics.push({
@@ -110,7 +125,7 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
         message: 'missing required framework file',
       });
   const markdown = repositoryFiles(root).filter(
-    (name) => name.endsWith('.md') && (!options.managedOnly || managed.has(name)),
+    (name) => framework && name.endsWith('.md') && (!options.managedOnly || managed.has(name)),
   );
   for (const name of markdown) {
     if (
@@ -135,11 +150,7 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
     diagnostics.push(...markdownLinks(root, name, text).diagnostics);
     diagnostics.push(...frameworkReferenceDiagnostics(distribution, name, text));
   }
-  const rootAgents = fileBytes(root, 'AGENTS.md');
-  const rootTargets = rootAgents
-    ? markdownLinks(root, 'AGENTS.md', rootAgents.toString('utf8')).targets
-    : [];
-  for (const requiredTarget of [entrypoints.index, entrypoints.constitution])
+  for (const requiredTarget of framework ? [entrypoints.index, entrypoints.constitution] : [])
     if (!rootTargets.includes(requiredTarget))
       diagnostics.push({
         ruleId: 'framework-routing',
@@ -171,6 +182,13 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
       'Profile acceptance and semantic conformance require review; this check is structural.',
     );
   }
+  const lint = await lintRepository({
+    root,
+    config: options.config,
+    sourceRoot: options.sourceRoot,
+    scope: options.scope,
+    taskAmendments: options.taskAmendments,
+  });
   const sourceRules = new Set([
     'source-naming',
     'file-length',
@@ -180,49 +198,21 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
     'frontend-i18n-copy',
     'frontend-error-surfaces',
   ]);
-  const lintOptions = {
-    root,
-    config: options.config,
-    sourceRoot: options.sourceRoot,
-    scope: options.scope,
-  };
-  const selectedLint = fileBytes(root, LINT_CONFIGURATION_FILE)
-    ? resolveLintConfiguration(lintOptions)
-    : undefined;
-  if (selectedLint) {
-    // Keep inherited documentation health checks. Explicit root-file selections
-    // run once through lint, including explicit false selections that disable them.
-    for (const id of [...sourceRules, ...Object.keys(selectedLint.rootFile?.rules ?? {})]) {
-      config.rules[id] = false;
-    }
-  }
-  const policy = await checkPolicy({ root, config: config as never });
   diagnostics.push(
-    ...policy.diagnostics.filter(
-      (item) => !options.managedOnly || !item.path || item.path === '.' || managed.has(item.path),
+    ...lint.diagnostics.filter(
+      (item) =>
+        !options.managedOnly ||
+        sourceRules.has(item.ruleId) ||
+        !item.path ||
+        item.path === '.' ||
+        managed.has(item.path),
     ),
   );
-  if (selectedLint) {
-    const lint = await lintRepository(lintOptions);
-    diagnostics.push(
-      ...lint.diagnostics.filter(
-        (item) =>
-          !options.managedOnly ||
-          sourceRules.has(item.ruleId) ||
-          !item.path ||
-          item.path === '.' ||
-          managed.has(item.path),
-      ),
-    );
+  if (lint.baseline)
     notes.push(
-      'Source tooling: ' +
-        LINT_CONFIGURATION_FILE +
-        '; ' +
-        `${lint.accepted.length}` +
-        ' existing debt findings accepted. Normal checks do not rewrite ' +
-        'ratchet allowances.',
+      `Source tooling: canonical configuration; ${lint.accepted.length} existing debt findings accepted. ` +
+        'Normal checks do not rewrite ratchet allowances.',
     );
-  }
   if (options.managedOnly)
     notes.push(
       'Managed-only scope: document/policy findings cover manifest-owned ' +

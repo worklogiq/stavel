@@ -80,6 +80,7 @@ export function planConfigurationFiles(context: PlanningContext): void {
       decisions: [...combined.values()],
       previous: resolved,
       explicit: normalizedAnswers.configuration,
+      inherited: context.philosophyProfileBase,
     });
     for (const [name, bytes] of Object.entries(files)) {
       desired.set(name, bytes);

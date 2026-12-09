@@ -6,8 +6,8 @@ kind: "policy"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-26"
-acceptance: "user:2026-11-25:framework-v02-implementation"
+updated: "2026-12-09"
+acceptance: "user:2026-12-09:philosophy-driven-governance-and-ecosystem-cutover"
 -->
 
 ## Default document homes
@@ -20,7 +20,7 @@ Captured ideas have a first-class shared home at docs/internal/ideas by default.
 
 ## Naming and roles
 
-Use [typed filenames](naming-conventions.policy.md) by default: identifier.file-type.md. The new default preserves MenuLogiq's complete 53 active kinds, four active execution patterns and explicitly archive-only legacy forms. Split at the first dot; the complete remaining type can contain dots, as in integration.contract or high-level.design. The selected versioned profile is the machine-readable registry. Preserve the complete source-role list separately from document types. Existing pinned registries and filename conventions remain authoritative until explicit migration.
+The public default uses plain filenames with semantic kind metadata. [Typed filenames](naming-conventions.policy.md), identifier.file-type.md, remain a configurable convention selected by this source repository. The public taxonomy includes foundational workflow kinds; extended application kinds and historical forms belong to explicit repository or hosted profile selections. Split at the first dot; the complete remaining type can contain dots, as in integration.contract or high-level.design. The selected versioned profile is the machine-readable registry. Preserve the complete source-role list separately from document types. Existing pinned registries and filename conventions remain authoritative until explicit migration.
 
 Design templates describe intended behavior and verification boundaries. Execution templates describe delivery work. Each template states its output filename and contains draft placeholders; generating a template never accepts it.
 

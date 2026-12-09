@@ -18,6 +18,7 @@ import { augmentInitializationPlan } from '../initialization/initialization.serv
 import { locateDistribution } from '../distribution/distribution.service.js';
 import { plannedRepositoryConfiguration } from '../configuration/configuration-serialization.service.js';
 import { createPlan } from './planning.service.js';
+import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 
 const answers = (): AnswersDocument => ({
   useDefaults: true,
@@ -27,13 +28,18 @@ const answers = (): AnswersDocument => ({
     'project.owner': 'maintainer',
     'project.intent': 'Build a tested library with selected engineering policy.',
     'source.languages': ['typescript'],
+    'documentation.naming.style': 'typed',
     'verification.commands': 'npm test',
     'product.audience': 'Library developers',
     'product.scope': 'One library',
     'product.outcomes': 'A coherent local policy authority',
     'data.ownership': 'Repository metadata only',
   },
-  configuration: { schemaVersion: 1, workflow: { gitProtection: { enabled: false } } },
+  configuration: {
+    schemaVersion: 1,
+    documentation: { naming: { shape: 'typed', identifierCase: 'kebab' } },
+    workflow: { gitProtection: { enabled: false } },
+  },
 });
 
 function options(fixture: ReturnType<typeof philosophyPlanningFixture>) {
@@ -86,6 +92,78 @@ test('init repository plan composes pending policy and pack before one checked o
     'rolled-back',
   );
   assert.equal(fs.existsSync(path.join(fixture.root, fixture.target)), false);
+});
+
+test('init seals inherited profile policy before generation and preserves local overrides', (t) => {
+  const fixture = philosophyPlanningFixture(t);
+  fixture.manifest.profiles = [
+    {
+      id: 'library',
+      configuration: {
+        schemaVersion: 1,
+        rules: { encoding: { enabled: false } },
+        source: { roots: ['library'] },
+      },
+    },
+  ];
+  fixture.advance('1.1.0');
+  const selected = {
+    ...options(fixture),
+    philosophyPack: { ...options(fixture).philosophyPack, profiles: ['library'] },
+  };
+  selected.answers.configuration!.source = { roots: ['selected'] };
+  const plan = createPlan(selected);
+  const paths = plan.operations.map((operation) => operation.path);
+  assert.equal(
+    paths.filter((name) => name === '.stavel-config/philosophies.config.json').length,
+    1,
+  );
+  assert.equal(paths.filter((name) => name === '.stavel-config/philosophies.lock.json').length, 1);
+  applyPlan(plan, { dryRun: true });
+  assert.deepEqual(fs.readdirSync(fixture.root), []);
+  applyPlan(plan);
+  const effective = resolveRepositoryConfiguration({
+    root: fixture.root,
+    packagedBaseline: locateDistribution().config,
+  });
+  assert.equal(effective.config.rules?.encoding.enabled, false);
+  assert.deepEqual(effective.config.source?.roots, ['selected']);
+  assert.deepEqual(effective.config.philosophies?.packs[0].profiles, ['library']);
+  assert.equal(inspectPhilosophyStatus({ root: fixture.root }).state, 'intact');
+  const tooling = JSON.parse(
+    fs.readFileSync(path.join(fixture.root, '.stavel-config/tooling.config.json'), 'utf8'),
+  );
+  assert.equal(
+    tooling.rules?.encoding,
+    undefined,
+    'inherited profile settings must not become local overrides',
+  );
+  fixture.manifest.profiles[0].configuration.rules!.encoding.enabled = true;
+  fixture.advance('1.2.0');
+  const update = { ...fixture.options('update'), profiles: ['library'] };
+  const review = planPhilosophyPack(update);
+  assert.equal(review.state, 'review-required');
+  if (review.state !== 'review-required') return;
+  applyPlan(
+    requiredPhilosophyPlan(
+      planPhilosophyPack({
+        ...update,
+        semanticReviews: review.proposals.map((item) => ({
+          id: item.id,
+          target: item.target,
+          sha256: item.reviewSha256,
+          source: 'test:reviewed-profile-update-after-init',
+        })),
+      }),
+    ),
+  );
+  assert.equal(
+    resolveRepositoryConfiguration({
+      root: fixture.root,
+      packagedBaseline: locateDistribution().config,
+    }).config.rules?.encoding.enabled,
+    true,
+  );
 });
 
 test('private pack adoption scopes the framework license and preserves independent ownership notices', (t) => {

@@ -67,7 +67,7 @@ export function preparePlanning(options: PlanningOptions): PlanningContext {
       'directory-to-root configuration downgrade requires a separate explicit migration',
     );
   const configurationHome =
-    options.configurationHome ?? (resolved.kind === 'configured-directory' ? 'directory' : 'root');
+    options.configurationHome ?? (resolved.kind === 'legacy-root' ? 'root' : 'directory');
   if (resolved.kind === 'legacy-root' && configurationHome === 'directory' && mode !== 'migrate')
     throw new Refused('root configuration retirement requires mode migrate with aligned decisions');
 

@@ -1,5 +1,5 @@
 import type { RuleContext, RuleOptions } from './policy.types.js';
-import { matchesAny, posix } from './shared.service.js';
+import { matchesAny, posix, stringList } from './shared.service.js';
 
 /** Validate options even when a selected scope currently contains no matching files. */
 export function validateSourceOptions(
@@ -7,6 +7,14 @@ export function validateSourceOptions(
   id: string,
   options: RuleOptions,
 ): void {
+  if (
+    id === 'api-error-codes' &&
+    !Array.isArray(options.roots) &&
+    !stringList(options.include).length
+  )
+    throw new Error(
+      'api-error-codes requires explicit roots or include globs for API error contexts.',
+    );
   if (options.overrides !== undefined && !Array.isArray(options.overrides))
     throw new Error(`${id}.overrides must be an ordered array`);
   const records = [options, ...((options.overrides ?? []) as RuleOptions[])];
@@ -17,6 +25,33 @@ export function validateSourceOptions(
       throw new Error(`${id}.enabled must be boolean`);
     if (record.severity !== undefined && !['error', 'warning'].includes(record.severity))
       throw new Error(`${id}.severity must be error or warning`);
+    for (const key of [
+      'roots',
+      'include',
+      'exclude',
+      'allowlist',
+      'callbackAllowlist',
+      'transportAllowlist',
+      'queryModules',
+      'queryHooks',
+      'allowedExports',
+      'forbiddenTransports',
+      'properties',
+      'errorIdentifiers',
+      'errorProperties',
+      'forbiddenHelpers',
+      'copyAttributes',
+    ]) {
+      if (
+        record[key] !== undefined &&
+        (!Array.isArray(record[key]) ||
+          (record[key] as unknown[]).some((value) => typeof value !== 'string'))
+      )
+        throw new Error(`${id}.${key} must be an array of strings`);
+    }
+    for (const key of ['forbidRawFetch', 'requireQueryCallbacks', 'forbidStringCoercion'])
+      if (record[key] !== undefined && typeof record[key] !== 'boolean')
+        throw new Error(`${id}.${key} must be boolean`);
     if (
       index > 0 &&
       (!Array.isArray(record.files) ||

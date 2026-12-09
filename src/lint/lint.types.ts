@@ -7,6 +7,7 @@ export interface LintOptions {
   config?: FrameworkConfig;
   scope?: string;
   changedFiles?: string[];
+  taskAmendments?: import('../configuration/configuration.types.js').ConfigurationAmendment[];
 }
 
 export interface LintBaseline {

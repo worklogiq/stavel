@@ -10,10 +10,104 @@ import {
 } from '../philosophies/philosophy-planning.fixture.js';
 
 const run = (args: string[]) =>
-  spawnSync(process.execPath, [path.resolve('dist/stavel.cli.cjs'), 'philosophies', ...args], {
-    encoding: 'utf8',
-    timeout: 30000,
-  });
+  spawnSync(
+    process.execPath,
+    [
+      process.env.STAVEL_CLI_TEST_RUNTIME ?? path.resolve('dist/stavel.cli.cjs'),
+      'philosophies',
+      ...args,
+    ],
+    {
+      encoding: 'utf8',
+      timeout: 30000,
+    },
+  );
+
+test('actual direct profile adoption previews and applies without a manually authored request file', (t) => {
+  const f = philosophyPlanningFixture(t);
+  f.manifest.profiles = [
+    { id: 'library', configuration: { schemaVersion: 1, rules: { encoding: { enabled: false } } } },
+  ];
+  f.advance('1.1.0');
+  const args = [
+    'adopt',
+    '--target',
+    f.root,
+    '--source-root',
+    f.packRoot,
+    '--repository',
+    'fixture/pack',
+    '--ref',
+    'HEAD',
+    '--revision',
+    f.options().source.revision,
+    '--profiles',
+    'library',
+    '--instruction',
+    'user:fixture:direct-profile',
+  ];
+  const preview = run([...args, '--preview']);
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.ok(
+    JSON.parse(preview.stdout).operations.some(
+      (operation: { path: string }) => operation.path === '.stavel-config/philosophies.config.json',
+    ),
+  );
+  assert.deepEqual(fs.readdirSync(f.root), []);
+  const applied = run([...args, '--apply']);
+  assert.equal(applied.status, 0, applied.stderr);
+  const status = run(['status', '--target', f.root]);
+  assert.equal(status.status, 0, status.stderr);
+  assert.equal(JSON.parse(status.stdout).packs[0].profiles[0].id, 'library');
+});
+
+test('actual acquisition is explicit, returns an immutable local cache and keeps offline inspection read-only', (t) => {
+  const f = philosophyPlanningFixture(t);
+  const cache = path.join(path.dirname(f.root), 'cli-source-cache');
+  const result = run([
+    'inspect',
+    '--acquire',
+    '--repository',
+    'fixture/pack',
+    '--ref',
+    'test/pack-fixture',
+    '--remote',
+    f.packRoot,
+    '--cache-root',
+    cache,
+  ]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /network and external cache writes are explicit/);
+  const acquired = JSON.parse(result.stdout).acquired;
+  assert.equal(acquired.source.revision, f.options().source.revision);
+  assert.deepEqual(fs.readdirSync(f.root), []);
+  fs.renameSync(f.packRoot, `${f.packRoot}-offline`);
+  const offline = run(['inspect', '--source-root', acquired.packRoot]);
+  assert.equal(offline.status, 0, offline.stderr);
+  assert.equal(offline.stderr, '');
+  const refusedCache = path.join(path.dirname(f.root), 'dryrun-cache');
+  const refused = run([
+    'adopt',
+    '--target',
+    f.root,
+    '--acquire',
+    '--repository',
+    'fixture/pack',
+    '--ref',
+    'HEAD',
+    '--remote',
+    acquired.packRoot,
+    '--cache-root',
+    refusedCache,
+    '--instruction',
+    'fixture:preview',
+    '--apply',
+    '--dry-run',
+  ]);
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /conflicts with --dry-run/);
+  assert.equal(fs.existsSync(refusedCache), false);
+});
 
 test('philosophies CLI inspects an explicit local pack without target effects', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-pack-cli-'));
