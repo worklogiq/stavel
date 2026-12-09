@@ -26,6 +26,7 @@ The [shared ideas-home amendment](../../../decisions/shared-ideas-home.decision.
 | [Plan application, verification and recovery](migration/migration.design.md) | apply; verify; migrate apply/resume/rollback |
 | [Repository checks and policy rules](checking/checking.design.md) | check; rules list |
 | [Markdown tools and link integration](markdown/markdown.design.md) | docs <mdcomposer args> |
+| [Philosophy packs](philosophies/index.md) | philosophies inspect; adoption/update lifecycle planned |
 | [Portable skill export](skill-export/skill-export.design.md) | export-skill |
 | [CLI help and capability discovery](help/help.design.md) | help; --help; -h |
 | [Diagnosis and reviewed repair](doctor/doctor.design.md) | doctor; bounded preview/repair |

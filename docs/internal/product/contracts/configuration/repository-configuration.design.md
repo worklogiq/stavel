@@ -84,6 +84,14 @@ D-11 must settle the exact manifest/topic schema, how baseline choices remain re
 
 The owner accepted the eight consolidated execution choices, including a scoped chat-reviewed design baseline, and required warnings for AI-assisted nondeterministic migrations/repairs. The acceptance record (archived; see historical context) resolves the earlier proposed representation and review questions. Conventional commits are the overridable default. Earlier planning/recon statements retain historical context; current implementation evidence is recorded in the execution owners, not inferred from this acceptance.
 
+## Philosophy policy extension
+
+The December 7 platform initiative adds optional `philosophies` standing policy to the shared profile schema and a schema-version-1 `philosophies` topic. Its value is `{packs: [{id, source: {repository, ref}, selections: [{id, target, templatePath?}]}]}`. Source names and selected refs express desired policy. Canonical targets and optional authored template paths are contained relative Markdown paths. Personal checkout locations, credentials, executable predicates, immutable accepted revisions, cache hashes and managed-body identities do not belong here; accepted state stays in the separate philosophy lock.
+
+The existing resolver, compact serializer and projected-configuration reader share the topic registry. They preserve exact selected baseline bytes and previously selected topic paths. Object values merge under existing rules; the explicit pack array replaces the inherited array. Empty desired packs do not delete installed policy/cache bytes. Invalid identities, unknown fields, unsafe paths, duplicate IDs and target collisions refuse. Explicit aligned answers can carry this policy through the existing configuration mapping without creating another decision catalog or silently changing a baseline.
+
+Three direct cases validate malformed/preservation boundaries, custom-topic roundtrip and projected configuration, and explicit answer-array semantics. The roundtrip keeps a version-1 pin while version 99 is available, preserves its checksum and custom path, previews without writes, then verifies the actual applied resolver result. No configuration presence alone acquires, adopts, upgrades or accepts policies. Runtime operation/initialization integration and complete packaged acceptance remain owned by [philosophy execution](../../capabilities/cli/philosophies/philosophy-packs.execution-plan.md).
+
 ## Historical context (archived)
 
 - [acceptance record](../../../_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/execution-acceptance.decision.md)

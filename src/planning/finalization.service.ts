@@ -37,7 +37,12 @@ export function finalizePlan(context: PlanningContext, profileVersion: string): 
     const from = origins[name];
     const previous = fileBytes(root, name);
     if (!from && previous?.equals(content)) continue;
-    if (mode !== 'migrate' && previous && !previous.equals(content))
+    if (
+      mode !== 'migrate' &&
+      previous &&
+      !previous.equals(content) &&
+      !context.philosophyOwnedPaths?.has(name)
+    )
       throw new Refused(`no files written; differing destination requires review: ${name}`);
     const before = from ? fileHash(root, from) : previous ? digest(previous) : null;
     const kind = from && from !== name ? 'move' : previous ? 'update' : 'create';
@@ -64,9 +69,29 @@ export function finalizePlan(context: PlanningContext, profileVersion: string): 
       reason: 'explicit migration retires the legacy configuration authority',
     });
 
+  const owned = new Set(
+    [...(context.philosophyOwnedPaths ?? [])].map((name) => name.normalize('NFC').toLowerCase()),
+  );
+  for (const operation of operations) {
+    if (
+      !owned.has(operation.path.normalize('NFC').toLowerCase()) &&
+      !(operation.from && owned.has(operation.from.normalize('NFC').toLowerCase()))
+    )
+      continue;
+    const accepted = context.philosophyOperations?.find((item) => item.path === operation.path);
+    if (
+      !accepted ||
+      ['kind', 'path', 'from', 'beforeHash', 'afterHash', 'content', 'encoding'].some(
+        (field) =>
+          accepted[field as keyof typeof accepted] !== operation[field as keyof typeof operation],
+      )
+    )
+      throw new Refused(`generic planning cannot write a pack-owned path: ${operation.path}`);
+  }
+
   const plan: MigrationPlan = {
     product: 'stavel',
-    schemaVersion: 2,
+    schemaVersion: context.philosophySourceInventories ? 3 : 2,
     id: '',
     root,
     frameworkVersion: distribution.version,
@@ -77,6 +102,10 @@ export function finalizePlan(context: PlanningContext, profileVersion: string): 
     alignment: options.answers.alignment,
     decisions,
     inputs,
+    ...(context.philosophySourceInventories
+      ? { sourceInventories: context.philosophySourceInventories }
+      : {}),
+    ...(context.philosophyExecution ? { execution: context.philosophyExecution } : {}),
     operations,
     diagnostics: [],
     createdAt: new Date().toISOString(),

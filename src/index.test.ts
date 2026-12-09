@@ -2,13 +2,12 @@ import { parseMetadata } from '@worklogiq/mdcomposer';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { checkRepository } from './checking/checking.service.js';
 import { exportSkill } from './export/export.service.js';
 import { jsonText, relativeName } from './filesystem/filesystem.service.js';
-import type { AnswersDocument, MigrationPlan } from './framework.types.js';
+import type { AnswersDocument } from './framework.types.js';
 import { getQuestions } from './inspection/questions.service.js';
 import { inspectRepository } from './inspection/repository-inspection.service.js';
 import { markdownLinks, rewriteMarkdownLinks } from './markdown/markdown.service.js';
@@ -21,171 +20,7 @@ import {
 import { documentFilename } from './naming/naming.service.js';
 import { planDigest } from './planning/plan-digest.service.js';
 import { createPlan } from './planning/planning.service.js';
-
-const projectRoot = process.cwd();
-function write(root: string, name: string, contents: string | Uint8Array): void {
-  const absolute = path.join(root, name);
-  fs.mkdirSync(path.dirname(absolute), { recursive: true });
-  fs.writeFileSync(absolute, contents);
-}
-function snapshot(root: string): Record<string, string> {
-  const output: Record<string, string> = {};
-  if (!fs.existsSync(root)) return output;
-  const visit = (directory: string, relative: string): void => {
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      if (entry.name === '.stavel') continue;
-      const name = relative ? `${relative}/${entry.name}` : entry.name;
-      if (entry.isDirectory()) visit(path.join(directory, entry.name), name);
-      else if (entry.isFile())
-        output[name] = fs.readFileSync(path.join(directory, entry.name)).toString('base64');
-    }
-  };
-  visit(root, '');
-  return output;
-}
-const metadata = (title: string, kind: string, text = ''): string =>
-  `# ${title}\n\n<!-- mdcomposer:meta\ntitle: ${JSON.stringify(title)}\nkind: ${kind}\nstate: draft\naudience: internal\nowner: test-maintainer\nupdated: 2026-11-25\n-->\n\n${text}`;
-function fixture(): {
-  directory: string;
-  root: string;
-  sourceRoot: string;
-  answers: AnswersDocument;
-} {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-node-'));
-  const root = path.join(directory, 'project');
-  const sourceRoot = path.join(directory, 'distribution');
-  const entries = {
-    index: 'docs/internal/index.md',
-    constitution: 'docs/internal/process/development-constitution.policy.md',
-    profile: 'docs/internal/dev/project-profile.overview.md',
-  };
-  const sources: Record<string, string> = {
-    [entries.index]:
-      '# Development framework\n\n[Constitution](./process/development-constitution.policy.md)\n[Profile template](./templates/project-profile.template.md)\n',
-    [entries.constitution]: metadata(
-      'Development constitution',
-      'policy',
-      '[Index](../index.md)\n\n## Preserve intent\n\nKeep required mechanisms.\n',
-    ),
-    'docs/internal/dev/adoption.guide.md': metadata('Adoption', 'guide', '[Index](../index.md)\n'),
-    'docs/internal/templates/agents.template.md': metadata(
-      '{{PROJECT_NAME}} instructions',
-      'template',
-      '[Index]({{INDEX_PATH}})\n[Constitution]({{CONSTITUTION_PATH}})\n[Profile]({{PROFILE_PATH}})\n',
-    ),
-    'docs/internal/templates/project-profile.template.md': metadata(
-      '{{PROJECT_NAME}} profile',
-      'template',
-      'Route: {{TRACK}}\n\nAcceptance: pending maintainer review.\n\n[Index]({{INDEX_PATH}})\n[Constitution]({{CONSTITUTION_PATH}})\n\n## Local choices\n\n{{DECISIONS_JSON}}\n',
-    ),
-  };
-  for (const [name, text] of Object.entries(sources)) write(sourceRoot, name, text);
-  write(
-    sourceRoot,
-    'config/assets.catalog.json',
-    jsonText({
-      product: 'stavel',
-      schemaVersion: 1,
-      assets: Object.keys(sources).map((name) => ({
-        source: name,
-        target: name,
-        role: name.includes('/templates/') ? 'template' : 'framework',
-      })),
-      entrypoints: entries,
-      agentsTemplate: 'docs/internal/templates/agents.template.md',
-      profileTemplate: 'docs/internal/templates/project-profile.template.md',
-      skill: { source: 'skills/stavel' },
-    }),
-  );
-  write(
-    sourceRoot,
-    'config/default.profile.json',
-    jsonText({
-      schemaVersion: 1,
-      id: 'default',
-      version: 1,
-      documentation: {
-        roots: ['docs/internal'],
-        naming: { shape: 'typed', identifierCase: 'kebab' },
-        kinds: ['policy', 'guide', 'overview', 'template', 'design', 'recon'],
-        metadata: { requiredFields: ['title', 'kind', 'state', 'audience', 'owner', 'updated'] },
-        states: ['draft', 'accepted', 'active', 'complete', 'deprecated'],
-      },
-      rules: { 'documentation-impact': false, 'source-naming': false },
-    }),
-  );
-  write(
-    sourceRoot,
-    'config/decisions.catalog.json',
-    jsonText({
-      schemaVersion: 1,
-      questions: [
-        { id: 'project.name', group: 'project', prompt: 'Name?', required: true, type: 'text' },
-        { id: 'project.intent', group: 'project', prompt: 'Intent?', required: true, type: 'text' },
-        {
-          id: 'documentation.naming.style',
-          group: 'documentation',
-          prompt: 'Naming?',
-          required: true,
-          options: ['typed', 'camelCase', 'snake_case', 'kebab-case', 'PascalCase'],
-          default: 'typed',
-        },
-        {
-          id: 'documentation.naming.identifierCase',
-          group: 'documentation',
-          prompt: 'Case?',
-          required: true,
-          options: ['camel', 'snake', 'kebab', 'pascal', 'any'],
-          default: 'kebab',
-          applicability: { answer: 'documentation.naming.style', equals: 'typed' },
-        },
-      ],
-    }),
-  );
-  write(sourceRoot, 'VERSION', '0.1.0\n');
-  write(sourceRoot, 'LICENSE', 'MIT License\nCopyright example\n');
-  write(
-    sourceRoot,
-    'skills/stavel/SKILL.md',
-    '---\nname: stavel\ndescription: Test skill\n---\n\n# Stavel\n\n[Framework](assets/framework/docs/internal/index.md)\n',
-  );
-  const executable = path.join(projectRoot, 'dist/stavel.cli.cjs');
-  if (fs.existsSync(executable))
-    write(sourceRoot, 'dist/stavel.cli.cjs', fs.readFileSync(executable));
-  for (const name of fs.readdirSync(path.join(projectRoot, 'dist')))
-    if (
-      name === 'mdcomposer.cli.cjs' ||
-      name.endsWith('.LEGAL.txt') ||
-      name === 'THIRD-PARTY-NOTICES.txt'
-    )
-      write(sourceRoot, `dist/${name}`, fs.readFileSync(path.join(projectRoot, 'dist', name)));
-  const answers: AnswersDocument = {
-    answers: {
-      'project.name': 'Example',
-      'project.intent': 'A small verifiable fixture',
-      'documentation.naming.style': 'typed',
-      'documentation.naming.identifierCase': 'kebab',
-    },
-    alignment: {
-      confirmed: true,
-      instruction: 'User requested adoption with these reviewed defaults.',
-    },
-    useDefaults: true,
-  };
-  return { directory, root, sourceRoot, answers };
-}
-const planFor = (
-  f: ReturnType<typeof fixture>,
-  overrides: Partial<Parameters<typeof createPlan>[0]> = {},
-): MigrationPlan =>
-  createPlan({
-    root: f.root,
-    sourceRoot: f.sourceRoot,
-    name: 'Example',
-    track: 'existing',
-    answers: f.answers,
-    ...overrides,
-  });
+import { fixture, metadata, planFor, projectRoot, snapshot, write } from './index.fixture.js';
 
 test('discovery, questions, and dry-run do not create the target', () => {
   const f = fixture();
@@ -291,13 +126,20 @@ test('parent-file and planned file/directory collisions preserve existing files'
   assert.equal(fs.existsSync(other.root), false);
 });
 
-test('adoption retains the upstream license', () => {
+test('adoption scopes the framework license while retaining original attribution', () => {
   const f = fixture();
+  const original = fs.readFileSync(path.join(f.sourceRoot, 'LICENSE'));
+  const notice =
+    'Stavel framework license notice\n\n' +
+    'The MIT license below applies only to material originating in the Stavel framework distribution. ' +
+    'It does not grant rights in adopter-authored, inherited private, or other third-party material. ' +
+    'Installed-file tracking does not establish ownership or license for an entire consumer document. ' +
+    'Other material retains its own ownership and license notices.\n\n';
   applyPlan(planFor(f));
-  assert.deepEqual(
-    fs.readFileSync(path.join(f.root, 'docs/internal/LICENSE')),
-    fs.readFileSync(path.join(f.sourceRoot, 'LICENSE')),
-  );
+  const delivered = fs.readFileSync(path.join(f.root, 'docs/internal/LICENSE'));
+  assert.deepEqual(delivered, Buffer.concat([Buffer.from(notice, 'utf8'), original]));
+  assert.match(delivered.toString('utf8'), /MIT License\nCopyright example\n$/);
+  assert.deepEqual(fs.readFileSync(path.join(f.sourceRoot, 'LICENSE')), original);
 });
 
 test('symlink and junction destinations are refused without writing through them', () => {

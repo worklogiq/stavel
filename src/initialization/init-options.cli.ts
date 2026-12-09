@@ -51,6 +51,7 @@ export function validateRetainedSelection(
     'framework-path',
     'configuration-home',
     'instruction',
+    'with',
   ])
     if (values[name])
       throw new Refused(

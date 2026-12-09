@@ -28,6 +28,8 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
   const repositoryTemplates = new Set<string>();
   const preservedTemplates = new Set<string>();
   const deliveries = distribution.catalog.assets.flatMap((asset) => {
+    if (context.packPhilosophyAuthority && asset.source.startsWith('docs/internal/philosophies/'))
+      return [];
     const delivery = assetDelivery(distribution.catalog, asset, 'repository', config);
     return delivery ? [{ asset, delivery }] : [];
   });

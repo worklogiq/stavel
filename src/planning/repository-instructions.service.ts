@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { repositoryFrameworkLicense } from '../distribution/license-provenance.service.js';
 import { Refused, digest, fileBytes } from '../filesystem/filesystem.service.js';
 import { fillTemplate } from './documents.service.js';
 import type {
@@ -15,9 +16,19 @@ export function planRepositoryInstructions(
   const { entrypoints, values } = documents;
   const license = fileBytes(distribution.root, 'LICENSE');
   if (!license) throw new Refused('upstream license is missing');
-  const licenseName = `${path.posix.dirname(entrypoints.index)}/LICENSE`;
-  desired.set(licenseName, license);
-  reasons.set(licenseName, 'retain upstream license with adopted framework');
+  const licenseName = path.posix.join(path.posix.dirname(entrypoints.index), 'LICENSE');
+  const existingLicense = fileBytes(root, licenseName);
+  const priorFiles = inspection.manifest?.files as Record<string, string> | undefined;
+  const knownRawLicense =
+    existingLicense?.equals(license) && priorFiles?.[licenseName] === digest(existingLicense);
+  const qualifyLicense = !existingLicense || (mode === 'migrate' && knownRawLicense);
+  desired.set(licenseName, qualifyLicense ? repositoryFrameworkLicense(license) : existingLicense!);
+  reasons.set(
+    licenseName,
+    qualifyLicense
+      ? 'qualify framework-only license provenance while retaining original license bytes'
+      : 'preserve existing repository license notice and amendments',
+  );
 
   const agentsTemplate = distribution.catalog.agentsTemplate
     ? fileBytes(distribution.root, distribution.catalog.agentsTemplate)

@@ -29,6 +29,8 @@ import type {
   InitializationReadinessOptions,
 } from './initialization.types.js';
 import { missingPinnedAssets } from './restoration.service.js';
+import { philosophyOwnership } from '../philosophies/philosophy-ownership.service.js';
+import { inspectPhilosophyStatus } from '../philosophies/philosophy-status.service.js';
 
 /** Check selected setup components, independently of transient sessions and unrelated repository health. */
 export function initializationReadiness(
@@ -242,6 +244,7 @@ export function initializationReadiness(
   const entries = manifest?.entrypoints;
   if (entries !== undefined && (!entries || typeof entries !== 'object' || Array.isArray(entries)))
     throw new Refused('installed setup has invalid entrypoints');
+  let frameworkLicenseName: string | undefined;
   for (const [role, original] of Object.entries(defaultEntries)) {
     const match =
       role === 'index'
@@ -278,6 +281,8 @@ export function initializationReadiness(
             );
     }
     const selected = relativeName(String(filename));
+    if (role === 'index')
+      frameworkLicenseName = path.posix.join(path.posix.dirname(selected), 'LICENSE');
     document(selected, 'framework', `framework:${role}`);
     if (!allRoutes.some((route) => route.target === selected && route.valid))
       gap(
@@ -289,13 +294,28 @@ export function initializationReadiness(
       );
   }
   const restorations = missingPinnedAssets({ root, sourceRoot: options.sourceRoot });
+  const packOwned = philosophyOwnership(root);
+  for (const name of packOwned.paths) read(name);
+  const philosophyStatus = inspectPhilosophyStatus({ root });
+  for (const diagnostic of philosophyStatus.diagnostics)
+    gap(
+      `philosophy:${diagnostic.path ?? 'integrity'}`,
+      'framework',
+      `Pinned philosophy integrity requires explicit repair/recovery: ${diagnostic.message}`,
+      diagnostic.path,
+    );
   for (const [name] of Object.entries((manifest?.files as Record<string, string>) ?? {})) {
+    if (packOwned.paths.has(name)) continue;
     if (read(name) !== null) continue;
+    const needsLicenseReview =
+      packOwned.hasPacks && name === frameworkLicenseName && !restorations.has(name);
     gap(
       `installed:${name}`,
       'framework',
-      'An installed framework component is missing; preserve current amendments while ' +
-        'restoring it.',
+      needsLicenseReview
+        ? 'An installed license notice is missing. Restore its scoped provenance or prepare a reviewed ' +
+            'qualification migration; a bare framework MIT notice must not license adopted or adopter-owned material.'
+        : 'An installed framework component is missing; preserve current amendments while restoring it.',
       name,
       restorations.has(name),
     );

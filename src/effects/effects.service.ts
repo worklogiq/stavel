@@ -80,7 +80,7 @@ export function mutationPlan(options: MutationPlanOptions): MigrationPlan {
     id: '',
     root,
     frameworkVersion: options.version ?? locateDistribution().version,
-    profileVersion: 'default@1',
+    profileVersion: options.profileVersion ?? 'default@1',
     mode: 'migrate',
     track: 'existing',
     projectName: 'repository-maintenance',

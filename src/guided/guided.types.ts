@@ -50,6 +50,7 @@ export interface GuidedInitOptions {
   upgradeBaseline?: boolean;
   alignment?: Alignment;
   guardBundlePath?: string;
+  philosophyPack?: import('../framework.types.js').CreatePlanOptions['philosophyPack'];
 }
 
 export interface GuidedInitResult {

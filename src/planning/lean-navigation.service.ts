@@ -99,11 +99,17 @@ export function planLeanNavigation(
     context.config,
     context.options.name,
     context.frameworkRoot,
-    context.distribution.catalog.assets
-      .filter((asset) =>
-        assetDelivery(context.distribution.catalog, asset, 'repository', context.config),
-      )
-      .map((asset) => mapping[asset.source]),
+    [
+      ...context.distribution.catalog.assets
+        .filter((asset) =>
+          assetDelivery(context.distribution.catalog, asset, 'repository', context.config),
+        )
+        .map((asset) => mapping[asset.source])
+        .filter((name): name is string => Boolean(name)),
+      ...[...(context.philosophyOwnedPaths ?? [])].filter((name) =>
+        name.endsWith('.philosophy.md'),
+      ),
+    ],
     mapping,
   );
   for (const [name, bytes] of files) {

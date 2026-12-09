@@ -1268,10 +1268,79 @@
       "status": "planned",
       "title": "Fix rejected --v version alias",
       "workType": "task"
+    },
+    {
+      "acceptance": [
+        "Reuse the existing checking/composition-boundaries.design.md and checking/linting.design.md owners; record selected scope before implementation.",
+        "Distinguish typed forwarding definitions/factories, actual query/mutation execution, injected methods and coordinated imperative commands in both positive and negative fixtures.",
+        "Retain request-context validation and raw-transport/security restrictions; consumer-specific exceptions remain decisions in consumer repositories.",
+        "Qualify any later implementation through the actual packaged tool and explicit consumer configuration. Do not introduce new rules or imply enforcement from this capture."
+      ],
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-09T07:01:45.549Z",
+        "fingerprint": "c3e22f21aad607bab3748d5c7cdaa6504c056a0a304fac37714c944704773a6e",
+        "ownerId": "cli",
+        "requestId": "public-api-adapter-definition-execution-delivery-20261209-v1",
+        "schemaVersion": 1,
+        "source": "user:2026-12-09:public-delivery-generic-adapter-enforcement-follow-up"
+      },
+      "history": [
+        {
+          "at": "2026-12-09T07:01:45.549Z",
+          "changes": {
+            "acceptance": [
+              "Reuse the existing checking/composition-boundaries.design.md and checking/linting.design.md owners; record selected scope before implementation.",
+              "Distinguish typed forwarding definitions/factories, actual query/mutation execution, injected methods and coordinated imperative commands in both positive and negative fixtures.",
+              "Retain request-context validation and raw-transport/security restrictions; consumer-specific exceptions remain decisions in consumer repositories.",
+              "Qualify any later implementation through the actual packaged tool and explicit consumer configuration. Do not introduce new rules or imply enforcement from this capture."
+            ],
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-09T07:01:45.549Z",
+              "fingerprint": "c3e22f21aad607bab3748d5c7cdaa6504c056a0a304fac37714c944704773a6e",
+              "ownerId": "cli",
+              "requestId": "public-api-adapter-definition-execution-delivery-20261209-v1",
+              "schemaVersion": 1,
+              "source": "user:2026-12-09:public-delivery-generic-adapter-enforcement-follow-up"
+            },
+            "id": "task-qualify-typed-adapter-definition-and-execution-e-18d8b5990b92",
+            "implementationStatus": "not-started",
+            "mode": "TASK",
+            "nextAction": "Review the outcome and acceptance, then select authorized execution.",
+            "outcome": "Prepare positive and negative fixtures for a configurable definition-versus-execution profile without prescribing a particular consumer architecture.",
+            "phase": "planning",
+            "record": "../../../tasks/task-qualify-typed-adapter-definition-and-execution-e-18d8b5990b92.recon.md",
+            "status": "planned",
+            "title": "Qualify typed adapter definition and execution enforcement",
+            "workType": "task"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-09T07:02:24.804Z",
+          "changes": {
+            "nextAction": "Prepare a bounded configurable definition-versus-execution fixture plan using the existing composition-boundary design; implementation remains deferred.",
+            "story": "docs/internal/product/capabilities/cli/deferred-api-adapter-enforcement.story.md"
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "task-qualify-typed-adapter-definition-and-execution-e-18d8b5990b92",
+      "implementationStatus": "not-started",
+      "mode": "TASK",
+      "nextAction": "Prepare a bounded configurable definition-versus-execution fixture plan using the existing composition-boundary design; implementation remains deferred.",
+      "outcome": "Prepare positive and negative fixtures for a configurable definition-versus-execution profile without prescribing a particular consumer architecture.",
+      "phase": "planning",
+      "record": "../../../tasks/task-qualify-typed-adapter-definition-and-execution-e-18d8b5990b92.recon.md",
+      "status": "planned",
+      "story": "docs/internal/product/capabilities/cli/deferred-api-adapter-enforcement.story.md",
+      "title": "Qualify typed adapter definition and execution enforcement",
+      "workType": "task"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-12-06T00:36:13.094Z"
+  "updated": "2026-12-09T07:02:24.804Z"
 }

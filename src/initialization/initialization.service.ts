@@ -13,6 +13,7 @@ import {
 } from '../filesystem/filesystem.service.js';
 import type { AnswersDocument, MigrationPlan } from '../framework.types.js';
 import { augmentGitGuardPlan } from '../git-guard/installation.service.js';
+import { assertPhilosophyPlanPreservation } from '../philosophies/philosophy-preservation.service.js';
 import { planDigest } from '../planning/plan-digest.service.js';
 import { workOptionsForConfiguration } from '../work/configuration.service.js';
 import { nativeParticipation } from '../work/participation.service.js';
@@ -213,12 +214,14 @@ export function augmentInitializationPlan(
     operation.id = `op-${index + 1}`;
   });
   result.id = planDigest(result);
-  return augmentGitGuardPlan(result, {
+  const completed = augmentGitGuardPlan(result, {
     config: options.config,
     sourceRoot: options.sourceRoot,
     bundlePath: options.guardBundlePath,
     upgradeRuntime: options.upgradeRuntime,
   }).plan;
+  assertPhilosophyPlanPreservation(plan, completed);
+  return completed;
 }
 
 export { missingPinnedAssets, previewInitializationCompletion } from './restoration.service.js';

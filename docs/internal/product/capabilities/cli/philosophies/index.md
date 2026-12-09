@@ -1,0 +1,21 @@
+# Repository-hosted philosophy management
+
+<!-- mdcomposer:meta
+title: "Repository-hosted philosophy management"
+kind: overview
+state: active
+audience: internal
+owner: repository-maintainer
+updated: 2026-12-07
+-->
+
+This CLI feature owns inspection, adoption, status, updates and recovery of selected repository-hosted philosophy packs. The [guided-workflows design](../../skill/guided-workflows/philosophy-packs.design.md) owns agent reconciliation and the original initiative. Configuration remains with the existing [configuration contract](../../../contracts/configuration/repository-configuration.design.md); application of checked effects remains with [migration](../migration/migration.design.md).
+
+| Owner | Responsibility |
+| --- | --- |
+| [Requirements](philosophy-packs.requirements.md) | Accepted observable outcomes and preservation boundaries |
+| [Design](philosophy-packs.design.md) | Proposed operation flow, reused mechanisms and interface integration |
+| [Execution plan](philosophy-packs.execution-plan.md) | Dependency-aware implementation and independent review slices |
+| [Test plan](philosophy-packs.test-plan.md) | Enduring behavior and refusal obligations |
+
+The maintainer approved the architectural direction on December 7, 2026. These records reconcile that external alignment; they do not claim implemented commands, new configuration support, successful adoption or completed verification. No individual stories are generated for this initiative. The existing captured IDEA identity is retained; its capability status remains authoritative until updated through supported work operations.

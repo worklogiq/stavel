@@ -16,4 +16,5 @@ export interface MutationPlanOptions {
   kind?: 'deterministic' | 'agent-assisted';
   source?: string;
   version?: string;
+  profileVersion?: string;
 }

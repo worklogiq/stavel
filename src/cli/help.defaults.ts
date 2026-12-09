@@ -17,7 +17,9 @@ export const help =
   'that invocation.\n  doctor                   Report findings, then ' +
   'offer a repair preview.\n  help --json [--target PATH] Explain ' +
   'available CLI and agent capabilities.\n  config explain           ' +
-  'Explain effective configuration and provenance.\n  status          ' +
+  'Explain effective configuration and provenance.\n  ' +
+  'philosophies inspect|adopt|update|status|resume|rollback\n' +
+  '    Explicit pack planning and checked recovery; philosophies --help explains inputs.\n  status          ' +
   '         Summarize open initiatives and ideas; --json includes ' +
   'source records.\n  work list|create|update|archive|migrate|apply|recover   ' +
   'Manage selected native work records.\n  artifacts list|plan       Inspect ' +

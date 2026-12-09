@@ -23,6 +23,8 @@ import { runRepositoryCommand } from './repository.cli.js';
 import { runStatusCommand } from './status.cli.js';
 import { runTrackingCommand } from './tracking.cli.js';
 import { runWorkspaceCommand } from './workspace.cli.js';
+import { runPhilosophiesCommand } from './philosophies.cli.js';
+import { PhilosophyReviewRequired } from '../philosophies/philosophy-review.service.js';
 
 export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
   const out = io.out ?? ((text: string) => process.stdout.write(text));
@@ -62,6 +64,8 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
     }
     const parsed = parse(argv);
     const { values, flags } = parsed;
+    if (parsed.command === 'philosophies')
+      return runPhilosophiesCommand({ parsed, values, flags, out, error });
     if (parsed.command === 'init' && (flags.has('help') || flags.has('h')))
       return await runInitCli({ values, flags, out, error });
     if (parsed.command === 'skills' || parsed.command === 'update') {
@@ -233,6 +237,10 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
       return await runWorkspaceCommand(context);
     return await runRepositoryCommand(context);
   } catch (failure) {
+    if (failure instanceof PhilosophyReviewRequired) {
+      out(jsonText({ state: 'review-required', proposals: failure.proposals }));
+      return 2;
+    }
     error(`Refused: ${(failure as Error).message}\n`);
     return 1;
   }
