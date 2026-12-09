@@ -7,6 +7,7 @@ state: draft
 audience: internal
 owner: "Stavel CLI maintainers"
 updated: 2026-12-09
+externalIssues: [{"provider":"github","id":"12","url":"https://github.com/worklogiq/stavel/issues/12","relationship":"tracks"}]
 -->
 
 ## Outcome and scope

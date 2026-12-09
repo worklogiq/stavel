@@ -1255,6 +1255,13 @@
             "title": "Fix rejected --v version alias"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-09T10:41:00.314Z",
+          "changes": {
+            "story": "version-alias.story.md"
+          },
+          "operation": "update"
         }
       ],
       "id": "task-add-stavel-version-command-9082f84fa3a8",
@@ -1266,6 +1273,7 @@
       "record": "../../../tasks/task-add-stavel-version-command-9082f84fa3a8.recon.md",
       "scopeSource": "user:2026-12-05:version-alias-bugfix",
       "status": "planned",
+      "story": "version-alias.story.md",
       "title": "Fix rejected --v version alias",
       "workType": "task"
     },
@@ -1337,10 +1345,82 @@
       "story": "docs/internal/product/capabilities/cli/deferred-api-adapter-enforcement.story.md",
       "title": "Qualify typed adapter definition and execution enforcement",
       "workType": "task"
+    },
+    {
+      "acceptance": [
+        "Audit vendored tarballs, file/sibling inputs, frozen locks, build docs and provenance; choose the qualified registry version.",
+        "Verify fresh install, composition behavior, executable and portable skill parity; preserve the bundled runtime closure.",
+        "Retire obsolete archives only when replacement, retention needs and recovery are verified."
+      ],
+      "blockers": [
+        "Qualified public mdcomposer npm artifact is required."
+      ],
+      "capture": {
+        "capturedAt": "2026-12-09T10:40:46.383Z",
+        "fingerprint": "05266ef29e4dadd5b405f14b03a1ea59701261cd3f24f5d15556de09e5a84058",
+        "ownerId": "cli",
+        "requestId": "ecosystem-20261209-published-mdcomposer-adoption",
+        "schemaVersion": 1,
+        "source": "user:2026-12-09:worklogiq-ecosystem-backlog"
+      },
+      "history": [
+        {
+          "at": "2026-12-09T10:40:46.383Z",
+          "changes": {
+            "acceptance": [
+              "Audit vendored tarballs, file/sibling inputs, frozen locks, build docs and provenance; choose the qualified registry version.",
+              "Verify fresh install, composition behavior, executable and portable skill parity; preserve the bundled runtime closure.",
+              "Retire obsolete archives only when replacement, retention needs and recovery are verified."
+            ],
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-09T10:40:46.383Z",
+              "fingerprint": "05266ef29e4dadd5b405f14b03a1ea59701261cd3f24f5d15556de09e5a84058",
+              "ownerId": "cli",
+              "requestId": "ecosystem-20261209-published-mdcomposer-adoption",
+              "schemaVersion": 1,
+              "source": "user:2026-12-09:worklogiq-ecosystem-backlog"
+            },
+            "id": "task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246",
+            "implementationStatus": "not-started",
+            "mode": "TASK",
+            "nextAction": "Review the outcome and acceptance, then select authorized execution.",
+            "outcome": "Replace temporary development dependency inputs with a verified published package when the approved registry version becomes available.",
+            "phase": "planning",
+            "record": "../../../tasks/task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246.recon.md",
+            "status": "planned",
+            "title": "Adopt the qualified published mdcomposer dependency",
+            "workType": "task"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-09T10:40:47.489Z",
+          "changes": {
+            "blockers": [
+              "Qualified public mdcomposer npm artifact is required."
+            ],
+            "nextAction": "Review the linked story and governing requirements, then inventory actual inputs before selecting a design or implementation.",
+            "story": "published-mdcomposer-adoption.story.md"
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246",
+      "implementationStatus": "not-started",
+      "mode": "TASK",
+      "nextAction": "Review the linked story and governing requirements, then inventory actual inputs before selecting a design or implementation.",
+      "outcome": "Replace temporary development dependency inputs with a verified published package when the approved registry version becomes available.",
+      "phase": "planning",
+      "record": "../../../tasks/task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246.recon.md",
+      "status": "planned",
+      "story": "published-mdcomposer-adoption.story.md",
+      "title": "Adopt the qualified published mdcomposer dependency",
+      "workType": "task"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-12-09T07:02:24.804Z"
+  "updated": "2026-12-09T10:41:00.314Z"
 }
