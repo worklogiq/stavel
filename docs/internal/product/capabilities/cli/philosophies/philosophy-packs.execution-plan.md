@@ -155,3 +155,12 @@ The existing native initiative is closed with this owner as explicit evidence; o
 The maintainer subsequently authorized commit, push and PR creation first, with publication deferred until a later release instruction. Prepare the existing task branch against main, preserve unrelated staged backlog work and normal Git guards, and retain the qualified tarball unchanged. Npm publication and merging are held. The PR's hosted Windows/Linux Node matrix supplies further release evidence; local qualification above does not claim those jobs already passed.
 
 Public-source preparation generalizes private operational names in display text without changing captured identity, lifecycle values or history count. This is an AI-selected semantic wording repair sourced to the original initiative privacy boundary; the full original evidence remains local, and the generic failure remains explicit. Checked preflight/application and supported work-query validation establish the concrete result, not universal semantic equivalence.
+
+
+### PR qualification follow-up
+
+The maintainer now authorizes including the six staged CLI backlog files and merging PR #14 only after its checks pass; publication remains held. The backlog records retain their existing planned/unstarted status and acceptance rather than being implemented by this delivery.
+
+The first hosted matrix on source `262a1d602273c70d4e640d72fcd6f29ee6020242` (Actions run 48299413733) passed all four Linux jobs but failed all four Windows jobs. Each Windows version failed the same two assertions: inspection/status correctly returned native canonical long roots, while two fixtures retained Windows 8.3 temporary-path aliases. All isolated CLI cases passed. These are fixture expectation failures, not passing release checks or classified timing flakiness.
+
+The bounded correction uses native realpath resolution for the inspection fixture root and planning fixture parent/directory. Test assertions, product behavior, deadlines and skip counts remain unchanged. Both directly failing suites passed locally (31/31); current full-source and hosted checks qualify the new head. The existing exact release artifact is unaffected because only test/fixture and source-only documentation/work files change. Its qualified hash remains retained above; actual publication remains a later explicit action.
