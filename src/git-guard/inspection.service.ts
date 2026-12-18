@@ -37,8 +37,8 @@ export function inspectGitGuards(options: GitGuardInspectionOptions): GitGuardIn
     assets: [],
   };
   report.git = gitFacts(root);
-  if (report.git.state === 'ordinary') {
-    const local = localGuardSetting(root),
+  if (report.git.state === 'ordinary' || report.git.state === 'worktree') {
+    const local = report.git.state === 'ordinary' ? localGuardSetting(root) : 'inherit',
       commandAllow = commandGuardAllowance(root);
     report.controls = {
       local,
@@ -124,6 +124,23 @@ export function inspectGitGuards(options: GitGuardInspectionOptions): GitGuardIn
         'git-pending',
         'Protection activation is pending Git setup; Stavel does not run git init.',
       );
+    } else if (report.git.state === 'worktree') {
+      report.active = report.git.effectiveHooksPath === policy.hooksPath && Boolean(ownership);
+      if (
+        report.active &&
+        (!available.bytes || digest(available.bytes) !== ownership?.files['stavel.git-hook.cjs'])
+      )
+        issue(
+          'unverified-linked-runtime',
+          'Verify the pinned linked runtime with its matching distribution or explicitly upgrade the owned runtime.',
+        );
+      if (!report.active) {
+        report.state = 'unsupported';
+        issue(
+          'unsupported-git-layout',
+          'Linked checkout needs intact owned assets and primary activation of the selected relative hooks path.',
+        );
+      }
     } else if (report.git.state !== 'ordinary') {
       report.state = 'unsupported';
       issue(
@@ -185,7 +202,7 @@ export function inspectGitGuards(options: GitGuardInspectionOptions): GitGuardIn
     /^(?:foreign-|modified:|inspection-refused)/.test(item.code),
   );
   if (conflicts) report.state = 'conflict';
-  report.ready = report.git.state === 'ordinary' && report.active && report.issues.length === 0;
+  report.ready = report.active && report.issues.length === 0;
   if (report.ready) report.state = 'ready';
   report.repairable =
     !conflicts &&

@@ -102,7 +102,7 @@ test('foreign active/default hooks and worktrees/bare repositories preserve all 
   assert.equal(inspectGitGuards({ root: linked, bundlePath }).git.state, 'worktree');
   assert.throws(
     () => planGitGuardInstallation({ root: linked, bundlePath, alignment }),
-    /does not support worktree/,
+    /primary activation/,
   );
   const bare = path.join(worktree.directory, 'bare.git');
   fs.mkdirSync(bare);

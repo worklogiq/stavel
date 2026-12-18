@@ -3,7 +3,7 @@
   "files": {
     "pre-commit": "f8b9133f7882fbf35e476a49a4fdee80b19a83536207801a4464b07ea37c9a8d",
     "pre-push": "a4809982b4fe1ed3b767c88c5ef325a8453c5c3e178cdadbd46aa515a71188a0",
-    "stavel.git-hook.cjs": "7b0f0da6ce602f41daba7c771189bab56f723919f066a1eb4e369633540dcb18"
+    "stavel.git-hook.cjs": "a9f77ef8c8e7a26cd1272800999bea29b86ac09f900c05b328b12283175f7b4c"
   },
   "hooksPath": ".stavel-hooks",
   "product": "stavel-git-guard",
