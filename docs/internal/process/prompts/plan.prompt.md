@@ -25,3 +25,5 @@ Keep draft, blocked and ready work distinguishable. The effective repository rev
 Result: a sufficient reviewable plan with explicit readiness, boundaries and checks; include slices, coordination and story outputs only where warranted/selected. An authorized lifecycle request can then transition to EXECUTE in STRICT MODE; invoking PLAN does not itself grant that authorization. Strongly recommend the complete applicable lifecycle for substantial work while recognizing sufficient existing predecessor work.
 
 Design PRs are recommended by default for substantial work, not a forced lifecycle gate. Honor an explicitly required repository policy, but otherwise the user may go directly from DESIGN to PLAN or design a small story. Record selected design separately from actual review/acceptance; never invent PR approval or require ceremonial permission for a chosen authorized path.
+
+For substantial work, identify which design, contract and user, operator or developer entry points could change. Include their owners, reconciliation and representative usage checks in the slice acceptance criteria. Reuse existing records.

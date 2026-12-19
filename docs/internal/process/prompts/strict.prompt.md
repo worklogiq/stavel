@@ -21,7 +21,7 @@ Before editing, inspect the relevant docs, current source, user changes, and exi
 - Resolve routine reversible details autonomously within scope. If uncertainty changes the contract, identify that decision and pause only dependent work.
 - For a defect, establish reproducing evidence first when practical. Keep test expectations independent of the proposed fix.
 - Make focused changes and verify the actual result. Do not suppress failures, fabricate measurements, or change expected results merely to pass.
-- Update the relevant canonical docs when an authorized change alters them. Do not rewrite intent to excuse an incomplete implementation.
+- Update affected canonical designs, contracts and audience guidance in the same slice as a material mechanism or behavior change. Keep enduring knowledge accessible independently of temporary evidence. Do not rewrite intent to excuse an incomplete implementation.
 
 Finish with `COMPLETE`, `PARTIAL`, or `BLOCKED`; identify each important requirement's implementation and evidence, actual checks, deviations, and open work. Keep results, failures, remediation, review and limitations in the applicable execution record; a standalone verification document is not a default requirement. Preserve selected evidence/integrity contracts until an explicit migration changes them. If legacy packet rules reject inline evidence, surface that conflict rather than bypassing validation or claiming closure. Canonical test plans define enduring checks; they do not prove a delivery passed them.
 
@@ -42,7 +42,7 @@ Implementation results:
 - <concrete outcomes against the selected acceptance criteria; remaining gaps>
 
 Docs / contracts verified:
-- <actual governing requirements, design, plan and relevant philosophies checked>
+- <governing requirements, designs, plan and philosophies checked. For substantial work identify canonical and audience documents updated or reviewed unchanged with reasons, accuracy checks and remaining limitations>
 
 Tests / commands and results:
 - <actual command or observation and its result; distinguish failed, running, skipped and unavailable checks>
