@@ -173,6 +173,10 @@ test('packed package installs offline and exports its complete portable asset ca
     catalog.assets.map((asset: { source: string }) => asset.source),
   );
   const packedPaths = new Set<string>(packed.files.map((file: { path: string }) => file.path));
+  for (const entry of ['README.md', 'docs/README.md', 'docs/public/index.md', 'examples/README.md'])
+    assert.ok(packedPaths.has(entry), 'Missing consumer entry: ' + entry);
+  for (const local of ['src/README.md', 'scripts/README.md', 'tools/README.md'])
+    assert.ok(!packedPaths.has(local), 'Checkout-only guide in package: ' + local);
   for (const source of catalogSources)
     assert(packedPaths.has(source), `The package must retain portable asset: ${source}`);
   assert.deepEqual(
