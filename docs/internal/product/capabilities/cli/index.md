@@ -66,3 +66,8 @@ The [linting design](checking/linting.design.md) owns optional aggregation and d
 - [init integration](../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/release-init-integration.execution-plan.md)
 
 - [configured work-path capture repair](../../../_archive/product/capabilities/cli/idea-capture/configured-work-paths.recon.md) records the Fortitune refusal, narrow destination exception, explicit shared-root amendment and actual creation/preservation tests.
+
+## Planned work
+
+- [Starting a philosophy pack repository](philosophies/pack-authoring.recon.md) explores a guided producer workflow. Existing consumers can inspect and adopt an already authored pack.
+- [Workflow template selection and packet validation](planning/workflow-templates.recon.md) defines the questions for a proposed authoring and validation contract. Existing story selection remains available.

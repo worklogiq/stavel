@@ -1417,10 +1417,118 @@
       "story": "published-mdcomposer-adoption.story.md",
       "title": "Adopt the qualified published mdcomposer dependency",
       "workType": "task"
+    },
+    {
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-19T23:01:18.136Z",
+        "fingerprint": "eb48ab5762888f57a3d7549d25a107c479199d1874bf16172dbc03b89b4d4e17",
+        "ownerId": "cli",
+        "requestId": "2026-12-09-philosophy-pack-authoring-init",
+        "schemaVersion": 1,
+        "source": "maintainer:2026-12-09:philosophy-pack-authoring-init:public-summary"
+      },
+      "history": [
+        {
+          "at": "2026-12-19T23:01:18.136Z",
+          "changes": {
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-19T23:01:18.136Z",
+              "fingerprint": "eb48ab5762888f57a3d7549d25a107c479199d1874bf16172dbc03b89b4d4e17",
+              "ownerId": "cli",
+              "requestId": "2026-12-09-philosophy-pack-authoring-init",
+              "schemaVersion": 1,
+              "source": "maintainer:2026-12-09:philosophy-pack-authoring-init:public-summary"
+            },
+            "id": "idea-initialize-a-repository-for-philosophy-pack-auth-3e4d643d4bb2",
+            "implementationStatus": "not-started",
+            "mode": "IDEA",
+            "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+            "phase": "exploration",
+            "record": "../../../ideas/idea-initialize-a-repository-for-philosophy-pack-auth-3e4d643d4bb2.recon.md",
+            "sourceIdea": "../../../ideas/idea-initialize-a-repository-for-philosophy-pack-auth-3e4d643d4bb2.recon.md",
+            "status": "planned",
+            "title": "Initialize a repository for philosophy pack authoring",
+            "workType": "idea"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "idea-initialize-a-repository-for-philosophy-pack-auth-3e4d643d4bb2",
+      "implementationStatus": "not-started",
+      "mode": "IDEA",
+      "nextAction": "Explore this idea when selected; no design or implementation is approved by capture.",
+      "phase": "exploration",
+      "record": "../../../ideas/idea-initialize-a-repository-for-philosophy-pack-auth-3e4d643d4bb2.recon.md",
+      "sourceIdea": "../../../ideas/idea-initialize-a-repository-for-philosophy-pack-auth-3e4d643d4bb2.recon.md",
+      "status": "planned",
+      "title": "Initialize a repository for philosophy pack authoring",
+      "workType": "idea"
+    },
+    {
+      "acceptance": [
+        "Resolve stable template identities, phase, repository path, human-readable intent, applicability and required or recommended status. Demonstrate defaults and overrides for UI, backend, combined and story work.",
+        "Specify discovery and safe add and update operations through one versioned CLI contract and a TEMPLATE mode using it. Include compatibility with the artifact catalog, configured story selections, local edits and external inputs.",
+        "Show how DESIGN discovers and follows the selection. Define precedence, migration, distribution, conflict handling and diagnostics. Packet validation must distinguish missing or invalid required outputs from recommendations and explain what still needs human review.",
+        "Exercise representative UI, backend and story cases through normal CLI and agent entry points. Review generated examples and instructions for meaningful headings, whitespace, lists, context and readable decisions. Record open questions before approving implementation."
+      ],
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-19T23:01:18.653Z",
+        "fingerprint": "df2229ffe858d2fb7bd4fc5427aaec04fe171ce6772f8c625d01a4d2dc85c544",
+        "ownerId": "cli",
+        "requestId": "2026-12-09-workflow-template-contract",
+        "schemaVersion": 1,
+        "source": "maintainer:2026-12-09:workflow-template-contract:public-summary"
+      },
+      "history": [
+        {
+          "at": "2026-12-19T23:01:18.653Z",
+          "changes": {
+            "acceptance": [
+              "Resolve stable template identities, phase, repository path, human-readable intent, applicability and required or recommended status. Demonstrate defaults and overrides for UI, backend, combined and story work.",
+              "Specify discovery and safe add and update operations through one versioned CLI contract and a TEMPLATE mode using it. Include compatibility with the artifact catalog, configured story selections, local edits and external inputs.",
+              "Show how DESIGN discovers and follows the selection. Define precedence, migration, distribution, conflict handling and diagnostics. Packet validation must distinguish missing or invalid required outputs from recommendations and explain what still needs human review.",
+              "Exercise representative UI, backend and story cases through normal CLI and agent entry points. Review generated examples and instructions for meaningful headings, whitespace, lists, context and readable decisions. Record open questions before approving implementation."
+            ],
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-19T23:01:18.653Z",
+              "fingerprint": "df2229ffe858d2fb7bd4fc5427aaec04fe171ce6772f8c625d01a4d2dc85c544",
+              "ownerId": "cli",
+              "requestId": "2026-12-09-workflow-template-contract",
+              "schemaVersion": 1,
+              "source": "maintainer:2026-12-09:workflow-template-contract:public-summary"
+            },
+            "id": "task-configure-author-and-validate-workflow-templates-83eccf9aa92f",
+            "implementationStatus": "not-started",
+            "mode": "TASK",
+            "nextAction": "Review the outcome and acceptance, then select authorized execution.",
+            "outcome": "Design a versioned repository-owned template contract for people, agents and automation. Begin with DESIGN packets and show how the same model applies to stories. Review the contract before implementing new commands.",
+            "phase": "planning",
+            "record": "../../../tasks/task-configure-author-and-validate-workflow-templates-83eccf9aa92f.recon.md",
+            "status": "planned",
+            "title": "Configure, author and validate workflow templates",
+            "workType": "task"
+          },
+          "operation": "create"
+        }
+      ],
+      "id": "task-configure-author-and-validate-workflow-templates-83eccf9aa92f",
+      "implementationStatus": "not-started",
+      "mode": "TASK",
+      "nextAction": "Review the outcome and acceptance, then select authorized execution.",
+      "outcome": "Design a versioned repository-owned template contract for people, agents and automation. Begin with DESIGN packets and show how the same model applies to stories. Review the contract before implementing new commands.",
+      "phase": "planning",
+      "record": "../../../tasks/task-configure-author-and-validate-workflow-templates-83eccf9aa92f.recon.md",
+      "status": "planned",
+      "title": "Configure, author and validate workflow templates",
+      "workType": "task"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-12-09T10:41:00.314Z"
+  "updated": "2026-12-19T23:01:18.653Z"
 }
