@@ -9,40 +9,23 @@ owner: repository-maintainer
 updated: "2026-12-09"
 -->
 
-Stavel is a philosophy-driven engineering governance and development-management framework. It helps developers and coding agents establish repository-owned philosophies, preserve decisions, plan deliberate changes, enforce selected policies and verify actual evidence.
+Stavel helps you and your coding agents work from the same engineering principles. Keep your team's guidance in the repository, use it to plan changes, and check that the results match what you agreed to build.
 
 ## Start here
 
-This checkout prepares Stavel 0.4.0 (unpublished). With Node >=20.19.0, build and install the qualified local package:
+With Node.js 20.19 or newer, install Stavel from npm and run setup in the repository you want to use:
 
 ~~~sh
-npm run build
-npm pack
-npm install --global ./worklogiq-stavel-0.4.0.tgz
-stavel init --target /path/to/project --agent codex,claude-code --save-selection
+npm install --global @worklogiq/stavel
+cd /path/to/your/project
+stavel init --target . --agent codex
 ~~~
 
-See [installation](docs/public/installation.guide.md) for checkout builds, local package testing and optional project dependencies, and the [0.4.0 release notes](docs/public/release-0-4-0.overview.md) for changes and upgrade boundaries.
+Setup asks about your repository and shows a preview before applying changes. Use `--agent claude-code` for Claude Code, or `--agent codex,claude-code` for both.
 
-Choose codex, claude-code or both. Init asks project questions, offers a preview and ensures selected complete skills in your user home. Saved choices work across repositories; no project dependency is added. [Skill setup](docs/public/skill-installation.guide.md) also works before repository adoption.
+Open your agent in the project and try `$stavel EXPLORE Help me understand how this repository is organized` in Codex, or use `/stavel` in Claude Code.
 
-## Philosophy and configuration
-
-Adopt repository-hosted normative documents and selectable enforcement profiles through the [philosophy pack workflow](docs/internal/dev/philosophy-packs.guide.md). Packs retain immutable identities, offline inspection, explicit updates and checked recovery. Consumers own applicable conventions and local adaptations.
-
-One authoritative configuration starts at `.stavel-config/stavel.config.json`, with cohesive taxonomy, tooling, workflow, philosophies and decisions topics. The [configuration guide](docs/public/configuration.guide.md) covers pinned full adoption and lightweight tooling-only usage. Recommended new adoption enables metadata/lifecycle/encoding and documentation-impact assessment; typed filenames and technology-specific rules are explicit choices.
-
-## Daily use
-
-In your agent, invoke `/stavel` in Claude Code, or `$stavel` / a selected `@stavel` skill mention in Codex. See [skill invocation](docs/public/skill-installation.guide.md#invoke-the-installed-skill).
-
-~~~sh
-stavel status --target /path/to/project
-stavel doctor --target /path/to/project
-stavel help --json
-~~~
-
-[Daily workflows](docs/public/workflows.guide.md) covers idea capture, source-backed status and delivery; the [CLI contract](docs/public/framework-cli.contract.md) defines exact options and preservation/refusal behavior. After upgrading the npm package, run `stavel update` to refresh saved managed skills from that distribution. This also works outside an adopted repository; it does not migrate repository policy or upgrade a project dependency. See [skill setup](docs/public/skill-installation.guide.md).
+Stavel is still pre-release and breaking changes may occur. If setup stops working after an upgrade, run `stavel doctor --target .` or ask your agent to run it. Doctor reports findings and can preview a repair for supported installation issues. [Troubleshooting guide](docs/public/troubleshooting.guide.md)
 
 ## Recommended workflow
 
@@ -62,9 +45,10 @@ TASK captures actionable outcomes and acceptance, or promotes an existing idea w
 
 ## Guides and contributions
 
-- [Public documentation](docs/public/index.md)
+- [Installation and updates](docs/public/installation.guide.md)
+- [Daily workflows](docs/public/workflows.guide.md)
 - [Configuration](docs/public/configuration.guide.md)
-- [Troubleshooting](docs/public/troubleshooting.guide.md)
+- [Adopt a team's philosophy pack](docs/internal/dev/philosophy-packs.guide.md)
 - [Contributing](CONTRIBUTING.md)
 
-Version [0.4.0](VERSION). Licensed under [MIT](LICENSE). Instructions and structural checks support review; they do not prove application correctness or agent compliance.
+Licensed under [MIT](LICENSE).

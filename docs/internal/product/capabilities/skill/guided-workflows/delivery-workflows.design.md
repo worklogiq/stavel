@@ -104,3 +104,7 @@ The owner accepted the eight consolidated execution choices, including a scoped 
 ## Historical context (archived)
 
 - [acceptance record](../../../../_archive/product/capabilities/skill/guided-workflows/execution/guided-workflows/execution-acceptance.decision.md)
+
+## Documentation through delivery
+
+An execution report can list governing inputs while omitting the knowledge needed to use the result. For substantial changes, PLAN identifies affected audiences and owners, STRICT keeps canonical explanations current and REVIEW tests the handoff against the implementation. Reuse the existing response field and selected repository conventions. No additional tracking backend or report file is required. Verify the exported prompts and test the distinction between an unchanged design with reasons and an unaddressed design gap.
