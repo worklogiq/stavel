@@ -115,3 +115,15 @@ Every production module, including the shared contract owner and domain types, i
 - [managed execution packet](../../../_archive/product/capabilities/cli/skill-export/execution/managed-skill-delivery/managed-skill-delivery.execution-plan.md)
 
 - [INIT-00 qualification](../../../_archive/product/capabilities/cli/initialization/execution/release-init-integration/init-00.verification.md)
+
+## Linked checkout qualification plan
+
+Support verified linked checkouts inheriting one relative, repository-owned hooks path. Resolve the real checkout, Git administrative directory, backlink, common directory, worktree registration and config origin. Reject ambiguous or foreign steering. Only the primary installation manages shared activation and its recovery. A linked checkout uses its own selected policy and assets. Its existing file journal can upgrade an intact runtime without a config write. Refuse local-setting writes there. Do not inherit a primary checkout disable into a linked task.
+
+Exercise independent simultaneous branches and local files, protected branches, stale pointers, conflicting hooks, rollback and real standalone package installation on Windows and Linux. Preserve existing activation controls and ordinary repository regressions. No implicit guard changes in existing adopters.
+
+### Distribution checks, 17 December 2026
+
+A local npm pack and independent offline install produced runtime SHA-256 a9f77ef8c8e7a26cd1272800999bea29b86ac09f900c05b328b12283175f7b4c. Windows passed all three linked repository cases. Linux passed 24 guard checks including actual linked commits with two platform-dependent skips. Windows covered case aliases and reftable. Independent adopter review verified the installed digest, normal pre-commit and protected destination refusal in three linked projects. Primary adoption also retained the exact existing Git configuration. Rebuild and check passed with the existing 40 debt findings unchanged. No publication.
+
+Windows npm test on the exported corrected source passed 861 cases plus 16 isolated CLI cases. One permissions-dependent unreadable-file case skipped. An earlier redirected-directory assertion exposed an invalid pointer read and now passes after rejecting a directory marker first. Earlier overlapping runs also hit subprocess deadlines. The final run used the ordinary npm test environment and unchanged deadlines.

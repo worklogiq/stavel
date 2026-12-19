@@ -15,12 +15,16 @@ import { git, gitFacts } from './repository.service.js';
 export function runGitHook(options: GitHookOptions): GitHookResult {
   const root = targetRoot(options.cwd),
     facts = gitFacts(root);
-  if (facts.state !== 'ordinary')
+  if (facts.state !== 'ordinary' && facts.state !== 'worktree')
     throw new Refused(
       `Stavel guard requires a supported ordinary Git repository; found ${facts.state}`,
     );
   const policy = runtimePolicy(root);
   if (!policy.enabled) return { ok: true };
+  if (facts.state === 'worktree' && facts.effectiveHooksPath !== policy.hooksPath)
+    throw new Refused(
+      'linked checkout requires the selected relative hooks path from its primary repository',
+    );
   const manifest = owned(root, policy.hooksPath);
   if (!manifest)
     throw new Refused(
@@ -41,7 +45,7 @@ export function runGitHook(options: GitHookOptions): GitHookResult {
       ok: true,
       exception: 'Explicit git -c stavel.allow=true exception for this Git invocation.',
     };
-  if (localGuardSetting(root) === 'disabled')
+  if (facts.state === 'ordinary' && localGuardSetting(root) === 'disabled')
     return {
       ok: true,
       exception:
