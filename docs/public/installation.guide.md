@@ -9,18 +9,18 @@ owner: repository-maintainer
 updated: "2026-12-09"
 -->
 
-This source iteration prepares @worklogiq/stavel 0.4.0; it is unpublished. Its [package declaration](../../package.json) requires Node >=20.19.0. Install the exact version from npm, or use a built checkout or local package artifact for testing. See the [0.4.0 release notes](release-0-4-0.overview.md) for changes and upgrade boundaries.
+Stavel requires Node.js 20.19 or newer. Install from npm for everyday use, or use a local package when testing checkout changes. Stavel is still pre-release and breaking changes may occur. If an installation has trouble after an upgrade, use `stavel doctor` to diagnose it and preview any supported repair. [Troubleshooting guide](troubleshooting.guide.md)
 
-## Install the selected local candidate globally
+## Install from npm
 
-Build and pack the checkout, then install the actual candidate:
+With npm's global executable directory on your PATH, run:
 
 ~~~sh
-npm install --global /path/to/worklogiq-stavel-0.4.0.tgz
+npm install --global @worklogiq/stavel
 stavel --help
 ~~~
 
-This makes Stavel available across repositories without adding a project dependency. Keep npm's global executable directory on PATH. To deliberately pin that exact artifact in a project instead, use `npm install --save-dev /path/to/worklogiq-stavel-0.4.0.tgz` and invoke that project's installed runtime. Neither route installs skills through an npm hook; choose standalone skill setup or combined init below.
+This makes Stavel available across repositories. Teams that want to pin a version can install it as a project dev dependency and invoke that project's installed runtime. Use [repository setup](#initialize-the-actual-repository) or [standalone skill setup](skill-installation.guide.md) to install the skill for your agent.
 
 ## Build the checkout
 
@@ -49,7 +49,7 @@ After building the checkout, create an artifact and install that file:
 
 ~~~sh
 npm pack
-npm install --global /path/to/worklogiq-stavel-0.4.0.tgz
+npm install --global /path/to/worklogiq-stavel-VERSION.tgz
 stavel --help
 ~~~
 
@@ -58,7 +58,7 @@ Use the filename actually returned by npm pack. The npm global executable direct
 Teams that deliberately want a project-pinned tool can install the artifact as a devDependency instead:
 
 ~~~sh
-npm install --save-dev /path/to/worklogiq-stavel-0.4.0.tgz
+npm install --save-dev /path/to/worklogiq-stavel-VERSION.tgz
 node node_modules/@worklogiq/stavel/dist/stavel.cli.cjs --help
 ~~~
 
@@ -131,7 +131,7 @@ The agent resolves naming, owners, tooling and other applicable decisions with t
 Install the selected CLI into the same deliberate global or local location, then inspect and explicitly update the selected skills using that runtime:
 
 ~~~sh
-npm install --global /path/to/worklogiq-stavel-0.4.0.tgz
+npm install --global @worklogiq/stavel@latest
 stavel skills inspect
 stavel skills update --preview --json > /path/to/skill-update.json
 stavel skills update --plan /path/to/skill-update.json

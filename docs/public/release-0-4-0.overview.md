@@ -1,15 +1,15 @@
-# Stavel 0.4.0 release preparation
+# Stavel 0.4.0 release
 
 <!-- mdcomposer:meta
-title: Stavel 0.4.0 release preparation
+title: Stavel 0.4.0 release
 kind: overview
-state: draft
+state: complete
 audience: public
 owner: repository-maintainer
 updated: 2026-12-09
 -->
 
-Stavel is a philosophy-driven engineering governance and development-management framework. This iteration consolidates machine-enforceable preferences into its existing modular configuration architecture and adds selectable profiles to immutable hosted philosophy packs. Version 0.4.0 is an unpublished local candidate; package publication requires a separate instruction.
+Stavel is a philosophy-driven engineering governance and development-management framework. This iteration consolidates machine-enforceable preferences into its existing modular configuration architecture and adds selectable profiles to immutable hosted philosophy packs. Version [0.4.0](https://www.npmjs.com/package/@worklogiq/stavel/v/0.4.0) was published on December 9, 2026 and selected as npm's latest version.
 
 ## Breaking changes and preservation
 
@@ -53,7 +53,7 @@ CLI installation, complete skill refresh, baseline upgrades, philosophy-document
 
 ## Qualification boundary
 
-The owner-local execution record identifies actual source, consumer, packed-artifact and relocated-skill results. This release note states contracts and intended candidate behavior; it does not substitute for those checks or claim public release. See [configuration](configuration.guide.md), [linting](linting.guide.md), [installation](installation.guide.md) and [philosophy packs](../internal/dev/philosophy-packs.guide.md).
+The owner-local execution record identifies actual source, consumer, packed-artifact and relocated-skill results. Publication used merged source commit `4d020b7bf153f61fbe379e3e416a8195f2702d42`. The publicly downloaded tarball matched the approved 398-member archive at SHA-256 `e6df35eb4218de7ec011ddb822223b00723825cdecf365582c6b0e3dee07fd1e`; a fresh registry installation matched every packaged file and passed API, CLI, configuration-only and relocated-runtime checks. This release note does not substitute for those receipts. See [configuration](configuration.guide.md), [linting](linting.guide.md), [installation](installation.guide.md) and [philosophy packs](../internal/dev/philosophy-packs.guide.md).
 
 Source-language and source-naming choices may be deferred during adoption, including documentation-only repositories. Explicit invalid choices still require correction. Stavel's Node runtime requirement does not choose the target repository's implementation language.
 
