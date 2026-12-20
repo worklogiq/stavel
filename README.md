@@ -51,4 +51,8 @@ TASK captures actionable outcomes and acceptance, or promotes an existing idea w
 - [Adopt a team's philosophy pack](docs/internal/dev/philosophy-packs.guide.md)
 - [Contributing](CONTRIBUTING.md)
 
+## Navigate the source checkout
+
+Start with [the documentation map](docs/README.md) for the owner map, `src/README.md` for an implementation change and `scripts/README.md` for build or test failures. The [examples](examples/README.md) illustrate consumer workflows. Use `tools/README.md` for the pinned build input. These source paths describe this checkout. Installed users can start with the [public index](docs/public/index.md).
+
 Licensed under [MIT](LICENSE).

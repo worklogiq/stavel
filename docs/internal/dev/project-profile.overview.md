@@ -91,3 +91,11 @@ Source: user:2026-12-03:types-and-directory-followup. New production modules bel
 Define stable domain interfaces and operation input/options/result records once in the owner's *.types.ts file. Implementations import those contracts directly with import type; consumers reuse the same owner instead of redefining matching shapes or reaching through a service to find its types. Framework-wide shared contracts retain their existing canonical boundary. Tiny callback shapes, inferred local values and private temporary maps do not require artificial named records. The package's index exports remain deliberate and compatible; extracting an internal alias does not automatically make it a new public export.
 
 The [source structure follow-up](../product/capabilities/cli/checking/structure-followup.verification.md) owns the current directory/type inventory, statement/export/test preservation and remaining debt. This is Stavel's local TypeScript policy; adopters retain their selected language and layout conventions.
+
+## Local repository organization
+
+The root is one independently installed product. The CLI and library share a version, service layer and package tests. Keep the public surface in src, checkout automation in scripts and worked examples in examples. The config and skills directories carry portable product data and integration instructions. Local settings remain in .stavel-config. The tools/vendor snapshot is an offline build input with independent provenance. Do not introduce a second package hierarchy for any of these responsibilities.
+
+Classify additions by their consumer. A reusable product warrants its own contract, version policy, tests and installed proof. A command for this checkout belongs with the [scripts](../../../scripts/README.md). Keep local rules out of generic defaults and exported assets. A maintainer should be able to infer the correct behavior from each name before opening its implementation.
+
+For layout changes, update the [source map](../../../src/README.md) and [documentation guide](../../README.md) in the same change. Compare package contents, entry points, catalog membership and test discovery, exercise the unpacked CLI and verify the links. The local readme rule checks the declared entry files. Package tests check the distribution boundary. Review the intent and examples manually.

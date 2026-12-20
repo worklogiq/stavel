@@ -172,7 +172,17 @@
       "severity": "error"
     },
     "readme": {
-      "enabled": false,
+      "enabled": true,
+      "headings": [],
+      "files": [
+        "README.md",
+        "docs/README.md",
+        "examples/README.md",
+        "scripts/README.md",
+        "src/README.md",
+        "tools/README.md",
+        "tools/vendor/README.md"
+      ],
       "severity": "error"
     },
     "source-naming": {

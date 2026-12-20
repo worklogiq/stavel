@@ -41,6 +41,7 @@
     "dist/*.txt",
     "dist/types",
     "config",
+    "docs/README.md",
     "docs/public",
     "docs/internal/dev/agent-questions.guide.md",
     "docs/internal/dev/bootstrap.guide.md",

@@ -19,3 +19,5 @@ This CLI feature owns inspection, adoption, status, updates and recovery of sele
 | [Test plan](philosophy-packs.test-plan.md) | Enduring behavior and refusal obligations |
 
 The maintainer approved the initial architectural direction on December 7, 2026 and the coordinated configuration/profile cutover on December 9. The source now implements checked document/profile adoption, explicit Git acquisition, canonical configuration composition and independent updates. Actual source, packed-runtime and consumer results retain their evidence boundaries in the execution owners. No individual stories are generated for this initiative. The existing captured IDEA identity is retained; its capability status remains authoritative until updated through supported work operations.
+
+The [pack authoring idea](pack-authoring.recon.md) explores how to start an editable source repository before using the current inspection and adoption operations.
