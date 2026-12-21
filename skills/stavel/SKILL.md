@@ -63,6 +63,8 @@ Use CLI inspect/questions and the adoption/migration plan command for read-only 
 
 Use packaged Markdown tools and optional selected JavaScript/TypeScript checks; illustrative Java/Python/frontend/backend profiles are decision aids, not implemented language packs. Suggest existing or minimal tooling when recurring corrections or defects justify it. Distinguish structural checks, observed behavior, accepted intent and unverified claims.
 
+Report verification in the handoff. Keep reproducible checks and durable findings with their owners. Preserve required workflow records. Follow the project retention policy for raw output. Default to ignored run storage, clean only owned disposable resources on success and identify any retained diagnostics. Avoid routine tracked completion reports.
+
 Finish substantial work with actual evidence, deviations, open decisions and a durable next step. The skill does not authorize commits, messages, merges, publication, deployment or application execution beyond the user's task.
 
 Read the target's .stavel-config/stavel.config.json (or supported root configuration) through the packaged configuration resolver before applying defaults, owner paths or workflow overrides. Keep distribution assets independent of local policy. Use packaged work and packet operations for supported record changes; distinguish deterministic CLI operations from agent judgment. For any AI-assisted migration or repair, read assets/framework/docs/internal/dev/change-provenance.guide.md and visibly warn before changes and in evidence. Follow the effective commit convention from assets/framework/docs/internal/dev/commit-conventions.guide.md; conventional commits are the overridable default and do not grant commit authorization.

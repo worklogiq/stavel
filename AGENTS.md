@@ -21,3 +21,9 @@ Do not commit or push to main, merge, deploy or publish without authorization. L
 Use a task branch for subsequent changes. A general instruction to commit/push is not explicit authorization to write main. Respect selected Git guards; never bypass a refusal with --no-verify, alternate hooks configuration or another Git invocation.
 
 An explicit user instruction may select Stavel's scoped guard controls under the [guard-controls decision](docs/internal/product/capabilities/cli/initialization/git-guard-controls.decision.md). General commit/push authorization is insufficient. Use the requested scope, report the exception and restore temporary choices when requested; never disable guards merely to complete an agent task.
+
+## Verification handoff
+
+[Verification policy](docs/internal/philosophies/verification.philosophy.md)
+
+Report checks, results and limits to the maintainer. Keep reproducible procedures and durable findings with their owners. Preserve required acceptance records, curated assets and governed evidence. Routine completion reports and raw captures stay out of Git. Use ignored runner outputs or a unique run under root `.verification/`. Clean up only resources created by that run on success. Never follow links or junctions or sweep shared storage. Identify safely retained failure diagnostics and requested evidence in the handoff.
