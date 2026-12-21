@@ -9,7 +9,7 @@ owner: "{{OWNER}}"
 updated: "2026-11-25"
 -->
 
-<!-- Optional standalone template. Prefer actual evidence within the applicable execution record. If selected, use the configured artifact kind and identifier suffix rather than inventing a filename type; generation does not establish verification or acceptance. -->
+<!-- Optional standalone template. Use the response for routine results. Preserve required execution and acceptance records. Reference governed evidence without copying transient output into documentation. If selected, use the configured artifact kind and identifier suffix rather than inventing a filename type; generation does not establish verification or acceptance. -->
 
 Result: COMPLETE / PARTIAL / BLOCKED. Revision and environment: {{REVISION}}.
 

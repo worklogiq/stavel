@@ -23,9 +23,11 @@ Before editing, inspect the relevant docs, current source, user changes, and exi
 - Make focused changes and verify the actual result. Do not suppress failures, fabricate measurements, or change expected results merely to pass.
 - Update affected canonical designs, contracts and audience guidance in the same slice as a material mechanism or behavior change. Keep enduring knowledge accessible independently of temporary evidence. Do not rewrite intent to excuse an incomplete implementation.
 
-Finish with `COMPLETE`, `PARTIAL`, or `BLOCKED`; identify each important requirement's implementation and evidence, actual checks, deviations, and open work. Keep results, failures, remediation, review and limitations in the applicable execution record; a standalone verification document is not a default requirement. Preserve selected evidence/integrity contracts until an explicit migration changes them. If legacy packet rules reject inline evidence, surface that conflict rather than bypassing validation or claiming closure. Canonical test plans define enduring checks; they do not prove a delivery passed them.
+Finish with `COMPLETE`, `PARTIAL`, or `BLOCKED`; identify each important requirement's implementation and evidence, actual checks, deviations, and open work. Keep concise acceptance outcomes, failures, remediation, review, limitations and governed references in the applicable execution record. Avoid copying run transcripts into it. A standalone verification document is not a default requirement. Preserve selected evidence/integrity contracts until an explicit migration changes them. If legacy packet rules reject inline evidence, surface that conflict rather than bypassing validation or claiming closure. Canonical test plans define enduring checks; they do not prove a delivery passed them.
 
 STRICT MODE is a fidelity constraint, not proof of correctness and not additional authorization to commit, publish, merge, deploy, or contact anyone.
+
+Report verification in the handoff. Keep reproducible checks and durable findings with their owners. Preserve required workflow records. Follow the project retention policy for raw output. Default to ignored run storage, clean only owned disposable resources on success and identify any retained diagnostics. Avoid routine tracked completion reports.
 
 ## Response format
 

@@ -10,3 +10,6 @@ node_modules/
 
 # Transient Stavel writer locks and recovery journals
 .stavel/
+
+# Disposable local verification runs
+/.verification/
