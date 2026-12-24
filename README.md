@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: public
 owner: repository-maintainer
-updated: "2026-12-09"
+updated: "2026-12-24"
 -->
 
 Stavel helps you and your coding agents work from the same engineering principles. Keep your team's guidance in the repository, use it to plan changes, and check that the results match what you agreed to build.
@@ -26,6 +26,8 @@ Setup asks about your repository and shows a preview before applying changes. Us
 Open your agent in the project and try `$stavel EXPLORE Help me understand how this repository is organized` in Codex, or use `/stavel` in Claude Code.
 
 Stavel is still pre-release and breaking changes may occur. If setup stops working after an upgrade, run `stavel doctor --target .` or ask your agent to run it. Doctor reports findings and can preview a repair for supported installation issues. [Troubleshooting guide](docs/public/troubleshooting.guide.md)
+
+For changes on main, [build the checkout](docs/public/installation.guide.md#build-the-checkout). The registry package, a checkout build and an independently installed skill can differ even when their version labels match. Check the help from the runtime you use.
 
 ## Recommended workflow
 

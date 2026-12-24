@@ -6,7 +6,7 @@ kind: "overview"
 state: "accepted"
 audience: "internal"
 owner: "repository-maintainer"
-updated: "2026-12-09"
+updated: "2026-12-24"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -36,7 +36,7 @@ Use supported Node LTS, npm install, npm run build, npm test and npm run check. 
 
 The owner's 2026-11-26 [documentation-home decision](../decisions/product-documentation-home.decision.md) selects [product](../product/index.md) as this repository's capability home. The current source documents use explicit capabilities and contracts branches. Skill and CLI are sibling current capabilities. The skill/guided-workflows feature owns the cross-capability separate-slice delivery directory; common framework and distribution contract topics have their own canonical homes. Configurable adopter defaults and neutral role keys are delivered under GW-24; current execution verification records the supported runtime scope. Current source slice/manifest records and execution verification own actual delivery readiness. The owner's later explicit test-placement task additionally produced bounded source/configuration changes with verification (archived; see historical context); it does not authorize unrelated feature execution.
 
-Use main as the default branch and reviewable task branches for subsequent changes; do not commit/push to main or merge without authorization. The current restart task authorizes the initial Stavel main history and its completion commits. Publication is distinct from source delivery or releasing a consumer application. Historical npm0.1.0 publication is complete under its immutable publication evidence; the owner previously selected 0.2.0 under the [release-input decision](../product/contracts/distribution/release-0-2-0-inputs.decision.md). Preparation does not authorize publication. Keep the portable export sourced from explicit asset catalog entries and include every executable dependency needed after relocation.
+Use main as the default branch and reviewable task branches for subsequent changes; do not commit/push to main or merge without authorization. Publication requires separate authorization. Earlier [release inputs](../product/contracts/distribution/release-0-2-0-inputs.decision.md) describe their own distribution only. Keep the portable export sourced from explicit asset catalog entries and include every executable dependency needed after relocation.
 
 Deferred publication work is bounded by the [dependency snapshot contract](../product/contracts/distribution/dependency-snapshots.contract.md). Accepted requirements are distinct from completion evidence.
 
