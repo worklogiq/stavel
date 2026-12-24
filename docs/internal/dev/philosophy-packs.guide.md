@@ -6,10 +6,12 @@ kind: guide
 state: draft
 audience: public
 owner: repository-maintainer
-updated: "2026-12-07"
+updated: "2026-12-24"
 -->
 
 Use a complete Stavel runtime whose `stavel philosophies --help` exposes the operations below. A source implementation or matching package version alone does not prove an installed CLI or skill has them. The [CLI contract](../../public/framework-cli.contract.md) and actual command help own arguments/effects; this guide owns the agent/operator workflow. Selected engineering guidance remains in its actual philosophy owner, not this guide or the generic [extraction matrix](philosophy-extraction.overview.md).
+
+For Git acquisition, place philosophy-pack.json at the repository root. Selecting a [pack in a subdirectory](https://github.com/worklogiq/stavel/issues/20) remains future work. Acquisition retrieves a declared closure for local use. Keep restricted source, caches and composed policy out of public distributions.
 
 ## Inspect existing authority
 

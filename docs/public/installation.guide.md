@@ -6,7 +6,7 @@ kind: guide
 state: active
 audience: public
 owner: repository-maintainer
-updated: "2026-12-09"
+updated: "2026-12-24"
 -->
 
 Stavel requires Node.js 20.19 or newer. Install from npm for everyday use, or use a local package when testing checkout changes. Stavel is still pre-release and breaking changes may occur. If an installation has trouble after an upgrade, use `stavel doctor` to diagnose it and preview any supported repair. [Troubleshooting guide](troubleshooting.guide.md)
@@ -32,7 +32,7 @@ npm run build
 node dist/stavel.cli.cjs --help
 ~~~
 
-The lockfile includes the build dependency snapshot used by this checkout; no sibling repository is needed. Contributor tests and checks belong in [CONTRIBUTING](../../CONTRIBUTING.md).
+The published 0.4.0 CLI bundles Markdown processing. The checkout builds from the pinned @worklogiq/mdcomposer 0.1.1-platform.1 archive in tools/vendor. No sibling checkout or separate mdcomposer installation is required. If the archive is missing or fails integrity checks, restore the matching tracked file and lockfile from the same trusted revision. Switching to a registry dependency awaits [separate qualification](https://github.com/worklogiq/stavel/issues/13). Contributor tests and checks belong in [CONTRIBUTING](../../CONTRIBUTING.md).
 
 Run the built command from another repository by using its full path:
 
