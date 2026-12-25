@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-12-03
+updated: 2026-12-25
 -->
 
 The CLI is an implemented Stavel capability alongside the [skill](../skill/index.md). It exposes deterministic inspection, planning, aligned application, checks, Markdown tooling and skill export. Agent workflows consume the same operations where supported.
@@ -68,6 +68,8 @@ The [linting design](checking/linting.design.md) owns optional aggregation and d
 - [configured work-path capture repair](../../../_archive/product/capabilities/cli/idea-capture/configured-work-paths.recon.md) records the Fortitune refusal, narrow destination exception, explicit shared-root amendment and actual creation/preservation tests.
 
 ## Planned work
+
+- [Native engineering work](work-management/native-engineering-work.design.md) and [tracker interoperability](work-management/tracker-interoperability.design.md) propose defect registration, promotion continuity and explicit exchange.
 
 - [Starting a philosophy pack repository](philosophies/pack-authoring.recon.md) explores a guided producer workflow. Existing consumers can inspect and adopt an already authored pack.
 - [Workflow template selection and packet validation](planning/workflow-templates.recon.md) defines the questions for a proposed authoring and validation contract. Existing story selection remains available.

@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-30
+updated: 2026-12-25
 -->
 
 Guided workflows owns conversational setup/customization and agent lifecycle behavior within the skill capability. The sibling CLI capability owns its command features and service contracts; shared configuration and distribution topics live under contracts. The [capability status file](../skill.status.json), indexed by the pointer-only [work registry](../../../../work-index.json), owns current work state, phase and next action.
@@ -15,6 +15,7 @@ Guided workflows owns conversational setup/customization and agent lifecycle beh
 | --- | --- |
 | [Requirements](./guided-workflows.requirements.md) | Observable outcomes and accepted intent |
 | [Design](./guided-workflows.design.md) | Shared engine, state and representative flows |
+| [Work context](work-context.design.md) | Proposed native selection, external exchange and mode boundaries |
 | [Delivery workflows](./delivery-workflows.design.md) | EXPLORE, EXPERIMENT, DESIGN, PLAN, EXECUTE/STRICT, VIBE and REVIEW |
 | [Decision register](./guided-workflows.decision.md) | Selected behavior and amendment sources |
 | [Test plan](./guided-workflows.test-plan.md) | Behavioral, failure/recovery, packaging and agent acceptance |
