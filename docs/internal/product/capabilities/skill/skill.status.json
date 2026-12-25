@@ -1723,10 +1723,99 @@
       "status": "completed",
       "title": "Structured STRICT and VIBE execution responses",
       "workType": "initiative"
+    },
+    {
+      "acceptance": [
+        "Preserve identity, relationships, verification and reviewed exchange across both work backends for GitHub issues 23 through 27.",
+        "Retire native story output while retaining authored history and external inputs. Define capability-owned designs, applicable templates, philosophies and adoption checks.",
+        "Reconcile progress with evidence and outstanding obligations through supported operations. Distinguish design review from implementation and publication authority."
+      ],
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-25T10:29:30.271Z",
+        "fingerprint": "63e6d0f717186ed399be1cf9796a3f4d796e3fca9cefe08a539ab2901b867e74",
+        "ownerId": "guided-workflows",
+        "requestId": "native-work-design-20261225",
+        "schemaVersion": 1,
+        "source": "user:2026-12-25:native-work-design-and-course-correction"
+      },
+      "designs": [
+        "../../contracts/framework/engineering-foundation.design.md",
+        "../cli/work-management/native-engineering-work.design.md",
+        "../cli/work-management/tracker-interoperability.design.md",
+        "../cli/planning/story-retirement.design.md",
+        "guided-workflows/work-context.design.md"
+      ],
+      "history": [
+        {
+          "at": "2026-12-25T10:29:30.271Z",
+          "changes": {
+            "acceptance": [
+              "Preserve identity, relationships, verification and reviewed exchange across both work backends for GitHub issues 23 through 27.",
+              "Retire native story output while retaining authored history and external inputs. Define capability-owned designs, applicable templates, philosophies and adoption checks.",
+              "Reconcile progress with evidence and outstanding obligations through supported operations. Distinguish design review from implementation and publication authority."
+            ],
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-25T10:29:30.271Z",
+              "fingerprint": "63e6d0f717186ed399be1cf9796a3f4d796e3fca9cefe08a539ab2901b867e74",
+              "ownerId": "guided-workflows",
+              "requestId": "native-work-design-20261225",
+              "schemaVersion": 1,
+              "source": "user:2026-12-25:native-work-design-and-course-correction"
+            },
+            "id": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4",
+            "implementationStatus": "not-started",
+            "mode": "TASK",
+            "nextAction": "Review the outcome and acceptance, then select authorized execution.",
+            "outcome": "Keep IDEA, TASK and DEFECT authoritative throughout engineering with proportionate design, safe adoption and optional external tracking.",
+            "phase": "planning",
+            "record": "../../../tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+            "status": "planned",
+            "title": "Unify native engineering work and documentation ownership",
+            "workType": "task"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-25T10:29:42.430Z",
+          "changes": {
+            "mode": "DESIGN",
+            "nextAction": "Reconcile the existing design with register ownership, retirement of story output, adoption and evidence checks. No implementation selected.",
+            "phase": "design",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-25T10:36:09.965Z",
+          "changes": {
+            "designs": [
+              "../../contracts/framework/engineering-foundation.design.md",
+              "../cli/work-management/native-engineering-work.design.md",
+              "../cli/work-management/tracker-interoperability.design.md",
+              "../cli/planning/story-retirement.design.md",
+              "guided-workflows/work-context.design.md"
+            ],
+            "nextAction": "Maintainer review of the five linked DESIGN proposals. Confirm adoption defaults and compatibility choices before any separately authorized PLAN. Product implementation and tracker changes remain out of scope."
+          },
+          "operation": "update"
+        }
+      ],
+      "id": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4",
+      "implementationStatus": "not-started",
+      "mode": "DESIGN",
+      "nextAction": "Maintainer review of the five linked DESIGN proposals. Confirm adoption defaults and compatibility choices before any separately authorized PLAN. Product implementation and tracker changes remain out of scope.",
+      "outcome": "Keep IDEA, TASK and DEFECT authoritative throughout engineering with proportionate design, safe adoption and optional external tracking.",
+      "phase": "design",
+      "record": "../../../tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+      "status": "active",
+      "title": "Unify native engineering work and documentation ownership",
+      "workType": "task"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-09T12:10:29.371Z"
+  "updated": "2026-12-25T10:36:09.965Z"
 }

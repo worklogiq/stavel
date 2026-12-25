@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-30
+updated: 2026-12-25
 -->
 
 The [package requirements](./framework.requirements.md) and [package design](./framework.design.md) define the shared framework contract. The [CLI contract](../../../../public/framework-cli.contract.md) remains its canonical public interface document.
@@ -20,6 +20,9 @@ The [execution coordination plan](../../capabilities/skill/guided-workflows/exec
 [Skill capability designs](../../capabilities/skill/guided-workflows/index.md) reference these owners; a feature packet must not silently replace package-wide requirements or manufacture acceptance from generated files.
 
 The [adoption and workflow refinement](adoption-architecture.design.md) records the selected and implemented lean delivery, exact naming, canonical work/evidence and workflow architecture. Project management and mandatory PLAN/strict EXECUTE remain preserved. New defaults and explicit migration remain separate from existing pinned policy.
+
+The proposed [engineering foundation and design packet](engineering-foundation.design.md)
+connects repository readiness, native work, external tracking and compatibility.
 
 ## Historical context (archived)
 

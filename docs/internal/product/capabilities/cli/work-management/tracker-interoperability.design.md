@@ -50,7 +50,10 @@ Use [GitHub error guidance](https://docs.github.com/en/rest/using-the-rest-api/t
 for access ambiguity and throttling. Accept an explicitly selected host credential broker,
 including an existing authenticated GitHub environment, or a scoped runtime token. No automatic
 credential probing on help, capture or offline reads. Keep the injected transport for hosts.
-Future Azure DevOps or Jira adapters can supply organization, project, work item type, fields
+External user stories, epics and tickets can remain references without native import.
+Resolve external hierarchy as provider metadata only. Explicitly review any parent edges
+between already resolved native items. Do not convert an epic to a fourth classification
+or synthesize children. Future Azure DevOps or Jira adapters can supply organization, project, work item type, fields
 and workflow metadata without adding provider statuses to native classification.
 
 ## Association and field authority
@@ -83,7 +86,9 @@ scope as unresolved. Bind source hashes. On first reviewed edit, record adopted 
 or explicit exclusions keyed to the original entries so unlink survives rediscovery. Changed
 legacy values reopen review. Do not rewrite archived originals, duplicate authority or allow
 the generic metadata writer to bypass managed association checks. Keep local tracker paths
-independent. Never infer a link from free text.
+independent. Never infer a link from free text. Include reviewed historical story associations during
+[retirement](../planning/story-retirement.design.md). An external-only reference is valid
+without a local story artifact.
 
 | Authority | Consequence |
 | --- | --- |
@@ -215,9 +220,9 @@ check immediately before POST. A new candidate, even from an earlier batch row, 
 fresh review. Keep recovery separate from the local migration journal.
 
 Require confirmed stable identities for automated exchange. For import use a fixed import
-stem and digest derived from the register and stable provider identity, independent of
+stem and digest derived from the target work namespace and stable provider identity, independent of
 mutable slug or kind. Resolve aliases first. On ambiguous moves stop for link review.
-For export index reservations by stable source project, register, owner-qualified native ID
+For export index reservations by stable work namespace, native ID (qualified for legacy duplicates)
 and provider instance plus immutable destination. Retain the approved digest, opaque marker,
 state and confirmed result. Validate instance, project, issue type, ID and canonical URL
 against the authorized destination on both success and recovery. A provider name alone
@@ -228,7 +233,7 @@ mapping or hold uncertain earlier requests before allowing a new create.
 
 | Boundary | Safe response |
 | --- | --- |
-| Link or import | Re-read under local writer exclusion. Derive a stable import request from target register plus canonical external identity, independent of classification, query and batch. Bind the new capture, provenance and association in one checked local plan. On interruption recover the journal first, verify identity and return existing on repeat. Changed classification or source requires comparison, never a fresh ID. |
+| Link or import | Re-read under local writer exclusion. Derive a stable import request from target work namespace plus canonical external identity, independent of classification, query and batch. Bind the new capture, provenance and association in one checked local plan. On interruption recover the journal first, verify identity and return existing on repeat. Changed classification or source requires comparison, never a fresh ID. |
 | Before create | Use one stable operation key per native identity and destination independent of workflow, branch, title, batch and promotion. Check earlier workflow-keyed receipts too. Serialize competing requests, reserve durably before sending, and bind exact draft separately. A pending reservation blocks changed drafts. Refuse creation if recovery state cannot be secured. |
 | Timeout, lost response or crash after send | Keep pending. No automatic POST retry, including in the HTTP client. Inspect provider evidence for the reviewed opaque marker, account, project and payload. Zero, multiple or unverifiable matches remain held. Use checked receipt recovery only with verified evidence. A definitive rejection before creation can be released by reviewed recovery with proof. |
 | Confirmed create, failed local link | Persist canonical receipt before linking. Reuse it after recovery, verify remote identity and re-preview local changes if stale. Link only. Never delete the remote issue as rollback. If receipt persistence itself failed, treat as pending. |

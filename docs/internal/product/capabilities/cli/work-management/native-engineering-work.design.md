@@ -64,17 +64,32 @@ demonstrated why a successful capture inside an ignored tree cannot prove discov
 
 ## Proposed register contract
 
+The [engineering foundation](../../../contracts/framework/engineering-foundation.design.md)
+defines document authority and [story retirement](../planning/story-retirement.design.md)
+preserves legacy artifacts. **IDEA, TASK and DEFECT are the complete native vocabulary.**
+Require exactly one supported workType for new native items. Reject other
+values through generic create, update/add, capture, import and projected validation.
+Reject generic changes between valid types too. Only checked IDEA promotion changes a
+current classification. Handle legacy mappings separately through reviewed migration.
+A defect gets remediation links, never conversion to TASK. BUG can be an external label. Story, ticket and epic remain external
+concepts. An initiative is a coordination view or packet representation, never an additional
+classification. Keep workType separate from mode, document kind and recordType. Existing
+schema validation checks configured mode, phase and status but does not enforce this enum
+or semantic agreement with implementationStatus.
+
 Keep one item, one lifecycle authority and one immutable capture per identity. Put optional
 versioned work details on that item in either backend. Keep original words, attribution,
 discovery context and timestamp in the existing capture and source document. Use typed recon
 documents under configured naming, editable templates and owner routes. Keep narrative,
 requirements and execution evidence at their sources. A register is a filtered view, never
-an editable rollup. Preserve unrelated initiatives and unknown historical kinds.
+an editable rollup. Read older untyped, initiative and custom records without coercion.
+Surface them as legacy until reviewed mapping is available. Preserve packet operations and
+historical proofs without offering legacy types for new capture.
 
-| Current workType | Required intent | Other information |
+| Proposed workType | Required intent | Other information |
 | --- | --- | --- |
 | idea | Thought and actual source, inferred title allowed | No approval, deadline, delivery or acceptance requirement |
-| task | Actionable outcome, source and at least one checkable acceptance statement or specific criterion reference | Link governing story, requirements, design, decisions, plan and slices where present. A short local criterion identifies what must hold without copying an entire specification. |
+| task | Actionable outcome, source and at least one checkable acceptance statement or specific criterion reference | Link external story, requirements, design, decisions, plan and slices where present. A short local criterion identifies what must hold without copying an entire specification. |
 | defect | Summary, source, observed and expected fields, each value or explicit unknown | Require some concrete mismatch in summary or observations. Allow unknown reproduction, version, impact, severity, component, workaround and durable evidence references. Preserve reporter uncertainty. |
 
 For example the following **partial** work projection omits common capture and history fields.
@@ -106,7 +121,10 @@ Only durable, reviewed evidence belongs in closure references.
 
 ### Identity and edges
 
-Reuse the full immutable item ID as the machine key within a register. Capture currently derives
+A work namespace identifies one configured authority within a project. Its stable key
+combines project and authority identity, independent of kind, view, owner path, folder,
+branch or storage backend. Preserve it across promotion, relocation and backend migration.
+Use the full immutable item ID within that namespace. Capture currently derives
 kind, a normalized title slug and 12 hex characters from a request digest or random UUID,
 then suffixes observed collisions. Preserve old IDs including numeric names. For new allocation
 retain that grammar with a full compact UUID or 128 bits of request digest after checking
@@ -115,8 +133,9 @@ Resolve exactly first, then require an unambiguous candidate across owners and h
 Never infer type from spelling. A sequential allocator or a second mutable alias ledger
 adds coordination to offline branches without improving historical references.
 
-Within a target qualify legacy duplicates by owner. Across independent registers use an explicit
-stable project key plus register and ID, and owner where required. Use a selected, shared project
+Within a target qualify legacy duplicates by owner. Across projects use the work
+namespace and ID, plus the original owner discriminator for legacy duplicates. Preserve
+that discriminator through owner moves. Use a selected, shared project
 key before cross-project exchange, with checkout locations mapped separately. Moves retain the
 key, independent forks choose a new one before exchange. Do not derive it from an absolute path,
 current remote or branch. A local-only checkout needs no project registry. Unknown foreign
@@ -131,6 +150,13 @@ affected edges with provenance and checked recovery. Never renumber on read or g
 
 Store directed typed references once on the declaring item. Derive reverse views during discovery.
 
+- A child stores one optional parent reference to an existing item in the same work namespace.
+  Derive children, ancestors and open descendants by identity. Permit mixed kinds and
+  multiple levels. Refuse self-reference, cycles, unresolved parents or ambiguous moves
+  on write. Reparent explicitly with history. Promotion preserves the edge. Archiving
+  preserves traversal with disposition visible. Use related-to for other groupings.
+  Neither parentage nor external epic membership implies a dependency, inherited approval,
+  completion or cancellation. Review open descendants against scope before closing.
 - Reuse dependencies and derived blockedBy for depends-on and inverse blocks.
   Retain Markdown checks for unknown or repeated IDs, cycles and incomplete dependencies
   at completion. Extend these checks to qualified legacy work. Foreign references are
@@ -180,20 +206,82 @@ before writing. Recover an interrupted journal before retry. For multiple indepe
 promote once and capture explicitly selected additional related tasks, or keep an exploratory
 parent and link distinct tasks without marking it promoted. Never auto-create a ticket.
 
+## Work reconciliation contract
+
+Run one shared assessment at entry, before material transitions and at handoff. Reuse
+work list and status as sources. Add a proposed read-only work review operation and a
+selected check using the same assessment. Scope it by target, owner and identity, with
+explicit whole-register review available. The CLI and skill consume the same report.
+A report cannot change state.
+
+1. Read effective configuration, authority and evidence. Resolve exact work and aliases,
+   original request, links, historical records and packet ownership before suggesting new
+   capture. On ambiguity show candidates and request selection. A valid external-only
+   engagement may have no native item. Report participation disabled, missing setup,
+   partial discovery and unresolved identity distinctly. Never silently create a duplicate.
+2. Compare current criteria and their amendment history with governing requirements,
+   selected design and review state, plan, slice progress, evidence revisions and actual
+   blockers. Store repository-relative typed locators with source revision where relevant.
+   Derive packet facts via the packet reader. If a Markdown table transfers to a plan,
+   the table still represents the same work item. The surrounding plan owns sequencing.
+   Legacy status authority remains intact. Keep the original capture immutable.
+3. Return identity, owner, source hashes, observed and derived facts, outstanding criteria,
+   conflicts, severity and next supported action. Invalid identities, conflicting writable
+   owners, impossible packet state, missing required proof and stale bound inputs prevent
+   the affected mutation or completion. An incomplete inventory prevents a clean report.
+   An old timestamp, commit, title match, checklist, closed ticket or narrative alone is
+   advisory. Show the evidence and require assessment before claiming readiness.
+4. For each applicable criterion retain a stable reference, open, satisfied, blocked or
+   superseded disposition, current evidence and any authorized amendment. Keep existing
+   text arrays readable. Record amendments separately from literal intent. Reopen before
+   materially changing closed acceptance, preserving previous proof. A change to governed
+   inputs makes affected satisfaction stale until reassessed. Do not automatically rewrite
+   historical observations. Verify against the actual candidate, environment and scope.
+5. Use work update and checked WorkPlan application for standalone changes. Use supported
+   packet transitions for derived fields and checked coordination updates for the remaining
+   work facts. Bind revisions and inventory, re-read after writing and compare the projected
+   result. Existing legacy completion accepts evidence paths and does not verify their
+   meaning. Require the stronger closure rules for every new completion. If an operation is
+   unavailable, stale, unauthorized or refused, preserve the record, report the unresolved
+   difference and recover through its owning mechanism. Never claim synchronized delivery.
+
+| Material event | Required reconciliation when a native record applies |
+| --- | --- |
+| EXPLORE or DESIGN establishes scope | Record the actual phase, selected references, changed intent and next decision. Product implementation may legitimately remain not-started. |
+| PLAN selects an existing or new plan | Link governing design, plan and applicable slices. Record prerequisites and readiness without claiming execution. |
+| Execution starts or reaches a meaningful endpoint | Record active implementation, partial or complete evidence and remaining acceptance through the authoritative writer. Checkpoint before changing scope, pausing or handing off. |
+| Verification fails or a dependency intervenes | Retain the failed observation, affected revision, reason and next safe step. Implementation can be complete while delivery remains open. |
+| REVIEW or CLOSE | Re-read source state and outstanding obligations. Require evidence for each in-scope criterion, authorized exceptions and applicable packet closure. Distinguish engineering handoff, external tracking discrepancies and publication authority. |
+
+Source-backed contradictions such as completed required slices paired with a stale standalone
+not-started projection must be explained or repaired before a clean handoff. The existing
+lifecycle-consistency rule examines document metadata and visible checklists, with recon
+outside its usual selection. Extend validation against work sources independently of that
+rule. Check mechanically declared facts and consistency. An agent or reviewer must determine
+whether actual engineering occurred, whether evidence is sufficient and whether work was
+omitted entirely. No validator can infer all work from Git.
+
+Use a concise update for a small change. Do not require a separate diary or an update per
+tool call. For a release, distinguish qualification from publication. If only qualification
+is in scope, verified qualification may close while publication remains a separately selected
+action. If publication is an accepted outstanding criterion, keep the item open even when
+local checks pass. A missing optional tracker does not block local closure. Required external
+receipts or unresolved mandatory tracking must remain visible and prevent a complete claim.
+
 ## Storage and compatibility
 
 Resolve config explain, selected scope, work backend, templates and owners before discovery.
 For Markdown scan configured roots plus archive through the ignore-aware inventory. For legacy
 follow only registered status pointers. Build transient indexes by ID, request and association
-once, sort by register, owner and ID, then page the view. Detect ignored projected destinations,
+once, sort by namespace, owner and ID, then page the view. Detect ignored projected destinations,
 missing tracked paths, sparse checkout, inaccessible owners, invalid sections, overlapping
 authorities and unresolved merge conflicts. Return coverage findings and refuse absence-based
 changes on incomplete input. Separate explicit target roots in multi-project workspaces.
 Bind inputs, inventory, configuration, evidence and absent destinations to checked operations.
 
 No defects means an empty view on valid sources. Missing setup remains distinct. Fresh init
-offers the defect template and discoverable optional owner-relative defects directory within
-work roots, created on first capture. Existing installations use explicit checked template
+offers the defect template and the shared dev/defects home within discovery roots, created
+on first capture. Honor explicit owner-relative overrides. Existing installations use explicit checked template
 and policy alignment when missing. Respect disabled participation, custom roots and edited
 templates. Keep legacy schema 1 readable with its required explicit upgrade to 2 before writes.
 Use optional versioned details only on selected records. Reject unsupported detail versions

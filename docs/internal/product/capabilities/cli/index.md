@@ -69,6 +69,7 @@ The [linting design](checking/linting.design.md) owns optional aggregation and d
 
 ## Planned work
 
+- [Story retirement](planning/story-retirement.design.md) proposes removal of supplementary output with compatibility for existing repositories and external stories.
 - [Native engineering work](work-management/native-engineering-work.design.md) and [tracker interoperability](work-management/tracker-interoperability.design.md) propose defect registration, promotion continuity and explicit exchange.
 
 - [Starting a philosophy pack repository](philosophies/pack-authoring.recon.md) explores a guided producer workflow. Existing consumers can inspect and adopt an already authored pack.
