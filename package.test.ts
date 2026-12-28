@@ -24,6 +24,72 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import {
+  applyChanges,
+  inspectImportRegions,
+  planCompose,
+  validateMetadata,
+} from '@worklogiq/mdcomposer';
+
+test('pinned composer preserves authored bytes and binds mapped links, sources and regions', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-composer-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const write = (name: string, body: string) => fs.writeFileSync(path.join(root, name), body);
+  const hash = (text: string) => createHash('sha256').update(text).digest('hex');
+  const prefix = '\uFEFF# User 🚀\r\n\r\n';
+  const directive = '<!-- @include(src.md) -->';
+  const suffix = '\r\n\r\n[Authored](a%20b.md#anchor)\r\n';
+  const original = prefix + directive + suffix;
+  const source = '# Source\r\n\r\n[Destination](a%20b.md#anchor)\r\n';
+  const target = '# Anchor\n';
+  write('doc.md', original);
+  write('src.md', source);
+  write('a b.md', target);
+  write('mapped.md', target);
+  const plan = () =>
+    planCompose({
+      root,
+      inputs: ['doc.md'],
+      targetMap: { 'a b.md': 'mapped.md' },
+      operations: ['include'],
+    });
+  const result = plan();
+  assert.equal(result.format, 1);
+  assert.deepEqual(result.diagnostics, []);
+  assert.equal(result.sources['src.md'], hash(source));
+  assert.equal(result.sources['mapped.md'], hash(target));
+  assert.equal(result.changes.length, 1);
+  const body = result.changes[0]!.content;
+  const region = inspectImportRegions(body).regions[0]!;
+  assert.deepEqual(region.directive, {
+    start: prefix.length,
+    end: prefix.length + directive.length,
+    target: 'src.md',
+  });
+  assert.equal(body.slice(0, region.start), prefix + directive + '\r\n');
+  assert.equal(body.slice(region.end), suffix);
+  assert.equal(hash(body.slice(region.start, region.end)), region.sha256);
+  assert.ok(body.includes('[Destination](./mapped.md#anchor)'));
+  assert.doesNotMatch(body, /(?<!\r)\n/);
+  assert.ok(validateMetadata(original, ['owner']).some((d) => d.severity === 'error'));
+  write('mapped.md', '# Different\n');
+  assert.throws(() => applyChanges(result));
+  assert.ok(plan().diagnostics.some((d) => d.severity === 'error'));
+  write('mapped.md', target);
+  write('src.md', '<!-- mdcomposer:meta\naudience: internal\n-->\n' + source);
+  assert.throws(() => applyChanges(result));
+  assert.equal(fs.readFileSync(path.join(root, 'doc.md'), 'utf8'), original);
+  write('doc.md', '<!-- mdcomposer:meta\naudience: public\n-->\n\n' + directive + '\n');
+  assert.ok(
+    plan().diagnostics.some((d) => d.severity === 'error' && /public|audience/i.test(d.message)),
+  );
+  write('src.md', source);
+  write('doc.md', original);
+  applyChanges(result);
+  assert.equal(fs.readFileSync(path.join(root, 'doc.md'), 'utf8'), body);
+  assert.deepEqual(plan().changes, []);
+});
 
 test('build refuses missing or empty bundled notice inputs before changing distribution output', () => {
   const actualBuild = fs.readFileSync('scripts/build.tool.mjs');
