@@ -12,6 +12,8 @@ import {
   replaceMarkdownWork,
 } from './markdown-record.service.js';
 import type { MarkdownWorkRecord } from './markdown.types.js';
+import { workEvent } from './transition.service.js';
+import { verifyProjectedEntry } from './inventory.service.js';
 import { ownerReference } from './references.service.js';
 import { identity, plain, validateItem } from './work.schema.js';
 import type {
@@ -24,7 +26,11 @@ import type {
   WorkUpdateInput,
 } from './work.types.js';
 import { timestamp } from './plan-envelope.service.js';
-import { validateWorkDependencies } from './markdown-dependencies.service.js';
+import {
+  guardIdentity,
+  requireNewType,
+  validateWorkDependencies,
+} from './markdown-dependencies.service.js';
 import { bindWorkSources } from './source-bindings.service.js';
 
 export function markdownRecordFromItem(
@@ -97,14 +103,10 @@ function validateNativeItem(
     const packet = readExecutionPacket(options.target, value.packetFile);
     bindWorkSources(report, packet.inputs, packet.sourceReferences);
   }
+  const item = { ...value, record: path.posix.basename(name) } as unknown as WorkItem;
   for (const field of ['sourceIdea', 'tracker'])
-    if (
-      typeof value[field] === 'string' &&
-      value[field] !== name &&
-      !projected?.[value[field]] &&
-      fileHash(options.target, value[field]) === null
-    )
-      throw new Refused(`native ${field} source is unavailable: ${value[field]}`);
+    if (typeof value[field] === 'string') item[field] = localReference(name, value[field]);
+  verifyProjectedEntry(report, { capabilityId: value.ownerId, sourceFile: name, item }, projected);
 }
 
 export function createMarkdownWork(
@@ -139,6 +141,7 @@ export function createMarkdownWork(
       return markdownWorkPlan(options, report, 'create', []);
     throw new Refused(`native identity already exists; use explicit update: ${input.item.id}`);
   }
+  requireNewType(input.item, report);
   const content = targetContent(options, name, projected);
   if (parseMarkdownWork(content, name))
     throw new Refused(`native record already declares another identity: ${name}`);
@@ -172,6 +175,7 @@ export function updateMarkdownWork(
   options: WorkOptions,
   input: WorkUpdateInput,
   projected?: ProjectedWorkFiles,
+  promotion = false,
 ): WorkPlan {
   const report = reportForMutation(options);
   const entry = report.items.find(
@@ -184,6 +188,11 @@ export function updateMarkdownWork(
       'retained historical work is immutable; an explicit preserving reactivation mapping is required',
     );
   if (!plain(input.changes)) throw new Refused('work changes must be an object');
+  guardIdentity(entry.item, input.changes, promotion);
+  if ('coordinationStatus' in input.changes)
+    throw new Refused(
+      'update status through the TASK transition, never coordinationStatus directly',
+    );
   if (entry.item.archive && 'record' in input.changes && input.changes.record !== entry.item.record)
     throw new Refused(
       'archived work cannot be relocated through work update; a preserving restore/rehome workflow is required',
@@ -224,6 +233,7 @@ export function updateMarkdownWork(
     ...structuredClone(parsed.value),
     ...structuredClone(input.changes),
   } as MarkdownWorkRecord;
+  const event = workEvent(entry.item, input, value, report, entry.sourceFile);
   delete value.record;
   for (const field of ['sourceIdea', 'tracker'])
     if (typeof input.changes[field] === 'string')
@@ -269,6 +279,7 @@ export function updateMarkdownWork(
       );
   }
   if (
+    entry.item.workType !== 'task' &&
     input.changes.status === 'completed' &&
     (entry.item.status !== 'completed' || input.closureEvidence)
   ) {
@@ -309,7 +320,8 @@ export function updateMarkdownWork(
     {
       at: timestamp(options),
       operation: 'update',
-      changes: input.changes,
+      changes: { ...input.changes, ...(input.completion ? { phase: 'closed' } : {}) },
+      ...event,
       ...(input.closureEvidence
         ? {
             closureEvidence: input.closureEvidence,
@@ -329,6 +341,8 @@ export function updateMarkdownWork(
             item: {
               ...entry.item,
               ...input.changes,
+              history: value.history,
+              ...(entry.item.workType === 'defect' ? { duplicateOf: value.duplicateOf } : {}),
               status: String(value.status ?? value.coordinationStatus ?? 'active'),
             },
           }

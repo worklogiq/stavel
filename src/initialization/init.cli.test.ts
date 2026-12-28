@@ -43,7 +43,12 @@ function fixture(t: test.TestContext) {
     fs.copyFileSync(path.join(source, filename), path.join(sourceRoot, filename));
   // This controlled complete source tests orchestration without recopying the
   // large production runtime on every case. Final artifact/runtime proof is separate.
-  for (const filename of ['stavel.cli.cjs', 'mdcomposer.cli.cjs', 'stavel.git-hook.cjs'])
+  for (const filename of [
+    'stavel.cli.cjs',
+    'stavel.runtime.cjs',
+    'mdcomposer.cli.cjs',
+    'stavel.git-hook.cjs',
+  ])
     write(sourceRoot, `dist/${filename}`, '/* controlled fixture runtime */\n');
   write(sourceRoot, 'dist/THIRD-PARTY-NOTICES.txt', 'Controlled fixture notices\n');
   const answers = {

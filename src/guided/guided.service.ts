@@ -1,3 +1,4 @@
+import { selectPreset } from '../configuration/preset.service.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
@@ -12,7 +13,7 @@ import {
 } from '../initialization/initialization.service.js';
 import { initializationReadiness } from '../initialization/readiness.service.js';
 import { previewInitializationCompletion } from '../initialization/restoration.service.js';
-import { getQuestions } from '../inspection/questions.service.js';
+import { installationQuestions as getQuestions } from '../inspection/questions.service.js';
 import { inspectRepository } from '../inspection/repository-inspection.service.js';
 import { validateAnswers } from '../planning/answers.schema.js';
 import { configurationForAnswers } from '../planning/configuration.mapper.js';
@@ -71,7 +72,9 @@ export async function prepareGuidedInit(
     sourceRoot: options.sourceRoot,
     guardBundlePath: options.guardBundlePath,
   });
+  const preset = selectPreset(root, options, options.philosophyPack);
   const reconfigure =
+    !!preset ||
     options.answers !== undefined ||
     options.name !== undefined ||
     options.track !== undefined ||
@@ -151,6 +154,7 @@ export async function prepareGuidedInit(
     configurationHome: options.configurationHome ?? null,
     upgradeBaseline: Boolean(options.upgradeBaseline),
     philosophyPack: options.philosophyPack ?? null,
+    preset,
   };
   const bindingFor = (): string => {
     const source = locateDistribution(options.sourceRoot);
@@ -170,6 +174,7 @@ export async function prepareGuidedInit(
         packagedProfile: digest(jsonText(source.config)),
         catalog: digest(jsonText(source.catalog)),
         questions: digest(jsonText(source.questions)),
+        changes: fileHash(source.root, 'config/changes.catalog.json'),
         artifacts: fileHash(source.root, 'config/artifacts.catalog.json'),
         baseline: selected.baseline,
         inputs: {
@@ -199,6 +204,21 @@ export async function prepareGuidedInit(
     ? structuredClone(options.answers)
     : (saved ?? { answers: {}, alignment: { confirmed: false, instruction: '' } });
   validateAnswers(answers);
+  if (
+    answers.configuration?.workflow?.context?.pending &&
+    (!saved ||
+      jsonText(answers.configuration.workflow.context.pending) !== jsonText(preset?.pending))
+  )
+    throw new Refused('Use a named locked preset to prepare pending policy');
+  if (preset?.pending) {
+    answers.configuration ??= { schemaVersion: 1 };
+    answers.configuration.workflow ??= {};
+    answers.configuration.workflow.context = {
+      schemaVersion: 1,
+      ...answers.configuration.workflow.context,
+      pending: preset.pending,
+    };
+  }
   const persistent = !options.answers && options.persistSession !== false;
   const currentSession = sessionFile(root, options.cache);
   let sessionHash = fs.existsSync(currentSession) ? digest(fs.readFileSync(currentSession)) : null;
@@ -418,6 +438,7 @@ export async function prepareGuidedInit(
     questions: [],
     plan,
     config: effectiveConfig,
+    preset,
     readiness,
     ...(plan.gitGuardActivation ? { guardActivation: plan.gitGuardActivation } : {}),
     ...(persistent ? { session: currentSession } : {}),

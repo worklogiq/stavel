@@ -1,3 +1,12 @@
+import {
+  Refused,
+  digest,
+  jsonText,
+  fileBytes,
+  targetRoot,
+} from '../filesystem/filesystem.service.js';
+import { mutationPlan } from '../effects/effects.service.js';
+import type { CreateTrackedIssueOptions } from './issue-tracking.types.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,6 +37,66 @@ const draft: IssueDraft = {
   body: 'Retain tracked files',
   requestId: 'one',
 };
+
+// Simulate the former transport when building legacy complete and interrupted receipts.
+async function historicalReceiptFixture(options: CreateTrackedIssueOptions) {
+  const root = targetRoot(options.root);
+  if (options.authorization.confirmed !== true || !options.authorization.source?.trim())
+    throw new Refused('external creation requires explicit scoped authorization');
+  if (options.draft.state !== 'ready') throw new Refused('external issue draft is not ready');
+  const identity = digest(
+    jsonText({
+      workflow: options.draft.workflow,
+      provider: options.draft.provider,
+      project: options.draft.project,
+      requestId: options.draft.requestId,
+    }),
+  );
+  const name = `.stavel/issues/${identity}.json`;
+  const fingerprint = digest(jsonText(options.draft));
+  const existing = fileBytes(root, name);
+  if (existing) {
+    let receipt;
+    try {
+      receipt = JSON.parse(existing.toString('utf8'));
+    } catch {
+      throw new Refused('issue receipt is invalid; reconcile it before retry');
+    }
+    if (receipt.fingerprint !== fingerprint)
+      throw new Refused('issue request ID conflicts with its recorded draft');
+    if (receipt.state !== 'complete')
+      throw new Refused(
+        'issue creation outcome is uncertain; reconcile provider evidence ' +
+          'instead of retrying creation',
+      );
+    return validateExternalReferences([receipt.reference])[0];
+  }
+  const write = (receipt: unknown, expected: string | null) =>
+    applyPlan(
+      mutationPlan({
+        root,
+        inputs: { [name]: expected },
+        alignment: { confirmed: true, instruction: options.authorization.source },
+        changes: [
+          {
+            path: name,
+            content: jsonText(receipt),
+            reason:
+              'Record explicitly authorized external issue outcome without replaying uncertain requests',
+          },
+        ],
+      }),
+    );
+  const pending = { schemaVersion: 1, state: 'pending', fingerprint };
+  write(pending, null);
+  const reference = validateExternalReferences([await options.create(options.draft)])[0];
+  if (reference.provider !== options.draft.provider)
+    throw new Refused(
+      'provider response identity differs; pending receipt retained for reconciliation',
+    );
+  write({ schemaVersion: 1, state: 'complete', fingerprint, reference }, digest(jsonText(pending)));
+  return reference;
+}
 
 test('tracking distinguishes unanswered, disabled and incomplete destination without effects', (t) => {
   const root = fixture(t);
@@ -141,7 +210,9 @@ test('explicit transport boundary deduplicates completed requests and refuses un
     authorization: { confirmed: true, source: 'user:test:external-create' },
     create,
   };
-  assert.deepEqual(await createTrackedIssue(options), issue);
+  await assert.rejects(createTrackedIssue(options), /protected writer/);
+  assert.equal(calls, 0);
+  assert.deepEqual(await historicalReceiptFixture(options), issue);
   assert.deepEqual(await createTrackedIssue(options), issue);
   assert.equal(calls, 1);
   await assert.rejects(
@@ -160,7 +231,7 @@ test('explicit transport boundary deduplicates completed requests and refuses un
       throw new Error('connection lost');
     },
   };
-  await assert.rejects(createTrackedIssue(uncertain), /connection lost/);
+  await assert.rejects(historicalReceiptFixture(uncertain), /connection lost/);
   await assert.rejects(createTrackedIssue(uncertain), /uncertain/);
   assert.equal(calls, 2);
 });
@@ -206,14 +277,14 @@ test('pending requests refuse concurrent replay and reconcile only from supplied
     authorization: { confirmed: true, source: 'user:test:create' },
     create,
   };
-  const first = createTrackedIssue(options);
+  const first = historicalReceiptFixture(options);
   await assert.rejects(createTrackedIssue(options), /uncertain/);
   assert.equal(calls, 1);
   finish(issue);
   await first;
   const uncertain = { ...draft, requestId: 'connection-failure' };
   await assert.rejects(
-    createTrackedIssue({
+    historicalReceiptFixture({
       ...options,
       draft: uncertain,
       create: async () => {

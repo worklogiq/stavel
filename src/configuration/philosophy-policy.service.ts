@@ -25,13 +25,18 @@ export function philosophyProfilePolicyChanges(
   const selected = {
     ...(prior ?? {
       id: packId,
-      source: { repository: options.source.repository, ref: options.source.ref },
       selections: options.selections.map(({ id, target }) => ({ id, target })),
     }),
-    source: { repository: options.source.repository, ref: options.source.ref },
+    source: {
+      repository: options.source.repository,
+      ref: options.source.ref,
+      ...(options.source.provider ? { provider: options.source.provider } : {}),
+      ...(options.source.directory ? { directory: options.source.directory } : {}),
+    },
     profiles: [...options.profiles].sort(),
   };
   const philosophies = validatePhilosophyConfiguration({
+    ...configuration.config.philosophies,
     packs: [
       ...existing.filter((item) => item.id !== packId),
       ...(selected.selections.length || selected.profiles.length ? [selected] : []),

@@ -96,6 +96,7 @@ test('build refuses missing or empty bundled notice inputs before changing distr
   const requireSource = createRequire(path.resolve('package.json'));
   const esbuildRoot = path.dirname(requireSource.resolve('esbuild/package.json'));
   const noticeFiles = [
+    'node_modules/@worklogiq/mdcomposer/LICENSE',
     'node_modules/@worklogiq/mdcomposer/dist/THIRD-PARTY-NOTICES.txt',
     'node_modules/typescript/LICENSE.txt',
     'node_modules/typescript/ThirdPartyNoticeText.txt',
@@ -298,8 +299,23 @@ test('packed package installs offline and exports its complete portable asset ca
     true,
   );
   assert.equal(fs.existsSync(path.join(output, 'scripts/stavel.cli.cjs')), true);
+  assert.deepEqual(
+    fs.readFileSync(path.join(output, 'scripts/stavel.runtime.cjs')),
+    fs.readFileSync(path.join(path.dirname(cli), 'stavel.runtime.cjs')),
+  );
   assert.equal(fs.existsSync(path.join(output, 'scripts/mdcomposer.cli.cjs')), true);
   assert.equal(fs.existsSync(path.join(output, 'scripts/THIRD-PARTY-NOTICES.txt')), true);
+  for (const dir of [path.dirname(cli), path.join(output, 'scripts')]) {
+    assert.deepEqual(
+      fs.readFileSync(path.join(dir, 'mdcomposer.cli.cjs')),
+      fs.readFileSync('node_modules/@worklogiq/mdcomposer/dist/mdcomposer.cli.cjs'),
+    );
+    const notices = fs.readFileSync(path.join(dir, 'THIRD-PARTY-NOTICES.txt'), 'utf8');
+    for (const file of ['LICENSE', 'dist/THIRD-PARTY-NOTICES.txt'])
+      assert.ok(
+        notices.includes(fs.readFileSync('node_modules/@worklogiq/mdcomposer/' + file, 'utf8')),
+      );
+  }
   assert.equal(
     JSON.parse(fs.readFileSync(path.join(output, 'assets/manifest.json'), 'utf8')).product,
     'stavel',
@@ -309,6 +325,26 @@ test('packed package installs offline and exports its complete portable asset ca
     stavel: 'dist/stavel.cli.cjs',
   });
   const library = requireConsumer('@worklogiq/stavel');
+  const selected = library.distributionIdentity();
+  assert.equal(selected.kind, 'package');
+  assert.equal(selected.fingerprint, library.distributionIdentity(process.cwd()).fingerprint);
+  assert.equal(selected.fingerprint, library.distributionIdentity(output).fingerprint);
+  for (const entry of [cli, path.join(output, 'scripts/stavel.cli.cjs')]) {
+    for (const flag of ['--version', '-v', '--v']) {
+      const version = spawnSync(process.execPath, [entry, flag], {
+        cwd: directory,
+        encoding: 'utf8',
+      });
+      assert.equal(version.status, 0, version.stderr);
+      assert.equal(version.stdout, selected.version + '\n');
+    }
+    const docs = spawnSync(process.execPath, [entry, 'docs', '--help'], {
+      cwd: directory,
+      encoding: 'utf8',
+    });
+    assert.equal(docs.status, 0, docs.stderr);
+    assert.ok(docs.stdout.trim());
+  }
   assert.equal(typeof library.createPlan, 'function');
   assert.equal(typeof library.checkPolicy, 'function');
 });

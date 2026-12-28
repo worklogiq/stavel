@@ -1,3 +1,5 @@
+import { priorStoryAsset, priorStoryTemplate } from '../configuration/retired-story.service.js';
+import { documentText } from '../markdown/document-metadata.service.js';
 import path from 'node:path';
 import { assetDelivery, leanDelivery } from '../distribution/asset-delivery.service.js';
 import { Refused, fileBytes } from '../filesystem/filesystem.service.js';
@@ -28,14 +30,14 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
   const repositoryTemplates = new Set<string>();
   const preservedTemplates = new Set<string>();
   const deliveries = distribution.catalog.assets.flatMap((asset) => {
-    if (context.packPhilosophyAuthority && asset.source.startsWith('docs/internal/philosophies/'))
-      return [];
+    if (asset.source === priorStoryTemplate) return [];
     const delivery = assetDelivery(distribution.catalog, asset, 'repository', config);
     return delivery ? [{ asset, delivery }] : [];
   });
   const selected = config.documentation?.selectedTemplates;
   if (Array.isArray(selected))
     for (const id of selected) {
+      if (id === priorStoryTemplate || id === priorStoryAsset) continue;
       if (
         !deliveries.some(
           ({ asset, delivery }) =>
@@ -52,6 +54,17 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
         ? renameDocument(destination, naming, config.documentation?.kinds ?? [])
         : destination;
     catalogMapping[asset.source] = typedDestination;
+    if (context.philosophyOwnedPaths?.has(typedDestination)) {
+      if (
+        !asset.source.startsWith('docs/internal/philosophies/') ||
+        !asset.source.endsWith('.philosophy.md')
+      )
+        throw new Refused(
+          'reserved initialization instruction or framework target cannot be pack-owned: ' +
+            typedDestination,
+        );
+      continue;
+    }
     if (delivery.ownership === 'seed') repositoryTemplates.add(typedDestination);
     const bytes = fileBytes(distribution.root, asset.source);
     if (!bytes) throw new Refused(`missing source asset: ${asset.source}`);
@@ -98,6 +111,7 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
   for (const { asset } of deliveries) {
     const destination = catalogMapping[asset.source];
     if (
+      context.philosophyOwnedPaths?.has(destination) ||
       preservedTemplates.has(destination) ||
       origins[destination] ||
       (mode === 'migrate' && fileBytes(root, destination))
@@ -105,7 +119,7 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
       continue;
     if (destination.endsWith('.md')) {
       let text = (leanDelivery(config) ? repositoryDeliveryLinks : rewriteMarkdownLinks)(
-        desired.get(destination)!.toString('utf8'),
+        documentText(desired.get(destination)!, destination),
         asset.source,
         destination,
         catalogMapping,
@@ -117,6 +131,8 @@ export function planCatalogAssets(context: PlanningContext): PlannedCatalogAsset
         normalizedAnswers,
         config.documentation?.states,
         projectOwner,
+        config.documentation,
+        new Date().toISOString().slice(0, 10),
       );
       desired.set(destination, Buffer.from(text));
     }

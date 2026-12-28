@@ -13,6 +13,7 @@ import {
   verifyExecutionSources,
   executionSourceInputs,
 } from './execution-evidence.service.js';
+import { evaluateDesignReview } from './review-policy.service.js';
 import { parseExecution } from './execution-validation.service.js';
 import type { PacketManifest, SliceExecution } from './lifecycle.types.js';
 import { validateManifest } from './manifest-validation.service.js';
@@ -108,17 +109,22 @@ export function readExecutionPacket(
       slice.dependencies.some((dependency) => !dependencyComplete(dependency))
     )
       throw new Refused(`execution state contradicts incomplete prerequisites: ${slice.id}`);
-  const ready = manifest.slices
-    .filter(
-      (slice) =>
-        states.find((state) => state.sliceId === slice.id)!.status === 'planned' &&
-        slice.dependencies.every(dependencyComplete),
-    )
-    .map((slice) => slice.id);
+  const designReview = evaluateDesignReview(root, manifest);
+  const ready =
+    designReview.disposition === 'blocked'
+      ? []
+      : manifest.slices
+          .filter(
+            (slice) =>
+              states.find((state) => state.sliceId === slice.id)!.status === 'planned' &&
+              slice.dependencies.every(dependencyComplete),
+          )
+          .map((slice) => slice.id);
   return {
     root,
     manifest,
     states,
+    designReview,
     inputs,
     sourceReferences,
     ready,

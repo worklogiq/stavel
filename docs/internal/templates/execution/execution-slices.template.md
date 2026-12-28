@@ -6,7 +6,7 @@ kind: template
 state: draft
 audience: public
 owner: "{{OWNER}}"
-updated: 2026-12-06
+updated: 2026-12-28
 -->
 
 <!-- Template output: identifier.execution-slices.md. Use only when a separate slice index improves navigation. -->
@@ -31,4 +31,4 @@ Identify material design questions and affected slices. A selected review policy
 
 ## Progress and closure
 
-Read progress, checks, failures and review from each slice's actual result. Refresh projections from those sources. Closure requires actual acceptance evidence, including remaining limitations; do not infer completion from a table or archive location.
+Read progress, checks, failures and review from each slice's actual result. Refresh projections from those sources. Packet closure requires actual acceptance evidence, including remaining limitations. Never infer it from a table, archive location or a TASK marked done by request.

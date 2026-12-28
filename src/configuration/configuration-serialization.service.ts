@@ -85,6 +85,12 @@ export function rootConfigurationFile(options: DirectoryConfigurationFilesOption
   return Buffer.from(jsonText({ ...(policy as FrameworkConfig), schemaVersion: 1 }));
 }
 
+export function extendedDecision(record: ConfigurationDecision) {
+  return Object.keys(record).some(
+    (key) => !['id', 'value', 'scope', 'source', 'status', 'origin', 'declared'].includes(key),
+  );
+}
+
 export function directoryConfigurationFiles(
   options: DirectoryConfigurationFilesOptions,
 ): Record<string, Buffer> {
@@ -146,6 +152,34 @@ export function directoryConfigurationFiles(
       {},
     );
     const records = options.decisions ?? options.previous?.decisions ?? [];
+    if (
+      topic === 'decisions' &&
+      (options.previous?.decisionSchema === 2 || previousFields.schemaVersion === 2)
+    ) {
+      // Ordinary configuration writers cannot issue new evidence or move lazy history.
+      if (
+        !priorBytes ||
+        !priorPath ||
+        previousFields.schemaVersion !== 2 ||
+        digest(priorBytes) !== options.previous?.inputs['.stavel-config/' + priorPath] ||
+        jsonText(records) !== jsonText(previousFields.decisions)
+      )
+        throw new Refused('Use a compatible writer for decisions schema 2');
+      topics[topic] = priorPath;
+      files['.stavel-config/' + priorPath] = priorBytes;
+      continue;
+    }
+    if (topic === 'decisions' && Array.isArray(previousFields.decisions)) {
+      const remaining = new Map(records.map((r) => [r.scope + ':' + r.id, r]));
+      if (remaining.size !== records.length) throw new Refused('Duplicate configuration decision');
+      for (const prior of previousFields.decisions as ConfigurationDecision[]) {
+        if (
+          extendedDecision(prior) &&
+          jsonText(remaining.get(prior.scope + ':' + prior.id)) !== jsonText(prior)
+        )
+          throw new Refused('Use a compatible writer to revise decision metadata for ' + prior.id);
+      }
+    }
     const values =
       topic === 'decisions'
         ? records.length || options.previous?.layout?.topics.decisions

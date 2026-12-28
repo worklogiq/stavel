@@ -1,0 +1,283 @@
+{
+  "designs": [
+    {
+      "path": "docs/internal/product/contracts/framework/engineering-foundation.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/5cab3c598801bd9d4ad70fbf21da293c11b17d31b48693d76e597e4194974d73.bin",
+        "path": "docs/internal/product/contracts/framework/engineering-foundation.design.md",
+        "schemaVersion": 1,
+        "sha256": "5cab3c598801bd9d4ad70fbf21da293c11b17d31b48693d76e597e4194974d73"
+      },
+      "sha256": "5cab3c598801bd9d4ad70fbf21da293c11b17d31b48693d76e597e4194974d73"
+    },
+    {
+      "path": "docs/internal/product/capabilities/cli/work-management/native-engineering-work.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/42abb2b911a946e321c3577746b608b859bc1e8499a91747e5699ae82192d22c.bin",
+        "path": "docs/internal/product/capabilities/cli/work-management/native-engineering-work.design.md",
+        "schemaVersion": 1,
+        "sha256": "42abb2b911a946e321c3577746b608b859bc1e8499a91747e5699ae82192d22c"
+      },
+      "sha256": "42abb2b911a946e321c3577746b608b859bc1e8499a91747e5699ae82192d22c"
+    },
+    {
+      "path": "docs/internal/product/capabilities/cli/work-management/tracker-interoperability.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/2ec2a603384eb7eb989dd92ea123aacecc295a00b010d4171cc8fe16e79fecfa.bin",
+        "path": "docs/internal/product/capabilities/cli/work-management/tracker-interoperability.design.md",
+        "schemaVersion": 1,
+        "sha256": "2ec2a603384eb7eb989dd92ea123aacecc295a00b010d4171cc8fe16e79fecfa"
+      },
+      "sha256": "2ec2a603384eb7eb989dd92ea123aacecc295a00b010d4171cc8fe16e79fecfa"
+    },
+    {
+      "path": "docs/internal/product/capabilities/cli/planning/story-retirement.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/9abe8b54be6e40c24663d3551d1a746ff7db2e62de410f2693ab48b8e8a15d7e.bin",
+        "path": "docs/internal/product/capabilities/cli/planning/story-retirement.design.md",
+        "schemaVersion": 1,
+        "sha256": "9abe8b54be6e40c24663d3551d1a746ff7db2e62de410f2693ab48b8e8a15d7e"
+      },
+      "sha256": "9abe8b54be6e40c24663d3551d1a746ff7db2e62de410f2693ab48b8e8a15d7e"
+    },
+    {
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/work-context.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/e228c95c86ce08865b6daafc741087ae435e603b15f6491be9a08ce4cdf374f1.bin",
+        "path": "docs/internal/product/capabilities/skill/guided-workflows/work-context.design.md",
+        "schemaVersion": 1,
+        "sha256": "e228c95c86ce08865b6daafc741087ae435e603b15f6491be9a08ce4cdf374f1"
+      },
+      "sha256": "e228c95c86ce08865b6daafc741087ae435e603b15f6491be9a08ce4cdf374f1"
+    },
+    {
+      "path": "docs/internal/product/contracts/framework/capability-declarations.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/2b6d943445b2801c349d509de8be80c9f58bbdb26eae4f1ab87be685b8c55063.bin",
+        "path": "docs/internal/product/contracts/framework/capability-declarations.design.md",
+        "schemaVersion": 1,
+        "sha256": "2b6d943445b2801c349d509de8be80c9f58bbdb26eae4f1ab87be685b8c55063"
+      },
+      "sha256": "2b6d943445b2801c349d509de8be80c9f58bbdb26eae4f1ab87be685b8c55063"
+    },
+    {
+      "path": "docs/internal/product/contracts/configuration/engineering-context.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/dcb3e5a9ba7ed506477c67c2e23959d51069e3ecde9abe5d94c23de3e18ad2ad.bin",
+        "path": "docs/internal/product/contracts/configuration/engineering-context.design.md",
+        "schemaVersion": 1,
+        "sha256": "dcb3e5a9ba7ed506477c67c2e23959d51069e3ecde9abe5d94c23de3e18ad2ad"
+      },
+      "sha256": "dcb3e5a9ba7ed506477c67c2e23959d51069e3ecde9abe5d94c23de3e18ad2ad"
+    },
+    {
+      "path": "docs/internal/product/capabilities/cli/philosophies/concept-resolution.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/8acf516f1fff67ba393cb86866a833aa87305cfc00c317c66e4d5f14e2a50e8a.bin",
+        "path": "docs/internal/product/capabilities/cli/philosophies/concept-resolution.design.md",
+        "schemaVersion": 1,
+        "sha256": "8acf516f1fff67ba393cb86866a833aa87305cfc00c317c66e4d5f14e2a50e8a"
+      },
+      "sha256": "8acf516f1fff67ba393cb86866a833aa87305cfc00c317c66e4d5f14e2a50e8a"
+    },
+    {
+      "path": "docs/internal/product/capabilities/cli/markdown/document-integrity.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/dceb1f25b6a064bebc8fc9d39abdee63b0208802f3ba12fa8cacacdedfa9c2e0.bin",
+        "path": "docs/internal/product/capabilities/cli/markdown/document-integrity.design.md",
+        "schemaVersion": 1,
+        "sha256": "dceb1f25b6a064bebc8fc9d39abdee63b0208802f3ba12fa8cacacdedfa9c2e0"
+      },
+      "sha256": "dceb1f25b6a064bebc8fc9d39abdee63b0208802f3ba12fa8cacacdedfa9c2e0"
+    },
+    {
+      "path": "docs/internal/product/capabilities/cli/work-management/evidence-continuity.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/a54cc63c45f50dcc4a1789ceac71969fb50c31fe54c7226cf07e0b2fd82d4a6f.bin",
+        "path": "docs/internal/product/capabilities/cli/work-management/evidence-continuity.design.md",
+        "schemaVersion": 1,
+        "sha256": "a54cc63c45f50dcc4a1789ceac71969fb50c31fe54c7226cf07e0b2fd82d4a6f"
+      },
+      "sha256": "a54cc63c45f50dcc4a1789ceac71969fb50c31fe54c7226cf07e0b2fd82d4a6f"
+    },
+    {
+      "path": "docs/internal/product/contracts/distribution/operational-safeguards.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/916fee969dfb5cbe3cb82363a0c235a74f1b6b6b80ddbe27f3402912e0fc072c.bin",
+        "path": "docs/internal/product/contracts/distribution/operational-safeguards.design.md",
+        "schemaVersion": 1,
+        "sha256": "916fee969dfb5cbe3cb82363a0c235a74f1b6b6b80ddbe27f3402912e0fc072c"
+      },
+      "sha256": "916fee969dfb5cbe3cb82363a0c235a74f1b6b6b80ddbe27f3402912e0fc072c"
+    },
+    {
+      "path": "docs/internal/product/contracts/framework/foundation-qualification.test-plan.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/ae68418d2b221f330bb9f0d841af58bb196e86c08ca12b6c6c98d15542e4b01f.bin",
+        "path": "docs/internal/product/contracts/framework/foundation-qualification.test-plan.md",
+        "schemaVersion": 1,
+        "sha256": "ae68418d2b221f330bb9f0d841af58bb196e86c08ca12b6c6c98d15542e4b01f"
+      },
+      "sha256": "ae68418d2b221f330bb9f0d841af58bb196e86c08ca12b6c6c98d15542e4b01f"
+    },
+    {
+      "path": "docs/internal/product/contracts/distribution/release-evolution.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/9b138d72f1c53747093a718f6d84a28e3e90558f98d3e56254b9ea203d2786f6.bin",
+        "path": "docs/internal/product/contracts/distribution/release-evolution.design.md",
+        "schemaVersion": 1,
+        "sha256": "9b138d72f1c53747093a718f6d84a28e3e90558f98d3e56254b9ea203d2786f6"
+      },
+      "sha256": "9b138d72f1c53747093a718f6d84a28e3e90558f98d3e56254b9ea203d2786f6"
+    },
+    {
+      "path": "docs/internal/product/capabilities/cli/work-management/external-tools.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/44e1f2f6febe2eadaa5f9e2234bc420f048aa7374448c84d1deab22675d1f006.bin",
+        "path": "docs/internal/product/capabilities/cli/work-management/external-tools.design.md",
+        "schemaVersion": 1,
+        "sha256": "44e1f2f6febe2eadaa5f9e2234bc420f048aa7374448c84d1deab22675d1f006"
+      },
+      "sha256": "44e1f2f6febe2eadaa5f9e2234bc420f048aa7374448c84d1deab22675d1f006"
+    },
+    {
+      "path": "docs/internal/philosophies/tooling.philosophy.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/84666857006b2b8d1a3c9ce8439d3513a5bba8efe6f6d439c804904428ac1ad1.bin",
+        "path": "docs/internal/philosophies/tooling.philosophy.md",
+        "schemaVersion": 1,
+        "sha256": "84666857006b2b8d1a3c9ce8439d3513a5bba8efe6f6d439c804904428ac1ad1"
+      },
+      "sha256": "84666857006b2b8d1a3c9ce8439d3513a5bba8efe6f6d439c804904428ac1ad1"
+    },
+    {
+      "path": "docs/internal/philosophies/stavel-governing.philosophy.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/287ebc8a79159a1e1f3109bcb3ddc6c059a1d04bed82d986afd0b230d01f645f.bin",
+        "path": "docs/internal/philosophies/stavel-governing.philosophy.md",
+        "schemaVersion": 1,
+        "sha256": "287ebc8a79159a1e1f3109bcb3ddc6c059a1d04bed82d986afd0b230d01f645f"
+      },
+      "sha256": "287ebc8a79159a1e1f3109bcb3ddc6c059a1d04bed82d986afd0b230d01f645f"
+    },
+    {
+      "path": "docs/internal/dev/project-profile.overview.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/b951b135e8e9e9dd783e052aa25b556f88c1348f4b3617a59f7466d650aefde5.bin",
+        "path": "docs/internal/dev/project-profile.overview.md",
+        "schemaVersion": 1,
+        "sha256": "b951b135e8e9e9dd783e052aa25b556f88c1348f4b3617a59f7466d650aefde5"
+      },
+      "sha256": "b951b135e8e9e9dd783e052aa25b556f88c1348f4b3617a59f7466d650aefde5"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/578cc2c707c5ce62e7c1381a38c4c9aceb4681933f27a5d864dd32af65dcfa64.bin",
+        "path": "CONTRIBUTING.md",
+        "schemaVersion": 1,
+        "sha256": "578cc2c707c5ce62e7c1381a38c4c9aceb4681933f27a5d864dd32af65dcfa64"
+      },
+      "sha256": "578cc2c707c5ce62e7c1381a38c4c9aceb4681933f27a5d864dd32af65dcfa64"
+    },
+    {
+      "path": "docs/internal/product/contracts/distribution/npm-release.design.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/c03f995451326022e9c881f30138624048e1155aa8050fb96aa8decd7d0d157f.bin",
+        "path": "docs/internal/product/contracts/distribution/npm-release.design.md",
+        "schemaVersion": 1,
+        "sha256": "c03f995451326022e9c881f30138624048e1155aa8050fb96aa8decd7d0d157f"
+      },
+      "sha256": "c03f995451326022e9c881f30138624048e1155aa8050fb96aa8decd7d0d157f"
+    },
+    {
+      "path": "docs/internal/templates/design/design.template.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/ebd10f1421296cb4fb375a2532e4260a7786041778c705a4e76a52a811212c6b.bin",
+        "path": "docs/internal/templates/design/design.template.md",
+        "schemaVersion": 1,
+        "sha256": "ebd10f1421296cb4fb375a2532e4260a7786041778c705a4e76a52a811212c6b"
+      },
+      "sha256": "ebd10f1421296cb4fb375a2532e4260a7786041778c705a4e76a52a811212c6b"
+    },
+    {
+      "path": "docs/internal/templates/execution/execution-plan.template.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/e242a73dd7fe5c73ee2df6ca223524b2c1e3691542c6d6449d8efbc6746d1e41.bin",
+        "path": "docs/internal/templates/execution/execution-plan.template.md",
+        "schemaVersion": 1,
+        "sha256": "e242a73dd7fe5c73ee2df6ca223524b2c1e3691542c6d6449d8efbc6746d1e41"
+      },
+      "sha256": "e242a73dd7fe5c73ee2df6ca223524b2c1e3691542c6d6449d8efbc6746d1e41"
+    },
+    {
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/successor-selection.execution-plan.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/ee773617cb0b97e2e6207d127a524bd064250407bf10e646499150d8b431b748.bin",
+        "path": "docs/internal/product/capabilities/skill/guided-workflows/successor-selection.execution-plan.md",
+        "schemaVersion": 1,
+        "sha256": "ee773617cb0b97e2e6207d127a524bd064250407bf10e646499150d8b431b748"
+      },
+      "sha256": "ee773617cb0b97e2e6207d127a524bd064250407bf10e646499150d8b431b748"
+    },
+    {
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.execution-plan.md",
+      "reference": {
+        "kind": "object",
+        "object": ".stavel-config/evidence/sha256/ca568fe60caf1b375f7c2dfebee124df4190028d91ebaebb69a54b25d82adda8.bin",
+        "path": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.execution-plan.md",
+        "schemaVersion": 1,
+        "sha256": "ca568fe60caf1b375f7c2dfebee124df4190028d91ebaebb69a54b25d82adda8"
+      },
+      "sha256": "ca568fe60caf1b375f7c2dfebee124df4190028d91ebaebb69a54b25d82adda8"
+    }
+  ],
+  "id": "engineering-foundation-successor",
+  "macro": "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation-successor/engineering-foundation-successor.macro-execution.md",
+  "ownerPath": "docs/internal/product/capabilities/skill/guided-workflows",
+  "plan": "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation-successor/engineering-foundation-successor.execution-plan.md",
+  "predecessor": "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation/packet.manifest.json",
+  "prerequisiteEvidence": {},
+  "review": {
+    "kind": "accepted-design",
+    "reference": {
+      "kind": "object",
+      "object": ".stavel-config/evidence/sha256/43928bc222a628d7a7f6b9050d325d0f332b1955d27d138abb506da4c34e7e36.bin",
+      "path": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.decision.md",
+      "schemaVersion": 1,
+      "sha256": "43928bc222a628d7a7f6b9050d325d0f332b1955d27d138abb506da4c34e7e36"
+    },
+    "sha256": "43928bc222a628d7a7f6b9050d325d0f332b1955d27d138abb506da4c34e7e36",
+    "source": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.decision.md"
+  },
+  "schemaVersion": 2,
+  "selection": {
+    "capabilityId": "skill",
+    "itemId": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4",
+    "registryFile": "docs/internal/work-index.json",
+    "statusFile": "docs/internal/product/capabilities/skill/skill.status.json"
+  },
+  "stories": []
+}

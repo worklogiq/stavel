@@ -6,10 +6,16 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-30
+updated: 2026-12-26
 -->
 
-The [dependency snapshot contract](dependency-snapshots.contract.md) owns current pre-publication package dependencies and the deferred registry-release boundary. [Capabilities](../../capabilities/index.md) consume that common delivery contract.
+The proposed [release evolution contract](release-evolution.design.md) connects
+packaged changes, repository decisions and adoption checks through release qualification.
+
+The [operational safeguards proposal](operational-safeguards.design.md) covers Windows
+startup, immutable distribution identity and independent repository controls.
+
+The [dependency contract](dependency-snapshots.contract.md) owns registry build inputs and historical snapshots. See [published mdcomposer qualification](published-mdcomposer.verification.md) for the acquisition change. [Capabilities](../../capabilities/index.md) consume that common delivery contract.
 
 The draft [npm release design](npm-release.design.md) specifies candidate artifacts, dependency decisions, checks, publication preflight and registry verification under the [first-release requirements](../framework/first-npm-release.requirements.md). It does not authorize publication.
 

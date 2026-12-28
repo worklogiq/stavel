@@ -12,7 +12,7 @@ import {
 import { stableId } from './artifact-catalog.service.js';
 import type { ArtifactOwner, ArtifactPreview } from './artifact.types.js';
 
-export function ownerMap(raw: ArtifactOwner[]): Map<string, ArtifactOwner> {
+export function ownerMap(raw: ArtifactOwner[], validated = false): Map<string, ArtifactOwner> {
   const result = new Map<string, ArtifactOwner>();
   for (const owner of raw) {
     if (
@@ -29,6 +29,11 @@ export function ownerMap(raw: ArtifactOwner[]): Map<string, ArtifactOwner> {
   // are checked by the preview rather than inventing exclusive .owner files.
   validateDestinations([...new Set(raw.map((item) => `${item.path}/.owner`))]);
   for (const owner of raw) {
+    if (
+      owner.role === 'feature' &&
+      (!owner.parent || result.get(owner.parent)?.role !== 'capability')
+    )
+      throw new Refused('feature requires a capability parent ' + owner.id);
     const seen = new Set([owner.id]);
     let current = owner;
     while (current.parent) {
@@ -41,7 +46,19 @@ export function ownerMap(raw: ArtifactOwner[]): Map<string, ArtifactOwner> {
         Object.values(current.canonical ?? {}).some(
           (name) => !Object.values(parent.canonical ?? {}).includes(name),
         );
-      if (!current.path.startsWith(`${parent.path}/`) && !distinctCanonical)
+      if (
+        !current.path.startsWith(`${parent.path}/`) &&
+        !distinctCanonical &&
+        !(
+          validated &&
+          current.role === 'feature' &&
+          (current.declaration ||
+            current.manifest ||
+            parent.alternateRoots?.some(
+              (p) => current.path === p || current.path.startsWith(p + '/'),
+            ))
+        )
+      )
         throw new Refused(`owner path is outside its semantic parent: ${current.id}`);
       current = parent;
     }

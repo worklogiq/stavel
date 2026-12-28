@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
+import { planDefectCapture } from '../idea/defect.service.js';
 import { planIdeaCapture } from '../idea/planning.service.js';
 import { applyPlan } from '../migration/migration.service.js';
 import { workOptionsForConfiguration } from '../work/configuration.service.js';
@@ -52,4 +53,28 @@ test('mapped framework roots also bound first native capture discovery', (t) => 
   assert.equal(report.state, 'ready', report.issues.join('; '));
   assert.equal(report.items.length, 1);
   assert(report.items[0].sourceFile.startsWith('engineering/governance/ideas/'));
+  const home = 'engineering/governance';
+  const template = path.join(root, home, 'templates/execution/defect.md');
+  fs.appendFileSync(template, '\nFollow local triage guidance.\n');
+  const options = {
+    root,
+    sourceRoot,
+    ownerId: 'product',
+    summary: 'A missing header',
+    observed: null,
+    expected: 'Always include a header',
+    source: 'user:test',
+    requestId: 'relocated',
+  };
+  const defect = planDefectCapture(options);
+  assert.equal(defect.state, 'preview', JSON.stringify(defect.questions));
+  assert.ok(defect.recordPath!.startsWith(home + '/dev/defects/'), defect.recordPath);
+  applyPlan(defect.plan!);
+  assert.match(
+    fs.readFileSync(path.join(root, defect.recordPath!), 'utf8'),
+    /Follow local triage guidance/,
+  );
+  assert.equal(readWork(work).items.length, 2);
+  fs.unlinkSync(template);
+  assert.throws(() => planDefectCapture({ ...options, requestId: 'absent' }), /missing/);
 });

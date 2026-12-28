@@ -23,6 +23,73 @@ const run = (args: string[]) =>
     },
   );
 
+test('nested pack selection and explicit upstream comparison keep unrelated local sources intact', (t) => {
+  const f = philosophyPlanningFixture(t);
+  const directory = 'standards/checks';
+  const sibling = { ...f.manifest, id: 'team.checks', documents: [f.manifest.documents[1]] };
+  const save = (version: string) => {
+    writePhilosophyFile(
+      f.packRoot,
+      directory + '/testing.md',
+      '# Tests\n\nRun independent verification ' + version + '.\n',
+    );
+    writePhilosophyFile(
+      f.packRoot,
+      directory + '/philosophy-pack.json',
+      JSON.stringify({ ...sibling, version }),
+    );
+    f.advance(version);
+  };
+  save('1.1.0');
+  const read = (...args: string[]) => {
+    const r = run(args);
+    assert.equal(r.status, 0, r.stderr || r.stdout);
+    return JSON.parse(r.stdout);
+  };
+  const inspect = ['inspect', '--source-root', f.packRoot, '--pack-dir'];
+  assert.equal(read(...inspect, directory).manifest.id, 'team.checks');
+  assert.equal(run([...inspect, '../unsafe']).status, 1);
+  const template = path.join(path.dirname(f.root), 'template.md');
+  fs.writeFileSync(template, f.options().selections[0].template!);
+  const args = () => [
+    '--target',
+    f.root,
+    '--source-root',
+    f.packRoot,
+    '--pack-dir',
+    directory,
+    '--repository',
+    'fixture/pack',
+    '--ref',
+    'HEAD',
+    '--revision',
+    f.options().source.revision,
+    '--instruction',
+    'user:fixture',
+  ];
+  read('adopt', ...args(), '--select', 'testing=checks.md', '--template', template, '--apply');
+  const lock = path.join(f.root, '.stavel-config/philosophies.lock.json');
+  const before = fs.readFileSync(lock);
+  save('1.2.0');
+  const upstream = path.join(path.dirname(f.root), 'upstream.json');
+  fs.writeFileSync(
+    upstream,
+    JSON.stringify({ packRoot: f.packRoot, source: { ...f.options().source, directory } }),
+  );
+  const status = ['status', '--target', f.root];
+  assert.equal(read(...status).upstream.state, 'unknown');
+  assert.equal(run([...status, '--upstream']).status, 1);
+  assert.equal(read(...status, '--upstream', '--input', upstream).upstream.state, 'compared');
+  assert.ok(read('update', ...args(), '--only', 'testing', '--preview').operations.length > 0);
+  assert.deepEqual(fs.readFileSync(lock), before);
+  fs.renameSync(f.packRoot, f.packRoot + '-offline');
+  const offline = run([...status, '--upstream', '--input', upstream]);
+  assert.equal(offline.status, 1);
+  assert.equal(JSON.parse(offline.stdout).upstream.state, 'unavailable');
+  assert.equal(read(...status).state, 'intact');
+  assert.deepEqual(fs.readFileSync(lock), before);
+});
+
 test('actual direct profile adoption previews and applies without a manually authored request file', (t) => {
   const f = philosophyPlanningFixture(t);
   f.manifest.profiles = [

@@ -7,6 +7,8 @@ import {
 import fs from 'node:fs';
 import path from 'node:path';
 import { TextDecoder } from 'node:util';
+import { resolveDocumentMetadata } from '../markdown/document-metadata.service.js';
+import { validatePackDirectory } from './manifest-validation.service.js';
 import {
   contained,
   digest,
@@ -105,9 +107,32 @@ function localLink(source: string, destination: string): string | null {
   return philosophyMarkdownPath(target, `link in ${source}`);
 }
 
-function validateDeclaredLinks(source: string, bytes: Buffer, closure: ReadonlySet<string>): void {
+function validateDeclaredLinks(
+  source: string,
+  bytes: Buffer,
+  closure: ReadonlySet<string>,
+  kindMappings?: Record<string, string>,
+): void {
   const content = bytes.toString('utf8');
-  const metadataErrors = validateMetadata(content).filter((item) => item.severity === 'error');
+  const metadata = resolveDocumentMetadata(content, source);
+  const suffix = source.split('/').at(-1)!.split('.').at(-2)!;
+  const kind =
+    kindMappings && Object.hasOwn(kindMappings, suffix) ? kindMappings[suffix] : undefined;
+  if (
+    kind !== undefined &&
+    (kind !== 'philosophy' || (metadata.data.kind !== undefined && metadata.data.kind !== kind))
+  )
+    throw new Refused('Contradictory philosophy kind mapping: ' + source);
+  const missingKind =
+    metadata.hasMetadata &&
+    metadata.exchangeMissing.length === 1 &&
+    metadata.exchangeMissing[0] === 'kind';
+  if (missingKind && !kind)
+    throw new Refused('Five-field guidance requires an explicit kind mapping: ' + source);
+  const metadataErrors = validateMetadata(
+    content,
+    missingKind && kind ? ['title', 'state', 'audience', 'owner', 'updated'] : [],
+  ).filter((item) => item.severity === 'error');
   if (metadataErrors.length)
     throw new Refused(
       `invalid philosophy pack metadata in ${source}: ${metadataErrors[0].message}`,
@@ -147,10 +172,27 @@ function validateComposition(
     );
 }
 
+export function packDirectory(repository: string, directory?: string) {
+  const root = targetRoot(repository);
+  if (directory === undefined) return root;
+  let here = root;
+  for (const piece of validatePackDirectory(directory).split('/')) {
+    const aliases = fs
+      .readdirSync(here)
+      .filter((p) => p.normalize('NFC').toLowerCase() === piece.toLowerCase());
+    if (aliases.length !== 1 || aliases[0] !== piece)
+      throw new Refused('Missing or ambiguous exact pack directory');
+    here = contained(here, piece);
+    if (!fs.statSync(here).isDirectory()) throw new Refused('Invalid pack directory');
+  }
+  return here;
+}
 export function inspectPhilosophyPack(
   options: PhilosophyPackInspectionOptions,
 ): PhilosophyPackInspection {
-  const root = targetRoot(options.root);
+  const root = packDirectory(options.root, options.directory);
+  if (fs.readdirSync(root).filter((p) => p.toLowerCase() === manifestName).length > 1)
+    throw new Refused('Ambiguous pack manifest name');
   const manifestBytes = exactFileBytes(root, manifestName);
   const manifest = validatePhilosophyPackManifest(parsedManifest(manifestBytes));
   const profileIds = new Set((manifest.profiles ?? []).map((item) => item.id));
@@ -181,7 +223,8 @@ export function inspectPhilosophyPack(
   const selectedNames = new Set<string>();
   for (const document of manifest.documents) {
     const closure = new Set([document.path, ...document.supportingDocuments]);
-    for (const name of closure) validateDeclaredLinks(name, sourceBytes.get(name)!, closure);
+    for (const name of closure)
+      validateDeclaredLinks(name, sourceBytes.get(name)!, closure, options.kindMappings);
     validateComposition(root, document, closure, sourceBytes);
     if (selectedIds.includes(document.id)) for (const name of closure) selectedNames.add(name);
   }

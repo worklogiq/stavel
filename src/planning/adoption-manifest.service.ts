@@ -1,5 +1,9 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { leanDelivery } from '../distribution/asset-delivery.service.js';
+import { releaseFile } from '../distribution/release-catalog.service.js';
+import { readCatalog } from '../distribution/release.service.js';
+import { bootstrapCoverage, bootstrapReceipt } from './bootstrap-coverage.service.js';
 import {
   digest,
   fileBytes,
@@ -88,35 +92,45 @@ export function recordAdoptionManifest(
     typeof routingHash === 'string' &&
     digest(routingBlocks[0]) === routingHash;
   const manifest = {
+    ...(priorManifest && Object.hasOwn(priorManifest, 'bootstrap')
+      ? { bootstrap: priorManifest.bootstrap }
+      : {}),
     product: 'stavel',
     format: leanDelivery(config) ? 3 : 2,
     ...(leanDelivery(config)
       ? {
           delivery_profile: 'lean',
           catalog_schema: distribution.catalog.schemaVersion,
-          repository_templates: Object.fromEntries(
-            [...repositoryTemplates].map((name) => [
-              name,
-              {
-                source: Object.entries(assets.catalogMapping).find(
-                  ([, target]) => target === name,
-                )?.[0],
-                seed_sha256:
-                  (
-                    priorManifest?.repository_templates as
-                      Record<string, { seed_sha256: string }> | undefined
-                  )?.[name]?.seed_sha256 ??
-                  digest(
-                    fileBytes(
-                      distribution.root,
-                      Object.entries(assets.catalogMapping).find(
-                        ([, target]) => target === name,
-                      )![0],
-                    )!,
-                  ),
-              },
-            ]),
-          ),
+          repository_templates: {
+            ...Object.fromEntries(
+              Object.entries(
+                (priorManifest?.repository_templates ?? {}) as Record<string, { source?: string }>,
+              ).filter(([, v]) => v.source === 'docs/internal/templates/design/story.template.md'),
+            ),
+            ...Object.fromEntries(
+              [...repositoryTemplates].map((name) => [
+                name,
+                {
+                  source: Object.entries(assets.catalogMapping).find(
+                    ([, target]) => target === name,
+                  )?.[0],
+                  seed_sha256:
+                    (
+                      priorManifest?.repository_templates as
+                        Record<string, { seed_sha256: string }> | undefined
+                    )?.[name]?.seed_sha256 ??
+                    digest(
+                      fileBytes(
+                        distribution.root,
+                        Object.entries(assets.catalogMapping).find(
+                          ([, target]) => target === name,
+                        )![0],
+                      )!,
+                    ),
+                },
+              ]),
+            ),
+          },
           retired_assets: {
             ...((priorManifest?.retired_assets as Record<string, unknown>) ?? {}),
             ...context.retiredAssets,
@@ -137,6 +151,19 @@ export function recordAdoptionManifest(
     decisions,
     files: installedFiles,
   };
+  if (
+    !priorManifest &&
+    track === 'greenfield' &&
+    context.mode === 'bootstrap' &&
+    context.resolved.kind === 'absent' &&
+    !context.inspection.files.length &&
+    (!fs.existsSync(root) || !fs.readdirSync(root).length) &&
+    distribution.catalog.assets.some((asset) => asset.source === releaseFile)
+  ) {
+    const { catalog, catalogDigest } = readCatalog(options.sourceRoot);
+    manifest.bootstrap = bootstrapReceipt(manifest, catalog, catalogDigest, options.answers);
+    context.bootstrap = bootstrapCoverage(manifest, catalog, catalogDigest);
+  }
   recordManifestPayload(desired, reasons, manifest);
   return manifest.profile_version;
 }

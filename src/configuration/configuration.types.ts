@@ -8,6 +8,9 @@ export interface AcceptedProfileConfiguration {
 }
 
 export interface ConfigurationOwner {
+  declaration?: import('../artifact/capability.types.js').CapabilityDeclaration;
+  manifest?: string;
+  alternateRoots?: string[];
   id: string;
   role: 'product' | 'capability' | 'feature' | 'contract-topic' | 'grouping';
   path: string;
@@ -73,6 +76,8 @@ export interface ResolvedRepositoryConfiguration {
   provenance: Record<string, ConfigurationOrigin>;
   inputs: Record<string, string | null>;
   decisions: ConfigurationDecision[];
+  decisionSchema?: 1 | 2;
+  reviewRef?: string;
   owners: ConfigurationOwner[];
   definitions: ConfigurationDefinitions;
   layout?: { baseline: string; topics: Record<string, string> };
@@ -89,6 +94,8 @@ export interface ResolvedRepositoryConfiguration {
 }
 
 export interface ResolveRepositoryConfigurationOptions {
+  /** Proposed configuration bytes for non-mutating evaluation only. */
+  preview?: ReadonlyMap<string, Buffer>;
   root: string;
   packagedBaseline: FrameworkConfig;
   packagedDefinitions?: ConfigurationDefinitions;

@@ -58,33 +58,21 @@ test('relevant story policy does not interrupt omitted or explicitly small scope
   assert.deepEqual(fs.readdirSync(selected.root).sort(), ['design.md', 'story.template.md']);
 });
 
-test('relevant substantial scope offers stories once and explicit selection settles it', (t) => {
-  const selected = { ...fixture(t, 'ask-when-relevant'), substantial: true };
-  const unanswered = planExecutionPacket(selected);
-  assert.equal(unanswered.state, 'input-required');
-  assert.match(unanswered.questions[0]!, /Generate local story/);
-  assert.equal(planExecutionPacket({ ...selected, stories: false }).manifest!.stories.length, 0);
-  const accepted = planExecutionPacket({ ...selected, stories: true });
-  assert.equal(accepted.state, 'preview');
-  assert.equal(accepted.manifest!.stories.length, 1);
-  assert.ok(
-    accepted.plan!.operations.some((operation) => operation.path === accepted.manifest!.stories[0]),
-  );
-});
-
-test('legacy ask still questions a small scope; always and never preserve scoped overrides', (t) => {
-  assert.equal(
-    planExecutionPacket({ ...fixture(t, 'ask'), substantial: false }).state,
-    'input-required',
-  );
-  for (const generation of ['always', 'never'] as const) {
-    const selected = fixture(t, generation);
-    assert.equal(
-      planExecutionPacket(selected).manifest!.stories.length,
-      generation === 'always' ? 1 : 0,
-    );
-    assert.equal(planExecutionPacket({ ...selected, stories: true }).manifest!.stories.length, 1);
-    assert.equal(planExecutionPacket({ ...selected, stories: false }).manifest!.stories.length, 0);
+test('retired story selection and supplied output content cannot create documents', (t) => {
+  for (const generation of ['ask', 'ask-when-relevant', 'always', 'never'] as const) {
+    const selected = { ...fixture(t, generation), substantial: true };
+    for (const explicit of [
+      { stories: true },
+      { storyContent: 'Draft' },
+      { stories: false, storyContent: '' },
+    ])
+      assert.throws(() => planExecutionPacket({ ...selected, ...explicit }), /retired/);
+    for (const stories of [undefined, false]) {
+      const request = () => planExecutionPacket({ ...selected, stories });
+      if (generation === 'always') assert.throws(request, /amend the always/);
+      else assert.deepEqual(request().manifest!.stories, []);
+    }
+    assert.deepEqual(fs.readdirSync(selected.root).sort(), ['design.md', 'story.template.md']);
   }
 });
 
@@ -128,7 +116,7 @@ test('invalid story or substantial selections refuse before packet generation', 
   );
   assert.throws(
     () => planExecutionPacket({ ...selected, stories: 'yes' as unknown as boolean }),
-    /story-generation decision/,
+    /generation is retired/,
   );
   assert.throws(
     () =>
@@ -140,4 +128,33 @@ test('invalid story or substantial selections refuse before packet generation', 
     /workflow.stories requires/,
   );
   assert.deepEqual(fs.readdirSync(selected.root).sort(), ['design.md', 'story.template.md']);
+});
+
+test('a supplied config cannot erase committed always policy', (t) => {
+  const selected = fixture(t, 'never');
+  fs.writeFileSync(
+    path.join(selected.root, 'stavel.config.json'),
+    JSON.stringify(fixture(t, 'always').config),
+  );
+  assert.throws(() => planExecutionPacket(selected), /always/);
+});
+
+test('logical scope cannot suppress destination retirement and vice versa', (t) => {
+  const selected = fixture(t, 'never');
+  const other = 'docs/example';
+  const scopes = [
+    { id: 'x', path: selected.ownerPath, configuration: fixture(t, 'always').config },
+    { id: 'y', path: other, configuration: selected.config },
+  ];
+  fs.writeFileSync(
+    path.join(selected.root, 'stavel.config.json'),
+    JSON.stringify({ schemaVersion: 1, workflow: { scopes } }),
+  );
+  for (const scope of ['x', 'y', 'missing', undefined])
+    assert.throws(() => planExecutionPacket({ ...selected, scope }), /always/);
+  assert.throws(() => planExecutionPacket({ ...selected, ownerPath: other, scope: 'x' }), /always/);
+  assert.deepEqual(
+    planExecutionPacket({ ...selected, ownerPath: other, scope: 'y' }).manifest!.stories,
+    [],
+  );
 });

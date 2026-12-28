@@ -1,6 +1,6 @@
 import { Refused, fileBytes } from '../filesystem/filesystem.service.js';
 import type { MutationChange } from '../effects/effects.types.js';
-import { validateWorkDependencies } from './markdown-dependencies.service.js';
+import { validateWorkDependencies, requireNewType } from './markdown-dependencies.service.js';
 import { parseMarkdownWork } from './markdown-record.service.js';
 import { deriveMarkdownWorkItem } from './markdown-reader.service.js';
 import type { WorkOptions, WorkReport } from './work.types.js';
@@ -39,6 +39,14 @@ export function validateMarkdownProjection(
     });
   }
   validateWorkDependencies(prospective);
+  for (const projected of prospective.items) {
+    const prior = report.items.find(
+      (e) => e.item.id === projected.item.id && e.capabilityId === projected.capabilityId,
+    );
+    if (!prior) requireNewType(projected.item, report);
+    else if (prior.item.workType !== projected.item.workType)
+      throw new Refused('projected migration cannot change workType');
+  }
   for (const original of report.items)
     if (
       !prospective.items.some(

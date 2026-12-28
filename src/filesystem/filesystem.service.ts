@@ -182,7 +182,12 @@ export function repositoryPathVisible(name: string): boolean {
 }
 
 /** Read the working tree, including untracked files, without entering Git-ignored trees. */
-export function repositoryFiles(root: string, roots?: string[]): string[] {
+export function repositoryFiles(
+  root: string,
+  roots?: string[],
+  requireComplete = false,
+  requireFile?: (name: string) => boolean,
+): string[] {
   const scopes = roots?.map(relativeName);
   if (scopes?.length === 0) return [];
   let ancestor = path.resolve(root);
@@ -211,6 +216,7 @@ export function repositoryFiles(root: string, roots?: string[]): string[] {
       root,
       '--literal-pathspecs',
       'ls-files',
+      ...(requireComplete ? ['-t'] : []),
       '--cached',
       '--others',
       '--exclude-standard',
@@ -234,18 +240,27 @@ export function repositoryFiles(root: string, roots?: string[]): string[] {
     );
 
   const output: string[] = [];
-  for (const name of new Set(inventory.stdout.split('\0').filter(Boolean))) {
+  for (const row of new Set(inventory.stdout.split('\0').filter(Boolean))) {
+    const name = requireComplete ? row.slice(2) : row;
     if (!repositoryPathVisible(name)) continue;
+    if (requireComplete && !/^[H?] /.test(row))
+      throw new Refused('Incomplete repository inventory (sparse or unmerged): ' + name);
     const absolute = contained(root, name);
     let stat: fs.Stats;
     try {
       stat = fs.lstatSync(absolute);
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue; // A tracked deletion is not a scan input.
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+        if (requireFile?.(name))
+          throw new Refused('Incomplete repository inventory (missing tracked source): ' + name);
+        continue;
+      }
       throw new Refused(`cannot inspect file ${name}: ${(error as Error).message}`);
     }
     if (stat.isSymbolicLink()) throw new Refused(`source asset is a symlink or junction: ${name}`);
     if (stat.isFile()) output.push(name);
+    else if (requireFile?.(name))
+      throw new Refused('Incomplete repository inventory (expected file): ' + name);
   }
   return output.sort((a, b) => a.localeCompare(b, 'en'));
 }

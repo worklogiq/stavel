@@ -1,3 +1,8 @@
+import { editDocumentMetadata } from '../markdown/metadata-edit.service.js';
+import {
+  requireAuthority,
+  resolveDocumentMetadata,
+} from '../markdown/document-metadata.service.js';
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
@@ -7,13 +12,11 @@ import {
   contained,
   digest,
   fileBytes,
-  fileHash,
   jsonText,
   relativeName,
   targetRoot,
 } from '../filesystem/filesystem.service.js';
 import { loadManifest } from '../inspection/manifest.service.js';
-import { applyPlan } from '../migration/migration.service.js';
 import { documentFilename } from '../naming/naming.service.js';
 import type {
   CreateTrackedIssueOptions,
@@ -29,6 +32,9 @@ export type {
   IssueDraft,
   IssueTrackingPolicy,
 } from './issue-tracking.types.js';
+
+import { normalizeReference } from './association-identity.service.js';
+import { projectAssociations } from './association-projection.service.js';
 
 export function validateExternalReferences(value: unknown): ExternalIssueReference[] {
   if (!Array.isArray(value)) throw new Refused('external references must be an array');
@@ -56,7 +62,11 @@ export function validateExternalReferences(value: unknown): ExternalIssueReferen
     }
     if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password)
       throw new Refused('external references require HTTP(S) URLs without credentials');
-    const identity = `${entry.provider}\0${entry.id}`;
+    const { relationship: _relationship, ...ref } = entry;
+    const identity =
+      entry.provider === 'github' || /github\.com/i.test(entry.url)
+        ? normalizeReference(ref).key
+        : jsonText([entry.provider, url.origin, entry.id]);
     if (identities.has(identity)) throw new Refused('duplicate external issue identity');
     identities.add(identity);
     return { ...entry };
@@ -86,8 +96,7 @@ export function prepareIssueDraft(options: PrepareIssueDraftOptions) {
   });
   const configured = resolution.config.workflow?.issueTracking as
     Record<string, IssueTrackingPolicy> | undefined;
-  if (configured && Object.keys(configured).some((key) => !['idea', 'task'].includes(key)))
-    throw new Refused('issueTracking accepts independent idea and task policies');
+  // Named bindings do not turn the legacy draft operation into dispatch authority.
   const policy = configured?.[options.workflow];
   if (!policy || policy.enabled === undefined)
     return {
@@ -106,7 +115,9 @@ export function prepareIssueDraft(options: PrepareIssueDraftOptions) {
     };
   if (
     typeof policy.enabled !== 'boolean' ||
-    Object.keys(policy).some((key) => !['enabled', 'provider', 'project', 'template'].includes(key))
+    Object.keys(policy).some(
+      (key) => !['enabled', 'provider', 'project', 'template', 'destinations'].includes(key),
+    )
   )
     throw new Refused('invalid issue tracking policy');
   if (!policy.enabled) return { state: 'disabled' as const, enabled: false, questions: [] };
@@ -146,10 +157,14 @@ export function prepareIssueDraft(options: PrepareIssueDraftOptions) {
     REQUEST_ID: options.requestId,
     PROJECT: policy.project,
   };
-  const body = bytes
-    .toString('utf8')
-    .replace(/<!-- mdcomposer:meta[\s\S]*?-->\s*/, '')
-    .replace(/\{\{([A-Z_]+)\}\}/g, (token, key) => values[key] ?? token);
+  const template = bytes.toString('utf8');
+  const metadata = resolveDocumentMetadata(template, templateName, resolution.config.documentation);
+  requireAuthority(metadata);
+  const body = (
+    metadata.format === 'comment'
+      ? template.replace(/<!-- mdcomposer:meta[\s\S]*?-->\s*/, '')
+      : template
+  ).replace(/\{\{([A-Z_]+)\}\}/g, (token, key) => values[key] ?? token);
   if (/\{\{[^}]+\}\}/.test(body)) throw new Refused('issue template has unresolved fields');
   return {
     state: 'ready' as const,
@@ -162,7 +177,7 @@ export function prepareIssueDraft(options: PrepareIssueDraftOptions) {
   };
 }
 
-/** Transport is an explicit host boundary. A pending receipt refuses replay after uncertainty. */
+/** Read historical receipts. This callback contract cannot attest a durable dispatch claim. */
 export async function createTrackedIssue(options: CreateTrackedIssueOptions) {
   const root = targetRoot(options.root);
   if (options.authorization.confirmed !== true || !options.authorization.source?.trim())
@@ -195,31 +210,9 @@ export async function createTrackedIssue(options: CreateTrackedIssueOptions) {
       );
     return validateExternalReferences([receipt.reference])[0];
   }
-  const write = (receipt: unknown, expected: string | null) =>
-    applyPlan(
-      mutationPlan({
-        root,
-        inputs: { [name]: expected },
-        alignment: { confirmed: true, instruction: options.authorization.source },
-        changes: [
-          {
-            path: name,
-            content: jsonText(receipt),
-            reason:
-              'Record explicitly authorized external issue outcome without replaying uncertain requests',
-          },
-        ],
-      }),
-    );
-  const pending = { schemaVersion: 1, state: 'pending', fingerprint };
-  write(pending, null);
-  const reference = validateExternalReferences([await options.create(options.draft)])[0];
-  if (reference.provider !== options.draft.provider)
-    throw new Refused(
-      'provider response identity differs; pending receipt retained for reconciliation',
-    );
-  write({ schemaVersion: 1, state: 'complete', fingerprint, reference }, digest(jsonText(pending)));
-  return reference;
+  throw new Refused(
+    'new issue creation requires a designated protected writer; use tracking export',
+  );
 }
 
 /** Resolve an uncertain request only from explicitly supplied provider evidence. No create/retry. */
@@ -291,6 +284,9 @@ export function planExternalReferences(options: ExternalReferencesOptions) {
       'updated',
       'acceptance',
       'tracker',
+      'associationReview',
+      'associations',
+      'tombstones',
       '__proto__',
       'prototype',
       'constructor',
@@ -303,33 +299,38 @@ export function planExternalReferences(options: ExternalReferencesOptions) {
   const bytes = fileBytes(root, name);
   if (!bytes || !name.endsWith('.md')) throw new Refused('select an existing Markdown document');
   const content = bytes.toString('utf8');
-  const matches = [...content.matchAll(/<!-- mdcomposer:meta\r?\n([\s\S]*?)-->/g)];
-  if (matches.length !== 1)
+  if (!Buffer.from(content).equals(bytes))
+    throw new Refused('Metadata amendment requires valid UTF-8.');
+  const distribution = locateDistribution();
+  const resolution = resolveRepositoryConfiguration({
+    root,
+    packagedBaseline: distribution.config,
+    packagedDefinitions: packagedConfigurationDefinitions(distribution),
+  });
+  const docs = resolution.config.documentation;
+  const record = resolveDocumentMetadata(content, name, docs);
+  if (record.format !== 'comment' || record.issues.some((m) => m.startsWith('Multiple mdcomposer')))
     throw new Refused('external reference amendment requires exactly one comment metadata block');
-  const match = matches[0];
-  const newline = match[0].includes('\r\n') ? '\r\n' : '\n';
-  const lines = match[1].split(/\r?\n/);
-  const fieldPattern = new RegExp(`^${field}:`);
-  const positions = lines.flatMap((line, index) => (fieldPattern.test(line) ? [index] : []));
-  if (positions.length > 1)
-    throw new Refused('duplicate external reference field; resolve metadata before amendment');
-  if (positions.length) {
-    const start = positions[0];
-    let end = start + 1;
-    while (end < lines.length && (/^[ \t]+\S/.test(lines[end]) || !lines[end].trim())) end++;
-    lines.splice(start, end - start, `${field}: ${JSON.stringify(references)}`);
-  } else {
-    if (lines.at(-1) === '') lines.pop();
-    lines.push(`${field}: ${JSON.stringify(references)}`);
-  }
-  const body = lines.join(newline);
-  const block = `<!-- mdcomposer:meta${newline}${body}${body.endsWith(newline) ? '' : newline}-->`;
-  const after =
-    content.slice(0, match.index) + block + content.slice(match.index + match[0].length);
+  if (record.issues.some((m) => /unique/i.test(m))) throw new Refused('duplicate metadata field');
+  requireAuthority(record);
+  if (
+    [record.acceptanceField, docs?.metadata?.acceptedRequires, docs?.metadata?.activeRequires].some(
+      (key) => typeof key === 'string' && key.split('.')[0] === field,
+    )
+  )
+    throw new Refused('External references cannot replace authority.');
+  const { native, managedSources, context } = projectAssociations({ root });
+  if (managedSources.has(name) && context.fields.includes(field))
+    throw new Refused('managed association source requires reviewed work association operation');
+  const after = editDocumentMetadata(content, { [field]: references }, docs);
   return mutationPlan({
     root,
     alignment: { confirmed: true, instruction: options.source },
-    inputs: { [name]: fileHash(root, name) },
+    inputs: {
+      ...resolution.inputs,
+      ...Object.fromEntries(native.sources.map((entry) => [entry.path, entry.sha256])),
+      [name]: digest(bytes),
+    },
     changes: [
       {
         path: name,

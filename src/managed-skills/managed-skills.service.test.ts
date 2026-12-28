@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { assembleSkillExport } from '../export/assembly.service.js';
@@ -12,14 +11,10 @@ import { planDigest } from '../planning/plan-digest.service.js';
 import { planManagedSkillChoices, readManagedSkillChoices } from './choices.service.js';
 import { inspectManagedSkills } from './inspection.service.js';
 import { applyManagedSkills } from './managed-skills.service.js';
-import type { ManagedSkillsOptions, ManagedSkillsPlan } from './managed-skills.types.js';
-import { planManagedSkills } from './planning.service.js';
+import type { ManagedSkillsPlan } from './managed-skills.types.js';
 import { readManagedSkillsRecovery, recoverManagedSkills } from './recovery.service.js';
 
-const alignment = {
-  confirmed: true,
-  instruction: 'Install and maintain only the selected isolated fixture hosts.',
-};
+import { fixture, write, snapshot, plan, alignment } from './managed-skills.fixture.js';
 if (process.env.STAVEL_MANAGED_CORE_CRASH_PLAN) {
   const wrapper = JSON.parse(
     fs.readFileSync(process.env.STAVEL_MANAGED_CORE_CRASH_PLAN, 'utf8'),
@@ -31,73 +26,6 @@ if (process.env.STAVEL_MANAGED_CORE_CRASH_PLAN) {
   };
   applyManagedSkills(wrapper);
   process.exit(87);
-}
-function write(root: string, name: string, bytes: string): void {
-  const file = path.join(root, name);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, bytes);
-}
-function fixture(t: {
-  after(fn: () => void): void;
-}): ManagedSkillsOptions & { sourceRoot: string; userHome: string } {
-  const directory = fs.realpathSync.native(
-    fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-managed-')),
-  );
-  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
-  const sourceRoot = path.join(directory, 'source');
-  const userHome = path.join(directory, 'home');
-  const files = {
-    'config/assets.catalog.json': JSON.stringify({
-      product: 'stavel',
-      schemaVersion: 1,
-      assets: [
-        { source: 'docs/example.guide.md', target: 'docs/example.guide.md', role: 'documentation' },
-        {
-          source: 'runtime/git-hook.cjs',
-          target: '.stavel/git-hook.cjs',
-          role: 'git-hook-runtime',
-        },
-      ],
-      skill: { source: 'skills/stavel' },
-    }),
-    'config/default.profile.json': JSON.stringify({ schemaVersion: 1, id: 'fixture', version: 3 }),
-    'config/decisions.catalog.json': JSON.stringify({ schemaVersion: 1, questions: [] }),
-    VERSION: '1.0.0\n',
-    LICENSE: 'MIT fixture license\n',
-    'docs/example.guide.md': '# Portable guide\n',
-    'runtime/git-hook.cjs': 'hook fixture\n',
-    'skills/stavel/SKILL.md': '---\nname: stavel\ndescription: Fixture skill\n---\n# Skill\n',
-    'skills/stavel/agents/openai.yaml': 'display_name: Fixture\n',
-    'dist/stavel.cli.cjs': '/* bundled matching CLI */\n',
-    'dist/stavel.git-hook.cjs': '/* matching Git runtime */\n',
-    'dist/mdcomposer.cli.cjs': '/* bundled Markdown CLI */\n',
-    'dist/runtime.LEGAL.txt': 'Dependency license\n',
-    'dist/THIRD-PARTY-NOTICES.txt': 'Dependency notices\n',
-  };
-  for (const [name, bytes] of Object.entries(files)) write(sourceRoot, name, bytes);
-  return { sourceRoot, userHome, hosts: ['codex', 'claude-code'] };
-}
-function snapshot(root: string): Record<string, string> {
-  const result: Record<string, string> = {};
-  const visit = (directory: string) => {
-    for (const item of fs.readdirSync(directory, { withFileTypes: true })) {
-      const full = path.join(directory, item.name),
-        name = path.relative(root, full).replace(/\\/g, '/');
-      if (item.isDirectory()) {
-        result[`${name}/`] = 'directory';
-        visit(full);
-      } else result[name] = fs.readFileSync(full).toString('base64');
-    }
-  };
-  if (fs.existsSync(root)) visit(root);
-  return result;
-}
-function plan(
-  options: ManagedSkillsOptions,
-  operation: 'install' | 'update' | 'remove' = 'install',
-  extras: { saveChoices?: boolean; allowDowngrade?: boolean } = {},
-): ManagedSkillsPlan {
-  return planManagedSkills({ ...options, operation, alignment, ...extras });
 }
 function reseal(wrapper: ManagedSkillsPlan): void {
   wrapper.plan.id = planDigest(wrapper.plan);
@@ -120,6 +48,7 @@ test('complete assembly is shared with export and has verifiable catalog/runtime
     assert.ok(bytes.equals(fs.readFileSync(path.join(output, name))), name);
   for (const name of [
     'scripts/stavel.cli.cjs',
+    'scripts/stavel.runtime.cjs',
     'scripts/stavel.git-hook.cjs',
     'scripts/mdcomposer.cli.cjs',
     'scripts/runtime.LEGAL.txt',

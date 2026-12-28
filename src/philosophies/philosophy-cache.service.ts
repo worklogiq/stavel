@@ -1,6 +1,7 @@
 import { jsonText, Refused, contained, digest } from '../filesystem/filesystem.service.js';
 import { validatePhilosophyPackManifest } from './manifest-validation.service.js';
-import { requiredPhilosophyBytes } from './philosophy-lock.service.js';
+import { requiredPhilosophyBytes, pinFor } from './philosophy-lock.service.js';
+import { checkPublisher } from './philosophy-source.service.js';
 import type { LockedPhilosophyPack, LockedPhilosophyProfile } from './philosophy-planning.types.js';
 
 export class PhilosophyCacheError extends Refused {
@@ -38,6 +39,42 @@ function cacheBytes(
 }
 
 export function readAcceptedPhilosophyCache(root: string, pack: LockedPhilosophyPack) {
+  const groups = [pack, ...(pack.retained ?? [])].map((pin) =>
+    readGroup(root, {
+      ...pin,
+      id: pack.id,
+      selections: pack.selections.filter((s) => pinFor(pack, s.id) === pin),
+    }),
+  );
+  const documents = pack.selections.map((s) => {
+    const index = [pack, ...(pack.retained ?? [])].indexOf(pinFor(pack, s.id));
+    return groups[index].manifest.documents.find((d) => d.id === s.id)!;
+  });
+  const inputs: Record<string, string | null> = {};
+  for (const g of groups) Object.assign(inputs, g.inputs);
+  if (pack.selectionProfile) {
+    const pin = pack.selectionProfile,
+      name = pin.cachePath + '/philosophy-pack.json';
+    const selection = validatePhilosophyPackManifest(
+      JSON.parse(
+        cacheBytes(root, name, pin.manifestSha256)
+          .toString()
+          .replace(/^\uFEFF/, ''),
+      ),
+    );
+    checkPublisher(selection.guidance?.publisher, pin.source);
+    if (
+      selection.id !== pack.id ||
+      selection.version !== pin.version ||
+      !selection.selectionProfiles?.some((p) => p.id === pin.id)
+    )
+      throw new Refused('Invalid locked selection profile');
+    inputs[name] = pin.manifestSha256;
+  }
+  return { manifest: { ...groups[0].manifest, documents }, inputs };
+}
+
+function readGroup(root: string, pack: LockedPhilosophyPack) {
   const manifestName = `${pack.cachePath}/philosophy-pack.json`;
   const manifestBytes = cacheBytes(root, manifestName, pack.manifestSha256);
   let value: unknown;
@@ -56,6 +93,7 @@ export function readAcceptedPhilosophyCache(root: string, pack: LockedPhilosophy
       );
     }
   })();
+  checkPublisher(manifest.guidance?.publisher, pack.source);
   if (manifest.id !== pack.id || manifest.version !== pack.version)
     throw new PhilosophyCacheError(
       manifestName,
@@ -113,5 +151,10 @@ export function readAcceptedPhilosophyProfile(
   const selected = manifest.profiles?.find((item) => item.id === profile.id);
   if (!selected)
     throw new PhilosophyCacheError(name, 'locked profile is absent from cached manifest');
-  return { configuration: selected.configuration, inputs: { [name]: profile.manifestSha256 } };
+  checkPublisher(manifest.guidance?.publisher, profile.source);
+  return {
+    configuration: selected.configuration,
+    requires: selected.requires,
+    inputs: { [name]: profile.manifestSha256 },
+  };
 }

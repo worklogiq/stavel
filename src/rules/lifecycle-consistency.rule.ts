@@ -1,4 +1,4 @@
-import { parseMetadata } from '@worklogiq/mdcomposer';
+import { resolveDocumentMetadata } from '../markdown/document-metadata.service.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { RuleModule } from './policy.types.js';
@@ -35,7 +35,11 @@ export const lifecycleConsistencyRule: RuleModule = {
     return files.flatMap((file) => {
       if (!file.endsWith('.md') || /(?:^|[\\/])templates[\\/]/.test(file)) return [];
       const text = fs.readFileSync(file, 'utf8');
-      const metadata = parseMetadata(text).data;
+      const metadata = resolveDocumentMetadata(
+        text,
+        path.relative(context.root, file).split(path.sep).join('/'),
+        context.config.documentation,
+      ).data;
       if (!kinds.includes(String(metadata.kind ?? ''))) return [];
       const state = String(metadata.state ?? '');
       const visible = text.replace(/^\s*(`{3,}|~{3,}).*\r?\n[\s\S]*?^\s*\1\s*$/gm, '');

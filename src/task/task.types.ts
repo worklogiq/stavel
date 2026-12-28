@@ -8,7 +8,8 @@ export interface TaskCaptureOptions extends Omit<IdeaCaptureOptions, 'captureKin
 export type TaskPromotionOptions = {
   root: string;
   sourceRoot?: string;
-  capabilityId: string;
+  scope?: string;
+  capabilityId?: string;
   itemId: string;
   outcome: string;
   acceptance: string[];

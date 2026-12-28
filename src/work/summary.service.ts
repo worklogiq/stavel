@@ -1,3 +1,4 @@
+import { assessWork, taskVerification } from './assessment.service.js';
 import { Refused } from '../filesystem/filesystem.service.js';
 import { ownerReference } from './references.service.js';
 import type { WorkReport, WorkSummary, WorkSummaryItem } from './work.types.js';
@@ -28,11 +29,10 @@ export function summarizeWork(report: WorkReport): WorkSummary {
   };
   for (const { capabilityId, sourceFile, item } of report.items) {
     statuses.set(item.status, (statuses.get(item.status) ?? 0) + 1);
-    if (item.status === 'completed' || item.status === 'cancelled') {
-      summary.counts[item.status]++;
-      continue;
-    }
     const entry: WorkSummaryItem = {
+      ...(item.workType === 'task' && item.verification !== undefined
+        ? { checks: taskVerification(item.verification) }
+        : {}),
       capabilityId,
       sourceFile,
       id: item.id,
@@ -51,7 +51,22 @@ export function summarizeWork(report: WorkReport): WorkSummary {
         ? { completedSlices: item.completedSlices, totalSlices: item.totalSlices }
         : {}),
     };
-    (item.workType === 'idea' ? summary.ideas : summary.initiatives).push(entry);
+    if (item.status === 'completed' || item.status === 'cancelled') {
+      summary.counts[item.status]++;
+      if (item.status === 'completed' && item.workType === 'task') {
+        const { completion, findings, residual } = assessWork(report.target, capabilityId, item);
+        (summary.completedTasks ??= []).push({
+          ...entry,
+          completion: completion!,
+          findings,
+          residual,
+          verification: item.verification,
+        });
+      }
+      continue;
+    }
+    if (item.workType === 'defect') (summary.defects ??= []).push(entry);
+    else (item.workType === 'idea' ? summary.ideas : summary.initiatives).push(entry);
   }
   const sort = (a: WorkSummaryItem, b: WorkSummaryItem): number =>
     a.capabilityId.localeCompare(b.capabilityId, 'en') || a.id.localeCompare(b.id, 'en');
@@ -60,6 +75,8 @@ export function summarizeWork(report: WorkReport): WorkSummary {
   summary.byStatus = Object.fromEntries([...statuses].sort(([a], [b]) => a.localeCompare(b, 'en')));
   summary.counts.initiatives = summary.initiatives.length;
   summary.counts.ideas = summary.ideas.length;
-  summary.counts.open = summary.counts.initiatives + summary.counts.ideas;
+  if (summary.defects) summary.counts.defects = summary.defects.sort(sort).length;
+  summary.counts.open =
+    summary.counts.initiatives + summary.counts.ideas + (summary.counts.defects ?? 0);
   return summary;
 }

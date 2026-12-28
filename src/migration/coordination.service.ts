@@ -44,7 +44,16 @@ export function migrationLock(
   }
   fs.writeFileSync(
     name,
-    jsonText({ schemaVersion: 1, kind: 'migration', planId: plan.id, journal, pid: process.pid }),
+    jsonText({
+      schemaVersion: 1,
+      kind: 'migration',
+      planId: plan.id,
+      journal,
+      pid: process.pid,
+      ...(plan.operations.some((op) => op.path === '.stavel-config/activation.json')
+        ? { promotion: true }
+        : {}),
+    }),
     { flag: 'wx' },
   );
 }

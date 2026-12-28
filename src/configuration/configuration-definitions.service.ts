@@ -1,3 +1,4 @@
+import { historicalDefinitions } from './retired-story.service.js';
 import { Refused, fileBytes } from '../filesystem/filesystem.service.js';
 import type { Distribution, FrameworkConfig } from '../framework.types.js';
 
@@ -163,7 +164,11 @@ export function amend(
     ids.add(amendment.id);
     touched.add(key);
     const records = (definitions[amendment.collection] ??= {});
-    const existing = records[amendment.target];
+    const existing =
+      records[amendment.target] ??
+      (historicalDefinitions[amendment.collection]?.includes(amendment.target)
+        ? { id: amendment.target, version: 1, required: false }
+        : undefined);
     if (amendment.action === 'add' ? Boolean(existing) : !existing)
       throw new Refused(
         `amendment target ${amendment.action === 'add' ? 'already exists' : 'was removed or is missing'}: ${key}`,

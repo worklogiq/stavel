@@ -6,7 +6,7 @@ kind: "policy"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-12-05"
+updated: 2026-12-28
 acceptance: "user:2026-12-05:refine-stavel-architecture"
 -->
 
@@ -34,7 +34,9 @@ IDEA is a lightweight native capture posture before deeper work: preserve the th
 | 5 Verification | Requirement-level evidence and residual limitations | REVIEW |
 | 6 Close and handoff | Current docs, truthful status/evidence, open work and appropriate archive | CLOSE through REVIEW |
 
-EXPERIMENT can be standalone learning/POC work or support another phase. EXPLORE can begin with a story or an open problem. DESIGN turns that evidence into design docs; PLAN sets up execution from the selected design, including optional story outputs. EXECUTE performs the work. VIBE combines the applicable activities in short loops while preserving philosophies and durable records. A single authorized task can cover explicit transitions without collapsing these responsibilities or requiring a separate user invocation for every phase.
+EXPERIMENT can be standalone learning/POC work or support another phase. EXPLORE can begin with a story or an open problem. DESIGN turns that evidence into design docs; PLAN sets up execution from the selected design, with dependencies and acceptance checks. EXECUTE performs the work. VIBE combines the applicable activities in short loops while preserving philosophies and durable records. A single authorized task can cover explicit transitions without collapsing these responsibilities or requiring a separate user invocation for every phase.
+
+The approved retirement of native story output supersedes earlier guidance permitting optional stories in PLAN. Preserve supplied stories as inputs and historical packet members as evidence. Do not generate or maintain native stories. Apply the [compatibility rules](../dev/story-workflow.guide.md) to older configurations and interrupted work.
 
 ## Match the packet to the work
 
@@ -46,6 +48,8 @@ EXPERIMENT can be standalone learning/POC work or support another phase. EXPLORE
 The task can authorize implementing an already clear requirement; explicit acceptance does not require asking the same permission again. Resolve decisions only at the boundary where they materially change the contract.
 
 ## Completion
+
+The engineering report and the user's local TASK status answer different questions. A passing user-requested [TASK review](prompts/review.prompt.md#native-task-completion) includes completion. Explicit direction to mark it done ends tracking even with outstanding requirements. Neither decision changes actual checks, packet progress or external authority.
 
 Use `COMPLETE`, `PARTIAL`, or `BLOCKED` with evidence, affected scope, and next actions. Complete means all in-scope requirements are satisfied to the agreed standard. Partial means useful work landed with gaps. Blocked names the dependent decision or unavailable prerequisite. A blocked slice does not prevent independent authorized work.
 

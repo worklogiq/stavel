@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
-import { mkdirSync, existsSync, copyFileSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -23,17 +24,23 @@ const requiredNotice = (file) => {
   return text;
 };
 const markdownNotices = requiredNotice(path.join(markdownDist, 'THIRD-PARTY-NOTICES.txt'));
+const markdownLicense = requiredNotice(path.join(markdownDist, '..', 'LICENSE'));
 const typescriptRoot = path.dirname(require.resolve('typescript/package.json'));
 const typescriptLicense = requiredNotice(path.join(typescriptRoot, 'LICENSE.txt'));
 const typescriptNotices = requiredNotice(path.join(typescriptRoot, 'ThirdPartyNoticeText.txt'));
 const notices =
   'Stavel bundles third-party software. Original licenses follow.\n\n' +
+  '@worklogiq/mdcomposer\n\n' +
+  markdownLicense +
+  '\n\n' +
   markdownNotices +
   '\n\nTypeScript (Microsoft Corporation), Apache License 2.0\n\n' +
   typescriptLicense +
   '\n\nTypeScript third-party notices\n\n' +
   typescriptNotices;
 
+const markdownHelper = readFileSync(path.join(markdownDist, 'mdcomposer.cli.cjs'));
+const helperDigest = createHash('sha256').update(markdownHelper).digest('hex');
 mkdirSync('dist', { recursive: true });
 const entries = [
   ['src/index.ts', 'dist/index'],
@@ -65,7 +72,7 @@ for (const [entry, output] of entries) {
 // bytes compact while preserving diagnostic function names, licenses and source maps.
 await build({
   entryPoints: ['src/cli/stavel.cli.ts'],
-  outfile: 'dist/stavel.cli.cjs',
+  outfile: 'dist/stavel.runtime.cjs',
   bundle: true,
   minify: true,
   keepNames: true,
@@ -75,8 +82,24 @@ await build({
   format: 'cjs',
   sourcemap: true,
   plugins: [markdownDependency],
-  define: { 'import.meta.url': 'undefined' },
+  define: {
+    'import.meta.url': 'undefined',
+    STAVEL_MDCOMPOSER_SHA256: JSON.stringify(helperDigest),
+  },
 });
+const engine = JSON.parse(readFileSync('package.json', 'utf8')).engines.node;
+if (!/^>=\d+\.\d+\.\d+$/.test(engine)) throw new Error('Expected a numeric Node engine floor');
+writeFileSync(
+  'dist/stavel.cli.cjs',
+  readFileSync('scripts/entry.cli.cjs', 'utf8')
+    .replace('__STAVEL_ENGINE__', engine)
+    .replace('__STAVEL_HELPER__', helperDigest)
+    .replace(
+      '__STAVEL_RUNTIME__',
+      createHash('sha256').update(readFileSync('dist/stavel.runtime.cjs')).digest('hex'),
+    ),
+  { mode: 0o755 },
+);
 await build({
   entryPoints: ['src/cli/git-hook.cli.ts'],
   outfile: 'dist/stavel.git-hook.cjs',
@@ -97,5 +120,5 @@ rmSync(declarationRoot, { recursive: true, force: true });
 execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.json'], {
   stdio: 'inherit',
 });
-copyFileSync(path.join(markdownDist, 'mdcomposer.cli.cjs'), 'dist/mdcomposer.cli.cjs');
+writeFileSync('dist/mdcomposer.cli.cjs', markdownHelper);
 writeFileSync('dist/THIRD-PARTY-NOTICES.txt', notices, 'utf8');

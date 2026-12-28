@@ -6,9 +6,17 @@ kind: "overview"
 state: "accepted"
 audience: "internal"
 owner: "repository-maintainer"
-updated: "2026-12-24"
+updated: "2026-12-26"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
+
+## Governing intent under review
+
+The [Stavel governing philosophy](../philosophies/stavel-governing.philosophy.md)
+is proposed for this repository only. The maintainer requested this addition on
+2026-12-26. Earlier profile acceptance does not approve the proposal or activate
+a resolver binding. Keep the existing constitution, local policies and approvals
+in force pending independent review.
 
 ## Purpose and ownership
 
@@ -38,7 +46,7 @@ The owner's 2026-11-26 [documentation-home decision](../decisions/product-docume
 
 Use main as the default branch and reviewable task branches for subsequent changes; do not commit/push to main or merge without authorization. Publication requires separate authorization. Earlier [release inputs](../product/contracts/distribution/release-0-2-0-inputs.decision.md) describe their own distribution only. Keep the portable export sourced from explicit asset catalog entries and include every executable dependency needed after relocation.
 
-Deferred publication work is bounded by the [dependency snapshot contract](../product/contracts/distribution/dependency-snapshots.contract.md). Accepted requirements are distinct from completion evidence.
+The [dependency snapshot contract](../product/contracts/distribution/dependency-snapshots.contract.md) distinguishes current registry inputs from historical builds. Accepted requirements remain distinct from completion evidence.
 
 ## CLI implementation conventions
 
@@ -94,7 +102,7 @@ The [source structure follow-up](../product/capabilities/cli/checking/structure-
 
 ## Local repository organization
 
-The root is one independently installed product. The CLI and library share a version, service layer and package tests. Keep the public surface in src, checkout automation in scripts and worked examples in examples. The config and skills directories carry portable product data and integration instructions. Local settings remain in .stavel-config. The tools/vendor snapshot is an offline build input with independent provenance. Do not introduce a second package hierarchy for any of these responsibilities.
+The root is one independently installed product. The CLI and library share a version, service layer and package tests. Keep the public surface in src, checkout automation in scripts and worked examples in examples. The config and skills directories carry portable product data and integration instructions. Local settings remain in .stavel-config. Build with the locked public mdcomposer development dependency. Retain the tools/vendor archives for historical replay. Do not introduce a second package hierarchy for any of these responsibilities.
 
 Classify additions by their consumer. A reusable product warrants its own contract, version policy, tests and installed proof. A command for this checkout belongs with the [scripts](../../../scripts/README.md). Keep local rules out of generic defaults and exported assets. A maintainer should be able to infer the correct behavior from each name before opening its implementation.
 

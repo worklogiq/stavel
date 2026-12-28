@@ -1,10 +1,16 @@
-import { parseMetadata } from '@worklogiq/mdcomposer';
+import { validRevisionDate } from './answers.schema.js';
+import {
+  documentKind,
+  metadataAt,
+  requireAuthority,
+  resolveDocumentMetadata,
+} from '../markdown/document-metadata.service.js';
+import { editDocumentMetadata } from '../markdown/metadata-edit.service.js';
 import path from 'node:path';
 import { Refused, relativeName, validateDestinations } from '../filesystem/filesystem.service.js';
 import type { AnswersDocument, FrameworkConfig, NamingConvention } from '../framework.types.js';
 import { rewriteMarkdownLinks } from '../markdown/markdown.service.js';
 import { fixedFilenames, renameDocument } from '../naming/naming.service.js';
-import { splitDocumentStem } from '../naming/document-kinds.service.js';
 
 export function remapAsset(
   name: string,
@@ -40,11 +46,9 @@ export function remapAsset(
 }
 
 export function setAudience(content: string, audience: string): string {
-  return content.replace(
-    /(<!--\s*mdcomposer:meta[\s\S]*?)(-->)/,
-    (_block, body: string, closing: string) =>
-      `${body.replace(/^(\s*audience:\s*).*$/m, `$1${audience}`)}${closing}`,
-  );
+  const metadata = resolveDocumentMetadata(content, '');
+  if (!metadata.hasMetadata || metadata.data.audience === undefined) return content;
+  return editDocumentMetadata(content, { audience });
 }
 
 export function generateMetadata(
@@ -53,82 +57,68 @@ export function generateMetadata(
   answers: AnswersDocument,
   allowedStates = ['draft', 'accepted', 'active', 'complete', 'deprecated'],
   owner = 'project-maintainer',
+  docs = answers.configuration?.documentation,
+  generationDate?: string,
 ): string {
   if (name.includes('/templates/') || fixedFilenames.has(path.posix.basename(name))) return content;
-  if (/<!--\s*mdcomposer:meta\b/.test(content) || /^---\r?\n/.test(content)) {
-    const existing = parseMetadata(content);
-    const original = String(existing.data.state ?? 'draft');
-    const mapped =
-      answers.lifecycleMappings?.[original] ??
-      (original === 'superseded' ? 'deprecated' : original);
-    if (!allowedStates.includes(mapped))
-      throw new Refused(
-        `legacy state ${original} needs an explicit supported lifecycle mapping: ${name}`,
-      );
-    if (mapped !== original) content = content.replace(/^(\s*state:\s*).*$/m, `$1${mapped}`);
-    if (['accepted', 'active'].includes(mapped) && !existing.data.acceptance) {
-      const record = answers.acceptanceRecords?.[name];
-      if (!record?.trim())
-        throw new Refused(
-          `legacy ${mapped} metadata needs an actual acceptance record before conversion: ${name}`,
-        );
-      const line = `acceptance: ${JSON.stringify(record)}\n`;
-      if (/<!--\s*mdcomposer:meta\b/.test(content))
-        return content.replace(/(<!--\s*mdcomposer:meta[\s\S]*?)(-->)/, `$1${line}$2`);
-      return content.replace(/^(---\r?\n[\s\S]*?)(\r?\n---)/, `$1\n${line.trimEnd()}$2`);
-    }
-    return content;
-  }
-  const statusLine = content.match(/^Status:\s*(.+)$/im)?.[1] ?? '';
-  const declared = statusLine.match(/^([a-z][a-z0-9_-]*)\b/i)?.[1]?.toLowerCase();
-  let state = answers.lifecycleMappings?.[declared ?? 'draft'] ?? declared ?? 'draft';
-  if (state === 'superseded') state = 'deprecated';
-  if (state === 'archived') {
-    const mapped = answers.lifecycleMappings?.archived;
-    if (!mapped || !['draft', 'accepted', 'active', 'complete', 'deprecated'].includes(mapped))
-      throw new Refused(
-        'archived lifecycle needs an explicit meaningful state mapping: ' +
-          `${name}` +
-          '; archive location does not imply completion',
-      );
-    state = mapped;
-  }
+  const record = resolveDocumentMetadata(content, name, docs);
+  if (record.issues.length) requireAuthority(record);
+  const original = String(record.data.state ?? 'draft');
+  const state =
+    answers.lifecycleMappings?.[original] ?? (original === 'superseded' ? 'deprecated' : original);
+  if (state !== original && record.acceptanceMissing) requireAuthority(record);
+  if (state === 'archived')
+    throw new Refused(
+      'archived lifecycle needs an explicit meaningful state mapping: ' +
+        name +
+        '; archive location does not imply completion',
+    );
   if (!allowedStates.includes(state))
     throw new Refused(
-      `legacy state ${state} needs an explicit supported lifecycle mapping: ${name}`,
+      'legacy state ' + original + ' needs an explicit supported lifecycle mapping: ' + name,
     );
-  const title = content.match(/^#\s+(.+)$/m)?.[1] ?? path.posix.basename(name, '.md');
-  const kind = splitDocumentStem(path.posix.basename(name, '.md')).kind || 'overview';
-  const acceptanceRecord = answers.acceptanceRecords?.[name];
-  if ((state === 'accepted' || state === 'active') && !acceptanceRecord?.trim())
+  const changes: Record<string, unknown> = {};
+  if (!record.hasMetadata) {
+    const title =
+      content.replace(/^\uFEFF/, '').match(/^#\s+(.+)$/m)?.[1] ?? path.posix.basename(name, '.md');
+    const kind = documentKind(name, docs) || 'overview';
+    Object.assign(changes, { title, kind, state, audience: record.suggestedAudience, owner });
+    const date = answers.revisionDates?.[name] ?? generationDate;
+    if (date && (!answers.alignment?.confirmed || !validRevisionDate(date)))
+      throw new Refused('Confirm a valid revision date for ' + name);
+    if (date) changes.updated = date;
+  } else if (state !== original) changes.state = state;
+  const field =
+    state === 'active'
+      ? docs?.metadata?.activeRequires
+      : state === 'accepted'
+        ? (docs?.metadata?.acceptedRequires ?? 'acceptance')
+        : undefined;
+  if (typeof field === 'string' && (!metadataAt(record.data, field) || record.acceptanceMissing)) {
+    const authorization = answers.acceptanceRecords?.[name];
+    if (!authorization?.trim())
+      throw new Refused(
+        'legacy ' +
+          state +
+          ' declaration needs an actual acceptance record before metadata conversion: ' +
+          name,
+      );
+    changes[field] = authorization;
+  }
+  if (
+    !record.hasMetadata &&
+    record.localMissing.includes('updated') &&
+    changes.updated === undefined
+  )
     throw new Refused(
-      'legacy ' +
-        `${state}` +
-        ' declaration needs an actual acceptance record before metadata ' +
-        'conversion: ' +
-        `${name}` +
-        '; supply acceptanceRecords rather than inventing approval ' +
-        'evidence',
+      'Provide revisionDates for ' + name + ' before converting historical metadata.',
     );
-  const acceptance = acceptanceRecord ? `acceptance: ${JSON.stringify(acceptanceRecord)}\n` : '';
-  return (
-    '<!-- mdcomposer:meta\ntitle: ' +
-    `${JSON.stringify(title)}` +
-    '\nkind: ' +
-    `${kind}` +
-    '\nstate: ' +
-    `${state}` +
-    '\naudience: ' +
-    `${name.startsWith('docs/public/') ? 'public' : 'internal'}` +
-    '\nowner: ' +
-    `${JSON.stringify(owner)}` +
-    '\nupdated: ' +
-    `${new Date().toISOString().slice(0, 10)}` +
-    '\n' +
-    `${acceptance}` +
-    '-->\n\n' +
-    `${content}`
-  );
+  if (!Object.keys(changes).length) return content;
+  if (state !== original && record.statusOffset !== undefined) {
+    const i = record.statusOffset;
+    content = content.slice(0, i) + 'Original ' + content.slice(i);
+  }
+  return editDocumentMetadata(content, changes, docs, 'convert');
 }
 
 export function fillTemplate(text: string, values: Record<string, string>): string {
@@ -194,7 +184,7 @@ export function contextDocument(
       'compatibility obligations, and unresolved discrepancies are not ' +
       'yet established. Consult repository history and current owners ' +
       'before relying on historical claims.\n';
-  return (
+  const result =
     '# ' +
     `${name}` +
     ': repository context\n\n<!-- mdcomposer:meta\ntitle: ' +
@@ -209,8 +199,11 @@ export function contextDocument(
     'policy.\n\n## Established choices\n\n```json\n' +
     `${JSON.stringify(decisions, null, 2)}` +
     '\n```\n\n## Historical context and open questions\n\n' +
-    `${entries}`
+    `${entries}`;
+  requireAuthority(
+    resolveDocumentMetadata(result, contextPath, answers.configuration?.documentation),
   );
+  return result;
 }
 
 export function migrationMappings(

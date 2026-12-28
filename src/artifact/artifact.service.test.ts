@@ -88,7 +88,6 @@ test('portable catalog closes real template membership and exposes stable family
     'observability',
     'documentation',
     'execution',
-    'story',
   ])
     assert(
       catalog.artifacts.some((item) => item.family === family),
@@ -333,29 +332,33 @@ test('canonical existing docs outside conventional owner paths preserve custom p
   assert.match(missing.unresolved.join(' '), /Mapped canonical artifact does not exist/);
 });
 
-test('custom story template remains authoritative, rebases real links and stale input refuses apply', () => {
+function localDesign(template: string) {
+  const definitions = artifactBaselineDefinitions(loadArtifactCatalog(sourceRoot));
+  Object.assign(definitions.artifacts!['artifact.design'], {
+    template,
+    templateSource: 'repository',
+    sections: [],
+  });
+  return { definitions, selectedIds: ['artifact.design'] };
+}
+test('custom design template remains authoritative, rebases real links and stale input refuses apply', () => {
   const opts = options();
   write(
     opts.root,
     'docs/templates/local.template.md',
-    '# {{TITLE}}\n\n<!-- mdcomposer:meta\nkind: template\nstate: accepted\nowner: "{{OWNER}}"\n-->\n\n## Our acceptance\n\nKeep our custom story format. [Policy](../policy.md#contract)\n',
+    '# {{TITLE}}\n\n<!-- mdcomposer:meta\nkind: template\nstate: accepted\nowner: "{{OWNER}}"\n-->\n\n## Our acceptance\n\n' +
+      'Keep our custom design format. [Policy](../policy.md#contract)\n',
   );
   write(opts.root, 'docs/policy.md', '# Contract\n');
   const custom = {
     ...opts,
-    selectedIds: ['artifact.story'],
-    config: {
-      schemaVersion: 1,
-      workflow: {
-        stories: { generation: 'never' as const, template: 'docs/templates/local.template.md' },
-      },
-    },
+    ...localDesign('docs/templates/local.template.md'),
   };
   const preview = previewArtifacts(custom);
   assert(preview.ready, preview.unresolved.join(' '));
-  assert.match(preview.artifacts[0].content!, /Keep our custom story format/);
+  assert.match(preview.artifacts[0].content!, /Keep our custom design format/);
   assert(!preview.artifacts[0].content!.includes('## Outcome and scope'));
-  assert.match(preview.artifacts[0].content!, /kind: story/);
+  assert.match(preview.artifacts[0].content!, /kind: design/);
   assert.match(preview.artifacts[0].content!, /state: draft/);
   assert.equal(
     preview.plan!.inputs['docs/templates/local.template.md'],
@@ -376,11 +379,7 @@ test('unknown template fields and broken local links return unresolved input wit
     );
     const preview = previewArtifacts({
       ...opts,
-      selectedIds: ['artifact.story'],
-      config: {
-        schemaVersion: 1,
-        workflow: { stories: { generation: 'ask', template: 'custom.template.md' } },
-      },
+      ...localDesign('custom.template.md'),
     });
     assert.equal(preview.ready, false);
     assert(preview.unresolved.length);
@@ -521,6 +520,8 @@ test('explicit all-family rendering creates drafts with no unresolved tokens or 
       source: 'user:fixture:explicit-idea',
       capturedAt: '2026-11-27T00:00:00.000Z',
       outcome: 'A focused actionable outcome.',
+      observed: 'Empty output',
+      expected: 'Header row',
       acceptance: '- The selected behavior is independently verified.',
     },
     selectedIds: loadArtifactCatalog(sourceRoot).artifacts.map((artifact) => artifact.id),
@@ -529,15 +530,11 @@ test('explicit all-family rendering creates drafts with no unresolved tokens or 
   const content = preview.artifacts.map((artifact) => artifact.content ?? '').join('\n');
   assert(!/\{\{[^}]+\}\}/.test(content));
   assert(!/tenant_id|VITE_ENABLE_OTEL|HelpComponent|\/admin\b/.test(content));
-  assert(preview.artifacts.some((artifact) => artifact.id === 'artifact.story'));
-  assert.notEqual(
-    preview.artifacts.find((artifact) => artifact.id === 'artifact.task')!.path,
-    preview.artifacts.find((artifact) => artifact.id === 'artifact.idea')!.path,
+  assert(!preview.artifacts.some((artifact) => artifact.id === 'artifact.story'));
+  const paths = ['task', 'idea', 'recon', 'defect'].map(
+    (kind) => preview.artifacts.find((item) => item.id === 'artifact.' + kind)!.path,
   );
-  assert.notEqual(
-    preview.artifacts.find((artifact) => artifact.id === 'artifact.idea')!.path,
-    preview.artifacts.find((artifact) => artifact.id === 'artifact.recon')!.path,
-  );
+  assert.equal(new Set(paths).size, 4);
   assert.throws(
     () => createArtifactPlan({ ...opts, facts: { ...facts, purpose: '' } }),
     /unresolved/,
@@ -802,31 +799,32 @@ test('low-level artifact replacement uses repository template and sections, reba
   assert.equal(fs.existsSync(path.join(root, 'delivery')), false);
 });
 
-test('low-level story rendering uses the editable repository template without modifying it', () => {
+test('low-level story rendering refuses the editable repository template without modifying it', () => {
   const root = fixture();
   const template =
     '# {{TITLE}}\n\n<!-- mdcomposer:meta\nkind: template\n-->\n\n## Team-specific delivery\n\nActual story {{STORY_ID}}.\n';
   write(root, 'team-story.template.md', template);
-  const rendered = renderArtifactTemplate({
-    root,
-    sourceRoot,
-    config: {
-      schemaVersion: 1,
-      workflow: { stories: { generation: 'never', template: 'team-story.template.md' } },
-    },
-    artifactId: 'artifact.story',
-    destination: 'delivery/work.story.md',
-    facts: { title: 'Requested local story', owner: 'Maintainers', story_id: 'ACTUAL-42' },
-    alignment: options(root).alignment,
-  });
-  assert.match(rendered.content, /Team-specific delivery/);
-  assert.match(rendered.content, /ACTUAL-42/);
-  assert(!rendered.content.includes('## Outcome and scope'));
+  assert.throws(
+    () =>
+      renderArtifactTemplate({
+        root,
+        sourceRoot,
+        config: {
+          schemaVersion: 1,
+          workflow: { stories: { generation: 'never', template: 'team-story.template.md' } },
+        },
+        artifactId: 'artifact.story',
+        destination: 'delivery/work.story.md',
+        facts: { title: 'Requested local story', owner: 'Maintainers', story_id: 'ACTUAL-42' },
+        alignment: options(root).alignment,
+      }),
+    /retired/,
+  );
   assert.equal(fs.readFileSync(path.join(root, 'team-story.template.md'), 'utf8'), template);
   assert.equal(fs.existsSync(path.join(root, 'delivery')), false);
 });
 
-test('aligned inline story content retains selected-template preconditions and effective section behavior', () => {
+test('aligned inline story content cannot restore historical sections', () => {
   const root = fixture(),
     definitions = artifactBaselineDefinitions(loadArtifactCatalog(sourceRoot));
   const selected =
@@ -837,30 +835,28 @@ test('aligned inline story content retains selected-template preconditions and e
     title: 'Acceptance',
     guidance: 'Actual local acceptance: {{ACCEPTANCE}}',
   };
-  const rendered = renderArtifactTemplate({
-    root,
-    sourceRoot,
-    config: {
-      schemaVersion: 1,
-      workflow: { stories: { generation: 'ask', template: 'team-story.template.md' } },
-    },
-    definitions,
-    artifactId: 'artifact.story',
-    destination: 'delivery/work.story.md',
-    facts: {
-      title: 'Aligned inline story',
-      owner: 'Maintainers',
-      acceptance: 'All declared contract cases pass.',
-    },
-    alignment: options(root).alignment,
-    templateContent: '# {{TITLE}}\n\n## Acceptance\n\nInline fallback.\n',
-  });
-  assert.match(rendered.content, /<!-- mdcomposer:meta/);
-  assert.match(rendered.content, /kind: story/);
-  assert.match(rendered.content, /Actual local acceptance: All declared contract cases pass/);
-  assert(!rendered.content.includes('TEAM_SPECIFIC_UNANSWERED'));
-  assert(!rendered.content.includes('Inline fallback'));
-  assert.equal(rendered.inputs['team-story.template.md'], digest(selected));
+  assert.throws(
+    () =>
+      renderArtifactTemplate({
+        root,
+        sourceRoot,
+        config: {
+          schemaVersion: 1,
+          workflow: { stories: { generation: 'ask', template: 'team-story.template.md' } },
+        },
+        definitions,
+        artifactId: 'artifact.story',
+        destination: 'delivery/work.story.md',
+        facts: {
+          title: 'Aligned inline story',
+          owner: 'Maintainers',
+          acceptance: 'All declared contract cases pass.',
+        },
+        alignment: options(root).alignment,
+        templateContent: '# {{TITLE}}\n\n## Acceptance\n\nInline fallback.\n',
+      }),
+    /retired/,
+  );
   assert.equal(fs.readFileSync(path.join(root, 'team-story.template.md'), 'utf8'), selected);
   assert.equal(fs.existsSync(path.join(root, 'delivery')), false);
 });

@@ -637,7 +637,7 @@ test('aligned defaults preview bootstrap overview and core templates without nat
   assert.equal(fs.existsSync(path.join(f.root, overview.path)), true);
 });
 
-test('mapped framework home preserves local owners and packaged story guidance', async () => {
+test('mapped framework home preserves local owners without story guidance', async () => {
   const f = fixture();
   const result = await guidedInit({
     target: f.root,
@@ -661,10 +661,7 @@ test('mapped framework home preserves local owners and packaged story guidance',
     (result.config!.documentation!.owners as Array<{ path: string }>)[0].path,
     'engineering/product',
   );
-  assert.equal(
-    result.config!.workflow!.stories!.template,
-    'docs/internal/templates/design/story.template.md',
-  );
+  assert.equal(result.config!.workflow?.stories, undefined);
   assert.equal(fs.existsSync(f.root), false);
 });
 

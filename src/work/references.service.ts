@@ -24,13 +24,14 @@ export function validateReferences(
   sourceFile: string,
   item: WorkItem,
   projected?: ProjectedWorkFiles,
-): void {
-  for (const field of ['record', 'tracker'])
+): Record<string, string | null> {
+  const inputs: Record<string, string | null> = {};
+  for (const field of ['record', 'tracker', 'sourceIdea'])
     if (item[field] !== undefined) {
       const name = ownerReference(target, sourceFile, item[field] as string);
-      if (!projected || !Object.hasOwn(projected, name)) {
-        if (fileHash(target, name) === null)
-          throw new Refused(`${sourceFile}: ${field} source is unavailable`);
-      }
+      inputs[name] = fileHash(target, name);
+      if ((!projected || !Object.hasOwn(projected, name)) && inputs[name] === null)
+        throw new Refused(`${sourceFile}: ${field} source is unavailable`);
     }
+  return inputs;
 }

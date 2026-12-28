@@ -52,12 +52,13 @@ export function validateRetainedSelection(
     'configuration-home',
     'instruction',
     'with',
+    'profile',
   ])
     if (values[name])
       throw new Refused(
         `init --plan already binds preparation choices; --${name} requires a new preview`,
       );
-  for (const flag of ['reset-session', 'upgrade-baseline', 'save-selection'])
+  for (const flag of ['reset-session', 'upgrade-baseline', 'save-selection', 'worklogiq-defaults'])
     if (flags.has(flag))
       throw new Refused(
         `init --plan already binds preparation choices; --${flag} requires a new preview`,

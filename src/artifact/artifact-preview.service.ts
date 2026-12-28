@@ -1,3 +1,7 @@
+import {
+  requireAuthority,
+  resolveDocumentMetadata,
+} from '../markdown/document-metadata.service.js';
 import path from 'node:path';
 
 import { extractMarkdownLinks } from '@worklogiq/mdcomposer';
@@ -9,7 +13,6 @@ import {
   digest,
   fileBytes,
   relativeName,
-  targetRoot,
   validateDestinations,
 } from '../filesystem/filesystem.service.js';
 import type { MigrationPlan, NamingConvention } from '../framework.types.js';
@@ -18,9 +21,15 @@ import { documentFilename } from '../naming/naming.service.js';
 import { matchesDocumentKind } from '../naming/document-kinds.service.js';
 import { planDigest } from '../planning/plan-digest.service.js';
 
-import { loadArtifactCatalog, queryArtifacts } from './artifact-catalog.service.js';
+import { artifactContext, obligationReport } from './artifact-obligations.service.js';
+import { roleOf } from './role-closure.service.js';
+import { queryArtifacts } from './artifact-catalog.service.js';
 import { ownerMap, suggestArtifactOwners } from './artifact-ownership.service.js';
-import { artifactTemplateContent } from './artifact-rendering.service.js';
+import {
+  artifactTemplateContent,
+  effectiveKind,
+  guardPublicLink,
+} from './artifact-rendering.service.js';
 import { artifactTemplateSource } from './artifact-template-source.service.js';
 import type {
   ArtifactOwner,
@@ -30,28 +39,21 @@ import type {
 } from './artifact.types.js';
 
 export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPreview {
-  const root = targetRoot(options.root);
-  const config = options.resolution?.config ?? options.config ?? { schemaVersion: 1 };
-  const configuredOwners = config.documentation?.owners;
-  const owners =
-    options.owners ??
-    options.resolution?.owners ??
-    (Array.isArray(configuredOwners) ? (configuredOwners as ArtifactOwner[]) : []);
-  const mapped = ownerMap(owners);
+  const context = artifactContext(options);
+  const { root, config, catalog, owners, definitions } = context;
+  const obligations = obligationReport(options, context);
+  const mapped = ownerMap(owners, true);
   const products = owners.filter((owner) => owner.role === 'product');
-  const product = options.productId
-    ? mapped.get(options.productId)
+  const product = context.productId
+    ? mapped.get(context.productId)
     : products.length === 1
       ? products[0]
       : undefined;
-  const owner = options.ownerId ? mapped.get(options.ownerId) : product;
-  const catalog = options.catalog ?? loadArtifactCatalog(options.sourceRoot);
-  const selection = queryArtifacts({
-    ...options,
-    catalog,
-    definitions: options.definitions ?? options.resolution?.definitions,
-  });
+  const owner = context.ownerId ? mapped.get(context.ownerId) : product;
+  const selection = queryArtifacts({ ...options, catalog, definitions });
+  for (const item of selection.artifacts) item.kind = effectiveKind(item, config);
   const result: ArtifactPreview = {
+    obligations,
     ready: false,
     unresolved: [...selection.unresolved],
     questions: [],
@@ -97,13 +99,23 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
         `${artifact.id} requires registering document kind ${artifact.kind} in the selected configuration.`,
       );
   if (result.unresolved.length) return result;
-  const inputs: Record<string, string | null> = { ...options.resolution?.inputs };
+  const inputs: Record<string, string | null> = { ...obligations.inputs };
   const operations: MigrationPlan['operations'] = [];
   const canonical = { ...owner.canonical, ...options.canonical };
+  const bound = new Set<string>();
   const destinations = new Map<string, string>();
   for (const artifact of selection.artifacts) {
     const targetOwner = artifact.id === 'artifact.product-overview' ? product : owner;
-    const existing = canonical[artifact.id] ?? targetOwner.canonical?.[artifact.id];
+    const roles = context.bindings.find((o) => o.id === targetOwner.id)!.roles;
+    const role = roleOf(artifact);
+    const binding = artifact.id === 'artifact.product-overview' ? undefined : roles[role];
+    const existing =
+      canonical[artifact.id] ?? targetOwner.canonical?.[artifact.id] ?? binding?.ref.split('#')[0];
+    if (binding) {
+      if (binding.authority || binding.ref.split('#')[0] !== existing)
+        throw new Refused('cannot replace existing role authority ' + role);
+      bound.add(artifact.id);
+    }
     const baseId =
       artifact.id === 'artifact.product-overview' ? 'product' : (options.identifier ?? owner.id);
     const id = artifact.identifierSuffix ? `${baseId}-${artifact.identifierSuffix}` : baseId;
@@ -114,11 +126,15 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
       artifact.kind,
       naming,
     );
-    const destination = existing ? relativeName(existing) : `${targetOwner.path}/${filename}`;
+    const home =
+      artifact.id === 'artifact.public-docs'
+        ? (config.documentation?.roots?.[1] ?? 'docs/public')
+        : targetOwner.path;
+    const destination = existing ? relativeName(existing) : home + '/' + filename;
     contained(root, destination);
     destinations.set(artifact.id, destination);
   }
-  validateDestinations([...destinations.values()]);
+  validateDestinations([...new Set(destinations.values())]);
   const linkTo = (from: string, to: string): string =>
     path.posix.relative(path.posix.dirname(from), to);
   for (const artifact of selection.artifacts) {
@@ -130,6 +146,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
       continue;
     }
     if (
+      bound.has(artifact.id) ||
       canonical[artifact.id] ||
       (artifact.id === 'artifact.product-overview' ? product : owner).canonical?.[artifact.id]
     ) {
@@ -144,8 +161,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
     if (missing.length) {
       result.unresolved.push(`${artifact.id} needs aligned facts: ${missing.join(', ')}`);
       for (const fact of missing) {
-        const effectiveQuestions =
-          options.definitions?.questions ?? options.resolution?.definitions?.questions;
+        const effectiveQuestions = definitions?.questions;
         const question = effectiveQuestions
           ? (Object.values(effectiveQuestions).find((item) => item.fact === fact) as
               ArtifactQuestion | undefined)
@@ -193,23 +209,19 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
           ...options.facts,
           capabilities: options.facts.capabilities ?? ownerSummary,
           slice: options.identifier ?? owner.id,
-          story_id: options.identifier ?? owner.id,
           decision_id: options.identifier ?? owner.id,
         },
         alignment: options.alignment,
       }).trimEnd();
     } catch (error) {
-      if (
-        error instanceof Refused &&
-        /Selected story template does not exist|unanswered template fields/.test(error.message)
-      ) {
+      if (error instanceof Refused && /unanswered template fields/.test(error.message)) {
         result.unresolved.push(error.message);
         continue;
       }
       throw error;
     }
     const references = [...destinations]
-      .filter(([id]) => id !== artifact.id)
+      .filter(([id]) => id !== artifact.id && artifact.id !== 'artifact.public-docs')
       .map(
         ([id, name]) =>
           `- [${selection.artifacts.find((item) => item.id === id)!.title}](${linkTo(destination, name)})`,
@@ -245,6 +257,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
         `audience: internal\nowner: ${JSON.stringify(options.facts.owner)}\n` +
         `updated: ${new Date().toISOString().slice(0, 10)}\n-->\n\n` +
         `[Product overview](${linkTo(index, overview)})\n`;
+      requireAuthority(resolveDocumentMetadata(content, index, config.documentation));
       operations.push({
         id: `artifact-${operations.length + 1}`,
         kind: 'create',
@@ -257,6 +270,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
       });
     } else {
       const original = previous.toString('utf8');
+      requireAuthority(resolveDocumentMetadata(original, index, config.documentation));
       const linked = extractMarkdownLinks(original).some(
         (link) =>
           path.posix.normalize(path.posix.join(product.path, link.destination.split(/[?#]/)[0])) ===
@@ -311,6 +325,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
           ? path.posix.normalize(decoded.slice(1))
           : path.posix.normalize(path.posix.join(path.posix.dirname(name), decoded));
       relativeName(destination);
+      if (name === destinations.get('artifact.public-docs')) guardPublicLink(destination, config);
       const existing = fileBytes(root, destination),
         target = planned.get(destination) ?? existing?.toString('utf8');
       if (target === undefined) {
@@ -328,6 +343,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
     return result;
   }
   const plan: MigrationPlan = {
+    authoringVersion: 2,
     product: 'stavel',
     schemaVersion: 2,
     id: '',
@@ -340,6 +356,7 @@ export function previewArtifacts(options: ArtifactPreviewOptions): ArtifactPrevi
     alignment: options.alignment,
     decisions: {
       artifacts: selection.artifacts.map((artifact) => artifact.id),
+      obligations,
       owner: owner.id,
       product: product.id,
     },

@@ -13,7 +13,7 @@ updated: 2026-11-26
 
 ## Diagram inventory
 
-List applicable context, component and critical-path diagrams. Include an ERD only for a data-bearing capability; record why a diagram is omitted.
+Use this role for existing architecture-diagram or architecture-diagrams documents. A reviewed inline diagram with an accessible explanation can meet the same need. List applicable context, component and critical-path diagrams. Include an ERD only for a data-bearing capability; record why a diagram is omitted.
 
 ## Context and components
 

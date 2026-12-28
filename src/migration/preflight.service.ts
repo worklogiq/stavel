@@ -8,6 +8,9 @@ import {
 import type { MigrationPlan } from '../framework.types.js';
 import { preflightGitGuardActivation } from '../git-guard/activation-preflight.service.js';
 import { loadManifest } from '../inspection/manifest.service.js';
+import { validateSuccessorSelection } from '../lifecycle/successor-validation.service.js';
+import { selectionStage } from './transition.service.js';
+import { guardReviewPlan } from '../lifecycle/review-effects.service.js';
 import { validatePlan } from '../planning/plan-validation.service.js';
 import { preflightSourceInventories } from '../effects/source-inventory.service.js';
 import {
@@ -30,6 +33,7 @@ export function preflightPlan(plan: MigrationPlan): void {
     if (fileHash(root, name) !== expected)
       throw new Refused(`stale plan; source changed since inspection: ${name}`);
   }
+  guardReviewPlan(plan);
   const sources = new Set(
     plan.operations
       .filter((operation) => operation.kind === 'move')
@@ -39,6 +43,8 @@ export function preflightPlan(plan: MigrationPlan): void {
     Object.keys(plan.inputs).map((name) => [name.normalize('NFC').toLowerCase(), name]),
   );
   for (const operation of plan.operations) {
+    if (plan.successorSelection && fileHash(root, selectionStage(plan.id, operation.path)) !== null)
+      throw new Refused('existing selection stage requires recovery');
     contained(root, operation.path);
     for (const name of [operation.path, ...(operation.from ? [operation.from] : [])])
       if (
@@ -64,4 +70,5 @@ export function preflightPlan(plan: MigrationPlan): void {
     if (operation.kind === 'create' && fileBytes(root, operation.path))
       throw new Refused(`create destination already exists: ${operation.path}`);
   }
+  validateSuccessorSelection(plan, 'preflight');
 }

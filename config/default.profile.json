@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "default",
-  "version": 3,
+  "version": 4,
   "documentation": {
     "roots": [
       "docs/internal",
@@ -38,6 +38,11 @@
       "product",
       "profiles",
       "project-phase-status",
+      "architecture-diagram",
+      "backend-design",
+      "ui-design",
+      "accessibility-plan",
+      "help-documentation",
       "authorization-matrix",
       "observability-plan",
       "documentation-plan"
@@ -99,6 +104,7 @@
       "capabilities": "docs/internal/product/capabilities",
       "contracts": "docs/internal/product/contracts",
       "tasks": "docs/internal/tasks",
+      "defects": "docs/internal/dev/defects",
       "concepts": "docs/internal/product/concepts",
       "infrastructure": "docs/internal/infrastructure",
       "tooling": "docs/internal/tooling"
@@ -218,10 +224,6 @@
     "fallback": "language-convention"
   },
   "workflow": {
-    "stories": {
-      "generation": "ask-when-relevant",
-      "template": "docs/internal/templates/design/story.template.md"
-    },
     "commits": {
       "convention": "conventional",
       "types": [
@@ -302,29 +304,6 @@
             "section.observability.validation-and-operation"
           ],
           "version": 2
-        },
-        "artifact.story": {
-          "id": "artifact.story",
-          "family": "story",
-          "title": "Story",
-          "kind": "story",
-          "template": "docs/internal/templates/design/story.template.md",
-          "surfaces": [
-            "any"
-          ],
-          "requiredFacts": [
-            "title",
-            "owner"
-          ],
-          "sections": [
-            "section.story.outcome-and-scope",
-            "section.story.canonical-requirements-and-design",
-            "section.story.acceptance",
-            "section.story.delivery-slices-and-dependencies",
-            "section.story.non-goals-open-decisions-and-status"
-          ],
-          "version": 2,
-          "identifierSuffix": "story"
         },
         "artifact.execution-slice": {
           "id": "artifact.execution-slice",

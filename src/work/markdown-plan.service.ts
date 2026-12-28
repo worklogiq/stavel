@@ -6,6 +6,8 @@ import {
   validateDestinations,
 } from '../filesystem/filesystem.service.js';
 import type { MutationChange } from '../effects/effects.types.js';
+import { archiveDiscoveryInputs } from './archive-discovery.service.js';
+import { bindWorkSources } from './source-bindings.service.js';
 import { settings } from './configuration.service.js';
 import type { WorkOptions, WorkPlan, WorkReport } from './work.types.js';
 
@@ -30,6 +32,10 @@ export function markdownWorkPlan(
     })
     .filter((entry) => entry.beforeHash !== entry.afterHash);
   validateDestinations(changes.map((entry) => entry.path));
+  const projected = changes
+    .filter((entry) => entry.beforeHash === null && entry.path.toLowerCase().endsWith('.md'))
+    .map((e) => e.path);
+  bindWorkSources(report, archiveDiscoveryInputs(report.target, projected, 'work'));
   const sources = structuredClone(report.sources);
   for (const entry of changes)
     if (!sources.some((source) => source.path === entry.path))

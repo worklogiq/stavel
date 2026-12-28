@@ -21,6 +21,7 @@ const ignored = new Set([
   'node_modules',
   'dist',
   '.generated',
+  '.verification',
   '.cache',
   '.venv',
   'coverage',

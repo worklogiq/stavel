@@ -6,6 +6,30 @@ export const help =
   'lint [baseline]          Run enabled tools or preview explicit ' +
   'debt capture (--tighten).\n  tracking prepare|references|reconcile ' +
   '--input FILE  Prepare optional issues or reference metadata.\n  ' +
+  'tracking export --input FILE --preview   Review a local candidate before reservation.\n  ' +
+  'tracking reserve --input FILE --apply --approve DIGEST   Reserve through the designated writer.\n  ' +
+  'tracking prepare --operation ID --apply   Review the reserved payload (batch via --input FILE).\n  ' +
+  'tracking apply --input FILE --apply --approve DIGEST   Submit through the authorized host.\n  ' +
+  'tracking recover --operation ID [--input FILE] [--apply --approve DIGEST]   Never resubmits.\n  ' +
+  'tracking discover --local       Show local destinations and available tool bindings.\n  ' +
+  'tracking compare --input FILE    Compare authorized evidence without importing.\n  ' +
+  'tracking import --input FILE     Preview local import. Apply with --apply --approve DIGEST.\n  ' +
+  'migrate resume|rollback --journal FILE   Add --approve DIGEST for reviewed imports.\n  ' +
+  'review status|pr --base REF   Assess exact local changes and independent evidence.\n  ' +
+  'review close (protected non-TASK) --base REF --input FILE [--preview|--apply --approve DIGEST]\n  ' +
+  'changes review --input FILE --preview|--apply    Record only approved dispositions.\n  ' +
+  'changes history --id ID --journal FILE   Check the linked adoption effect.\n  ' +
+  'changes adopt --preview --id ID|--all   Show owner routes without execution.\n  ' +
+  'changes [explain --id ID|history] [--view all|recommended] [--scope PATH] [--json]\n  ' +
+  'capabilities list --status | capabilities inspect --id ID --explain\n  ' +
+  'config activate [--scope PATH] [--approve GRANT [--apply] [--dry-run]]   Verify or promote a preset.\n  ' +
+  'config status | config edit --answers FILE [--decisions-v2] [--preview|--apply --approve DIGEST]\n  ' +
+  'init or config edit [--profile ID] [--worklogiq-defaults]   Review pending controls separately.\n  ' +
+  'context [--stage NAME|--mode NAME] [--scope PATH] [--changed --base REF] [--json]\n  ' +
+  '  [--intent FILE|--intent-ref ID] [--proposal-ref ID] [--input PACKET] [--owner ID]\n  ' +
+  '  [--concept ID] [--text ID --at DIGEST] [--limit COUNT --cursor TOKEN]\n  ' +
+  'check --context [--stage NAME]   Evaluate gates separately from context inspection.\n  ' +
+  'defect --input FILE [--preview]   Record a mismatch with source, observed and expected.\n  ' +
   'task promote --input FILE [--apply]  Promote one idea, preserving ' +
   'identity and source.\n  task --input FILE        Capture an ' +
   'actionable outcome and acceptance criteria.\n  idea "short ' +
@@ -18,14 +42,32 @@ export const help =
   'offer a repair preview.\n  help --json [--target PATH] Explain ' +
   'available CLI and agent capabilities.\n  config explain           ' +
   'Explain effective configuration and provenance.\n  ' +
-  'philosophies inspect|adopt|update|status|resume|rollback\n' +
+  'philosophies resolve|list [--intent FILE | --intent-ref ID] [--concept ID] [--scope PATH]\n' +
+  '  philosophies inspect|adopt|update|status|resume|rollback\n' +
   '    Explicit pack planning and checked recovery; philosophies --help explains inputs.\n  status          ' +
   '         Summarize open initiatives and ideas; --json includes ' +
-  'source records.\n  work list|create|update|archive|migrate|apply|recover   ' +
-  'Manage selected native work records.\n  artifacts list|plan       Inspect ' +
+  'source records.\n  work list|create|complete|update|archive|migrate|apply|recover   ' +
+  'Manage selected native work records.\n  work list [--input QUERY.json] [--limit 1..200] [--cursor TOKEN]\n' +
+  '    Filter by --work-type, --capability, --id, --status and --archive current|archived|all.\n' +
+  '  work complete --id ID [--capability ID] [--preview] [--json]   Mark a TASK done by request.\n' +
+  '  work review [--input QUERY.json]    Inspect criteria, evidence and remaining work.\n' +
+  '  check --work-query FILE            Check selected work against the same evidence.\n' +
+  '  work associations [--input FILE]    Inspect current and historical links offline.\n' +
+  '  work associate --input FILE        Preview a local link change. Use --apply [--dry-run].\n' +
+  '  work legacy-inventory              Inspect historical sources and unresolved ownership.\n' +
+  '  work legacy-interpret --input FILE  Preview a checked record-scoped decision. Use work apply --plan FILE.\n' +
+  '  work legacy-preview --input FILE   Check a proposed mapping without changing records.\n' +
+  '  artifacts list|plan       Inspect ' +
   'templates or preview owner-aware documents.\n  packet ' +
-  'plan|migrate|read|update|close|archive|vibe    Manage delivery ' +
-  'records.\n  work archive --id ID --instruction SOURCE [--capability OWNER]\n' +
+  'plan|migrate|read|update|close|archive|vibe|supersede    Manage delivery ' +
+  'records.\n' +
+  '  packet read --diagnose --input FILE [--limit 1..200] [--cursor TOKEN]    Inspect proof only.\n' +
+  '  inspect --input DOCUMENT    Compare local metadata and exchange requirements.\n' +
+  '  navigation [--target PATH] [--instruction SOURCE] [--dry-run]    Preview audience-safe indexes.\n' +
+  '  check --navigation    Check rendered audience boundaries.\n' +
+  '  check --input MANIFEST    Include packet evidence diagnostics.\n' +
+  '  packet supersede --input FILE    Preview checked replacement. Apply only a reviewed binding.\n' +
+  '  work archive --id ID --instruction SOURCE [--capability OWNER]\n' +
   '    [--companion PATH] [--replacement ID] [--preview|--apply]\n' +
   '    Archive standalone work without changing lifecycle status. For multiple\n' +
   '    companions use --input FILE; save previews for apply --plan FILE.\n' +
@@ -59,21 +101,17 @@ export const help =
   '[--json]\n  skills --help            Standalone setup, sealed ' +
   'plans and explicit recovery.\n\nAgent workflows (through the skill; ' +
   'these are not CLI execution subcommands):\n  PHILOSOPHY   Update ' +
-  'the relevant philosophy and navigation with evidence.\n  TASK      ' +
+  'the relevant philosophy and navigation with evidence.\n' +
+  '  DEFECT       Capture observed and expected behavior for independent retest.\n  TASK      ' +
   '   Register actionable intent; capture does not start ' +
   'implementation.\n  EXPERIMENT   Standalone experiments, proofs of ' +
   'concept and bounded learning.\n  EXPLORE      Discuss requirements ' +
   'and understand the codebase; capture recon.\n  DESIGN       Turn ' +
   'exploration, experiments or VIBE output into design docs.\n  PLAN  ' +
-  '       Turn a design into execution slices and optional story ' +
-  'outputs.\n  EXECUTE      Carry out ready slices using STRICT MODE ' +
+  '       Turn a design into execution slices.\n  EXECUTE      Carry out ready slices using STRICT MODE ' +
   'automatically.\n  VIBE         Combine the activities, documenting ' +
   'as you go and honoring philosophies.\n  REVIEW       Check actual ' +
-  'results and close the requested execution scope.\nStories can ' +
-  'enter EXPLORE/DESIGN or be produced by PLAN; choose per task or ' +
-  'repo.\nNew defaults ask about stories when relevant; explicit ask, ' +
-  'always and never\nretain their selected meaning. Lean adoption selects ' +
-  'editable story templates on demand.\nDirect STRICT MODE remains ' +
+  'results and close the execution scope.\nExternal stories remain valid inputs.\nDirect STRICT MODE remains ' +
   'available. The CLI plan command above prepares\nadoption/migration ' +
   'operations; it does not run the agent PLAN workflow.\n\nPackaged ' +
   'tools:\n  rules list               List available versioned rule ' +
@@ -92,7 +130,7 @@ export const help =
   'files or directories.\n  --managed-only           Check ' +
   'manifest-owned files plus framework integrity.\n  --progress       ' +
   '        Report inspection scan progress to stderr.\n  --version, ' +
-  '-v            Print the installed package version.\n  --help, -h   ' +
+  '-v, --v       Print the installed package version.\n  --help, -h   ' +
   '            Show help.\n\nDiscovery/questions/plan print JSON to ' +
   'stdout and never generate target files.\nSkill invocation: /stavel ' +
   'in Claude Code; $stavel or an @stavel skill mention in ' +
@@ -104,4 +142,6 @@ export const help =
   'assets and local hooks config.\nInspection reads bounded local Git ' +
   'history when available and reports its limits.\nChecks validate ' +
   'structural properties; document acceptance and application ' +
-  'semantics require review.\n';
+  'semantics require review.\n' +
+  'Windows: inspect command precedence and policy first. If a shim is blocked,\n' +
+  'use a permitted absolute Node path and the complete package or skill entry.\n';

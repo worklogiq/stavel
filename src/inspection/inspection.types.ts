@@ -18,9 +18,13 @@ export type InspectRepositoryOptions = {
   onProgress?: (event: ScanProgress) => void;
 };
 
-export type RepositoryInspection = Inspection & { configuration: ResolvedRepositoryConfiguration };
+export type RepositoryInspection = Inspection & {
+  configuration: ResolvedRepositoryConfiguration;
+  capabilities: import('../artifact/capability.types.js').CapabilityDiscovery;
+};
 
 export type QuestionsOptions = {
+  intentRef?: string;
   root: string;
   track?: Track;
   answers?: Partial<AnswersDocument>;

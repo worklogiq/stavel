@@ -1,3 +1,4 @@
+import { documentText } from '../markdown/document-metadata.service.js';
 import { fileBytes } from '../filesystem/filesystem.service.js';
 import { Refused } from '../filesystem/filesystem.service.js';
 import { rewriteMarkdownLinks } from '../markdown/markdown.service.js';
@@ -31,8 +32,10 @@ export function planMigratedReferences(context: PlanningContext): void {
       if (context.retiredAssets?.[file.path] && !context.retiredAssets[file.path].retained)
         continue;
       const destination = mapping[file.path] ?? file.path;
-      let content =
-        desired.get(destination)?.toString('utf8') ?? fileBytes(root, file.path)!.toString('utf8');
+      const source = fileBytes(root, file.path)!;
+      const original = source.toString('utf8');
+      const staged = desired.get(destination);
+      let content = staged ? documentText(staged, destination) : original;
       const rewritten = rewriteRetiredReferences(
         rewriteMarkdownLinks(content, file.path, destination, combinedMapping),
         destination,
@@ -45,9 +48,11 @@ export function planMigratedReferences(context: PlanningContext): void {
             normalizedAnswers,
             config.documentation?.states,
             projectOwner,
+            config.documentation,
           )
         : rewritten;
-      if (content !== fileBytes(root, file.path)!.toString('utf8') || mapping[file.path]) {
+      if (content !== original || mapping[file.path]) {
+        documentText(source, file.path);
         desired.set(destination, Buffer.from(content));
         reasons.set(
           destination,

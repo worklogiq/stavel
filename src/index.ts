@@ -185,6 +185,87 @@ export { expandAnswers } from './inspection/question-answers.service.js';
 export { alignedDecisions, getQuestions } from './inspection/questions.service.js';
 export { inspectRepository } from './inspection/repository-inspection.service.js';
 export {
+  resolveEngineeringContext,
+  ContextSelectionError,
+} from './inspection/engineering-context.service.js';
+export type {
+  EngineeringContext,
+  EngineeringContextOptions,
+} from './inspection/engineering-context.types.js';
+export {
+  discoverIssueTools,
+  compareIssues,
+  planIssueImport,
+  applyIssueImport,
+} from './issue-tracking/issue-exchange.service.js';
+export type {
+  IssueDiscovery,
+  IssueDecision,
+  IssueObject,
+  IssueRequest,
+  IssueImportControl,
+  IssueSelection,
+  IssueComparison,
+  IssueImport,
+  IssueReadHost,
+  IssueRoute,
+  IssuePage,
+} from './issue-tracking/issue-exchange.types.js';
+export type {
+  IssuePolicy,
+  IssueDestination,
+  IssueClassPolicy,
+} from './configuration/issue-policy.types.js';
+export {
+  previewIssueExport,
+  reserveIssueExport,
+  prepareIssueExport,
+  applyIssueExport,
+  recoverIssueExport,
+} from './issue-tracking/issue-export.service.js';
+export type {
+  IssueExportSelection,
+  IssueExportBatch,
+  IssueExportOperation,
+  IssueExportHost,
+  IssueExportControl,
+  IssueLedger,
+  IssueWriter,
+  WriterRoute,
+  IssueRecord,
+  ExportReceipt,
+  ExportGrant,
+  IssueProof,
+} from './issue-tracking/issue-export.types.js';
+export { resolvePlanConfirmation } from './lifecycle/plan-confirmation.service.js';
+export type {
+  PlanConfirmation,
+  ProposalRevision,
+  ConfirmationOptions,
+} from './lifecycle/plan-confirmation.types.js';
+export {
+  configurationStatus,
+  previewConfigurationEdit,
+  applyConfigurationEdit,
+  type ConfigurationSelection,
+  type ConfigurationEdit,
+} from './configuration/config-edit.service.js';
+export {
+  discoverChanges,
+  publicReleaseSummary,
+  type ChangeReport,
+  type ChangeOptions,
+} from './distribution/release.service.js';
+export { inspectAssociations, planAssociation } from './issue-tracking/associations.service.js';
+export type {
+  AssociationOptions,
+  AssociationEdit,
+  AssociationReport,
+  AssociationPolicy,
+  AssociationReference,
+  AssociationObservation,
+} from './issue-tracking/associations.types.js';
+export {
   createTrackedIssue,
   planExternalReferences,
   planIssueReceiptReconciliation,
@@ -218,7 +299,17 @@ export {
 export { preflightSourceReferences } from './effects/source-preconditions.service.js';
 export { planPacketArchive } from './lifecycle/packet-archive.service.js';
 export { planPacketMigration } from './lifecycle/packet-migration.service.js';
+export { planPacketSuccessor } from './lifecycle/successor.service.js';
+export type { SuccessorInput } from './lifecycle/successor.types.js';
 export { planExecutionPacket } from './lifecycle/packet-planning.service.js';
+export { diagnoseExecutionPacket } from './lifecycle/packet-diagnostics.service.js';
+export type {
+  PacketDiagnostics,
+  PacketFinding,
+  PacketDiagnosticOptions,
+} from './lifecycle/packet-diagnostics.types.js';
+export { resolveDocumentMetadata } from './markdown/document-metadata.service.js';
+export { distributionIdentity } from './distribution/identity.service.js';
 export { readExecutionPacket } from './lifecycle/packet-reading.service.js';
 export { planSliceTransition } from './lifecycle/slice-transition.service.js';
 export { planVibeCheckpoint } from './lifecycle/vibe-checkpoint.service.js';
@@ -240,6 +331,7 @@ export type {
   ManagedSkillChoices,
   ManagedSkillHost,
   ManagedSkillInstallation,
+  ManagedSkillSession,
   ManagedSkillReceipt,
   ManagedSkillScope,
   ManagedSkillsInspection,
@@ -296,6 +388,9 @@ export { planWorkCreate } from './work/creation.service.js';
 export { planWorkMigration } from './work/migration.service.js';
 export { readWork } from './work/reader.service.js';
 export { summarizeWork } from './work/summary.service.js';
+export { planLegacyInterpretation } from './planning/legacy-interpretation.service.js';
+export type { InterpretationInput, LegacyBinding } from './planning/legacy-inventory.types.js';
+export type { WorkRecoveryOptions } from './work/work.types.js';
 export { planWorkUpdate } from './work/update.service.js';
 export { planWorkArchive } from './work/archive.service.js';
 export { inspectPhilosophyPack } from './philosophies/philosophy-packs.service.js';
@@ -342,5 +437,56 @@ export type {
   WorkSource,
   WorkSummary,
   WorkSummaryItem,
+  TaskReview,
   WorkUpdateInput,
 } from './work/work.types.js';
+export type { CapabilityDiscovery, CapabilityDeclaration } from './artifact/capability.types.js';
+export { designReviewSubject, evaluateDesignReview } from './lifecycle/review-policy.service.js';
+export { planDefectCapture, captureDefect } from './idea/defect.service.js';
+export type { DefectCaptureOptions, DefectDetails } from './idea/idea.types.js';
+export { reviewWork } from './work/review.service.js';
+export {
+  inspectLegacyReferences,
+  previewLegacyMapping,
+} from './planning/legacy-inventory.service.js';
+export type {
+  LegacyInventoryOptions,
+  LegacyInventory,
+  LegacyMappingOptions,
+  LegacyMappingPreview,
+} from './planning/legacy-inventory.types.js';
+export { queryWork } from './work/query.service.js';
+export type { WorkQuery } from './work/work.types.js';
+export { resolveArtifactObligations } from './artifact/artifact-obligations.service.js';
+export type {
+  ArtifactObligations,
+  ArtifactObligation,
+  ArtifactObligationOptions,
+} from './artifact/artifact.types.js';
+export { resolvePhilosophies } from './philosophies/concept-resolution.service.js';
+export type {
+  ConceptOptions,
+  ConceptResult,
+  ConceptPolicy,
+  EngineeringIntent,
+} from './philosophies/concept.types.js';
+export { planNavigation } from './markdown/navigation.service.js';
+export type { NavigationOptions, NavigationResult } from './markdown/navigation.types.js';
+
+export {
+  reviewDelivery,
+  reviewPullRequest,
+  type DeliveryReviewOptions,
+} from './lifecycle/delivery-review.service.js';
+export { previewCheckedClose, applyCheckedClose } from './work/checked-close.service.js';
+export {
+  mergeReviewHistories,
+  previewChangeReview,
+  applyChangeReview,
+  previewAdoption,
+  type ChangeReviewInput,
+  type ChangeReviewPreview,
+  type AdoptionOptions,
+} from './configuration/change-review.service.js';
+
+export { activationStatus, planActivation } from './configuration/activation.service.js';

@@ -84,6 +84,25 @@ Choose the recovery direction appropriate to that recorded operation and replace
 
 Managed inspect establishes byte/receipt readiness, not host discovery or successful model invocation. Use the host's supported reload and skill-selection mechanism, check for duplicate personal/project/plugin copies, and verify a representative request in that host. Other plugin/enterprise copies and their precedence are unverified. A complete reference and runnable bundled tool are necessary evidence, but do not certify the host follows the workflow.
 
+## Choose a tool runtime on Windows
+
+Use `Get-Command stavel, stavel.cmd, npm.cmd, node.exe -All`,
+`Get-ExecutionPolicy -List` and
+`Get-AuthenticodeSignature -LiteralPath (Get-Command stavel.ps1).Source`
+before running a shim. Check the actual path, publisher and runtime.
+An unsigned PowerShell shim can fail before Stavel starts. Keep policy intact.
+Where permitted, use the verified absolute path to the native command wrapper.
+Check for an adjacent node.exe that the wrapper may select.
+
+For projects pinned to older Node, keep a supported tool runtime and package
+prefix outside the project. With trusted absolute paths, run
+`& $toolNode --version`, then `& $toolNode $entry --version` and
+`& $toolNode $entry help`. Select the package's dist/stavel.cli.cjs or a
+complete exported skill's scripts/stavel.cli.cjs. Keep the matching runtime
+sibling alongside it. This leaves project dependencies, lockfiles and PATH
+alone. A missing executable requires a separately provisioned runtime.
+Stop if no permitted route exists. See [skill startup](#windows-codex-runtime-startup).
+
 ## Windows Codex runtime startup
 
 A native Windows trial with Node 20.19.6 and Codex CLI 0.171.0-alpha.13.2 hit `EPERM` while Node inspected a profile ancestor, before Stavel ran. A trivial script and the npm-installed profile CLI/shim failed; one real outside-profile prefix worked. The tested default `C:\nvm4w\nodejs` linked into the profile, so publication or an outside-looking path alone was not a demonstrated fix.

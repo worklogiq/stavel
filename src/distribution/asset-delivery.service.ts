@@ -15,6 +15,9 @@ export function assetDelivery(
   destination: AssetDelivery['destination'],
   config?: FrameworkConfig,
 ): AssetDelivery | undefined {
+  // Release guidance belongs to the distribution even when legacy adoption copies framework files.
+  if (destination === 'repository' && asset.source === 'config/changes.catalog.json')
+    return undefined;
   if (destination === 'repository' && (!config || !leanDelivery(config))) {
     if (asset.role === 'git-hook-runtime') return undefined;
     return {
@@ -96,7 +99,9 @@ export function validateAssetCatalog(catalog: AssetCatalog): void {
       destinations.add(entry.destination);
       if (
         (entry.destination === 'skill' &&
-          (entry.ownership !== 'distribution' || entry.path !== asset.source)) ||
+          (entry.ownership !== 'distribution' ||
+            entry.path !== asset.source ||
+            entry.selection !== 'core')) ||
         (entry.destination === 'runtime' && (entry.ownership !== 'runtime' || !entry.feature)) ||
         (entry.destination === 'repository' && !['managed', 'seed'].includes(entry.ownership))
       )

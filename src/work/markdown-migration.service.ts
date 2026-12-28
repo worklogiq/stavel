@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { verifyInventory } from './inventory.service.js';
 import { sourceInventory } from '../effects/source-inventory.service.js';
 import {
   Refused,
@@ -36,6 +37,7 @@ export function migrateMarkdownWork(options: WorkOptions): WorkPlan {
     );
   const roots = markdownRoots(options),
     files = sourceInventory(legacy.target, roots);
+  verifyInventory(legacy.target, roots, true);
   const protectedFiles = new Set<string>();
   // Validate existing packet proofs before touching a potentially pinned canonical document.
   for (const name of repositoryFiles(legacy.target).filter((name) =>

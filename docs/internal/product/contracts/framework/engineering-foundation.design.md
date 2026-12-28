@@ -6,7 +6,7 @@ kind: design
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-12-25
+updated: 2026-12-26
 -->
 
 The [governing TASK](../../../tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md)
@@ -16,18 +16,61 @@ design for repository adoption and artifact ownership. It proposes changes to th
 [documentation hierarchy](../../../process/documentation-hierarchy.design.md).
 Existing policy, snapshots and installed behavior remain unchanged by this draft.
 
+## Focused amendment awaiting review
+
+The [prior approval](../../capabilities/skill/guided-workflows/engineering-foundation-approval.decision.md)
+binds the original sources retained in the implementation packet. On 2026-12-26 the
+maintainer requested a limited return to DESIGN after independent PLAN review.
+The current changes have no inherited approval. Preserve all three decisions below.
+The original graph and its dependency-ready result remain historical planning evidence.
+Hold execution pending amendment approval and separate PLAN reconciliation.
+
+- Evaluate the [proposed Stavel governing intent](../../../philosophies/stavel-governing.philosophy.md)
+  against both inadequate rigor and excessive burden. The [governing role](../../capabilities/cli/philosophies/concept-resolution.design.md#governing-philosophy)
+  is optional for adopters. Use one effective reference per applicable scope and
+  preserve the existing hierarchy. See [worked challenges](foundation-qualification.test-plan.md#governing-intent-qualification).
+- Apply the [tooling principle](../../../philosophies/tooling.philosophy.md#delegate-specialized-operations)
+  through [typed tool selection](../../capabilities/cli/work-management/external-tools.design.md).
+  Supersede the built-in tracker client proposal. Keep authorization and recovery in Stavel.
+- Full lifecycle enforcement remains required by the preset. [Selection and activation](../configuration/engineering-context.design.md#preset-activation-and-evidence)
+  are separate decisions. Configuration alone cannot satisfy readiness.
+- Require the local [association reader](../configuration/engineering-context.design.md#association-coverage)
+  for unified context. Preserve disabled, external-only and uncertain states offline.
+  See [qualification and PLAN impact](foundation-qualification.test-plan.md#plan-impact-of-the-focused-amendment).
+
+The additional [release evolution proposal](../distribution/release-evolution.design.md)
+is pending alongside these amendments. Preserve existing choices across upgrades.
+Assess configuration even without an upgrade. Application of a release, pack,
+preset or tool selection cannot stand in for authorization or proof. See the
+[combined assessment](foundation-qualification.test-plan.md#consolidated-design-assessment)
+for the latest proposed sequencing and intermediate safeguards.
+
 ## Packet and responsibility map
 
 | Owner | Contract and handoff |
 | --- | --- |
 | This framework contract | Resolve the applicable disciplines, authoritative documents and missing obligations before starting or handing off work. |
+| [Configuration and context](../configuration/engineering-context.design.md) | One offline query for configuration, owner, concepts, work and readiness. Guided, answer-file and scoped changes share checked effects. |
+| [Capability declarations](capability-declarations.design.md) | Identify required and triggered roles, bind current sources and derive coverage before filtering previews. |
+| [Philosophy resolution](../../capabilities/cli/philosophies/concept-resolution.design.md) | Resolve concepts, approved text and independently revisable source selections. |
+| [Document integrity](../../capabilities/cli/markdown/document-integrity.design.md) | Preserve metadata meaning, isolate audiences and transport complete previews. |
+| [Evidence continuity](../../capabilities/cli/work-management/evidence-continuity.design.md) | Preserve historical proof, identify stale dependencies and evaluate protected policy. |
 | [Native work](../../capabilities/cli/work-management/native-engineering-work.design.md) | Validate identity, parentage, criteria, progress and closure against both storage backends. |
 | [Tracker interoperability](../../capabilities/cli/work-management/tracker-interoperability.design.md) | Resolve external relationships, preserve independent state and constrain exchange. |
 | [Story retirement](../../capabilities/cli/planning/story-retirement.design.md) | Eliminate new story outputs, preserve historical inputs and reconcile existing consumers. |
 | [Guided workflows](../../capabilities/skill/guided-workflows/work-context.design.md) | Interpret the request, discover context and use the same checked operations at each checkpoint. |
 
-These documents form one proposed DESIGN packet. The table supplies navigation without
-creating a new manifest, acceptance record or implementation plan. Apply the
+The [audit matrix and qualification cases](foundation-qualification.test-plan.md) trace the
+design to F01 through F35 and the existing backlog. [Operational safeguards](../distribution/operational-safeguards.design.md)
+belong to distribution and repository administrators. Their evidence is independently
+necessary for claims about installation or protected integration. They do not gate every
+local engineering activity.
+
+This amendment supersedes the earlier omission of a capability manifest. A folder scan
+cannot distinguish ownership, deliberate inheritance and incidental proximity. Declare
+stable bindings once and derive state. A second delivery manifest would duplicate
+immutable execution pins and create conflicting completion claims. Leave those with the
+existing packet. Preserve the original TASK as the design anchor. Apply the
 [architecture](../../../philosophies/architecture.philosophy.md),
 [ownership](../../../philosophies/capability-ownership.philosophy.md),
 [documentation](../../../philosophies/documentation.philosophy.md),
@@ -36,6 +79,39 @@ creating a new manifest, acceptance record or implementation plan. Apply the
 [verification](../../../philosophies/verification.philosophy.md) principles to the
 corresponding boundaries. Configuration resolves applicability. Review establishes whether
 the design actually preserves required mechanisms.
+
+## Accepted design decisions
+
+On 2026-12-25 the maintainer explicitly accepted these three choices in the DESIGN
+readiness follow-up to the governing TASK. Acceptance is limited to these decisions.
+The amended contracts await independent review. No release or administrative action
+is authorized by this record.
+
+| Decision | Selected behavior and reason |
+| --- | --- |
+| Public distribution | Reproducibly export approved, redistributable WorkLogiq material from its private source to an independent public pack with clean history. Preserve exact approved text and attribution. Public consumers need no private access. This avoids maintaining two divergent texts. |
+| Engineering defaults | Warn by default for general engineering adoption, preserving checks-only use and local conventions. Explicit `--worklogiq-defaults` enforces the full applicable workflow with curated selections across products. This lets teams adopt incrementally while making the preset predictable. |
+| Stavel protection | Require PRs and verified checks after confirming each runs on PRs. With only one eligible reviewer require zero human approvals to avoid self-approval deadlock. Require independent approval once another eligible reviewer is available. Verify eligibility and apply and verify settings separately. |
+
+## Public product and adoption choices
+
+A person can use the CLI without a model, account, tracker, private source or network.
+The following paths apply the decisions above. No package, preset, repository or host changed as
+a result of this document.
+
+| Starting point | First useful result |
+| --- | --- |
+| Empty or undocumented | Present likely boundaries and a minimal public engineering profile. Confirm intent and show actual verification sources before seeding anything. An authoring-ready project may still need its first design. |
+| Existing conventions | Bind authoritative documents, tests, policies, CI, roles and trackers in place. Entirely local opinions are valid. Show what is unresolved before suggesting any conversion. Checks-only remains an independent choice. |
+| Explicit WorkLogiq selection | Expand --worklogiq-defaults through the same public pack interface. Select the entire approved public corpus unless narrowed by a profile or explicit exclusions. Require verified lifecycle activation before claiming enforcement. Never approximate an unavailable preset with generic or private content. |
+
+Stavel must first explain itself using its actual CLI and skill capabilities, guided
+workflows, shared contracts, legacy registry, edited templates, disabled checks and
+installation boundaries. Compare a clean installed package with the checkout and
+relocated skill on disposable repositories. A later consumer alignment depends on
+qualified behavior, separately approved public content and reviewed previews for
+each repository. Do not make a shared publisher, simultaneous consumer migration or
+external service a condition of ordinary adoption.
 
 ## Why valid repositories diverged
 
@@ -58,14 +134,26 @@ a substantive execution plan or many copied philosophies cannot establish readin
 
 ## Proposed conventions
 
-For new aligned engineering adoptions use the following relative to the selected internal
-home. These are destinations when content exists. Do not create an empty tree.
+This example selects Stavel's typed naming convention relative to the internal home.
+Under [the public taxonomy](../../../process/documentation-taxonomy.policy.md#naming-and-roles)
+and default@3 use plain filenames such as product.md with semantic kind metadata.
+The role is the same. Keep pinned names and kinds until explicit migration. Create
+destinations only when content exists.
 
 ```text
 philosophies/
 product/
+  <product>.product.md
+  capabilities/<capability>/capability.manifest.json
   capabilities/<capability>/<feature>/
   contracts/<shared-topic>/
+  concepts/
+  workflows/
+architecture/
+decisions/
+infrastructure/
+tooling/
+process/
 templates/
   design/
   execution/
@@ -73,8 +161,11 @@ dev/
   ideas/
   tasks/
   defects/
+<owning-home>/execution/<initiative>/
+_archive/
 ```
 
+Publish curated output only under the configured public root, normally docs/public/.
 Keep **feature ownership under a capability**. A sibling product/features directory can
 present a feature index or hold explicitly mapped feature documents with a capability parent.
 A flat bucket alone loses that parent. Current artifact owner validation enforces containment
@@ -155,58 +246,24 @@ For each affected outcome a reviewer must be able to follow the following chain.
    DESIGN must be able to finish before any slice exists. Preserve existing section identities
    and amendments when revising the design template's current verification-and-slices wording.
 
-## Initialization, inspection and upgrade
+## Adoption boundary
 
-Extend the existing resolver, artifact catalog, inspection, questions, init, doctor and check
-services. The [template exploration](../../capabilities/cli/planning/workflow-templates.recon.md)
-is useful for applicability and authoring. Its story-generation example is superseded here.
-Do not invent another configuration file or require a template editor for readiness.
+The [context contract](../configuration/engineering-context.design.md) owns setup,
+explicit preview, policy precedence and reconfiguration. Reuse the applicability questions
+in the [template exploration](../../capabilities/cli/planning/workflow-templates.recon.md).
+Its local story output example is superseded. Require an accessible authoring path,
+ownership, design and lifecycle routing, verification and applicable security guidance
+for engineering readiness. An unsupported or missing mandatory discipline prevents a
+positive claim. Disabled optional features are visible and independent. Never substitute a
+distribution fallback for a missing explicit override. Distinguish missing existing coverage
+from a missing ability to create it.
 
-1. Resolve baseline, selected subjects, repository topics, scope and authorized task choices.
-   Inventory actual entrypoints, tests, owner mappings, configured document kinds, canonical
-   paths, templates, references, local amendments, installed assets and native participation.
-   Read-only inspection never activates a backend or installs a pack.
-2. Distinguish intentional tooling-only operation from engineering adoption. Preserve the
-   former without implicit rules or scaffolding. Report its limits on a substantial DESIGN
-   request. For engineering use, propose applicable responsibilities from observable surfaces,
-   ask only unresolved material choices and reuse local equivalents. Never infer that an
-   absent file was intentionally excluded.
-   Engineering adoption requires ownership, lifecycle and design routing, a usable
-   authoring path, verification and applicable security principles. Require a reason
-   and decision source for each exclusion. An omitted or unresolved required discipline
-   blocks the affected engineering readiness claim even if configuration parses.
-3. For a TypeScript CLI include architecture, ownership, documentation, code quality, relevant
-   TypeScript guidance, CLI contracts, testing, security, dependency provenance and release
-   qualification. Require an accessible source for each selected obligation, including
-   local policy or reviewed public guidance where no bundled subject exists. Exclude UI or
-   server disciplines without evidence of those surfaces. Reassess on new surfaces.
-   [Selective adoption](https://github.com/worklogiq/stavel/issues/21) should supply subject
-   choices, dependencies and pins. [Pack paths](https://github.com/worklogiq/stavel/issues/20)
-   affect acquisition only. Neither blocks an offline public foundation.
-4. Present each obligation with reason, owner, source and revision, requirement level,
-   applicability, availability and remedy. Distinguish satisfied, intentionally excluded,
-   unresolved, missing and conflicting. Separate references from true dependencies.
-   A selected discipline must resolve offline through local material or a complete pinned
-   distribution. Public setups must work without private credentials, private links or
-   publisher filesystem paths.
-5. For each role resolve explicit repository overrides and amendments before applicable
-   pinned sources and permitted complete-distribution fallback. Do not conceal a missing
-   selected override by fallback. Verify supported kind, naming, owner, permissions, editable
-   template, required sections, renderability and link targets. Respect independently
-   disabled checks. Show existing documents to maintain separately from missing outputs.
-6. Fresh init previews the aligned minimum including lifecycle routing and usable design
-   support. Existing adoption and upgrades preview only scoped changes with inputs, authored
-   differences, conflicts, retained assets and recovery. Keep policy, package, skill,
-   templates, profile updates and work migration independent. Never expand a pinned selection
-   on refresh. Repeat must produce no changes.
-
-Proposed CLI behavior uses config explain for provenance, artifacts list for availability,
-artifacts plan for an owner-aware preview, doctor for gaps and check for selected mechanical
-rules. Scope diagnostics to the requested mode and emit the same reason, affected path,
-severity and safe next action for humans, JSON and the skill. An invalid mapping or missing
-required design fails the affected readiness claim. An optional template gap is advisory.
-Do not fail tool-only use for missing engineering assets. A missing future design during
-initialization is different from an inability to author one.
+For a public TypeScript CLI bind relevant architecture, ownership, documentation, language
+and code quality standards, CLI behavior, testing, security, dependency provenance and
+distribution responsibilities. Omit unrelated browser or server disciplines with reasons.
+A team can use its own guidance. [Pack paths](https://github.com/worklogiq/stavel/issues/20)
+address source location. [Selection](https://github.com/worklogiq/stavel/issues/21) governs
+applicability. Neither requires a pack to use local policy.
 
 ## Qualification boundaries
 

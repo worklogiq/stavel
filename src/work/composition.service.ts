@@ -1,3 +1,4 @@
+import { guardOrdinaryMutation } from './selection-guards.service.js';
 import {
   Refused,
   contained,
@@ -42,10 +43,20 @@ export function composeWorkUpdate(
   input: WorkUpdateInput,
   projectedFiles: ProjectedWorkFiles,
 ): WorkComposition {
+  return composeTransition(options, input, projectedFiles, false);
+}
+
+/** Internal checked classification transition; deliberately excluded from the public API. */
+export function composeTransition(
+  options: WorkOptions,
+  input: WorkUpdateInput,
+  projectedFiles: ProjectedWorkFiles,
+  promotion: boolean,
+) {
   if (options.backend === 'markdown')
-    return markdownComposition(updateMarkdownWork(options, input, projectedFiles));
+    return markdownComposition(updateMarkdownWork(options, input, projectedFiles, promotion));
   return composeWorkReferences(options, projectedFiles, (files) =>
-    updateWorkPlan(options, input, files),
+    updateWorkPlan(options, input, files, promotion),
   );
 }
 
@@ -76,6 +87,7 @@ function composeWorkReferences(
       throw new Refused(`projected work file already exists; explicit update required: ${name}`);
   }
   const value = prepare(projectedFiles);
+  guardOrdinaryMutation(value.target, value.changes, value.registryFile);
   for (const name of names)
     if (!value.sources.some((source) => source.path === name))
       throw new Refused(`projected file is not referenced by the composed work item: ${name}`);

@@ -34,6 +34,10 @@ function fixture(t: test.TestContext) {
     fs.writeFileSync(path.join(root, name), content);
   };
   const item: WorkItem = {
+    workType: 'task',
+    source: 'user:test',
+    outcome: 'Reject invalid batches',
+    acceptance: ['Invalid input makes no writes'],
     id: 'BATCH-12',
     title: 'Batch validation',
     status: 'planned',
@@ -109,6 +113,7 @@ test('native writes bind discovery and all inspected bytes, including previously
 
 test('native closure seals inline evidence without circular hashes and detects later evidence edits', (t) => {
   const f = fixture(t);
+  f.item.workType = 'idea';
   f.write(
     f.name,
     '# Task\n\n<!-- stavel:evidence close -->\nObserved assertions passed.\n<!-- /stavel:evidence close -->\n',
@@ -285,6 +290,7 @@ test('native participation remains dormant until actual canonical work exists', 
 
 test('reopening and archival retain every sealed closure version and detect changes to older results', (t) => {
   const f = fixture(t);
+  f.item.workType = 'idea';
   f.write(
     f.name,
     '# Task\n\n<!-- stavel:evidence first -->\nFirst observed result.\n' +
@@ -312,6 +318,8 @@ test('reopening and archival retain every sealed closure version and detect chan
         capabilityId: 'architecture',
         itemId: f.item.id,
         changes: { status: 'active', phase: 'implementation', mode: 'EXECUTE' },
+        source: 'user:test',
+        reason: 'New result to validate',
       }),
     );
   close('first');

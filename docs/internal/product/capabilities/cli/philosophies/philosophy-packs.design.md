@@ -19,7 +19,7 @@ The maintainer accepted the [requirements](philosophy-packs.requirements.md) and
 
 At the inspected source baseline, `src/configuration/configuration-schema.service.ts` accepts only taxonomy, tooling, workflow and decisions topics. `FrameworkConfig`, strict validation, serialization and projected configuration must all change together before claiming a philosophy topic works. The actual configuration resolver preserves this checkout's `default@1` pin; installing a newer distribution must not upgrade it implicitly. The original IDEA's capability record remains authoritative; document creation alone does not update it.
 
-`src/markdown/markdown.service.ts` already uses mdcomposer AST/link helpers. The primary integrated reviewed M1/M1.1 candidate `tools/vendor/worklogiq-mdcomposer-0.1.1-platform.1.tgz`, including exact-preservation composition, `targetMap` and `inspectImportRegions` with associated directive offsets. This is a vendored candidate, not public npm publication. M2.2 reuses that engine and generic inspector; it does not add a composition engine or Markdown parser.
+The original M1/M1.1 qualification used `tools/vendor/worklogiq-mdcomposer-0.1.1-platform.1.tgz`. The [current dependency contract](../../../contracts/distribution/dependency-snapshots.contract.md) selects public mdcomposer 0.2.0. Preserve AST inspection, exact composition, `targetMap` and `inspectImportRegions` with associated directive offsets. Reuse that engine throughout Stavel.
 
 ## Ownership and contract shape
 

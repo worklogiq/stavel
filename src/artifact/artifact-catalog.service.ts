@@ -1,3 +1,5 @@
+import { assertCurrentArtifact } from '../configuration/retired-story.service.js';
+import { validateInvocationTemplates } from './invocation-templates.service.js';
 import type { ArtifactBaselineDefinitions } from './artifact.types.js';
 import type { ConfigurationDefinition } from '../configuration/configuration.types.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
@@ -19,6 +21,7 @@ import type {
   ArtifactSelection,
 } from './artifact.types.js';
 
+import { roleClosure, strings } from './role-closure.service.js';
 export const stableId = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
 
 function definition(
@@ -36,7 +39,13 @@ function definition(
     !item.title.trim()
   )
     throw new Refused(`invalid artifact definition identity/title: ${expectedId}`);
+  strings(item.triggers, 'obligation triggers');
+  if (item.role !== undefined && (typeof item.role !== 'string' || !stableId.test(item.role)))
+    throw new Refused('invalid artifact role ' + expectedId);
   if (section) {
+    strings(item.aliases, 'section aliases');
+    if (item.waivable !== undefined && typeof item.waivable !== 'boolean')
+      throw new Refused('invalid section waiver policy');
     if (item.guidance !== undefined && typeof item.guidance !== 'string')
       throw new Refused(`invalid section guidance: ${expectedId}`);
     return item as unknown as ArtifactSection;
@@ -51,6 +60,8 @@ function definition(
   if (typeof item.template !== 'string' || !item.template.endsWith('.md'))
     throw new Refused(`artifact template must be Markdown: ${expectedId}`);
   relativeName(item.template);
+  if (strings(item.kindAliases, 'kind aliases').some((alias) => !documentKindSyntax.test(alias)))
+    throw new Refused('invalid kind alias ' + expectedId);
   if (
     item.templateSource !== undefined &&
     !['repository', 'distribution'].includes(item.templateSource)
@@ -132,6 +143,7 @@ export function loadArtifactCatalog(sourceRoot?: string): ArtifactCatalog {
       )
         throw new Refused('invalid artifact question definition');
   }
+  validateInvocationTemplates(catalog, distribution);
   return catalog;
 }
 
@@ -151,13 +163,23 @@ export function artifactBaselineDefinitions(catalog: ArtifactCatalog): ArtifactB
 export function queryArtifacts(options: ArtifactQueryOptions = {}): ArtifactSelection {
   const catalog = options.catalog ?? loadArtifactCatalog(options.sourceRoot);
   const definitions = options.definitions ?? artifactBaselineDefinitions(catalog);
-  const artifacts = Object.entries(definitions.artifacts ?? {}).map(
-    ([id, item]) => definition(item, id) as ArtifactDefinition,
-  );
+  for (const id of options.selectedIds ?? []) assertCurrentArtifact(id);
+  const artifacts = Object.entries(definitions.artifacts ?? {})
+    .filter(([id]) => id !== 'artifact.story')
+    .map(([id, item]) => definition(item, id) as ArtifactDefinition);
   const sections = Object.entries(definitions.sections ?? {}).map(
     ([id, item]) => definition(item, id, true) as ArtifactSection,
   );
+  for (const item of artifacts) assertCurrentArtifact(item.id, item);
   const sectionIds = new Set(sections.map((section) => section.id));
+  const requirements = roleClosure(
+    catalog,
+    artifacts,
+    sections,
+    strings(options.surfaces, 'surfaces'),
+  )
+    .filter((r) => r.reasons.length)
+    .map(({ role, sections }) => ({ role, sections }));
   const selected = options.selectedIds ? new Set(options.selectedIds) : null;
   const omissions = options.omissions ?? [];
   if (
@@ -210,9 +232,13 @@ export function queryArtifacts(options: ArtifactQueryOptions = {}): ArtifactSele
   }
   for (const artifact of result)
     for (const dependency of artifact.dependencies ?? [])
-      if (!result.some((item) => item.id === dependency))
+      if (
+        !/^(?:sections|checks|questions)\./.test(dependency) &&
+        !result.some((item) => item.id === dependency.replace(/^artifacts\./, ''))
+      )
         unresolved.push(`${artifact.id} requires selected artifact ${dependency}`);
   return {
+    requirements,
     artifacts: structuredClone(result),
     sections: structuredClone(sections),
     omitted,

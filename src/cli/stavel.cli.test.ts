@@ -658,7 +658,7 @@ test('CLI help explains distinct agent workflows outside a repo without advertis
     ])
       assert.ok(child.stdout.includes(mode), mode);
     assert.ok(child.stdout.includes('not CLI execution subcommands'));
-    assert.ok(child.stdout.includes('Stories can enter EXPLORE/DESIGN or be produced by PLAN'));
+    assert.ok(child.stdout.includes('External stories remain valid inputs.'));
   }
   const unsupported = spawnSync(process.execPath, [cli, 'execute'], {
     cwd: root,
@@ -817,7 +817,7 @@ test('explicit capability scope selects the same effective override in configura
 test('first-install discovery exposes version, readable contextual help and root-bound apply semantics', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-first-install-help-'));
   const executable = path.resolve('dist/stavel.cli.cjs');
-  for (const flag of ['--version', '-v']) {
+  for (const flag of ['--version', '-v', '--v']) {
     const child = spawnSync(process.execPath, [executable, flag], { cwd: root, encoding: 'utf8' });
     assert.equal(child.status, 0, child.stderr);
     assert.equal(child.stdout.trim(), fs.readFileSync(path.resolve('VERSION'), 'utf8').trim());

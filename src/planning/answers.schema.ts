@@ -14,6 +14,7 @@ export function validateAnswers(answers: AnswersDocument): void {
     'ownership',
     'history',
     'acceptanceRecords',
+    'revisionDates',
   ]);
   const unexpected = Object.keys(answers).filter((key) => !allowed.has(key));
   if (unexpected.length)
@@ -47,7 +48,13 @@ export function validateAnswers(answers: AnswersDocument): void {
       if (key === 'roots') for (const value of values ?? []) relativeName(value);
     }
   }
-  for (const key of ['mappings', 'lifecycleMappings', 'ownership', 'acceptanceRecords'] as const) {
+  for (const key of [
+    'mappings',
+    'lifecycleMappings',
+    'ownership',
+    'acceptanceRecords',
+    'revisionDates',
+  ] as const) {
     const record = answers[key];
     if (
       record !== undefined &&
@@ -58,6 +65,18 @@ export function validateAnswers(answers: AnswersDocument): void {
     )
       throw new Refused(`${key} must be an object mapping names to nonempty strings`);
   }
+  for (const [path, date] of Object.entries(answers.revisionDates ?? {})) {
+    relativeName(path);
+    if (!validRevisionDate(date)) throw new Refused('Invalid revisionDates entry for ' + path);
+  }
+}
+
+export function validRevisionDate(date: string) {
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    Number.isFinite(Date.parse(date)) &&
+    new Date(date).toISOString().slice(0, 10) === date
+  );
 }
 
 export function decisionValue(value: unknown): unknown {

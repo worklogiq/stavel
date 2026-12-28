@@ -1,10 +1,9 @@
 import { resolveFrameworkEntrypoints } from './framework-entrypoints.service.js';
-import { extractMarkdownLinks, parseMetadata } from '@worklogiq/mdcomposer';
+import { extractMarkdownLinks } from '@worklogiq/mdcomposer';
 import path from 'node:path';
-import { leanDelivery } from '../distribution/asset-delivery.service.js';
 import { frameworkReferenceDiagnostics } from '../distribution/framework-references.service.js';
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
-import { ownConfigurationValue } from '../configuration/configuration-schema.service.js';
+import { resolveDocumentMetadata } from '../markdown/document-metadata.service.js';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
 import {
@@ -134,30 +133,10 @@ export function initializationReadiness(
       return false;
     }
     if (withinDocs(name) && !['index.md', 'README.md'].includes(path.posix.basename(name))) {
-      const metadata = parseMetadata(bytes.toString('utf8'));
-      const required = config.documentation?.metadata?.requiredFields ??
-        config.documentation?.metadata?.required ?? [
-          'title',
-          'kind',
-          'state',
-          'audience',
-          'owner',
-          'updated',
-        ];
-      if (
-        !Array.isArray(required) ||
-        required.some((field) => typeof field !== 'string' || !field.trim())
-      )
-        throw new Refused(
-          'configured document metadata requirements must be an array of field paths',
-        );
+      const metadata = resolveDocumentMetadata(bytes.toString('utf8'), name, config.documentation);
       if (
         enabled('doc-metadata') &&
-        (metadata.issues.length ||
-          required.some((field) => {
-            const value = ownConfigurationValue(metadata.data, field);
-            return !value.present || value.value === null || value.value === '';
-          }))
+        (metadata.issues.length || metadata.localMissing.length || metadata.acceptanceMissing)
       ) {
         gap(
           `${id}:metadata`,
@@ -312,25 +291,11 @@ export function initializationReadiness(
   for (const name of Object.keys(
     (manifest?.repository_templates as Record<string, unknown> | undefined) ?? {},
   ))
-    document(name, 'templates', `template:${name}`);
-  if (
-    config.workflow?.stories &&
-    !(
-      leanDelivery(config) &&
-      config.workflow.stories.template === 'docs/internal/templates/design/story.template.md' &&
-      !fileBytes(root, config.workflow.stories.template)
+    if (
+      (manifest?.repository_templates as Record<string, { source?: string }>)[name].source !==
+      'docs/internal/templates/design/story.template.md'
     )
-  ) {
-    const template = config.workflow.stories.template,
-      bytes = read(template);
-    if (!bytes || parseMetadata(bytes.toString('utf8')).data.kind !== 'template')
-      gap(
-        'template:story',
-        'templates',
-        'The selected editable story template is missing or does not declare kind: ' + 'template.',
-        template,
-      );
-  }
+      document(name, 'templates', `template:${name}`);
   const work = nativeParticipation(root, config)
     ? readWork(workOptionsForConfiguration(root, config))
     : undefined;

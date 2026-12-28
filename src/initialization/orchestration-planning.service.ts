@@ -22,6 +22,15 @@ import { order, planSeal } from './orchestration.schema.js';
 export function planInitOrchestration(
   options: PlanInitOrchestrationOptions,
 ): InitOrchestrationPreparation {
+  const result = composeInitOrchestration(options);
+  if (result.plan) preflightInitOrchestration(result.plan);
+  return result;
+}
+
+// Internal only. The CLI preflights this draft at the first preview, offer or apply boundary.
+export function composeInitOrchestration(
+  options: PlanInitOrchestrationOptions,
+): InitOrchestrationPreparation {
   if (
     options.alignment?.confirmed !== true ||
     typeof options.alignment.instruction !== 'string' ||
@@ -88,6 +97,5 @@ export function planInitOrchestration(
     ...(options.sessionReset ? { sessionReset: structuredClone(options.sessionReset) } : {}),
   };
   plan.id = planSeal(plan);
-  preflightInitOrchestration(plan);
   return { ...inspection, state: 'preview', plan };
 }

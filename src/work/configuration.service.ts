@@ -6,7 +6,7 @@ import {
   targetRoot,
 } from '../filesystem/filesystem.service.js';
 import type { FrameworkConfig } from '../framework.types.js';
-import { plain, text } from './work.schema.js';
+import { identity, plain, text } from './work.schema.js';
 import type { WorkOptions } from './work.types.js';
 
 /** Resolve already-selected repository work policy; explicit vocabulary arrays replace defaults. */
@@ -25,6 +25,8 @@ export function workOptionsForConfiguration(target: string, config: FrameworkCon
           'phases',
           'statuses',
           'participation',
+          'projectId',
+          'authorityId',
           'backend',
           'roots',
         ].includes(key),
@@ -49,6 +51,15 @@ export function workOptionsForConfiguration(target: string, config: FrameworkCon
       legacyRegistry ??
       `${config.documentation?.roots?.[0] ?? 'docs/internal'}/work-index.json`) as string,
   };
+  if (selected.projectId !== undefined || selected.authorityId !== undefined) {
+    identity(selected.projectId, 'workflow.work.projectId');
+    identity(selected.authorityId, 'workflow.work.authorityId');
+    result.projectId = selected.projectId;
+    result.authorityId = selected.authorityId;
+  }
+  if (selected.participation === 'disabled') result.disabled = true;
+  if (config.documentation?.archive?.root)
+    result.archiveRoot = relativeName(String(config.documentation.archive.root));
   if (selected.backend !== undefined) {
     if (!['legacy-json', 'markdown'].includes(String(selected.backend)))
       throw new Refused('workflow.work.backend must be legacy-json or markdown');
@@ -92,6 +103,9 @@ export function workOptionsForConfiguration(target: string, config: FrameworkCon
   const canonical = settings(result);
   return {
     ...result,
+    ...(workflow?.associations?.legacyFields
+      ? { associationFields: workflow.associations.legacyFields }
+      : {}),
     target: canonical.target,
     registryFile: canonical.registryFile,
     ...(result.runtimeDirectory ? { runtimeDirectory: canonical.runtimeDirectory } : {}),

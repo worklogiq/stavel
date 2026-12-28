@@ -23,12 +23,17 @@ export interface PhilosophyPlanningContext {
 }
 
 export interface PhilosophyPackSource {
+  provider?: string;
+  directory?: string;
   repository: string;
   ref: string;
   revision: string;
 }
 
 export interface PhilosophyAcquisitionOptions {
+  provider?: string;
+  directory?: string;
+  kindMappings?: Record<string, string>;
   repository: string;
   ref: string;
   cacheRoot: string;
@@ -43,13 +48,22 @@ export interface PhilosophyAcquisitionResult {
 }
 
 export interface LockedPhilosophyPack {
+  retained?: Array<
+    Pick<
+      LockedPhilosophyPack,
+      'source' | 'version' | 'manifestSha256' | 'cachePath' | 'contentHashes'
+    > & { ids: string[] }
+  >;
+  omissions?: Array<{ scope: string; id: string; reason: string }>;
+  selectionProfile?: LockedPhilosophyProfile;
+  kindMappings?: Record<string, string>;
   id: string;
   version: string;
   source: PhilosophyPackSource;
   manifestSha256: string;
   cachePath: string;
   contentHashes: Record<string, string>;
-  selections: Array<{ id: string; target: string; managedSha256: string }>;
+  selections: Array<{ id: string; target: string; managedSha256: string; authoredSha256?: string }>;
   profiles?: LockedPhilosophyProfile[];
 }
 
@@ -63,11 +77,17 @@ export interface LockedPhilosophyProfile {
 }
 
 export interface PhilosophyConsumerLock {
-  schemaVersion: 1;
+  pinModel?: 'subjects';
+  schemaVersion: 1 | 2;
   packs: LockedPhilosophyPack[];
 }
 
 export interface PhilosophyPackPlanningOptions {
+  only?: string;
+  selectionProfile?: string;
+  omissions?: LockedPhilosophyPack['omissions'];
+  renames?: Record<string, string>;
+  kindMappings?: Record<string, string>;
   root: string;
   packRoot: string;
   mode: 'adopt' | 'update';
@@ -104,13 +124,28 @@ export type PhilosophyPackPlanningResult =
   | { state: 'review-required'; proposals: PhilosophyReviewProposal[] };
 
 export interface PhilosophyStatusReport {
+  upstream?: {
+    state: 'unknown' | 'unavailable' | 'compared';
+    reason?: string;
+    comparison?: unknown;
+  };
+  provenance?: Array<{ path: string; target: string; state: 'stale' | 'current' }>;
   root: string;
   state: 'not-adopted' | 'intact' | 'modified' | 'invalid';
   packs: Array<{
     id: string;
     version: string;
     source: PhilosophyPackSource;
-    targets: Array<{ id: string; target: string; intact: boolean }>;
+    targets: Array<{
+      id: string;
+      target: string;
+      intact: boolean;
+      source?: PhilosophyPackSource;
+      version?: string;
+      authoredChanged?: boolean;
+    }>;
+    omissions?: LockedPhilosophyPack['omissions'];
+    selectionProfile?: LockedPhilosophyProfile;
     profiles?: Array<{ id: string; version: string; intact: boolean }>;
   }>;
   diagnostics: Diagnostic[];

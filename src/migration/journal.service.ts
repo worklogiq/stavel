@@ -94,8 +94,15 @@ export function readJournal(
   validateDestinations(
     journal.files.filter((file) => file.after !== null).map((file) => file.path),
   );
+  const expectedFiles = plannedAfter(journal.plan);
+  if (
+    journal.plan.successorSelection &&
+    (!journal.snapshotSha256 ||
+      journal.files.some((file, i) => file.path !== expectedFiles[i]?.path))
+  )
+    throw new Refused('invalid successor journal snapshot or publication order');
   const expectedAfter = new Map(
-    plannedAfter(journal.plan).map((item) => [
+    expectedFiles.map((item) => [
       item.path,
       { hash: encodedHash(item.content), beforePath: item.beforePath },
     ]),
@@ -157,12 +164,26 @@ export function readJournal(
 }
 
 export function preflightJournal(root: string, journal: MigrationJournal): void {
+  // The only reachable selector states are a prefix of creates followed by the
+  // tracker. Rollback unwinds exactly the same prefix in reverse.
+  let pending = false;
   for (const file of journal.files) {
     const current = fileHash(root, file.path);
     if (current !== encodedHash(file.before) && current !== encodedHash(file.after))
       throw new Refused(
         `user work changed after migration; recovery refuses to overwrite: ${file.path}`,
       );
+    if (journal.plan.successorSelection) {
+      const applied = current === encodedHash(file.after);
+      if (
+        (applied && (pending || journal.state === 'rolled-back')) ||
+        (!applied &&
+          (journal.state === 'complete' ||
+            (journal.state === 'applying' && journal.completedPaths.includes(file.path))))
+      )
+        throw new Refused(`inconsistent successor recovery state: ${file.path}`);
+      if (!applied) pending = true;
+    }
   }
   const touched = new Set(
     journal.files.flatMap((file) => [file.path, ...(file.beforePath ? [file.beforePath] : [])]),

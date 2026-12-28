@@ -16,6 +16,20 @@ import { validatePhilosophyConfiguration } from './philosophy-configuration.serv
 import { resolveRepositoryConfiguration } from './repository-configuration.service.js';
 
 const policy = () => ({
+  concepts: {
+    schemaVersion: 1 as const,
+    project: 'local',
+    bindings: [
+      {
+        id: 'team.tests',
+        role: 'subject' as const,
+        scope: 'repository',
+        relation: 'bind' as const,
+        concept: 'testing',
+        source: { kind: 'local' as const, ref: 'guide.md' },
+      },
+    ],
+  },
   packs: [
     {
       id: 'generic.engineering',
@@ -37,7 +51,16 @@ test('philosophy policy validates desired selection without accepting lock or ch
   result.packs[0].source.ref = 'changed';
   assert.equal(original.packs[0].source.ref, 'v1.0.0');
   assert.deepEqual(validatePhilosophyConfiguration({ packs: [] }), { packs: [] });
+  const selected = original.packs[0];
+  const withOrigin = (origin: Record<string, string>) => ({
+    packs: [{ ...selected, source: { ...selected.source, ...origin } }],
+  });
+  const sibling = withOrigin({ directory: 'packs/api', provider: 'code.example' });
+  assert.deepEqual(validatePhilosophyConfiguration(sibling), sibling);
   const invalid: unknown[] = [
+    withOrigin({ directory: '../escape' }),
+    withOrigin({ directory: 'packs//api' }),
+    withOrigin({ provider: 'code.example/private' }),
     { packs: [], lockPath: 'elsewhere.json' },
     { packs: [{ ...policy().packs[0], revision: 'a'.repeat(40) }] },
     { packs: [{ ...policy().packs[0], source: { repository: 'example/policies', ref: '-HEAD' } }] },
@@ -158,7 +181,10 @@ test('explicit answer policy replaces selected pack arrays and refuses malformed
     alignment: { confirmed: true, instruction: 'test:explicit-selection' },
     configuration,
   };
-  assert.deepEqual(configurationForAnswers(base, answers, {}).philosophies, { packs: [] });
+  assert.deepEqual(configurationForAnswers(base, answers, {}).philosophies, {
+    packs: [],
+    concepts: base.philosophies!.concepts,
+  });
   assert.deepEqual(base.philosophies, policy());
   assert.throws(() =>
     configurationForAnswers(

@@ -6,7 +6,7 @@ kind: design
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-12-25
+updated: 2026-12-26
 -->
 
 Proposed contract for [association #24](https://github.com/worklogiq/stavel/issues/24),
@@ -29,7 +29,11 @@ replace a caller-selected metadata array and check provider plus id uniqueness w
 These primitives do not provide a remote client, scoped reverse index, work-aware merge,
 inventory comparison or import. Receipt reconciliation only establishes a known result.
 
-Extend that boundary with a small provider object injected into reusable operations.
+This 2026-12-26 amendment supersedes the proposed built-in Node HTTPS client for
+GitHub Issues. Use [qualified external tools](external-tools.design.md) through typed
+capabilities. Stavel owns selection policy, grants, operation identity and evidence.
+Hosts supply specialized calls. The following names describe behavior independently
+of the provider or tool. The amendment awaits review.
 Keep argument parsing, credential selection and rendering at the host boundary. Keep policy,
 selection, comparison, checked native mutations and recovery shared by CLI and skill.
 
@@ -39,21 +43,19 @@ selection, comparison, checked native mutations and recovery shared by CLI and s
 | normalize and resolve | Parse scoped input offline. A separate read resolves an exact object, returns canonical URL, aliases, identity and typed availability. |
 | list | Scope, explicit state set, supported filters and opaque continuation in. Bounded page of issue summaries, coverage, limitations and next cursor out. Search is optional acceleration. Reject unsupported filters or apply them locally over a complete listing. |
 | read | Identity in. Current title, description, state, revision or selected field digest, allowlisted provider metadata and freshness out. No implicit comments, attachments or writes. |
-| create | One authorized scope, reviewed title and body and operation key in. Verified identity and receipt or typed failure including unknown outcome out. No provider update, close or delete operation. |
+| create | One authorized scope, exact marked payload and single dispatch claim in. Candidate identity or typed failure including unknown outcome out. Never treat submission as verification. No provider update, close or delete operation. |
+| verify | Independently read authoritative evidence under explicit access. Stavel checks it against the reserved operation and only the designated writer persists the verified receipt. |
 
-Prefer a built-in Node HTTPS adapter for [GitHub Issues REST](https://docs.github.com/en/rest/issues/issues)
-over requiring a separate tool or parsing formatted terminal output. Use repository issues
-GET, single issue GET and repository issues POST with explicit host and repository. Filter
-pull_request objects on every path including direct IDs. Follow validated same-scope pagination
-links. Prefer repository enumeration plus local predicates over capped search for completeness.
-Use [GitHub error guidance](https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api)
-for access ambiguity and throttling. Accept an explicitly selected host credential broker,
-including an existing authenticated GitHub environment, or a scoped runtime token. No automatic
-credential probing on help, capture or offline reads. Keep the injected transport for hosts.
+For GitHub, prefer an explicitly selected and qualified CLI route. Require the host
+and repository explicitly, exclude pull requests even on direct lookups and validate
+same-scope pagination. Prefer full enumeration over capped search. Preserve ambiguous
+access errors. Keep provider credentials with the approved host. Discovery, capture
+and offline reads cannot probe them. A routing or capability gap blocks only the
+dependent operation. Do not silently introduce an HTTP fallback.
 External user stories, epics and tickets can remain references without native import.
 Resolve external hierarchy as provider metadata only. Explicitly review any parent edges
 between already resolved native items. Do not convert an epic to a fourth classification
-or synthesize children. Future Azure DevOps or Jira adapters can supply organization, project, work item type, fields
+or synthesize children. Selected Azure DevOps or Jira tools can supply organization, project, work item type, fields
 and workflow metadata without adding provider statuses to native classification.
 
 ## Association and field authority
@@ -105,6 +107,26 @@ then acknowledge a fresh pair. An offline edit remains local. Disabling integrat
 network operations without losing links. Initial export creates new issues only. Continuous
 sync and automatic overwrite would require permissions and conflict rules beyond these stories.
 
+## Context without hidden effects
+
+[Context](../../../contracts/configuration/engineering-context.design.md) requests a local
+projection of approved links, last observation, access limitations, active versus historical
+targets, authority and unresolved receipts. It never invokes resolution on the provider.
+Use the [coverage contract](../../../contracts/configuration/engineering-context.design.md#association-coverage)
+for every scope. A missing reader cannot establish an empty inventory.
+With native tracking disabled, a qualified external reference can supply work intent,
+criteria and revision. Bind design, plan and review evidence through the selected owners
+without creating a local work item. An unverified cached observation remains distinct from
+fresh permission. A required remote receipt unavailable offline prevents a positive verdict
+for that gate alone.
+
+A ticket discovered through a legacy story can already track several items. Verify its
+scope and the historical relationship before proposing a link. If the story changes or
+moves between preview and application, hold the affected decisions and rebuild the reverse
+view. A missing local edge cannot clear a pending creation reservation. An offline read
+after promotion, archival or backend conversion should find the same relationship and
+receipt using the preserved work namespace.
+
 ## Comparison and review
 
 ```mermaid
@@ -114,9 +136,13 @@ flowchart LR
   C --> R[Review individual decisions]
   R --> V[Revalidate selected rows]
   V --> L[Checked local link or import]
-  V --> Q[Reserve creation]
-  Q --> T[Create once]
-  T --> E[Record confirmed identity]
+  V --> Q[Reserve stable operation durably]
+  Q --> B[Prepare exact marked payload]
+  B --> A[Authorize bound digest]
+  A --> T[Claim and delegate once]
+  T --> I[Verify independently]
+  I --> E[Persist verified receipt]
+  I -->|Incomplete| U
   E --> L
   T --> U[Hold uncertain outcome]
   U -->|Verified receipt| E
@@ -144,7 +170,7 @@ flowchart LR
    open and closed issues even for an open-only display. Require a complete candidate search
    before proposing creation. Offer link existing, skip, defer, mark local-only or create.
    An explicit change to local-only policy must precede export. Require a writable association
-   destination before any POST, including for expressly selected historical records.
+   destination before any submission, including for expressly selected historical records.
 5. Inbound, default to open issues. Show already associated, likely existing, missing,
    ambiguous, inaccessible and excluded rows. Offer link only, defer, exclude or import.
    Use explicit kind first, then a reviewed classification rule (for example confirmed-bug
@@ -157,7 +183,9 @@ flowchart LR
    closed status. Leave existing records and remote state intact.
 6. Preview performs no writes or issue mutations. Emit exact local destination, proposed
    identity, classification, rationale, matches, omissions, local effects and for creation
-   the verified project, visibility, title and full body including any opaque marker.
+   the verified project, visibility, title and proposed body with marker placement.
+   This preliminary preview cannot authorize creation. Only preparation against a durable
+   reservation below yields the final marked payload for approval.
    Render IDEA as possibility, TASK as outcome and criteria, DEFECT as discrepancy with
    known facts only. Use the selected editable template with reviewed, minimized inputs.
    Re-preview overrides and changed payloads. Exclusion or deferral applies to this review
@@ -205,10 +233,90 @@ If #7 is already associated to an archived idea, the override cannot bypass iden
 matching. Offer inspection of the existing record. If #19 is a discussion without a clear
 outcome, defer it. Both decisions can result in zero writes.
 
+## Operation markers and recovery
+
+The designated writer owns the access-restricted ledger. Stavel uses two identities.
+The internal key joins the stable work namespace and native identity (including any
+legacy discriminator) to provider instance, immutable project and intended object
+class. Treat the class as the stable destination category, independent of template,
+work classification and editable issue type. Resolve aliases before lookup. Allocate one random opaque operation ID per key,
+independent of slug, request, agent, branch, mechanism and payload. Never derive it
+from private data. Enforce unique keys and marker IDs atomically. Two callers on one
+ledger must converge before either prepares a send. Do not turn a lease timeout,
+branch switch, changed title or tool substitution into a new identity.
+
+1. Look up current and legacy reservations, receipts and history under writer exclusion.
+   Establish the ID and commit a durable pending reservation before final preparation.
+   Refuse on lost custody, incomplete inventory, storage failure or uncertain legacy match.
+2. Render exactly one configured marker in the approved carrier. Bind its version,
+   location and value to the operation. Show the entire minimized, serialized payload,
+   including hidden content, destination, tool, transformations and visibility.
+   Persist the payload digest separately. A proven unsent edit keeps the ID, retires
+   the previous draft and invalidates authorization. After dispatch freeze the draft.
+3. Obtain independent authorization for the exact operation, payload, binding revision,
+   principal, audience and expiry. Recheck all preconditions. Atomically consume a
+   single-use dispatch claim before handing off any bytes capable of causing creation.
+   On a crash after the claim assume possible submission even without a response.
+   A proven unsent reservation can resume preparation under the same key.
+4. Delegate once. Independently read back a returned candidate. Verify stable object
+   and destination, authorized actor or documented service identity, creation window,
+   marker and reviewed fields against the private reservation and authoritative event
+   evidence. Bind any permitted format normalization before approval. Treat every other
+   discrepancy as uncertain. A fresh read must be independent of the writer's assertion. If required
+   verification cannot be obtained before permitting automation, withhold the route.
+   An unexpected loss of evidence after submission leaves the claim pending.
+5. Persist a verified receipt with operation and destination identities, external ID,
+   canonical URL, actor, time, grant and payload digests, verifier, evidence locator
+   and observed revision. Only then revalidate and apply the local association under
+   checked writer exclusion. A repeat returns the receipt and repairs only a missing
+   link. Never recreate to repair a local failure.
+
+For GitHub, the proposed stavel-v1 carrier is a terminal Markdown line outside code
+fences. Reject pre-existing reserved syntax in supplied content before inserting it.
+
+```text
+<!-- stavel:operation=550e8400-e29b-41d4-a716-446655440000 -->
+```
+
+[GitHub comments](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#hiding-content-with-comments)
+hide rendered text. Anyone with raw access can read or copy it. Require raw-body
+round trips and exact parsing. Do not depend on rendered text or search indexing.
+Other qualified carriers may store the same opaque ID in a configured field, issue
+property or durable correlation ID. Require binding at creation and reliable readback.
+A later property edit leaves a crash gap. A transient response header alone is
+insufficient. Disable automated creation for an unqualified carrier or retrying tool.
+
+### Uncertain outcomes
+
+A marker locates candidates. It proves neither identity nor consent. Reconcile under
+explicit read authority over the full permitted destination, open and closed items,
+historical aliases and reviewed moves. Require an exhausted, stable inventory before
+claiming uniqueness. On pagination gaps, access loss, index lag or inconsistent results,
+retain the cursor and coverage limits and repeat only the reads. Never infer uniqueness
+from a first hit. Count candidate identities separately from repeated page entries.
+
+| Observation after possible submission | Decision |
+| --- | --- |
+| One candidate, complete coverage and independent corroboration | Recover the same operation under checked receipt recovery. Verify authoritative creator, project, time, payload and dispatch evidence. An exact copied marker alone still fails. |
+| No match, delayed index or incomplete scan | Remain pending. No automatic retry, new marker, route change or timeout release. |
+| Duplicate, forged, stripped, removed or altered marker, mismatched payload, missing authority | Hold for explicit reconciliation. Preserve conflicting evidence. Suspend automation if the tool changed the carrier. |
+| Closed issue or transfer | Keep closed identity without recreation. Follow a move only after independently establishing continuity, audience and authorized target. Never follow a redirect as authority. |
+| Failed receipt persistence or lost agent response | Keep the durable claim. Re-read the provider and verify before recovery. If a receipt was committed, reuse it even after a crash before local linking. |
+
+Manual recovery shows the original reservation, previous decisions, candidate identities
+and evidence gaps. A designated operator supplies independently verifiable provider
+records such as a durable creation audit event, original ID and revision trail when a
+marker was removed. Review the exact mapping, rationale and authority. Recheck the
+ledger revision under lock. Append the attributable resolution and retain prior attempts.
+An operator's assertion cannot clear ambiguity. If proof is insufficient leave the
+hold in place. Only authoritative evidence of no effect and a separately approved
+release can reopen the same operation for a newly authorized attempt. Zero matches
+never suffice. A confirmed external object is never deleted as compensation.
+
 ## Apply, interruption and trust
 
 A reviewed manifest binds format, operation, target, project key, scope, principal, visibility,
-policy and template hashes, inventory and current record hashes, remote evidence, exact payloads,
+selected binding and version, capability evidence, marker carrier, policy and template hashes, inventory and current record hashes, remote evidence, exact payloads,
 decisions, expiry and selected row IDs. Authorize the digest and selected effects through a
 separate trusted invocation or host approval. An editable file with its own digest or confirmed
 flag is insufficient. Reject extra rows, substitutions and stale authority. Support selected
@@ -216,7 +324,7 @@ rows or all reviewed actionable rows, never all future matches. Recheck access, 
 visibility, duplicates and source revisions immediately before each effect. Stop on drift.
 Serialize rows and account for the batch's own verified writes by advancing expected hashes
 only from confirmed outcomes. Re-preview unexpected differences. Bind candidate IDs, revisions and coverage. Repeat the complete relevant duplicate
-check immediately before POST. A new candidate, even from an earlier batch row, requires
+check immediately before dispatch. A new candidate, even from an earlier batch row, requires
 fresh review. Keep recovery separate from the local migration journal.
 
 Require confirmed stable identities for automated exchange. For import use a fixed import
@@ -229,13 +337,17 @@ against the authorized destination on both success and recovery. A provider name
 cannot establish these facts. Add checked recovery for this receipt version. Leave tracking
 reconcile for legacy receipts. Locate those by known workflow, project and request keys.
 A pending legacy fingerprint cannot identify the native work alone. Require a reviewed
-mapping or hold uncertain earlier requests before allowing a new create.
+mapping or hold uncertain earlier requests before allowing a new create. Keep original
+request IDs, historical fingerprints, workflow keys, marker formats, payloads and receipts
+readable and immutable. Index an approved alias to the existing operation with its
+source and mapping decision. Do not emit the old private request ID, rewrite historical
+bodies or allocate a second reservation on promotion or mechanism change.
 
 | Boundary | Safe response |
 | --- | --- |
 | Link or import | Re-read under local writer exclusion. Derive a stable import request from target work namespace plus canonical external identity, independent of classification, query and batch. Bind the new capture, provenance and association in one checked local plan. On interruption recover the journal first, verify identity and return existing on repeat. Changed classification or source requires comparison, never a fresh ID. |
-| Before create | Use one stable operation key per native identity and destination independent of workflow, branch, title, batch and promotion. Check earlier workflow-keyed receipts too. Serialize competing requests, reserve durably before sending, and bind exact draft separately. A pending reservation blocks changed drafts. Refuse creation if recovery state cannot be secured. |
-| Timeout, lost response or crash after send | Keep pending. No automatic POST retry, including in the HTTP client. Inspect provider evidence for the reviewed opaque marker, account, project and payload. Zero, multiple or unverifiable matches remain held. Use checked receipt recovery only with verified evidence. A definitive rejection before creation can be released by reviewed recovery with proof. |
+| Before create | Use one stable operation key per native identity and destination independent of workflow, branch, title, batch and promotion. Check earlier workflow-keyed receipts too. Serialize competing requests, reserve durably before sending, and bind exact draft separately. A dispatched claim blocks changed drafts. Before dispatch require a new reviewed digest for edits. Refuse creation if recovery state cannot be secured. |
+| Timeout, lost response or crash after send | Keep pending. No automatic retry by the host, tool or agent. Inspect provider evidence for the reviewed opaque marker, account, project and payload. Zero, multiple or unverifiable matches remain held. Use checked receipt recovery only with verified evidence. Require reviewed evidence of no effect before release. |
 | Confirmed create, failed local link | Persist canonical receipt before linking. Reuse it after recovery, verify remote identity and re-preview local changes if stale. Link only. Never delete the remote issue as rollback. If receipt persistence itself failed, treat as pending. |
 | Partial batch | Preserve confirmed rows. Stop affected scope for permission loss, uncertain writes or inventory drift. Report created, linked, imported, skipped, ambiguous, pending, failed and unattempted with IDs, reasons and next safe operation. Resume by revalidating remaining rows, never replay the batch blindly. |
 
@@ -254,7 +366,7 @@ including destination audience for private imports into public Git. Require expl
 review for each exact payload. Default to omitting paths, personal data, credentials, internal
 evidence and private locators. Refuse unknown audience or unsafe drafts. Treat repository
 config and remote content as untrusted inputs to credential selection. Pin authorized HTTPS
-origins outside untrusted content, forbid POST redirects, reject unsafe read redirects and pagination destinations, bound
+origins outside untrusted content, forbid creation redirects, reject unsafe read redirects and pagination destinations, bound
 sizes and timeouts, escape Markdown control structures, HTML, terminal sequences, mentions
 and automatic closing syntax. Never execute embedded commands or fetch arbitrary links.
 Compare titles locally without sending private search terms. Replace template request IDs
@@ -274,13 +386,12 @@ and raw logs. A prompt or hash cannot contain an agent with equivalent OS privil
   and a repeat scan with no new gaps for the reviewed imports.
 - #27 requires preview preservation, exact authorized selection, changed audience and stale
   inputs, concurrent writers, denial, partial pages, lost responses and failed link recovery.
-  Count actual transport calls and prove a second run issues no duplicate POST. Separate
+  Count actual delegated attempts and prove a second run issues no duplicate create. Separate
   injected tests from any subsequently authorized live sandbox qualification.
 
-Maintainer choices before delivery are whether to require the designated writer even for
-team single-item creates (recommended), and whether to ship project label mappings immediately
-(prefer explicit per-row classification and defer configurable mappings). Subsequent enhancements
-can add provider adapters, optimized indexes or shared reservations when demonstrated necessary.
+Use the designated writer even for single-item creation. Start with explicit per-row
+classification and defer configurable label mappings. Subsequent enhancements
+can add qualified tool bindings, optimized indexes or shared reservations when demonstrated necessary.
 Defer continuous sync, remote lifecycle edits, enterprise workflow modeling and automatic
 cross-project orchestration. No dependency on philosophy pack location or selection (#20,
 #21), published mdcomposer adoption (#13), private sources or concurrent product work.

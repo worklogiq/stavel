@@ -6,19 +6,26 @@ import test from 'node:test';
 import { checkRepository } from '../checking/checking.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
 import { exportSkill } from '../export/export.service.js';
-import type { AnswersDocument, FrameworkConfig } from '../framework.types.js';
+import type { FrameworkConfig } from '../framework.types.js';
 import { getQuestions } from '../inspection/questions.service.js';
 import { inspectRepository } from '../inspection/repository-inspection.service.js';
 import { applyPlan, resumeMigration, rollbackMigration } from '../migration/migration.service.js';
 import { preflightPlan } from '../migration/preflight.service.js';
 import { configurationForAnswers } from '../planning/configuration.mapper.js';
-import { createPlan } from '../planning/planning.service.js';
 import { packagedConfigurationDefinitions } from './configuration-definitions.service.js';
 import { CONFIGURATION_ENTRYPOINT } from './configuration-schema.service.js';
 import { directoryConfigurationFiles } from './configuration-serialization.service.js';
 import type { ConfigurationAmendment } from './configuration.types.js';
 import { resolveRepositoryConfiguration } from './repository-configuration.service.js';
-import { copiedSource, fixture, sha, write, snapshot } from './configuration.fixture.js';
+import {
+  answers,
+  plan,
+  copiedSource,
+  fixture,
+  sha,
+  write,
+  snapshot,
+} from './configuration.fixture.js';
 
 const sourceRoot = process.cwd();
 const disabledRules = () => Object.fromEntries(listRules().map(({ id }) => [id, false]));
@@ -65,37 +72,6 @@ const amendment = (overrides: Partial<ConfigurationAmendment> = {}): Configurati
   source: 'user:fixture:team-design',
   ...overrides,
 });
-const answers = (): AnswersDocument => ({
-  configuration: {
-    schemaVersion: 1,
-    documentation: { selectedTemplates: ['docs/internal/templates/design/story.template.md'] },
-    workflow: { gitProtection: { enabled: false } },
-    rules: { 'doc-naming': true },
-  },
-  useDefaults: true,
-  alignment: {
-    confirmed: true,
-    instruction: 'Fixture owner aligns the concrete repository configuration and migration.',
-  },
-  answers: {
-    'documentation.naming.style': 'typed',
-    'configuration.workflow.gitProtection': { enabled: false },
-    'project.name': 'Config fixture',
-    'project.intent': 'Preserve accepted configuration through adoption and migration.',
-    'source.languages': ['typescript'],
-    'verification.commands': 'npm test',
-  },
-});
-const plan = (root: string, extra: Partial<Parameters<typeof createPlan>[0]> = {}) =>
-  createPlan({
-    root,
-    name: 'Config fixture',
-    track: 'existing',
-    sourceRoot,
-    answers: answers(),
-    ...extra,
-  });
-
 test('absent configuration is read-only and records both absent authorities', () => {
   const f = fixture();
   const input = baseline();
@@ -759,8 +735,14 @@ test('explicit baseline preview inherits new defaults while preserving actual lo
 test('baseline upgrade plans require aligned migration, retain local choices and refuse stale old pins', () => {
   const f = fixture();
   const record = answers();
-  record.answers['workflow.stories.generation'] = 'never';
-  record.answers['workflow.stories.template'] = 'team/story.template.md';
+  record.configuration = {
+    ...record.configuration,
+    schemaVersion: 1,
+    workflow: {
+      ...record.configuration?.workflow,
+      stories: { generation: 'never', template: 'team/story.template.md' },
+    },
+  };
   record.answers['verification.testPlacement'] = 'colocated';
   write(
     f.root,
@@ -768,19 +750,7 @@ test('baseline upgrade plans require aligned migration, retain local choices and
     fs.readFileSync(path.join(sourceRoot, 'docs/internal/templates/design/story.template.md')),
   );
   applyPlan(plan(f.root, { configurationHome: 'directory', answers: record }));
-  const source = path.join(f.directory, 'next-source');
-  const catalog = JSON.parse(
-    fs.readFileSync(path.join(sourceRoot, 'config/assets.catalog.json'), 'utf8'),
-  );
-  for (const name of new Set<string>([
-    'config/assets.catalog.json',
-    'config/decisions.catalog.json',
-    'config/default.profile.json',
-    'LICENSE',
-    ...catalog.assets.map((asset: { source: string }) => asset.source),
-  ]))
-    write(source, name, fs.readFileSync(path.join(sourceRoot, name)));
-  write(source, 'VERSION', '0.2.0');
+  const source = copiedSource(f.directory);
   const next = JSON.parse(
     fs.readFileSync(path.join(source, 'config/default.profile.json'), 'utf8'),
   );
@@ -830,7 +800,7 @@ test('baseline upgrade plans require aligned migration, retain local choices and
   assert.throws(() => preflightPlan(preview), /source changed.*baseline/);
   assert.deepEqual(snapshot(f.root), edited);
   fs.writeFileSync(pin, original);
-  applyPlan(preview);
+  const firstUpgrade = applyPlan(preview);
   const upgraded = resolveRepositoryConfiguration({ root: f.root, packagedBaseline: next });
   assert.equal(upgraded.baseline.version, oldVersion + 1);
   assert.equal(upgraded.config.source!.maxLines, 777);
@@ -848,14 +818,48 @@ test('baseline upgrade plans require aligned migration, retain local choices and
   assert.equal(naming.value, 'snake');
   assert.equal(naming.origin, 'profile-default');
   assert.equal(
-    upgraded.decisions.find((decision) => decision.id === 'workflow.stories.generation')!.origin,
-    'explicit-answer',
+    upgraded.decisions.some((decision) => decision.id === 'workflow.stories.generation'),
+    false,
   );
   assert.equal(
     plan(f.root, { sourceRoot: source, answers: record, mode: 'migrate' }).operations.length,
     0,
     'ordinary later planning does not replay old profile defaults',
   );
+  const upgradedBytes = snapshot(f.root);
+  next.version++;
+  write(source, 'config/default.profile.json', next);
+  const second = plan(f.root, {
+    sourceRoot: source,
+    answers: record,
+    mode: 'migrate',
+    upgradeBaseline: true,
+  });
+  assert.equal(second.profileVersion, 'default@' + (oldVersion + 2));
+  assert.throws(() => applyPlan(second, { failAfterOperations: 1 }), /injected/);
+  const journal = '.stavel/journals/' + second.id + '.json';
+  resumeMigration({ root: f.root, journal });
+  const latest = resolveRepositoryConfiguration({ root: f.root, packagedBaseline: next });
+  assert.equal(latest.baseline.version, oldVersion + 2);
+  assert.deepEqual(
+    latest.decisions.map((d) => d.id),
+    upgraded.decisions.map((d) => d.id),
+  );
+  assert.equal(latest.config.testing!.placement, 'colocated');
+  assert.equal(
+    plan(f.root, { sourceRoot: source, answers: record, mode: 'migrate' }).operations.length,
+    0,
+  );
+  rollbackMigration({ root: f.root, journal });
+  const restored = snapshot(f.root);
+  delete restored[journal];
+  assert.deepEqual(restored, upgradedBytes);
+  rollbackMigration({ root: f.root, journal: firstUpgrade.journal! });
+  const originalTree = snapshot(f.root);
+  delete originalTree[journal];
+  delete originalTree[firstUpgrade.journal!];
+  assert.deepEqual(originalTree, before);
+  assert(fs.readFileSync(pin).equals(original));
 });
 
 test('legacy root remains exact and explicit API config bypasses malformed JSON without pretending fallback', () => {
@@ -1114,7 +1118,8 @@ test('directory bootstrap and repeated adoption preserve editable template bytes
   applyPlan(initial);
   assert.equal(fs.existsSync(path.join(f.root, 'stavel.config.json')), false);
   const configured = resolveRepositoryConfiguration({ root: f.root, packagedBaseline: baseline() });
-  const template = configured.config.workflow!.stories!.template;
+  assert.ok(configured.config);
+  const template = 'docs/internal/templates/design/design.template.md';
   fs.appendFileSync(
     path.join(f.root, template),
     '\n## Team review\nPreserve this local convention.\n',
@@ -1136,7 +1141,7 @@ test('directory bootstrap and repeated adoption preserve editable template bytes
 test('root-to-directory migration is explicit, hash-bound and recoverable while preserving user templates', () => {
   const f = fixture();
   applyPlan(plan(f.root, { configurationHome: 'root' }));
-  const template = 'docs/internal/templates/design/story.template.md';
+  const template = 'docs/internal/templates/design/design.template.md';
   fs.appendFileSync(path.join(f.root, template), '\nLocal owner template.\n');
   const original = fs.readFileSync(path.join(f.root, 'stavel.config.json'));
   const customized = fs.readFileSync(path.join(f.root, template));
@@ -1243,6 +1248,11 @@ test('questions reuse sourced standing decisions while task omissions affect onl
     reason: 'Already decided for this task.',
     source: 'user:fixture:stories',
   };
+  const legacy = getQuestions({ root: f.root, sourceRoot, taskAmendments: [task] });
+  assert(!legacy.questions.some((q) => q.id === task.target));
+  assert(!report.questions.some((q) => q.id === task.target));
+  task.target = 'workflow.instructions';
+  task.id = 'omit-current-question';
   const amended = getQuestions({ root: f.root, sourceRoot, taskAmendments: [task] });
   assert.equal(
     amended.questions.some((question) => question.id === task.target),
@@ -1309,6 +1319,7 @@ test('source export uses portable package defaults rather than source-local repo
   write(source, 'skills/stavel/SKILL.md', '# Portable skill\n');
   write(source, 'LICENSE', 'Fixture license\n');
   write(source, 'dist/stavel.cli.cjs', 'fixture runtime\n');
+  write(source, 'dist/stavel.runtime.cjs', 'fixture runtime\n');
   write(source, 'dist/mdcomposer.cli.cjs', 'fixture markdown\n');
   write(source, 'dist/THIRD-PARTY-NOTICES.txt', 'Fixture bundled dependency notices\n');
   seed(source, baseline());

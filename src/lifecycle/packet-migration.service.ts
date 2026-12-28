@@ -1,3 +1,8 @@
+import {
+  requireAuthority,
+  resolveDocumentMetadata,
+} from '../markdown/document-metadata.service.js';
+import { sealDesignReview } from './review-policy.service.js';
 import { mutationPlan } from '../effects/effects.service.js';
 import {
   Refused,
@@ -45,6 +50,8 @@ export function planPacketMigration(options: PacketMigrationOptions): MigrationP
     if (!bytes) throw new Refused(`provisional migration source missing: ${name}`);
     inputs[name] = digest(bytes);
     const text = bytes.toString('utf8');
+    if (!Buffer.from(text).equals(bytes)) throw new Refused('invalid UTF-8 provisional source');
+    requireAuthority(resolveDocumentMetadata(text, name, options.documentation));
     originals.set(name, text);
     return text;
   };
@@ -261,10 +268,14 @@ export function planPacketMigration(options: PacketMigrationOptions): MigrationP
       throw new Refused(
         `tracker is already migrated or has ambiguous owned content: ${packet.macro}`,
       );
-    const metadata = /<!--\s*mdcomposer:meta\b[\s\S]*?-->/.exec(original),
+    const record = resolveDocumentMetadata(original, packet.macro, options.documentation);
+    const metadata =
+        record.format === 'comment' ? /<!--\s*mdcomposer:meta\b[\s\S]*?-->/.exec(original) : null,
       prefixEnd = metadata
         ? metadata.index + metadata[0].length
         : (/^\uFEFF?---\r?\n[\s\S]*?\r?\n---/.exec(original)?.[0].length ?? 0);
+    if (record.hasMetadata && !prefixEnd)
+      throw new Refused('unsupported tracker header serialization');
     const prefix = original.slice(0, prefixEnd),
       snapshot = original.slice(prefixEnd).replace(/^execution-status:[^\r\n]*(?:\r?\n|$)/m, '');
     const states = manifest.slices.map(
@@ -285,6 +296,7 @@ export function planPacketMigration(options: PacketMigrationOptions): MigrationP
         migrationNote(packet.macro, inputs[packet.macro]!, manifest.review.source) +
         '\n',
     );
+    sealDesignReview(root, manifest, contents);
     contents.set(packet.manifestFile, jsonText(manifest));
     inputs[packet.manifestFile] = null;
   }

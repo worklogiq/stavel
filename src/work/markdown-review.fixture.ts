@@ -22,7 +22,7 @@ export function reviewFixture(t: test.TestContext, packet = true) {
   ) as FrameworkConfig;
   // Historical JSON trackers explicitly name typed packet documents.
   config.documentation!.naming = { shape: 'typed', identifierCase: 'kebab' };
-  config.workflow!.stories!.generation = 'never';
+  assert.equal(config.workflow?.stories, undefined);
   config.documentation!.owners = [
     { id: 'architecture', role: 'grouping', path: 'docs/internal/architecture' },
   ];
@@ -64,6 +64,10 @@ export function reviewFixture(t: test.TestContext, packet = true) {
     manifestFile = `${path.posix.dirname(planFile)}/packet.manifest.json`;
   }
   const item: WorkItem = {
+    workType: 'task',
+    outcome: 'Validate inputs before effects',
+    source: 'request:fixture',
+    acceptance: ['Invalid inputs cause no writes'],
     id: 'ONE',
     title: 'One initiative',
     status: 'active',

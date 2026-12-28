@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { inGit } from './inventory.service.js';
 import path from 'node:path';
 import { Refused, fileHash, repositoryPathVisible } from '../filesystem/filesystem.service.js';
 
@@ -6,12 +7,25 @@ import { Refused, fileHash, repositoryPathVisible } from '../filesystem/filesyst
 export function archiveDiscoveryInputs(
   root: string,
   destinations: string[],
+  context: 'archive' | 'work' = 'archive',
 ): Record<string, string | null> {
   const inputs: Record<string, string | null> = {};
+  const git = inGit(root);
   for (const name of destinations) {
-    if (!repositoryPathVisible(name))
+    if (
+      context === 'work' &&
+      (/^(?:\.git|\.stavel)\//.test(name) ||
+        (name.startsWith('.stavel-config/') && !name.endsWith('.json')))
+    )
       throw new Refused(
-        `archive destination is excluded from repository discovery: ${name}; select a visible archive root`,
+        'work destination conflicts with repository/configuration authority: ' + name,
+      );
+    if (
+      !repositoryPathVisible(name) &&
+      !(context === 'work' && name.startsWith('.stavel-config/') && name.endsWith('.json'))
+    )
+      throw new Refused(
+        `${context} destination is excluded from repository discovery: ${name}; select a visible ${context} root`,
       );
     let directory = path.posix.dirname(name);
     while (directory !== '.') {
@@ -20,6 +34,7 @@ export function archiveDiscoveryInputs(
       directory = path.posix.dirname(directory);
     }
     inputs['.gitignore'] = fileHash(root, '.gitignore');
+    if (!git) continue;
     const ignored = spawnSync(
       'git',
       ['-C', root, 'check-ignore', '--no-index', '--quiet', '--', name],
@@ -27,8 +42,7 @@ export function archiveDiscoveryInputs(
     );
     if (ignored.status === 0)
       throw new Refused(
-        `archive destination is Git-ignored: ${name}; ` +
-          'align the selected archive policy/ignore rules before moving work',
+        `${context} destination is Git-ignored: ${name}; align the selected ignore rules before moving work`,
       );
     if (ignored.error && (ignored.error as NodeJS.ErrnoException).code !== 'ENOENT')
       throw new Refused(`cannot check archive discovery: ${ignored.error.message}`);

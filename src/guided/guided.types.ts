@@ -34,6 +34,8 @@ export interface DecisionSessionReset {
 export type Ask = (prompt: string) => Promise<string>;
 
 export interface GuidedInitOptions {
+  profile?: string;
+  worklogiqDefaults?: boolean;
   target?: string;
   cwd?: string;
   sourceRoot?: string;
@@ -54,6 +56,7 @@ export interface GuidedInitOptions {
 }
 
 export interface GuidedInitResult {
+  preset?: ReturnType<typeof import('../configuration/preset.service.js').selectPreset>;
   state: 'input-required' | 'preview' | 'already-initialized' | 'incomplete';
   root?: string;
   questions: Array<{ id: string; prompt: string; options?: unknown[] }>;

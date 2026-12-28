@@ -79,15 +79,31 @@ Taxonomy settings govern naming, routing and checks. A new kind does not automat
 
 When workflow.review contains free-text policy, questions requires an explicit configuration.workflow.commits choice even with useDefaults. Stavel cannot determine a commit format reliably from prose. The alignment recap shows the prose and structured choice together. Conflicting values supplied both as configuration and as an answer with the same configuration.* ID stay unresolved until reconciled.
 
+## Context and exchange policy
+
+`workflow.context` accepts schemaVersion 1, use (engineering or checks-only), mode (off, warn or enforce) and optional legacyStages. Without an explicit mode, configured engineering use warns and checks-only or absent configuration defaults off. Enforced concept policy remains binding. Use explore, experiment, design, plan, execute, review or close. A legacy alias like `team-v2:3:shape` needs a unique source, version, phase, label and stage plus a decision with Markdown ref and sha256 identifying that mapping. Never infer a stage from a phase number alone.
+
+`workflow.issueTracking.destinations` maps names to provider, instance, project and optional symbolic bindings keyed by operation (issue.list, issue.read, issue.create, issue.verify). Select allowed names in each idea, task or defect policy's destinations array. Keep any retained provider and project consistent. A binding cannot supply executable paths, credentials or approval. Check `config explain` for resolved issueRoutes and use the [issue guide](issue-tracking.guide.md) before importing.
+
 ## Test placement
 
 The default profile's testing section records placement=follow-repository and fallback=language-convention. The optional verification.testPlacement question offers repository-following, profile-default, language-convention, colocated, separate or custom policies; profile-default retains configured settings. Custom placement requires verification.testLayout roots/patterns. Explicit configuration.testing can also carry scoped layouts. The [placement guide](test-placement.guide.md) owns validation, examples, evidence/alignment and migration boundaries.
 
 Current inspection reports heuristic layout evidence; current aligned planning/init validates and persists the policy without generating or moving test code. Bare guided init is implemented: it gathers unresolved decisions and recognizes validated healthy installed/manual setup before restarting onboarding. Language/toolchain recommendations need applicable primary evidence and real alignment; absent consensus is a question, not a fabricated default. Automated placement enforcement remains separate future work. Existing answer records remain valid without the optional question.
 
-## Story generation policy and template
+## Historical story settings
 
-The current default workflow.stories records generation=ask-when-relevant and the seeded story-template path. Optional workflow.stories.generation selects profile-default, ask-when-relevant, ask, always or never; explicit always/never suppress the PLAN question. The optional workflow.stories.template answer or configuration.workflow.stories.template selects an existing repo-relative Markdown template. The [story guide](story-workflow.guide.md) owns current validation, editable bootstrap ownership and scope behavior. Init configures/seeds the template; it does not generate feature stories or external issues.
+New profiles omit `workflow.stories`. Preserve previous settings and template paths as historical configuration. Read `ask`, `ask-when-relevant` and `never` without prompting. An explicit `always` remains an unsatisfied expectation and blocks new packet planning until the owner approves a policy amendment. See the [story compatibility guide](story-workflow.guide.md) for existing documents and interrupted operations.
+
+## Local tracker references
+
+The optional workflow.associations object accepts enabled (boolean) and
+legacyFields (an array of distinct custom metadata keys). For example,
+`{"enabled":true,"legacyFields":["vendorTickets"]}` adds vendorTickets to
+the externalIssues scan. Keep these names separate from lifecycle and approval
+fields. Select issue destinations through workflow.issueTracking. This
+offline reader does not select a provider tool or authorize disclosure.
+See [offline associations](issue-tracking.guide.md#offline-associations).
 
 ## Scoped source conventions
 
@@ -124,7 +140,7 @@ Optional decisions may be omitted for backward compatibility; explicitly supplie
 
 New default-profile adoptions set documentation.ownershipRoots.ideas to docs/internal/ideas. The selected native backend owns lifecycle authority: legacy capability status remains supported; Markdown-native captures own identity and transfer delivery authority to a linked plan. Framework-home mappings relocate the shared home with other internal ownership roots. An explicit workflow.ideas.directory takes precedence and retains owner-relative meaning. A selected baseline without a shared root retains owner-local placement. Existing captures/retry identities keep their recorded paths; configuration changes do not relocate them.
 
-New default@2 selects documentation.delivery lean, nine core customizable templates, the exact audited document naming registry and workflow.stories.generation ask-when-relevant. documentation.selectedTemplates selects additional offline template source paths/asset IDs. workflow.work.backend markdown and participation on-demand avoid empty registry/status scaffolding; work roots bound discovery. Explicit legacy-json and older pinned baselines retain accepted behavior. workflow.packets.referenceMode versioned selects plan-owned graph and versioned evidence; absent/legacy selection retains whole-file packet semantics. Baseline, catalog, manifest, packet and checked-effect schemas are independently versioned. New unsupported guarantees must make older tools refuse rather than silently ignore them.
+New default@2 selects documentation.delivery lean, nine core customizable templates, and the audited document naming registry. documentation.selectedTemplates selects additional offline template source paths/asset IDs. workflow.work.backend markdown and participation on-demand avoid empty registry/status scaffolding; work roots bound discovery. Explicit legacy-json and older pinned baselines retain accepted behavior. workflow.packets.referenceMode versioned selects plan-owned graph and versioned evidence; absent/legacy selection retains whole-file packet semantics. Baseline, catalog, manifest, packet and checked-effect schemas are independently versioned. New unsupported guarantees must make older tools refuse rather than silently ignore them.
 
 Use .stavel-config/stavel.config.json (schemaVersion 1) with baseline {id,version,path,sha256} and topic-name/path references. Commit the selected baseline.profile.json snapshot. Optional schemaVersion-1 topics own documentation (taxonomy), source/rules/testing (tooling), workflow and accepted decision records. Only actual overrides need topic entries; referenced existing topics/paths are preserved. Repository owner nodes carry stable id, role, parent, path and optional canonical artifact paths. Templates remain editable files.
 
@@ -140,7 +156,7 @@ For a pinned-directory baseline upgrade, select migrate plan with --upgrade-base
 
 ## Unified configuration in 0.4.0
 
-New adoption selects default@3: philosophy-driven PLAN/EXECUTE workflow, on-demand Markdown work, conventional commits, discovered default-branch guards, metadata, lifecycle, audience, archive, encoding and documentation-impact assessment. Document naming is plain; typed names and source style/length/width/technology rules are optional. All 17 registry rules have explicit baseline selections. A new runtime rule is disabled where an existing pin has no selection. Profile composition precedes repository topics; accepted locks bind immutable profile manifests independently of document update identity. See the [profile contract](philosophy-packs.guide.md).
+New adoption selects default@4, adding the five specialist kinds to default@3. Earlier pins remain valid. It retains the philosophy-driven PLAN/EXECUTE workflow, on-demand Markdown work, conventional commits, discovered default-branch guards, metadata, lifecycle, audience, archive, encoding and documentation-impact assessment. Document naming is plain; typed names and source style/length/width/technology rules are optional. All 17 registry rules have explicit baseline selections. A new runtime rule is disabled where an existing pin has no selection. Profile composition precedes repository topics; accepted locks bind immutable profile manifests independently of document update identity. See the [profile contract](philosophy-packs.guide.md).
 
 Baseline is optional only for neutral configuration-only usage through the same schema/resolver. Referenced topics still require schemaVersion:1 and their owning fields. No baseline means no implicit governance checks or framework scaffold. A present baseline always requires valid id/version/path/sha256 and an intact snapshot. Custom topic paths remain relative to the entrypoint directory.
 

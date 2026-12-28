@@ -20,4 +20,4 @@ Turn relevant EXPLORE, EXPERIMENT or VIBE output and any input stories into desi
 
 Result: an accepted or proposed design with explicit status, decision sources and any unresolved design questions. If the task also authorizes later stages, transition explicitly through PLAN and EXECUTE without another ceremonial approval; preserve the selected review policy.
 
-Design PRs are recommended by default for substantial work, not a forced lifecycle gate. Honor an explicitly required repository policy, but otherwise the user may go directly from DESIGN to PLAN or design a small story. Record selected design separately from actual review/acceptance; never invent PR approval or require ceremonial permission for a chosen authorized path.
+Design PRs are recommended by default for substantial work, not a forced lifecycle gate. Honor an explicitly required repository policy, but otherwise the user may go directly from DESIGN to PLAN or design a small change. Record selected design separately from actual review/acceptance; never invent PR approval or require ceremonial permission for a chosen authorized path.

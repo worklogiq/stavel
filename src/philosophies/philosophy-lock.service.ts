@@ -6,11 +6,14 @@ import {
   validateDestinations,
 } from '../filesystem/filesystem.service.js';
 import fs from 'node:fs';
+import { checkScope, insist, list, fields, stringValue } from './concept-policy.service.js';
 import path from 'node:path';
 import {
   philosophyMarkdownPath,
   validatePhilosophyIdentity,
   validatePhilosophyVersion,
+  validatePackDirectory,
+  validateProvider,
 } from './manifest-validation.service.js';
 import type {
   LockedPhilosophyPack,
@@ -45,7 +48,11 @@ export function philosophyHash(value: unknown, source: string): string {
 }
 
 export function validatePhilosophySource(value: unknown): PhilosophyPackSource {
-  const source = record(value, ['repository', 'ref', 'revision'], 'source');
+  const source = record(
+    value,
+    ['repository', 'ref', 'revision', 'directory', 'provider'],
+    'source',
+  );
   const repository = text(source.repository, 'source.repository');
   const ref = text(source.ref, 'source.ref');
   const revision = text(source.revision, 'source.revision');
@@ -54,10 +61,39 @@ export function validatePhilosophySource(value: unknown): PhilosophyPackSource {
   if (ref.length > 256 || ref.startsWith('-')) throw new Refused('unsafe philosophy source ref');
   if (!/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(revision))
     throw new Refused('philosophy source needs a full immutable Git revision');
-  return { repository, ref, revision };
+  return {
+    repository,
+    ref,
+    revision,
+    ...(source.directory === undefined
+      ? {}
+      : { directory: validatePackDirectory(source.directory as string) }),
+    ...(source.provider === undefined
+      ? {}
+      : { provider: validateProvider(source.provider as string) }),
+  };
 }
 
-function packRecord(value: unknown): LockedPhilosophyPack {
+function profilePin(item: unknown, id: string): LockedPhilosophyProfile {
+  const profile = record(
+    item,
+    ['id', 'version', 'source', 'manifestSha256', 'cachePath'],
+    'profile pin',
+  );
+  const manifestSha256 = philosophyHash(profile.manifestSha256, 'profile manifestSha256');
+  const cachePath = `${philosophyCacheRoot}/${id}/${manifestSha256}`;
+  if (profile.cachePath !== cachePath)
+    throw new Refused('profile cache path does not match its identity');
+  return {
+    id: validatePhilosophyIdentity(profile.id, 'locked profile id'),
+    version: validatePhilosophyVersion(profile.version),
+    source: validatePhilosophySource(profile.source),
+    manifestSha256,
+    cachePath,
+  };
+}
+
+function packRecord(value: unknown, v2 = false): LockedPhilosophyPack {
   const pack = record(
     value,
     [
@@ -69,6 +105,7 @@ function packRecord(value: unknown): LockedPhilosophyPack {
       'contentHashes',
       'selections',
       'profiles',
+      ...(v2 ? ['retained', 'omissions', 'selectionProfile', 'kindMappings'] : []),
     ],
     'pack',
   );
@@ -95,11 +132,18 @@ function packRecord(value: unknown): LockedPhilosophyPack {
   if (!Array.isArray(pack.selections) || pack.selections.length > 256)
     throw new Refused('philosophy lock requires bounded selections');
   const selections = pack.selections.map((value) => {
-    const selection = record(value, ['id', 'target', 'managedSha256'], 'selection');
+    const selection = record(
+      value,
+      ['id', 'target', 'managedSha256', ...(v2 ? ['authoredSha256'] : [])],
+      'selection',
+    );
     return {
       id: validatePhilosophyIdentity(selection.id, 'locked selection id'),
       target: philosophyMarkdownPath(selection.target, 'locked target'),
       managedSha256: philosophyHash(selection.managedSha256, 'managedSha256'),
+      ...(selection.authoredSha256 === undefined
+        ? {}
+        : { authoredSha256: philosophyHash(selection.authoredSha256, 'authoredSha256') }),
     };
   });
   if (new Set(selections.map((selection) => selection.id)).size !== selections.length)
@@ -109,22 +153,7 @@ function packRecord(value: unknown): LockedPhilosophyPack {
     if (!Array.isArray(pack.profiles) || pack.profiles.length > 256)
       throw new Refused('locked profiles must be a bounded array');
     profiles = pack.profiles.map((item) => {
-      const profile = record(
-        item,
-        ['id', 'version', 'source', 'manifestSha256', 'cachePath'],
-        'profile pin',
-      );
-      const manifestSha256 = philosophyHash(profile.manifestSha256, 'profile manifestSha256');
-      const cachePath = `${philosophyCacheRoot}/${id}/${manifestSha256}`;
-      if (profile.cachePath !== cachePath)
-        throw new Refused('profile cache path does not match its identity');
-      return {
-        id: validatePhilosophyIdentity(profile.id, 'locked profile id'),
-        version: validatePhilosophyVersion(profile.version),
-        source: validatePhilosophySource(profile.source),
-        manifestSha256,
-        cachePath,
-      };
+      return profilePin(item, id);
     });
     if (new Set(profiles.map((item) => item.id)).size !== profiles.length)
       throw new Refused('duplicate locked profile');
@@ -133,7 +162,64 @@ function packRecord(value: unknown): LockedPhilosophyPack {
     throw new Refused('philosophy lock requires documents or profiles');
   if (selections.length && !Object.keys(contentHashes).length)
     throw new Refused('document philosophy closure cannot be empty');
+  const extras: Partial<LockedPhilosophyPack> = {};
+  const consumed = new Set<string>();
+  if (pack.retained !== undefined) {
+    const groups = list(pack.retained as LockedPhilosophyPack['retained'], 'retained subjects');
+    extras.retained = groups.map((group) => {
+      fields(
+        group,
+        ['ids', 'version', 'source', 'manifestSha256', 'cachePath', 'contentHashes'],
+        'subject pin',
+      );
+      const { ids, ...pin } = group;
+      insist(
+        list(ids, 'pin IDs').length &&
+          ids.every((key) => !consumed.has(key) && selections.some((s) => s.id === key)) &&
+          new Set(ids).size === ids.length,
+        'Invalid or overlapping retained selection',
+      );
+      ids.forEach((key) => consumed.add(key));
+      const checked = packRecord({
+        ...pin,
+        id,
+        selections: selections
+          .filter((s) => ids.includes(s.id))
+          .map(({ id, target, managedSha256 }) => ({ id, target, managedSha256 })),
+      });
+      return {
+        ids,
+        version: checked.version,
+        source: checked.source,
+        manifestSha256: checked.manifestSha256,
+        cachePath: checked.cachePath,
+        contentHashes: checked.contentHashes,
+      };
+    });
+    insist(consumed.size < selections.length, 'No selection under primary pin');
+  }
+  if (pack.selectionProfile !== undefined) {
+    extras.selectionProfile = profilePin(pack.selectionProfile, id);
+  }
+  if (pack.omissions !== undefined)
+    extras.omissions = validatedOmissions(pack.omissions as LockedPhilosophyPack['omissions']);
+  if (pack.kindMappings !== undefined)
+    extras.kindMappings = validatedMappings(pack.kindMappings as Record<string, string>);
+  const publisher = validatePhilosophySource(pack.source);
+  for (const pin of [
+    ...(extras.retained ?? []),
+    ...(profiles ?? []),
+    ...(extras.selectionProfile ? [extras.selectionProfile] : []),
+  ]) {
+    if (
+      pin.source.repository !== publisher.repository ||
+      pin.source.directory !== publisher.directory ||
+      (pin.source.provider ?? 'github.com') !== (publisher.provider ?? 'github.com')
+    )
+      throw new Refused('Conflicting locked publisher lineage');
+  }
   return {
+    ...extras,
     id,
     version: validatePhilosophyVersion(pack.version),
     source: validatePhilosophySource(pack.source),
@@ -143,6 +229,30 @@ function packRecord(value: unknown): LockedPhilosophyPack {
     selections,
     ...(profiles === undefined ? {} : { profiles }),
   };
+}
+
+export function validatedMappings(mappings: Record<string, string>) {
+  insist(
+    mappings && typeof mappings === 'object' && !Array.isArray(mappings),
+    'Invalid kind mappings',
+  );
+  for (const [kind, result] of Object.entries(mappings)) {
+    validatePhilosophyIdentity(kind, 'filename kind');
+    insist(result === 'philosophy', 'Unsupported philosophy kind mapping');
+  }
+  return mappings;
+}
+export function validatedOmissions(values: LockedPhilosophyPack['omissions']) {
+  return list(values, 'omissions').map((o) => {
+    fields(o, ['scope', 'reason', 'id'], 'pack omission');
+    checkScope(o.scope);
+    validatePhilosophyIdentity(o.id, 'omitted subject');
+    insist(stringValue(o.reason), 'Require explicit omission reason');
+    return o;
+  });
+}
+export function pinFor(pack: LockedPhilosophyPack, id: string) {
+  return pack.retained?.find((group) => group.ids.includes(id)) ?? pack;
 }
 
 export function readPhilosophyLock(root: string): PhilosophyConsumerLock {
@@ -162,16 +272,21 @@ export function parsePhilosophyLock(bytes: Buffer | null): PhilosophyConsumerLoc
   } catch {
     throw new Refused('cannot read philosophy lock JSON');
   }
-  const lock = record(value, ['schemaVersion', 'packs'], 'lock');
-  if (lock.schemaVersion !== 1 || !Array.isArray(lock.packs) || lock.packs.length > 256)
+  const lock = record(value, ['schemaVersion', 'packs', 'pinModel'], 'lock');
+  const v2 = lock.schemaVersion === 2 && lock.pinModel === 'subjects';
+  if (
+    (!v2 && (lock.schemaVersion !== 1 || lock.pinModel !== undefined)) ||
+    !Array.isArray(lock.packs) ||
+    lock.packs.length > 256
+  )
     throw new Refused('unsupported philosophy consumer lock');
-  const packs = lock.packs.map(packRecord);
+  const packs = lock.packs.map((p) => packRecord(p, v2));
   if (new Set(packs.map((pack) => pack.id)).size !== packs.length)
     throw new Refused('duplicate philosophy lock pack');
   validateDestinations(
     packs.flatMap((pack) => pack.selections.map((selection) => selection.target)),
   );
-  return { schemaVersion: 1, packs };
+  return v2 ? { schemaVersion: 2, pinModel: 'subjects', packs } : { schemaVersion: 1, packs };
 }
 
 export function comparePhilosophyVersions(left: string, right: string): number {

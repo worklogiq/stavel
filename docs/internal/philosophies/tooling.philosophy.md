@@ -3,12 +3,15 @@
 <!-- mdcomposer:meta
 title: "Developer tooling"
 kind: "philosophy"
-state: "accepted"
+state: "draft"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-25"
-acceptance: "user:2026-11-25:framework-v02-implementation"
+updated: "2026-12-26"
 -->
+
+The baseline accepted under `user:2026-11-25:framework-v02-implementation` remains
+in force. Draft status applies to this revised text pending review of the new
+delegation section. All other principles retain their existing authority.
 
 Applies to command wrappers, generators, scaffolding, validation, and local automation.
 
@@ -19,6 +22,28 @@ Applies to command wrappers, generators, scaffolding, validation, and local auto
 - Validate the failure paths that protect user data, not just the successful scaffold.
 - Generated artifacts must identify their source and version. Repeated generation must not silently overwrite accepted local amendments.
 - Keep debug harnesses and evidence collection separate from normal product dependencies unless explicitly designed otherwise.
+
+## Delegate specialized operations
+
+Maintainer direction of 2026-12-26. This amendment awaits independent review.
+The earlier acceptance covers the preceding baseline.
+
+Keep engineering intent, workflow, policy, preparation, authorization checks, evidence,
+verification and recovery in Stavel. Prefer an established configurable tool for the
+specialized operation. Reuse a suitable CLI, approved service or manual process before
+maintaining a provider client. Justify any exception with a concrete capability gap,
+costs and a separately reviewed trust boundary.
+
+Discover capabilities separately from choosing a mechanism. Respect explicit repository
+choices and host restrictions. Discovery grants no permission to install, authenticate,
+contact a service or change state. Never switch tools on failure without a new decision.
+Make the exact effect reviewable and independently check the result. Preserve uncertainty
+after interruption. Keep credentials and executable authority outside editable project data.
+
+This applies equally to source control, issue exchange, PRs, CI and delivery. A selected
+tool may read a revision without authority to push, inspect a run without authority to
+retry it, or prepare a release without authority to publish. Use the smallest typed
+operation needed. Require evidence of a real need before introducing extensibility.
 
 ## Recurring problems and reuse
 

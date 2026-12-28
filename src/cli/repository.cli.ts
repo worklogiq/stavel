@@ -1,16 +1,26 @@
+import { checkContextOptions } from './context.cli.js';
+import { planNavigation } from '../markdown/navigation.service.js';
 import type { ScanProgress } from '../inspection/inspection.types.js';
 import path from 'node:path';
 import { checkRepository } from '../checking/checking.service.js';
 import { plannedRepositoryConfiguration } from '../configuration/configuration-serialization.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
 import { exportSkill } from '../export/export.service.js';
-import { Refused, jsonText, readJson, targetRoot } from '../filesystem/filesystem.service.js';
+import { resolveDocumentMetadata } from '../markdown/document-metadata.service.js';
+import {
+  Refused,
+  fileBytes,
+  jsonText,
+  readJson,
+  targetRoot,
+} from '../filesystem/filesystem.service.js';
 import type { MigrationPlan } from '../framework.types.js';
 import { augmentGitGuardPlan } from '../git-guard/installation.service.js';
 import { getQuestions } from '../inspection/questions.service.js';
 import { inspectRepository } from '../inspection/repository-inspection.service.js';
 import {
   applyPlan,
+  readMigrationRecoveryContext,
   resumeMigration,
   rollbackMigration,
   verifyPlan,
@@ -45,11 +55,48 @@ export async function runRepositoryCommand(context: CliCommandContext): Promise<
             '\n',
         )
     : undefined;
-  if (command === 'inspect')
-    out(jsonText(inspectRepository({ root, track, sourceRoot, scope: values.scope, onProgress })));
-  else if (command === 'questions')
+  if (command === 'navigation') {
+    if (flags.has('apply'))
+      throw new Refused('save and review the navigation plan before checked apply');
+    const result = planNavigation({ root, sourceRoot, instruction: values.instruction });
+    if (result.plan && flags.has('dry-run')) applyPlan(result.plan, { dryRun: true });
+    out(jsonText(result));
+    return result.ok ? 0 : 1;
+  }
+  if (command === 'inspect') {
+    const inspection = inspectRepository({
+      root,
+      track,
+      sourceRoot,
+      scope: values.scope,
+      onProgress,
+    });
+    if (!values.input) out(jsonText(inspection));
+    else {
+      const bytes = fileBytes(inspection.root, values.input);
+      if (!bytes) throw new Refused('missing document');
+      const text = bytes.toString('utf8');
+      if (!Buffer.from(text).equals(bytes)) throw new Refused('document requires UTF-8');
+      const { raw, data, legacy, ...summary } = resolveDocumentMetadata(
+        text,
+        values.input,
+        inspection.configuration.config.documentation,
+      );
+      out(jsonText({ ...summary, kind: data.kind, audience: data.audience, state: data.state }));
+    }
+  } else if (command === 'questions')
     out(
-      jsonText(getQuestions({ root, track, sourceRoot, answers, scope: values.scope, onProgress })),
+      jsonText(
+        getQuestions({
+          root,
+          track,
+          sourceRoot,
+          answers,
+          scope: values.scope,
+          intentRef: values['intent-ref'],
+          onProgress,
+        }),
+      ),
     );
   else if (command === 'plan' || command === 'bootstrap' || command === 'adopt') {
     if (!answers)
@@ -96,15 +143,15 @@ export async function runRepositoryCommand(context: CliCommandContext): Promise<
           'for the desired target.',
       );
     out(jsonText(applyPlan(reportProvenance(plan), { dryRun: flags.has('dry-run') })));
-  } else if (command === 'resume' || command === 'rollback')
-    out(
-      jsonText(
-        command === 'resume'
-          ? resumeMigration({ root, journal: required('journal') })
-          : rollbackMigration({ root, journal: required('journal') }),
-      ),
-    );
-  else if (command === 'verify') {
+  } else if (command === 'resume' || command === 'rollback') {
+    const journal = required('journal');
+    const approval =
+      values.approve && readMigrationRecoveryContext({ root, journal }).plan.decisions?.changeReview
+        ? { approvedChangeReview: values.approve }
+        : { approvedIssueImport: values.approve };
+    const recovery = command === 'resume' ? resumeMigration : rollbackMigration;
+    out(jsonText(recovery({ root, journal, ...approval })));
+  } else if (command === 'verify') {
     const result = verifyPlan(readJson<MigrationPlan>(path.resolve(required('plan'))));
     out(jsonText(result));
     return result.ok ? 0 : 1;
@@ -115,6 +162,16 @@ export async function runRepositoryCommand(context: CliCommandContext): Promise<
       frameworkPath: values['framework-path'],
       scope: values.scope,
       managedOnly: flags.has('managed-only'),
+      packetManifest: values.input,
+      context: checkContextOptions(parsed),
+      ...(values['work-query']
+        ? {
+            work: readJson<import('../work/work.types.js').WorkQuery>(
+              path.resolve(values['work-query']),
+            ),
+          }
+        : {}),
+      navigation: flags.has('navigation'),
     });
     out(jsonText(result));
     return result.ok ? 0 : 1;

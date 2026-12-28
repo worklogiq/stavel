@@ -38,12 +38,13 @@ test('general help works without target adoption and does not read even explicit
   assert.equal(result.configuration, undefined);
   assert.equal(result.conventions!.provenance.layer, 'packaged-baseline');
   assert.equal((result.conventions!.commits as { convention: string }).convention, 'conventional');
-  assert.equal(result.modes.length, 11);
+  assert.equal(result.modes.length, 12);
+  assert(result.modes.some((mode) => mode.name === 'DEFECT' && mode.availability === 'available'));
   assert(result.modes.some((mode) => mode.name === 'TASK' && mode.availability === 'available'));
   assert(
     result.modes.some((mode) => mode.name === 'PHILOSOPHY' && mode.availability === 'available'),
   );
-  for (const name of ['task', 'tracking', 'lint', 'update'])
+  for (const name of ['task', 'defect', 'tracking', 'lint', 'update'])
     assert(result.commands.some((command) => command.name === name));
   assert.match(
     result.commands.find((command) => command.name === 'update')!.summary,
@@ -104,6 +105,7 @@ test('shared help distinguishes CLI adoption plan, agent workflows and packet op
     'close',
     'archive',
     'vibe',
+    'supersede',
   ]);
   assert(
     result.commands
@@ -148,7 +150,7 @@ test('contextual help explains effective settings and provenance without running
   assert.equal(result.configuration!.kind, 'legacy-root');
   assert.deepEqual(result.conventions!.naming, { shape: 'plain', identifierCase: 'snake' });
   assert.equal((result.conventions!.stories as { generation: string }).generation, 'never');
-  assert.match(result.notes.join('\n'), /Effective story output policy: never/);
+  assert.match(result.notes.join('\n'), /retired.*selection never/);
   assert.equal(result.modes.find((mode) => mode.name === 'DESIGN')!.availability, 'available');
   assert.equal(result.modes.find((mode) => mode.name === 'EXECUTE')!.availability, 'unavailable');
   assert.match(result.modes.find((mode) => mode.name === 'EXECUTE')!.reason, /Excluded/);
@@ -223,6 +225,7 @@ test('relocated portable assets suffice without source checkout code or adopted 
     result.artifacts.filter((artifact) => artifact.availability === 'available').length,
     26,
   );
+  assert(!result.artifacts.some((a) => a.name === 'artifact.story'));
   assert(result.modes.every((mode) => mode.availability === 'available'));
   assert.equal(fs.existsSync(path.join(relocatedRoot, 'src')), false);
   assert.equal(

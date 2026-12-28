@@ -129,6 +129,23 @@ review, without authority to migrate any repository. Apply the
    both backends, installed and local behavior, and a repeat with no new work or content.
    Reconcile the native next action before any completion claim.
 
+### Resolve shared and indirect sources
+
+Treat each incoming edge independently. A status field in one legacy schema can be relative
+to the capability status file, a Markdown link relative to its containing file and a recorded
+repository locator relative to the repository root. Record representation, schema, base and
+resolved target before grouping by identity. When the base is unknown, report candidates
+without choosing the first existing file. Reject escapes, ambiguous anchors, stale aliases
+and case collisions. Preserve the raw value in history. One shared target with two incoming
+records needs a disposition for each reference before either can be removed.
+
+Classify actual content. A locally recognized req alias may own real requirements. Retain
+those requirements with their authority even if linked through a story field. A duplicate
+summary can point to the TASK after review. A unique decision needs its own provenance.
+An indirectly linked issue must enter [association discovery](../work-management/tracker-interoperability.design.md#context-without-hidden-effects)
+before any missing-ticket proposal. Keep external and legacy reading available indefinitely.
+Do not remove IDEA, TASK or DEFECT issue draft support in a text-based purge of story terms.
+
 ### mdcomposer qualification case
 
 At 07e4d33 the work table in
@@ -153,7 +170,9 @@ With verified local qualification and a publication gate, a coherent work projec
 blocked, verification, implementation complete, with explicit permission and registry
 checks outstanding. A changed candidate requires fresh affected checks. Closing would
 require the fourth criterion or an authorized scope amendment preserving its disposition.
-A later working copy may already contain any of these corrections. Re-read it and preserve
+A separately inspected proposal removes the supplementary file and
+retains the four criteria and a qualification result. A proposal cannot establish that
+main adopted it, that the archive was published or that #13 changed its pin. Re-read it and preserve
 those contributions, including a cleared live story field. Check residual body links,
 history and proof references separately. This example makes no claim of publication or
 authority to retire another consumer's dependency.

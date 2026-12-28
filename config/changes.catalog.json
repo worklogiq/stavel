@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "source": "@worklogiq/stavel",
+  "revision": 2,
+  "target": "0.4.0",
+  "supportedFrom": ">=0.2.0 <0.4.1",
+  "changes": [
+    {
+      "id": "adoption.lean",
+      "revision": 1,
+      "introduced": "0.3.0",
+      "targetRange": ">=0.3.0 <0.4.1",
+      "kind": "capability",
+      "title": "Review lean adoption and selected templates",
+      "why": "Keep custom documents local without installing every guide.",
+      "before": "Full guidance in the repository",
+      "after": "Local authority with offline references to the distribution",
+      "cost": "Check local edits and retained references before a checked migration.",
+      "owner": "configuration",
+      "affects": [
+        "configuration"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/internal/dev/configuration.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "config.explain"
+        }
+      ],
+      "recommend": "inspect",
+      "fromRange": ">=0.2.0 <0.3.0"
+    },
+    {
+      "id": "configuration.modular",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "behavior",
+      "title": "Resolve modular settings and baseline pins",
+      "why": "Avoid silent replacement of accepted defaults.",
+      "before": "Independent lint settings and earlier naming defaults",
+      "after": "Configuration topics, explicit rule selection and separate debt",
+      "cost": "Reconcile selected checks and overrides before upgrading the baseline.",
+      "owner": "configuration",
+      "affects": [
+        "configuration"
+      ],
+      "when": {
+        "setup": [
+          "legacy",
+          "partial",
+          "existing"
+        ]
+      },
+      "action": "optional",
+      "compatibility": "breaking",
+      "docs": [
+        "docs/internal/dev/configuration.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "config.explain"
+        }
+      ],
+      "recommend": "inspect",
+      "fromRange": ">=0.2.0 <0.4.0"
+    },
+    {
+      "id": "lint.retired",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "deprecation",
+      "title": "Reconcile retired lint policy",
+      "why": "An independent root policy is no longer supported.",
+      "before": "Root stavel.lint.json",
+      "after": "One tooling topic and separate debt",
+      "cost": "Preserve explicit rule settings and accepted exceptions.",
+      "owner": "configuration",
+      "affects": [
+        "configuration"
+      ],
+      "when": {
+        "legacyLint": true
+      },
+      "action": "required",
+      "compatibility": "breaking",
+      "docs": [
+        "docs/public/linting.guide.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "config.explain"
+        }
+      ],
+      "recommend": "inspect",
+      "enforcement": "configuration.reader"
+    },
+    {
+      "id": "distribution.runtime",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "distribution",
+      "title": "Verify the runtime and managed skill",
+      "why": "Detect stale same-version installations and unobserved sessions.",
+      "before": "A version label alone",
+      "after": "Paired launcher and runtime, checked assets and separate loaded identity",
+      "cost": "Compare the complete package and reload the skill after a reviewed refresh.",
+      "owner": "distribution",
+      "affects": [
+        "distribution"
+      ],
+      "when": {
+        "setup": [
+          "legacy",
+          "partial",
+          "existing"
+        ]
+      },
+      "action": "optional",
+      "compatibility": "breaking",
+      "docs": [
+        "docs/public/skill-installation.guide.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "skills.inspect"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "markdown.transport",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "behavior",
+      "title": "Check large Markdown streams",
+      "why": "Avoid indefinite waits and unbounded output capture.",
+      "before": "Unchecked standard streams",
+      "after": "Bounded transfer and cancellation with explicit failure",
+      "cost": "Handle nonzero exits and rerun incomplete operations.",
+      "owner": "markdown",
+      "affects": [
+        "markdown"
+      ],
+      "when": {
+        "setup": [
+          "legacy",
+          "partial",
+          "existing"
+        ]
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "docs.help"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "markdown.metadata",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "behavior",
+      "title": "Reconcile conflicting document claims",
+      "why": "Preserve existing prose and authoritative dates.",
+      "before": "Multiple metadata conventions",
+      "after": "Explicit mappings and refusal on ambiguous lifecycle state",
+      "cost": "Resolve contradictory claims before writing.",
+      "owner": "markdown",
+      "affects": [
+        "markdown"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "check"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "navigation.audiences",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Check navigation by audience",
+      "why": "Keep private links out of public indexes.",
+      "before": "Manual navigation checks",
+      "after": "Preview indexes and verify link closure before sharing",
+      "cost": "Review the preview and exceptions.",
+      "owner": "navigation",
+      "affects": [
+        "navigation"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "navigation.check"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "artifact.ownership",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Inspect capability declarations and role coverage",
+      "why": "Find missing owners and stale evidence before authoring.",
+      "before": "Path conventions and template selection",
+      "after": "Owner declarations, role obligations and scoped templates",
+      "cost": "Map genuine gaps while retaining equivalent local sources.",
+      "owner": "artifacts",
+      "affects": [
+        "artifacts"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "artifacts.list"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "philosophy.governing",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Use an existing engineering charter",
+      "why": "Review rigor and proportionality against one applicable intent.",
+      "before": "Independent subject guidance",
+      "after": "Optional governing lineage including local document sections",
+      "cost": "Keep the chosen source current and resolve conflicting guidance.",
+      "owner": "philosophies",
+      "affects": [
+        "philosophies"
+      ],
+      "when": {
+        "philosophies": true
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/internal/dev/philosophy-packs.guide.md"
+      ],
+      "options": [
+        {
+          "id": "bind",
+          "route": "philosophies.resolve"
+        }
+      ],
+      "recommend": "bind"
+    },
+    {
+      "id": "philosophy.pins",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Compare selected pack revisions",
+      "why": "Avoid replacing unrelated subjects or profiles.",
+      "before": "Single pack updates",
+      "after": "Offline subject and profile pin comparisons with governing impact",
+      "cost": "Inspect omissions and dependent content before any update.",
+      "owner": "philosophies",
+      "affects": [
+        "philosophies"
+      ],
+      "when": {
+        "packs": true
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/internal/dev/philosophy-packs.guide.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "philosophies.status"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "work.identity",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Inspect native work and historical references",
+      "why": "Preserve stable identity across stores and legacy links.",
+      "before": "Ideas and initiatives with store-specific references",
+      "after": "Tasks, defects, criterion evidence and source-backed inventory",
+      "cost": "Reconcile collisions and keep retained references available.",
+      "owner": "work",
+      "affects": [
+        "work"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "work.list"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "tracking.associations",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Inspect local tracker relationships",
+      "why": "Distinguish unknown coverage from confirmed absence.",
+      "before": "Individual issue references",
+      "after": "Current, historical and unavailable associations with receipt observations",
+      "cost": "Verify scope and evidence before relying on a relationship.",
+      "owner": "tracking",
+      "affects": [
+        "tracking"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/internal/dev/issue-tracking.guide.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "context.resolve"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "tracking.exchange",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Review a delegated tracker route",
+      "why": "Avoid granting dispatch authority from a configured destination.",
+      "before": "Manual exchange",
+      "after": "Bound comparison, import and separately authorized exchange with recovery",
+      "cost": "Qualify the host and verify independent readback or continue manually.",
+      "owner": "tracking",
+      "affects": [
+        "tracking"
+      ],
+      "when": {
+        "external": true
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/internal/dev/issue-tracking.guide.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "config.explain"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "packet.continuity",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "behavior",
+      "title": "Check proof and successor continuity",
+      "why": "Preserve historical acceptance during repair.",
+      "before": "Historical claims with limited recovery diagnostics",
+      "after": "Source diagnostics, checked recovery and explicit successor selection",
+      "cost": "Retain exact originals and obtain applicable approvals.",
+      "owner": "packet",
+      "affects": [
+        "packet"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "packet.diagnose"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "context.readiness",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Assess engineering context and exceptions",
+      "why": "Find stage blockers without granting execution authority.",
+      "before": "Separate configuration and evidence queries",
+      "after": "Scoped alignment, policy exceptions and independent stage readiness",
+      "cost": "Resolve evidence gaps at the responsible owner.",
+      "owner": "context",
+      "affects": [
+        "context"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "context.resolve"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "release.discovery",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Inspect changes without startup notices",
+      "why": "Avoid treating a version as review or consent.",
+      "before": "Release notes and version labels",
+      "after": "Offline comparison of obligations, guidance and review coverage",
+      "cost": "Reassess when selected facts or evidence change.",
+      "owner": "distribution",
+      "affects": [
+        "distribution"
+      ],
+      "when": {
+        "setup": [
+          "legacy",
+          "partial",
+          "existing"
+        ]
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "changes"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "configuration.guided",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Check scoped answers and prepared controls",
+      "why": "Keep accepted choices separate from installed capabilities.",
+      "before": "Whole-repository alignment",
+      "after": "Scoped setup and maintenance preview with prepared controls",
+      "cost": "Review only material gaps and verify selected controls independently.",
+      "owner": "configuration",
+      "affects": [
+        "configuration"
+      ],
+      "when": {
+        "setup": [
+          "legacy",
+          "partial",
+          "existing"
+        ]
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/internal/dev/configuration.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "config.explain"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "work.story-retirement",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "deprecation",
+      "title": "Review legacy story settings",
+      "why": "Prevent duplicate work and preserve original external stories.",
+      "before": "Native story generation",
+      "after": "Read historical references and use external inputs without generating stories",
+      "cost": "Reconcile legacy generation policy and retain original documents.",
+      "owner": "work",
+      "affects": [
+        "work"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "breaking",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "work.list"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "context.confirmation",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "behavior",
+      "title": "Recheck execution consent",
+      "why": "Prevent a changed proposal from inheriting approval.",
+      "before": "Conversation context alone",
+      "after": "Verify the scoped proposal and its confirmation separately from execution authorization",
+      "cost": "Obtain fresh consent on material scope or mechanism changes.",
+      "owner": "context",
+      "affects": [
+        "context"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "breaking",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "context.resolve"
+        }
+      ],
+      "recommend": "inspect"
+    },
+    {
+      "id": "release.reviews",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "capability",
+      "title": "Preserve selected release decisions",
+      "why": "Keep discussion and adoption progress distinct across clones.",
+      "before": "Local read-only release comparisons",
+      "after": "Optional grouped review history and ordered adoption previews",
+      "cost": "Use compatible writers, a protected decision and checked recovery. Verify each owner separately.",
+      "owner": "distribution",
+      "affects": [
+        "distribution"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "additive",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "changes"
+        }
+      ],
+      "recommend": "inspect",
+      "requires": [
+        "release.discovery"
+      ]
+    },
+    {
+      "id": "context.review",
+      "revision": 1,
+      "introduced": "0.4.0",
+      "targetRange": ">=0.4.0 <0.4.1",
+      "kind": "behavior",
+      "title": "Verify independent review and checked closure",
+      "why": "Keep failed verdicts and missing checks visible.",
+      "before": "Review and closure recorded without shared verdict verification",
+      "after": "Review PR intent under the selected policy and require applicable approvals and current independent evidence before closure",
+      "cost": "Verify the candidate and reviewer separately. Keep required controls active even when the optional PR route is declined.",
+      "owner": "context",
+      "affects": [
+        "context"
+      ],
+      "when": {
+        "use": "engineering"
+      },
+      "action": "optional",
+      "compatibility": "breaking",
+      "docs": [
+        "docs/public/framework-cli.contract.md"
+      ],
+      "options": [
+        {
+          "id": "inspect",
+          "route": "context.resolve"
+        }
+      ],
+      "recommend": "inspect"
+    }
+  ]
+}

@@ -5,19 +5,28 @@ import type { IdeaPolicy } from './idea.types.js';
 export const plain = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
 
-export function policy(config: FrameworkConfig, kind: 'idea' | 'task' = 'idea'): IdeaPolicy {
+export function policy(
+  config: FrameworkConfig,
+  kind: 'idea' | 'task' | 'defect' = 'idea',
+): IdeaPolicy {
   const modes = config.workflow?.modes;
   if (modes !== undefined) {
     if (!Array.isArray(modes) || modes.some((mode) => typeof mode !== 'string' || !mode.trim()))
       throw new Refused('workflow.modes must be an explicit array of mode names');
-    if (!modes.some((mode) => mode.trim().toUpperCase() === kind.toUpperCase()))
+    if (
+      !modes.some(
+        (mode) =>
+          mode.trim().toUpperCase() === (kind === 'defect' ? 'EXPLORE' : kind.toUpperCase()),
+      )
+    )
       throw new Refused(
-        `${kind.toUpperCase()}` +
+        `${kind === 'defect' ? 'EXPLORE (required for DEFECT)' : kind.toUpperCase()}` +
           ' is excluded by workflow.modes; ' +
           'explicitly align the preserving mode addition before capture',
       );
   }
-  const raw = config.workflow?.[kind === 'task' ? 'tasks' : 'ideas'];
+  const raw =
+    config.workflow?.[kind === 'task' ? 'tasks' : kind === 'defect' ? 'defects' : 'ideas'];
   if (
     raw !== undefined &&
     (!plain(raw) || Object.keys(raw).some((key) => !['directory', 'statusFiles'].includes(key)))
@@ -29,10 +38,12 @@ export function policy(config: FrameworkConfig, kind: 'idea' | 'task' = 'idea'):
     throw new Refused('workflow.ideas.directory must be an owner-relative directory');
   relativeName(directory);
   const ownershipRoots = config.documentation?.ownershipRoots;
-  const sharedRoot =
+  let sharedRoot =
     value?.directory === undefined && plain(ownershipRoots)
       ? ownershipRoots[`${kind}s`]
       : undefined;
+  if (kind === 'defect' && value?.directory === undefined)
+    sharedRoot ??= (config.documentation?.roots?.[0] ?? 'docs/internal') + '/dev/defects';
   if (sharedRoot !== undefined) {
     if (typeof sharedRoot !== 'string')
       throw new Refused(

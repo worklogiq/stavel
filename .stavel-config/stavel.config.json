@@ -8,6 +8,7 @@
   "schemaVersion": 1,
   "topics": {
     "decisions": "decisions.config.json",
+    "philosophies": "philosophies.config.json",
     "taxonomy": "taxonomy.config.json",
     "tooling": "tooling.config.json",
     "workflow": "workflow.config.json"

@@ -19,6 +19,8 @@ export function assertPhilosophySelectionPolicy(
     ? (desired.length > 0 || Boolean(configured.profiles?.length)) &&
       configured.source.repository === options.source.repository &&
       configured.source.ref === options.source.ref &&
+      (configured.source.provider ?? 'github.com') === (options.source.provider ?? 'github.com') &&
+      configured.source.directory === options.source.directory &&
       jsonText(selected(configured.selections)) === jsonText(desired)
     : desired.length === 0;
   if (!aligned)

@@ -1,15 +1,17 @@
+import { completionBasis } from './completion.service.js';
 import path from 'node:path';
 import { sourceInventory } from '../effects/source-inventory.service.js';
 import { Refused, digest, fileBytes, fileHash } from '../filesystem/filesystem.service.js';
 import { readExecutionPacket } from '../lifecycle/packet-reading.service.js';
 import { readSourceReference } from '../lifecycle/source-reference.service.js';
 import type { SourceReference } from '../lifecycle/lifecycle.types.js';
+import { verifyCaptures, verifyInventory } from './inventory.service.js';
 import { settings } from './configuration.service.js';
 import { localReference, parseMarkdownWork } from './markdown-record.service.js';
 import type { MarkdownWorkRecord } from './markdown.types.js';
 import { validateItem } from './work.schema.js';
 import type { WorkItem, WorkOptions, WorkReport } from './work.types.js';
-import { validateWorkDependencies } from './markdown-dependencies.service.js';
+import { validateWorkDependencies, type WorkViews } from './markdown-dependencies.service.js';
 import { bindWorkSources } from './source-bindings.service.js';
 import { readRetainedWorkHistory } from './retained-history.service.js';
 
@@ -51,7 +53,11 @@ export function deriveMarkdownWorkItem(
       !['paused', 'blocked', 'cancelled', 'completed'].includes(String(coordination))
     )
       throw new Refused(`${name}: invalid coordination status`);
-    if (coordination === 'completed' && !packet.closed)
+    if (
+      coordination === 'completed' &&
+      !packet.closed &&
+      completionBasis(value as unknown as WorkItem) !== 'user-directed'
+    )
       throw new Refused(`${name}: initiative closure contradicts incomplete slices`);
     item.status = String(coordination ?? (anyProgress ? 'active' : 'planned'));
     item.phase =
@@ -70,7 +76,10 @@ export function deriveMarkdownWorkItem(
     item.mode = typeof value.mode === 'string' ? value.mode : 'EXECUTE';
     item.tracker = localReference(name, packet.manifest.macro);
   }
-  if (item.status === 'completed') {
+  if (
+    item.status === 'completed' &&
+    (item.workType !== 'task' || value.closureReferences !== undefined)
+  ) {
     if (!Array.isArray(value.closureReferences) || !value.closureReferences.length)
       throw new Refused(`${name}: completed native work needs verifiable closure references`);
     historicalReferences.push(...(value.closureReferences as SourceReference[]));
@@ -100,7 +109,7 @@ export function deriveMarkdownWorkItem(
 }
 
 /** Discover explicit canonical records; no tracked registry, cache or capability ledger is created. */
-export function readMarkdownWork(options: WorkOptions): WorkReport {
+export function readMarkdownWork(options: WorkOptions, views?: WorkViews): WorkReport {
   const { target, registryFile } = settings(options);
   const report: WorkReport = {
     backend: 'markdown',
@@ -113,6 +122,7 @@ export function readMarkdownWork(options: WorkOptions): WorkReport {
     issues: [],
   };
   try {
+    if (options.disabled) throw new Refused('native work participation is disabled');
     let migratedActiveIds: string[] = [];
     const legacy = fileBytes(target, registryFile),
       marker = fileBytes(target, WORK_MIGRATION_RECORD);
@@ -152,7 +162,9 @@ export function readMarkdownWork(options: WorkOptions): WorkReport {
         item: deriveMarkdownWorkItem(report, name, value, options),
       });
     }
-    validateWorkDependencies(report);
+    verifyInventory(target, roots, true);
+    validateWorkDependencies(report, views);
+    verifyCaptures(report);
     for (const id of migratedActiveIds)
       if (!report.items.some((entry) => entry.item.id === id))
         throw new Refused(`migrated canonical work source is unavailable: ${id}`);

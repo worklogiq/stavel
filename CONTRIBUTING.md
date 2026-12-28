@@ -6,12 +6,14 @@ kind: overview
 state: active
 audience: public
 owner: repository-maintainer
-updated: 2026-12-24
+updated: 2026-12-26
 -->
 
 Read [AGENTS.md in the source repository](https://github.com/worklogiq/stavel/blob/main/AGENTS.md) before changing this repository. It routes the framework rules, local profile and current work owners.
 
 [Stavel 0.4.0](docs/public/release-0-4-0.overview.md) is published on npm. For changes since that release, build and test the checkout. A matching version label alone cannot establish that a local build matches the registry artifact.
+
+For Stavel changes, compare the experience of a new user and an existing adopter. Record any action, compatibility limit and recovery check with the change. A short reason in the existing review suffices for no adopter impact. The proposed release declaration workflow remains in DESIGN. The distribution contracts index in the checkout tracks its review.
 
 Use Node satisfying [package.json](package.json) (currently >=20.19.0), with npm:
 

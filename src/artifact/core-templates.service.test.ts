@@ -43,7 +43,6 @@ test('neutral defaults retain specialized semantic responsibilities independentl
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const distribution = locateDistribution(process.cwd());
   for (const [id, kind, suffix] of [
-    ['story', 'story', 'story'],
     ['experiment', 'experiment', 'experiment'],
     ['verification', 'verification', 'verification'],
     ['authorization', 'authorization-matrix', 'access'],

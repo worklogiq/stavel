@@ -8,7 +8,11 @@ import {
   Refused,
   targetRoot,
 } from '../filesystem/filesystem.service.js';
-import { validatePhilosophyPackManifest } from './manifest-validation.service.js';
+import {
+  validatePhilosophyPackManifest,
+  validatePackDirectory,
+  validateProvider,
+} from './manifest-validation.service.js';
 import { inspectPhilosophyPack } from './philosophy-packs.service.js';
 import { capturePhilosophySource } from './philosophy-source.service.js';
 import type {
@@ -46,7 +50,8 @@ function selectedRemote(options: PhilosophyAcquisitionOptions): string {
     options.ref.length > 256
   )
     throw new Refused('unsafe philosophy acquisition ref');
-  const remote = options.remote ?? `https://github.com/${options.repository}.git`;
+  const provider = validateProvider(options.provider ?? 'github.com');
+  const remote = options.remote ?? 'https://' + provider + '/' + options.repository + '.git';
   if (!remote || /[\u0000-\u0020\u007f]/.test(remote) || remote.startsWith('-'))
     throw new Refused('unsafe philosophy acquisition remote');
   if (/^https?:/i.test(remote)) {
@@ -58,11 +63,15 @@ function selectedRemote(options: PhilosophyAcquisitionOptions): string {
     }
     if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)
       throw new Refused('philosophy acquisition requires credential-free HTTPS URLs');
+    if (url.host !== provider || url.pathname.replace(/\.git$/, '') !== '/' + options.repository)
+      throw new Refused('Acquisition transport conflicts with selected publisher');
   } else if (!/^git@[A-Za-z0-9.-]+:[A-Za-z0-9_./-]+$/.test(remote)) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(remote) && !path.isAbsolute(remote))
       throw new Refused('unsupported philosophy acquisition transport');
     assertNoLinks(path.resolve(remote));
     if (!fs.existsSync(remote)) throw new Refused('local philosophy Git remote is unavailable');
+  } else if (remote.replace(/\.git$/, '') !== 'git@' + provider + ':' + options.repository) {
+    throw new Refused('Acquisition transport conflicts with selected publisher');
   }
   return remote;
 }
@@ -72,6 +81,8 @@ export function acquirePhilosophySource(
   options: PhilosophyAcquisitionOptions,
 ): PhilosophyAcquisitionResult {
   const remote = selectedRemote(options);
+  const prefix =
+    options.directory === undefined ? '' : validatePackDirectory(options.directory) + '/';
   const cacheRoot = targetRoot(options.cacheRoot);
   if (options.target) {
     const target = targetRoot(options.target);
@@ -102,10 +113,16 @@ export function acquirePhilosophySource(
       git(staging, ['update-ref', ref, revision]);
     }
     const blob = (name: string) => {
-      const entry = git(staging, ['ls-tree', revision, '--', name]).toString('utf8');
+      const entry = git(staging, [
+        '--literal-pathspecs',
+        'ls-tree',
+        revision,
+        '--',
+        prefix + name,
+      ]).toString('utf8');
       if (!/^100(?:644|755) blob [a-f0-9]+\t/.test(entry))
         throw new Refused('philosophy acquisition refuses symlink, submodule or non-file inputs');
-      return git(staging, ['show', `${revision}:${name}`]);
+      return git(staging, ['show', revision + ':' + prefix + name]);
     };
     const manifestBytes = blob('philosophy-pack.json');
     let manifest;
@@ -124,7 +141,9 @@ export function acquirePhilosophySource(
       ),
     ].sort();
     let size = manifestBytes.length;
-    fs.writeFileSync(path.join(staging, 'philosophy-pack.json'), manifestBytes, { flag: 'wx' });
+    const home = prefix ? contained(staging, options.directory!) : staging;
+    fs.mkdirSync(home, { recursive: true });
+    fs.writeFileSync(path.join(home, 'philosophy-pack.json'), manifestBytes, { flag: 'wx' });
     for (const name of names) {
       if (['.git', '.stavel-empty-hooks'].includes(name.split('/')[0].toLowerCase()))
         throw new Refused('philosophy source cannot own acquisition Git/hook internals');
@@ -132,19 +151,35 @@ export function acquirePhilosophySource(
       size += bytes.length;
       if (size > 10 * 1024 * 1024)
         throw new Refused('acquired philosophy closure exceeds byte limit');
-      const destination = contained(staging, name);
+      const destination = contained(home, name);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.writeFileSync(destination, bytes, { flag: 'wx' });
     }
-    const source = { repository: options.repository, ref: options.ref, revision };
-    const inspection = inspectPhilosophyPack({ root: staging });
+    const source = {
+      repository: options.repository,
+      ref: options.ref,
+      revision,
+      ...(options.provider ? { provider: options.provider } : {}),
+      ...(prefix ? { directory: options.directory } : {}),
+    };
+    const inspection = inspectPhilosophyPack({
+      root: staging,
+      directory: options.directory,
+      kindMappings: options.kindMappings,
+    });
     capturePhilosophySource(
       staging,
       source,
       inspection.selectedIds,
       manifest.profiles?.map((item) => item.id),
+      options.kindMappings,
     );
-    const parent = path.join(cacheRoot, digest(`${options.repository}\n${options.ref}\n${remote}`));
+    const parent = path.join(
+      cacheRoot,
+      digest(
+        options.repository + '\n' + options.ref + '\n' + remote + (prefix ? '\n' + prefix : ''),
+      ),
+    );
     assertNoLinks(parent);
     fs.mkdirSync(parent, { recursive: true });
     const destination = path.join(parent, revision);
@@ -155,6 +190,7 @@ export function acquirePhilosophySource(
         source,
         inspection.selectedIds,
         manifest.profiles?.map((item) => item.id),
+        options.kindMappings,
       );
       if (accepted.inspection.manifestSha256 !== inspection.manifestSha256)
         throw new Refused('existing immutable acquisition cache differs from fetched source');

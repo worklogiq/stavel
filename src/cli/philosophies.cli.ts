@@ -1,4 +1,5 @@
-import { Refused, jsonText } from '../filesystem/filesystem.service.js';
+import { resolvePhilosophies } from '../philosophies/concept-resolution.service.js';
+import { Refused, jsonText, readJson } from '../filesystem/filesystem.service.js';
 import {
   applyPlan,
   readMigrationRecoveryContext,
@@ -23,7 +24,10 @@ import {
 } from '../philosophies/manifest-validation.service.js';
 
 const help =
-  'stavel philosophies inspect --source-root PATH [--id DOCUMENT_ID] [--json]\n' +
+  'stavel philosophies resolve|list [--target PATH] [--scope PATH] [--stage NAME] [--json]\n' +
+  '  [--intent FILE | --intent-ref ID] [--concept ID] [--text ID --at DIGEST] [--limit 1..100 --cursor TOKEN]\n' +
+  '  Read applicable guidance, governing source and revision, omissions and conflicts without acquiring packs.\n' +
+  'stavel philosophies inspect --source-root PATH [--pack-dir DIR] [--id DOCUMENT_ID] [--json]\n' +
   '  Validate a local manifest and declared Markdown closure, offline with no writes.\n' +
   '  Optional --profiles ID,ID selects declared configuration profiles.\n' +
   'stavel philosophies inspect --acquire --repository OWNER/REPO --ref REF --cache-root PATH\n' +
@@ -38,6 +42,8 @@ const help =
   '  Selection changes require selectionMigration {source,retainedRemovals:[{id,target}]}.\n' +
   '  Removed subjects retain their complete content as local documents; no deletion or retargeting.\n' +
   '  Source is an explicit verified local checkout, or the explicit --acquire cache.\n' +
+  '  Update --only SUBJECT refreshes one compatible subject. Use --pack-dir DIR for sibling packs.\n' +
+  '  --provider HOST selects the declared source host. No implicit acquisition.\n' +
   '  Without --input: --source-root PATH --repository OWNER/REPO --ref REF --revision SHA\n' +
   '  --instruction SOURCE [--select ID=TARGET,ID=TARGET --template AUTHORED_FILE]\n' +
   '  [--profiles ID,ID]. Update can reuse existing document targets; profile-only adoption is supported.\n' +
@@ -46,8 +52,9 @@ const help =
   '  Default stdout is a checked MigrationPlan; retain it for apply --plan FILE.\n' +
   '  Review-required output exits 2 without an apply-ready plan; use structured receipts for review.\n' +
   '  Acquisition is never implicit and conflicts with --dry-run. Offline use needs no --acquire.\n' +
-  'stavel philosophies status --target PATH [--json]\n' +
-  '  Offline pinned integrity only; intact is not upstream freshness. Damage exits 1.\n' +
+  'stavel philosophies status --target PATH [--upstream --input FILE] [--json]\n' +
+  '  Compare with an explicit local upstream {packRoot,source}. Offline intact is not upstream freshness.\n' +
+  '  Modified or invalid local pins and unavailable requested comparisons exit 1.\n' +
   'stavel philosophies resume|rollback --target PATH --journal RELATIVE_PATH [--json]\n' +
   '  Explicit recovery mutates through the existing checked migration journal.\n';
 
@@ -64,22 +71,81 @@ export function runPhilosophiesCommand(context: {
     return 0;
   }
   const command = parsed.subcommand;
+  if (command === 'resolve' || command === 'list') {
+    const allowed = [
+      'target',
+      'source-root',
+      'scope',
+      'stage',
+      'intent',
+      'intent-ref',
+      'concept',
+      'text',
+      'at',
+      'limit',
+      'cursor',
+    ];
+    if (
+      [...flags].some((f) => !['json', 'non-interactive', 'preview', 'dry-run'].includes(f)) ||
+      Object.keys(values).some((k) => !allowed.includes(k))
+    )
+      throw new Refused('philosophy resolution only accepts read-only filters');
+    if (values.intent && values['intent-ref']) throw new Refused('select one intent source');
+    const report = resolvePhilosophies({
+      root: values.target ?? process.cwd(),
+      sourceRoot: values['source-root'],
+      scope: values.scope,
+      stage: values.stage,
+      intent: values.intent,
+      intentRef: values['intent-ref'],
+      concept: values.concept,
+      text: values.text,
+      at: values.at,
+      limit: values.limit ? Number(values.limit) : undefined,
+      cursor: values.cursor,
+      list: command === 'list',
+    });
+    out(jsonText(report));
+    return report.ok ? 0 : 1;
+  }
   if (!command || !['inspect', 'adopt', 'update', 'status', 'resume', 'rollback'].includes(command))
-    throw new Refused('philosophies requires inspect, adopt, update, status, resume or rollback');
+    throw new Refused(
+      'philosophies requires resolve, list, inspect, adopt, update, status, resume or rollback',
+    );
   const planning = command === 'adopt' || command === 'update';
-  const sourceValues = ['repository', 'ref', 'revision', 'cache-root', 'remote', 'profiles'];
+  const sourceValues = [
+    'provider',
+    'pack-dir',
+    'repository',
+    'ref',
+    'revision',
+    'cache-root',
+    'remote',
+    'profiles',
+  ];
   const allowedFlags = planning
     ? ['json', 'preview', 'apply', 'dry-run', 'allow-downgrade', 'acquire', 'profiles-only']
     : command === 'inspect'
       ? ['json', 'acquire']
-      : ['json'];
+      : command === 'status'
+        ? ['json', 'upstream']
+        : ['json'];
   const allowedValues =
     command === 'inspect'
       ? ['source-root', 'id', ...sourceValues]
       : planning
-        ? ['target', 'input', 'source-root', 'instruction', 'select', 'template', ...sourceValues]
+        ? [
+            'target',
+            'input',
+            'source-root',
+            'instruction',
+            'select',
+            'template',
+            ...(command === 'update' ? ['only'] : []),
+            ...sourceValues,
+          ]
         : command === 'status'
-          ? ['target']
+          ? ['target', 'input']
           : ['target', 'journal'];
   for (const flag of flags)
     if (!allowedFlags.includes(flag))
@@ -98,7 +164,8 @@ export function runPhilosophiesCommand(context: {
     !flags.has('acquire') &&
     (values['cache-root'] ||
       values.remote ||
-      (command === 'inspect' && (values.repository || values.ref || values.revision)))
+      (command === 'inspect' &&
+        (values.repository || values.ref || values.revision || values.provider)))
   )
     throw new Refused('remote/cache source options require explicit --acquire');
   const acquired = () => {
@@ -115,6 +182,8 @@ export function runPhilosophiesCommand(context: {
       repository: required('repository'),
       ref: required('ref'),
       cacheRoot: required('cache-root'),
+      provider: values.provider,
+      directory: values['pack-dir'],
       remote: values.remote,
       target: values.target,
     });
@@ -125,6 +194,7 @@ export function runPhilosophiesCommand(context: {
       jsonText({
         ...inspectPhilosophyPack({
           root: source?.packRoot ?? required('source-root'),
+          directory: values['pack-dir'],
           ...(values.id ? { selectedIds: [values.id] } : {}),
           ...(profiles === undefined ? {} : { selectedProfiles: profiles }),
         }),
@@ -135,9 +205,31 @@ export function runPhilosophiesCommand(context: {
   }
   const root = required('target');
   if (command === 'status') {
-    const report = inspectPhilosophyStatus({ root });
+    if (flags.has('upstream') !== Boolean(values.input))
+      throw new Refused('use --upstream and --input FILE together');
+    type Upstream = NonNullable<Parameters<typeof inspectPhilosophyStatus>[0]['upstream']>;
+    if (values.input) {
+      assertNoLinks(values.input);
+      const stat = fs.statSync(values.input);
+      if (!stat.isFile() || stat.size > 1024 * 1024)
+        throw new Refused('upstream input must be a file at most 1 MiB');
+    }
+    const upstream = values.input ? readJson<Upstream>(values.input) : undefined;
+    if (
+      values.input &&
+      (!upstream ||
+        typeof upstream !== 'object' ||
+        typeof upstream.packRoot !== 'string' ||
+        !upstream.source ||
+        Object.keys(upstream).some((k) => !['packRoot', 'source'].includes(k)))
+    )
+      throw new Refused('upstream input requires only packRoot and source');
+    const report = inspectPhilosophyStatus({ root, upstream });
     out(jsonText(report));
-    return ['invalid', 'modified'].includes(report.state) ? 1 : 0;
+    return ['invalid', 'modified'].includes(report.state) ||
+      (flags.has('upstream') && report.upstream?.state !== 'compared')
+      ? 1
+      : 0;
   }
   if (planning) {
     if (flags.has('apply') && flags.has('preview'))
@@ -151,6 +243,8 @@ export function runPhilosophiesCommand(context: {
         Object.keys(values).some((key) =>
           [
             'source-root',
+            'provider',
+            'pack-dir',
             'repository',
             'ref',
             'revision',
@@ -195,9 +289,12 @@ export function runPhilosophiesCommand(context: {
               repository: required('repository'),
               ref: required('ref'),
               revision: required('revision'),
+              ...(values.provider ? { provider: values.provider } : {}),
+              ...(values['pack-dir'] ? { directory: values['pack-dir'] } : {}),
             },
           };
-      const packId = readPhilosophySourceManifest(source.packRoot).manifest.id;
+      const packId = readPhilosophySourceManifest(source.packRoot, source.source.directory).manifest
+        .id;
       const selections =
         requestedSelections ??
         (command === 'update'
@@ -212,10 +309,13 @@ export function runPhilosophiesCommand(context: {
         alignment: { confirmed: true, instruction },
       };
     }
+    if (values.only && input.only && values.only !== input.only)
+      throw new Refused('--only conflicts with input selection');
     const result = planPhilosophyPack({
       ...input,
       root,
       mode: command,
+      ...(values.only ? { only: values.only } : {}),
       ...(flags.has('allow-downgrade') ? { allowDowngrade: true } : {}),
       ...(flags.has('profiles-only') ? { profilesOnly: true } : {}),
     });

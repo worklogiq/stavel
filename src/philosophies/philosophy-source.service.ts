@@ -6,13 +6,13 @@ import type {
 import { spawnSync } from 'node:child_process';
 import { digest, Refused, targetRoot } from '../filesystem/filesystem.service.js';
 import { readSourceReference } from '../lifecycle/source-reference.service.js';
-import { inspectPhilosophyPack } from './philosophy-packs.service.js';
+import { inspectPhilosophyPack, packDirectory } from './philosophy-packs.service.js';
 import { requiredPhilosophyBytes, validatePhilosophySource } from './philosophy-lock.service.js';
 import type { PhilosophyPackSource } from './philosophy-planning.types.js';
 import { validatePhilosophyPackManifest } from './manifest-validation.service.js';
 
-export function readPhilosophySourceManifest(root: string) {
-  const sourceRoot = targetRoot(root);
+export function readPhilosophySourceManifest(root: string, directory?: string) {
+  const sourceRoot = packDirectory(root, directory);
   const bytes = requiredPhilosophyBytes(sourceRoot, 'philosophy-pack.json');
   let value: unknown;
   try {
@@ -47,36 +47,71 @@ export function capturePhilosophySource(
   identity: PhilosophyPackSource,
   selectedIds: string[],
   selectedProfiles?: string[],
+  kindMappings?: Record<string, string>,
 ) {
   const source = validatePhilosophySource(identity);
-  const inspection = inspectPhilosophyPack({ root, selectedIds, selectedProfiles });
-  const repositoryRoot = spawnSync('git', ['-C', inspection.root, 'rev-parse', '--show-toplevel'], {
+  const inspection = inspectPhilosophyPack({
+    root,
+    directory: source.directory,
+    selectedIds,
+    selectedProfiles,
+    kindMappings,
+  });
+  checkPublisher(inspection.manifest.guidance?.publisher, source);
+  const repository = targetRoot(root);
+  const repositoryRoot = spawnSync('git', ['-C', repository, 'rev-parse', '--show-toplevel'], {
     encoding: 'utf8',
     timeout: 10000,
     windowsHide: true,
   });
-  if (repositoryRoot.status !== 0 || targetRoot(repositoryRoot.stdout.trim()) !== inspection.root)
+  if (repositoryRoot.status !== 0 || targetRoot(repositoryRoot.stdout.trim()) !== repository)
     throw new Refused('philosophy packRoot must be the explicit Git repository root');
-  if (gitIdentity(inspection.root, `${source.ref}^{commit}`) !== source.revision)
+  if (gitIdentity(repository, source.ref + '^{commit}') !== source.revision)
     throw new Refused('selected philosophy ref does not match its immutable revision');
-  const hashes = { 'philosophy-pack.json': inspection.manifestSha256, ...inspection.contentHashes };
+  const names = new Set([
+    'philosophy-pack.json',
+    ...inspection.manifest.documents.flatMap((d) => [d.path, ...d.supportingDocuments]),
+  ]);
   const files = new Map<string, Buffer>();
-  for (const [name, sha256] of Object.entries(hashes)) {
-    requiredPhilosophyBytes(inspection.root, name, sha256);
-    const blob = gitIdentity(inspection.root, `${source.revision}:${name}`);
-    files.set(
-      name,
-      readSourceReference(inspection.root, {
-        schemaVersion: 1,
-        kind: 'git',
-        path: name,
-        sha256,
-        commit: source.revision,
-        blob,
-      }).bytes,
+  for (const name of names) {
+    const selected =
+      name === 'philosophy-pack.json' ? inspection.manifestSha256 : inspection.contentHashes[name];
+    const sha256 = digest(requiredPhilosophyBytes(inspection.root, name, selected));
+    const pathname = source.directory ? source.directory + '/' + name : name;
+    const tree = spawnSync(
+      'git',
+      ['-C', repository, '--literal-pathspecs', 'ls-tree', '-z', source.revision, '--', pathname],
+      { encoding: 'utf8', windowsHide: true, timeout: 10000 },
     );
+    const row = /^100(?:644|755) blob ([a-f0-9]+)\t(.+)\0$/.exec(tree.stdout ?? '');
+    if (tree.status !== 0 || !row || row[2] !== pathname)
+      throw new Refused('Expected exact immutable philosophy blob: ' + name);
+    const bytes = readSourceReference(repository, {
+      schemaVersion: 1,
+      kind: 'git',
+      path: pathname,
+      sha256,
+      commit: source.revision,
+      blob: row[1],
+    }).bytes;
+    if (selected) files.set(name, bytes);
   }
   return { inspection, files, source };
+}
+
+export function checkPublisher(
+  publisher: Pick<PhilosophyPackSource, 'repository' | 'provider' | 'directory'> | undefined,
+  source: PhilosophyPackSource,
+) {
+  if (
+    publisher &&
+    (publisher.repository !== source.repository ||
+      publisher.directory !== source.directory ||
+      (publisher.provider ?? 'github.com') !== (source.provider ?? 'github.com'))
+  )
+    throw new Refused(
+      'Conflicting philosophy publisher lineage requires explicit source migration',
+    );
 }
 
 export function assertPhilosophyVersionTransition(
@@ -92,25 +127,29 @@ export function assertPhilosophyVersionTransition(
   if (!previous) return;
   if (previous.source.repository !== options.source.repository)
     throw new Refused('changing philosophy repository requires an explicit source migration');
-  const comparison = comparePhilosophyVersions(version, previous.version);
-  const changed =
-    previous.manifestSha256 !== manifestHash ||
-    Object.entries(previous.contentHashes).some(
-      ([name, hash]) => name in contentHashes && contentHashes[name] !== hash,
-    );
-  if (version === previous.version && changed)
-    throw new Refused('immutable philosophy version changed content; select a new version');
-  if (
-    version === previous.version &&
-    selectionChanged &&
-    options.source.revision !== previous.source.revision
-  )
-    throw new Refused('same-version selection changes require the prior immutable revision');
-  if (
-    options.mode === 'adopt' &&
-    (version !== previous.version || previous.source.revision !== options.source.revision)
-  )
-    throw new Refused('pack is already adopted; use an explicit update');
-  if (comparison < 0 && options.allowDowngrade !== true)
-    throw new Refused('philosophy downgrade requires explicit allowDowngrade selection');
+  checkPublisher(previous.source, options.source);
+  const additional = options.only || options.profilesOnly ? [] : (previous.retained ?? []);
+  for (const pin of [previous, ...additional]) {
+    const comparison = comparePhilosophyVersions(version, pin.version);
+    const changed =
+      pin.manifestSha256 !== manifestHash ||
+      Object.entries(pin.contentHashes).some(
+        ([name, hash]) => name in contentHashes && contentHashes[name] !== hash,
+      );
+    if (version === pin.version && changed)
+      throw new Refused('immutable philosophy version changed content; select a new version');
+    if (
+      version === pin.version &&
+      selectionChanged &&
+      options.source.revision !== pin.source.revision
+    )
+      throw new Refused('same-version selection changes require the prior immutable revision');
+    if (
+      options.mode === 'adopt' &&
+      (version !== pin.version || pin.source.revision !== options.source.revision)
+    )
+      throw new Refused('pack is already adopted; use an explicit update');
+    if (comparison < 0 && options.allowDowngrade !== true)
+      throw new Refused('philosophy downgrade requires explicit allowDowngrade selection');
+  }
 }

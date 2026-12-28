@@ -1,3 +1,4 @@
+import { queryWork } from './query.service.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -133,6 +134,7 @@ for (const alreadyClosed of [false, true])
         );
         f.seedLegacy({
           ...f.item,
+          acceptance: undefined, // This legacy coordination record delegates checks to its actual packet.
           record,
           tracker,
           ...(alreadyClosed
@@ -155,8 +157,11 @@ for (const alreadyClosed of [false, true])
               planWorkUpdate(f.options, {
                 capabilityId: 'architecture',
                 itemId: f.item.id,
-                changes: { status: 'completed', mode: 'REVIEW' },
-                closureEvidence: [`${path.posix.basename(f.planFile)}#stavel-evidence=close`],
+                changes: { status: 'completed' },
+                completion: 'user-directed',
+                source: 'user:fixture',
+                expectedRevision: queryWork(f.options, { itemId: f.item.id }).items[0].assessment
+                  .workRevision,
               }),
             );
           }

@@ -76,7 +76,7 @@ export const namingRule: RuleModule = {
       validateDocumentFilename(
         path.basename(file),
         naming,
-        docs?.kinds,
+        [...(docs?.kinds ?? defaultKinds), ...Object.keys(docs?.metadata?.kindAliases ?? {})],
         inside(archiveRoot, file),
       ).map((message) =>
         diagnostic('doc-naming', path.relative(context.root, file), message, options),

@@ -34,7 +34,19 @@ export interface PolicyConfig {
     naming?: NamingPolicy;
     kinds?: string[];
     states?: string[];
-    metadata?: { required?: string[]; requiredFields?: string[]; acceptedRequires?: string };
+    metadata?: {
+      required?: string[];
+      requiredFields?: string[];
+      acceptedRequires?: string;
+      activeRequires?: string;
+      historicalPlanning?: Record<string, { sha256: string; source: string }>;
+      kindAliases?: Record<string, string>;
+      statusMappings?: {
+        version: 1;
+        fields: Record<string, string>;
+        states?: Record<string, string>;
+      };
+    };
     archive?: {
       root?: string;
       historicalHeading?: string;

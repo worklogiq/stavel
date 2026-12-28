@@ -100,28 +100,6 @@
       "default": "bootstrap"
     },
     {
-      "id": "workflow.stories.generation",
-      "group": "workflow",
-      "prompt": "Select story generation: ask-when-relevant offers useful coordination stories without interrupting small work; ask preserves a question for each unresolved PLAN; always/never remain explicit policies.",
-      "type": "choice",
-      "required": false,
-      "options": [
-        "profile-default",
-        "ask",
-        "always",
-        "never",
-        "ask-when-relevant"
-      ],
-      "default": "profile-default"
-    },
-    {
-      "id": "workflow.stories.template",
-      "group": "workflow",
-      "prompt": "Optional: name an existing repository-relative Markdown story template to override the default template seeded by init.",
-      "type": "text",
-      "required": false
-    },
-    {
       "id": "workflow.instructions",
       "group": "workflow",
       "prompt": "Which existing instruction and owner documents remain authoritative?",

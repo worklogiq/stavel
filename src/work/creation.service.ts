@@ -1,8 +1,11 @@
+import { guardAssociationInput, guardOrdinaryMutation } from './selection-guards.service.js';
 import { Refused, fileBytes, jsonText, posix } from '../filesystem/filesystem.service.js';
 import { settings } from './configuration.service.js';
 import { change, plan, timestamp } from './plan-envelope.service.js';
+import { requireNewType, validateWorkDependencies } from './markdown-dependencies.service.js';
 import { readWork } from './reader.service.js';
-import { resolveReference, validateReferences } from './references.service.js';
+import { verifyProjectedEntry } from './inventory.service.js';
+import { resolveReference } from './references.service.js';
 import { updateWorkPlan } from './update.service.js';
 import { identity, registry, text, validateItem } from './work.schema.js';
 import type {
@@ -17,7 +20,10 @@ import { createMarkdownWork } from './markdown-mutation.service.js';
 
 /** statusFile is relative to the registry, while item record/tracker paths are relative to the capability file. */
 export function planWorkCreate(options: WorkOptions, input: WorkCreateInput): WorkPlan {
-  return createWorkPlan(options, input);
+  if (input.item) guardAssociationInput(options, input.item);
+  const value = createWorkPlan(options, input);
+  guardOrdinaryMutation(value.target, value.changes, value.registryFile);
+  return value;
 }
 
 export function createWorkPlan(
@@ -104,7 +110,19 @@ export function createWorkPlan(
     validateItem(item, name, options, 2);
     if (item.status === 'completed')
       throw new Refused('new work cannot be created completed; use verified closure');
-    validateReferences(target, name, item, projected);
+    verifyProjectedEntry(
+      report,
+      { capabilityId: input.capabilityId, sourceFile: name, item },
+      projected,
+    );
+    requireNewType(item, report);
+    validateWorkDependencies({
+      ...report,
+      items: [
+        ...report.items,
+        { capabilityId: input.capabilityId, sourceFile: name, item: { ...item } },
+      ],
+    });
     record.items.push(item);
   }
   const next: WorkRegistry = {

@@ -1,3 +1,4 @@
+import { omitHistoricalDefinitions } from './retired-story.service.js';
 import path from 'node:path';
 
 import {
@@ -46,7 +47,7 @@ export function resolveRepositoryConfiguration(
   const inputs: Record<string, string | null> = {};
   const provenance: Record<string, ConfigurationOrigin> = {};
   const read = (name: string, required = false): Buffer | null => {
-    const bytes = fileBytes(root, name);
+    const bytes = options.preview?.get(name) ?? fileBytes(root, name);
     inputs[name] = bytes ? digest(bytes) : null;
     if (!bytes && required) throw new Refused(`missing configuration input: ${name}`);
     return bytes;
@@ -67,6 +68,7 @@ export function resolveRepositoryConfiguration(
   let baselineProfile = structuredClone(options.packagedBaseline);
   let config: FrameworkConfig;
   let decisions: ConfigurationDecision[] = [];
+  let decisionSchema: 1 | 2 | undefined, reviewRef: string | undefined;
   let layout: ResolvedRepositoryConfiguration['layout'];
   let baselineUpgrade: ResolvedRepositoryConfiguration['baselineUpgrade'];
   let profileBase: FrameworkConfig | undefined;
@@ -212,18 +214,30 @@ export function resolveRepositoryConfiguration(
         baseline: pinned ? String(pinned.path) : '',
         topics: structuredClone(topics) as Record<string, string>,
       };
-      const seen = baselinePath ? [baselinePath] : [];
+      const seen = [CONFIGURATION_ENTRYPOINT, ...(baselinePath ? [baselinePath] : [])];
       const overlays: Array<{ name: string; fields: Record<string, unknown> }> = [];
       for (const [topic, reference] of Object.entries(topics)) {
         const name = ref(reference);
         seen.push(name);
         const record = parsed(read(name, true)!, name);
-        keys(record, ['schemaVersion', ...topicFields[topic]], name);
-        if (record.schemaVersion !== 1)
+        const extended = topic === 'decisions' && record.schemaVersion === 2;
+        keys(
+          record,
+          ['schemaVersion', ...topicFields[topic], ...(extended ? ['reviewRef'] : [])],
+          name,
+        );
+        if (!extended && record.schemaVersion !== 1)
           throw new Refused(`unsupported topic schemaVersion: ${name}`);
         if (topic === 'decisions') {
           if (!Array.isArray(record.decisions))
             throw new Refused(`decisions topic requires decisions array: ${name}`);
+          decisionSchema = extended ? 2 : 1;
+          if (extended && record.reviewRef !== undefined) {
+            reviewRef = ref(record.reviewRef);
+            if (!reviewRef.endsWith('.json'))
+              throw new Refused('reviewRef requires a configuration JSON file');
+            seen.push(reviewRef);
+          }
           decisions = structuredClone(record.decisions) as ConfigurationDecision[];
         } else {
           const { schemaVersion: _schemaVersion, ...fields } = record;
@@ -260,6 +274,19 @@ export function resolveRepositoryConfiguration(
   }
   const decisionIds = new Set<string>();
   for (const decision of decisions) {
+    if (decisionSchema === 2) {
+      const hash = (v: unknown) => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
+      if (
+        (('questionVersion' in decision || 'questionDigest' in decision) &&
+          !(
+            Number.isSafeInteger(decision.questionVersion) &&
+            Number(decision.questionVersion) > 0 &&
+            hash(decision.questionDigest)
+          )) ||
+        (decision.sourceSha256 !== undefined && !hash(decision.sourceSha256))
+      )
+        throw new Refused('invalid question decision evidence');
+    }
     text(decision.id, 'decision.id');
     text(decision.scope, 'decision.scope');
     text(decision.source, 'decision.source');
@@ -347,6 +374,7 @@ export function resolveRepositoryConfiguration(
     ...config.rules,
     ...amend(definitions, options.taskAmendments, 'task', provenance, options.scope),
   };
+  omitHistoricalDefinitions(definitions);
   dependencies(definitions);
   // Finalize once so every capability sees the same check selections. New rules
   // never inherit activation from a runtime fallback or an unrelated definition.
@@ -407,9 +435,11 @@ export function resolveRepositoryConfiguration(
     provenance,
     inputs,
     decisions,
-    owners: ownersFor(config, root),
+    owners: ownersFor(config, root, inputs),
     definitions,
     ...(layout ? { layout } : {}),
+    ...(decisionSchema ? { decisionSchema } : {}),
+    ...(reviewRef ? { reviewRef } : {}),
     ...(baselineUpgrade ? { baselineUpgrade } : {}),
     ...(profileBase ? { profileBase } : {}),
   };

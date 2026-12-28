@@ -113,7 +113,7 @@ export function validateExecution(value: SliceExecution, packetId: string, slice
     throw new Refused('cancellation requires actual reason');
 }
 
-export function parseExecution(text: string, packetId: string, sliceId: string): SliceExecution {
+export function decodeExecution(text: string): SliceExecution {
   const blocks = [...text.matchAll(/<!-- stavel:execution\s*\n([\s\S]*?)\n-->/g)];
   if (blocks.length !== 1)
     throw new Refused(
@@ -126,6 +126,11 @@ export function parseExecution(text: string, packetId: string, sliceId: string):
   } catch {
     throw new Refused('invalid slice execution block');
   }
+  return value;
+}
+
+export function parseExecution(text: string, packetId: string, sliceId: string): SliceExecution {
+  const value = decodeExecution(text);
   validateExecution(value, packetId, sliceId);
   return value;
 }

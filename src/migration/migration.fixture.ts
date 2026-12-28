@@ -74,6 +74,7 @@ export function fixturePlan(
   });
   for (const name of untouched) inputs[name] = beforeHash(name);
   const plan: MigrationPlan = {
+    authoringVersion: 2,
     product: 'stavel',
     schemaVersion: 2,
     id: '',

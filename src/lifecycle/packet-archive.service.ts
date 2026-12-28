@@ -1,4 +1,6 @@
+import { guardOrdinaryMutation } from '../work/selection-guards.service.js';
 import path from 'node:path';
+import { documentText } from '../markdown/document-metadata.service.js';
 import type { PacketArchiveOptions } from './lifecycle.types.js';
 
 import { extractMarkdownLinks } from '@worklogiq/mdcomposer';
@@ -29,6 +31,7 @@ import { archiveRetainedWorkLocations } from '../work/retained-locations.service
 
 export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan {
   const packet = readExecutionPacket(options.root, options.manifestFile);
+  guardOrdinaryMutation(packet.root, [{ path: options.manifestFile }]);
   const sourceReferences = [...packet.sourceReferences];
   if (!packet.closed)
     throw new Refused('archive requires every slice to be actually complete or cancelled');
@@ -56,47 +59,12 @@ export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan 
       contents.set(name, bytes);
       continue;
     }
-    const original = bytes.toString('utf8');
-    const slice = packet.manifest.slices.find((slice) => slice.path === name);
-    let state = slice ? packet.states.find((state) => state.sliceId === slice.id) : undefined;
-    if (!state && packet.manifest.stories.includes(name)) {
-      const linked = extractMarkdownLinks(original).flatMap((link) => {
-        if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(link.destination)) return [];
-        let resolved: string;
-        try {
-          resolved = path.posix.normalize(
-            path.posix.join(
-              path.posix.dirname(name),
-              decodeURIComponent(link.destination.split(/[?#]/)[0]),
-            ),
-          );
-        } catch {
-          return [];
-        }
-        const slice = packet.manifest.slices.find((slice) => slice.path === resolved);
-        return slice ? [slice.id] : [];
-      });
-      const ids = [...new Set(linked)];
-      if (ids.length === 1) state = packet.states.find((state) => state.sliceId === ids[0]);
-    }
-    const outcome = state
-      ? state.status === 'complete'
-        ? 'complete'
-        : 'deprecated'
-      : name === packet.manifest.macro || name === packet.manifest.plan
-        ? packet.states.every((state) => state.status === 'complete')
-          ? 'complete'
-          : 'deprecated'
-        : undefined;
-    const content = transformOutsideEvidence(original, (outside) =>
-      archivedMetadata(
-        rebaseMarkdownWorkReferences(
-          rewriteMarkdownLinks(outside, name, mapping[name], mapping),
-          mapping,
-          name,
-        ),
-        outcome,
-      ),
+    const content = archivedPacketDocument(
+      packet,
+      name,
+      bytes,
+      mapping,
+      options.config.documentation,
     );
     contents.set(name, Buffer.from(content));
   }
@@ -172,4 +140,57 @@ export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan 
     ...(sourceReferences.length ? { sourceReferences } : {}),
     changes,
   });
+}
+
+export function archivedPacketDocument(
+  packet: ReturnType<typeof readExecutionPacket>,
+  name: string,
+  bytes: Buffer,
+  mapping: Record<string, string>,
+  docs?: PacketArchiveOptions['config']['documentation'],
+) {
+  const original = documentText(bytes, name);
+  const slice = packet.manifest.slices.find((slice) => slice.path === name);
+  let state = slice ? packet.states.find((state) => state.sliceId === slice.id) : undefined;
+  if (!state && packet.manifest.stories.includes(name)) {
+    const linked = extractMarkdownLinks(original).flatMap((link) => {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(link.destination)) return [];
+      let resolved: string;
+      try {
+        resolved = path.posix.normalize(
+          path.posix.join(
+            path.posix.dirname(name),
+            decodeURIComponent(link.destination.split(/[?#]/)[0]),
+          ),
+        );
+      } catch {
+        return [];
+      }
+      const slice = packet.manifest.slices.find((slice) => slice.path === resolved);
+      return slice ? [slice.id] : [];
+    });
+    const ids = [...new Set(linked)];
+    if (ids.length === 1) state = packet.states.find((state) => state.sliceId === ids[0]);
+  }
+  const outcome = state
+    ? state.status === 'complete'
+      ? 'complete'
+      : 'deprecated'
+    : name === packet.manifest.macro || name === packet.manifest.plan
+      ? packet.states.every((state) => state.status === 'complete')
+        ? 'complete'
+        : 'deprecated'
+      : undefined;
+  const content = transformOutsideEvidence(original, (outside) =>
+    archivedMetadata(
+      rebaseMarkdownWorkReferences(
+        rewriteMarkdownLinks(outside, name, mapping[name], mapping),
+        mapping,
+        name,
+      ),
+      outcome,
+      docs,
+    ),
+  );
+  return content;
 }

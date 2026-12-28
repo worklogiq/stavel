@@ -14,7 +14,6 @@ import { readWork } from './reader.service.js';
 import { summarizeWork } from './summary.service.js';
 import { planWorkUpdate } from './update.service.js';
 import type { WorkItem, WorkOptions, WorkPlan } from './work.types.js';
-
 const now = '2026-11-26T12:00:00.000Z';
 const registry = 'docs/work-index.json';
 const statusFile = 'capabilities/cli/cli.status.json';
@@ -33,6 +32,10 @@ function put(root: string, name: string, value: unknown): void {
   fs.writeFileSync(absolute, typeof value === 'string' ? value : JSON.stringify(value, null, 2));
 }
 const item = (overrides: Partial<WorkItem> = {}): WorkItem => ({
+  workType: 'task',
+  outcome: 'Check design',
+  source: 'user:fixture',
+  acceptance: ['Review records the design decision'],
   id: 'guided',
   title: 'Guided work',
   status: 'active',
@@ -275,7 +278,7 @@ test('query supports multiple authoritative owners without caching their status 
       statusFile: 'capabilities/skill/skill.status.json',
       title: 'Skill',
       owner: 'other',
-      item: item({ mode: 'EXPLORE', phase: 'exploration', status: 'paused' }),
+      item: item({ id: 'other', mode: 'EXPLORE', phase: 'exploration', status: 'paused' }),
     }),
   );
   const result = readWork(options);
@@ -542,9 +545,9 @@ test('adding case-variant item identities refuses instead of writing a record th
   assert.equal(readWork(options).state, 'ready');
 });
 
-test('completion requires explicit existing closure evidence and remains caller-reviewed rather than semantic proof', (t) => {
+test('non-TASK completion still binds existing caller-reviewed evidence', (t) => {
   const options = fixture(t);
-  install(options, item());
+  install(options, item({ workType: 'idea' }));
   assert.throws(
     () =>
       planWorkUpdate(options, {
@@ -569,21 +572,16 @@ test('completion requires explicit existing closure evidence and remains caller-
     'docs/capabilities/cli/verification.md',
     '# Actual human-reviewed fixture evidence',
   );
-  const plan = planWorkUpdate(options, {
+  const proposal = {
     capabilityId: 'cli',
     itemId: 'guided',
-    changes: { status: 'completed' },
+    changes: { status: 'completed', phase: 'closed', implementationStatus: 'complete' },
     closureEvidence: ['verification.md'],
-  });
+  };
+  const plan = planWorkUpdate(options, proposal);
   put(options.target, 'docs/capabilities/cli/verification.md', '# Evidence changed');
   assert.throws(() => applyWorkPlan(plan), /stale/);
-  const fresh = planWorkUpdate(options, {
-    capabilityId: 'cli',
-    itemId: 'guided',
-    changes: { status: 'completed' },
-    closureEvidence: ['verification.md'],
-  });
-  applyWorkPlan(fresh);
+  applyWorkPlan(planWorkUpdate(options, proposal));
   assert.equal(
     read(options.target, capFile).items[0].history[0].semanticAcceptance,
     'caller-reviewed',

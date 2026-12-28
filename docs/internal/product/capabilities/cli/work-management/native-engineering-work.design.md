@@ -6,7 +6,7 @@ kind: design
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-12-25
+updated: 2026-12-26
 -->
 
 This proposal connects [defect registration](https://github.com/worklogiq/stavel/issues/23)
@@ -148,6 +148,13 @@ sources and histories. Coalesce only proven identical retries by reviewed repair
 collisions preserve established references, explicitly reidentify the incoming item and rebind
 affected edges with provenance and checked recovery. Never renumber on read or guess from titles.
 
+Preserve this identity through [delegated exchange](tracker-interoperability.design.md#operation-markers-and-recovery).
+A tool, workflow or label change cannot allocate a new operation for the same work and
+destination. Local requests remain private. Use [association coverage](../../../contracts/configuration/engineering-context.design.md#association-coverage)
+on both backends. Missing sources cannot justify an unlinked classification or automatic
+creation. A pending reservation survives promotion, archival and unlink. Restore ledger
+custody before any future exchange. Local capture and unrelated work remain available.
+
 Store directed typed references once on the declaring item. Derive reverse views during discovery.
 
 - A child stores one optional parent reference to an existing item in the same work namespace.
@@ -268,6 +275,31 @@ action. If publication is an accepted outstanding criterion, keep the item open 
 local checks pass. A missing optional tracker does not block local closure. Required external
 receipts or unresolved mandatory tracking must remain visible and prevent a complete claim.
 
+### Scope and authority under partial delivery
+
+Resolve a declaration's workRefs through [capability bindings](../../../contracts/framework/capability-declarations.design.md)
+and compare them to current work owners before claiming coverage. The current legacy
+reference validator checks record and tracker paths. Arbitrary extension fields such as
+designs are not independently validated today. Bind each typed reference to its declared
+base, exact heading and source revision. Report contradictions between an index, profile
+and current record. Maintain existing pointers until the owner reviews any correction.
+
+For a broad infrastructure TASK, accepted design satisfies the design obligation only.
+If package tests cover one interface, mark just that criterion satisfied at its revision.
+Keep the other interfaces and deployment blocked or pending with actual reasons. A design
+document can remain draft while a bounded decision inside it has separately sourced
+acceptance. Preserve the decision ID, section, approving authority, revision and conditions.
+Do not extend its disposition to other sections.
+
+Suppose a runtime change and a presentation change were qualified on different tips.
+Both edit a lockfile and a public API description. Record distinct base, head, environment
+and evidence for each. A synthetic feasibility result stays conditional on its fixture.
+Flag the intersecting outputs before integration. Resolve both effects under an approved
+candidate, regenerate through the owning tool and recheck affected contracts and tests
+against that candidate. Retain both branch receipts. Neither a clean Git merge nor two
+passing branch runs can establish integrated readiness, activation or publication.
+Use [evidence continuity](evidence-continuity.design.md) for invalidation and successors.
+
 ## Storage and compatibility
 
 Resolve config explain, selected scope, work backend, templates and owners before discovery.
@@ -296,9 +328,8 @@ promotion with scoped lookup and link continuity, and the explicit exchange desc
 the companion design. Prefer query views over separate register files and a classification
 filter over extra list aliases. A dedicated defect view must expose summary, disposition,
 impact, remediation and verification without counting a report as a delivery initiative.
-Retain unfiltered output contracts. The maintainer should confirm whether new IDs may use
-longer suffixes (recommended after path and consumer checks) and whether a team needs
-additional triage vocabulary (recommend using history and existing phases first).
+Retain unfiltered output contracts. Qualify longer suffixes against path and consumer limits. Preserve
+existing IDs. Start triage with history and existing phases.
 
 ## Acceptance boundary
 

@@ -1,3 +1,7 @@
+import { pins } from './subject-pins.fixture.js';
+import { requiredPhilosophyPlan } from './philosophy-planning.fixture.js';
+import { applyPlan } from '../migration/migration.service.js';
+import { planPhilosophyPack } from './philosophy-planning.service.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,4 +38,50 @@ test('request reader refuses unsupported shapes, oversized files and missing inp
   assert.throws(() => readPhilosophyRequest(file), /UTF-8/);
   assert.throws(() => readPhilosophyRequest(file + '.missing'));
   assert.deepEqual(fs.readdirSync(f.root), []);
+});
+
+test('selective updates reject coercible confirmation, instruction and policy flags', (t) => {
+  const f = pins(t);
+  applyPlan(requiredPhilosophyPlan(planPhilosophyPack(f.options())));
+  f.write('tests.md', f.text + 'Changed.\n');
+  f.publish('1.2.0');
+  const before = f.read(f.target);
+  const options = f.options('update');
+  const file = path.join(f.packRoot, 'request.json');
+  for (const change of [
+    ...['false', 1, false, []].map((confirmed) => ({
+      alignment: { ...options.alignment, confirmed },
+    })),
+    ...[123, ' ', null].map((instruction) => ({ alignment: { confirmed: true, instruction } })),
+    { profilesOnly: 'false' },
+    { allowDowngrade: 'false' },
+  ]) {
+    const bad = { ...options, ...change } as typeof options;
+    assert.throws(() => planPhilosophyPack(bad), /actual alignment|explicit boolean/);
+    const { root, mode, ...input } = bad;
+    fs.writeFileSync(file, JSON.stringify(input));
+    assert.throws(() => readPhilosophyRequest(file), /alignment|boolean|unsupported/);
+  }
+  assert.equal(f.read(f.target), before);
+});
+
+test('mixed profile and subject pins permit only explicitly authorized downgrade', (t) => {
+  const { options, publish } = pins(t);
+  const profiles = ['checks'];
+  applyPlan(requiredPhilosophyPlan(planPhilosophyPack({ ...options(), profiles })));
+  const profileUpdate = () => ({
+    ...options('update'),
+    only: undefined,
+    profilesOnly: true,
+    profiles,
+  });
+  publish('3.0.0');
+  applyPlan(requiredPhilosophyPlan(planPhilosophyPack(profileUpdate())));
+  publish('2.0.0');
+  for (const allowDowngrade of [false, 'false', 1])
+    assert.throws(
+      () => planPhilosophyPack({ ...profileUpdate(), allowDowngrade: allowDowngrade as boolean }),
+      /allowDowngrade/,
+    );
+  assert.equal(planPhilosophyPack({ ...profileUpdate(), allowDowngrade: true }).state, 'preview');
 });
