@@ -1352,9 +1352,7 @@
         "Verify fresh install, composition behavior, executable and portable skill parity; preserve the bundled runtime closure.",
         "Retire obsolete archives only when replacement, retention needs and recovery are verified."
       ],
-      "blockers": [
-        "Qualified public mdcomposer npm artifact is required."
-      ],
+      "blockers": [],
       "capture": {
         "capturedAt": "2026-12-09T10:40:46.383Z",
         "fingerprint": "05266ef29e4dadd5b405f14b03a1ea59701261cd3f24f5d15556de09e5a84058",
@@ -1404,16 +1402,80 @@
             "story": "published-mdcomposer-adoption.story.md"
           },
           "operation": "update"
+        },
+        {
+          "at": "2026-12-28T11:36:18.779Z",
+          "changes": {
+            "blockers": [],
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Use the independent review of published mdcomposer 0.2.0 and the integrated build. Preserve vendor recovery evidence. Publication and GitHub changes remain separate.",
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "planning",
+            "status": "planned"
+          },
+          "reason": "Verified public artifact, frozen install and bundled caller compatibility. Publication prerequisite resolved.",
+          "resulting": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "source": "user:2026-12-28:3082304c-5dad-4219-bf55-fee859825c21"
+        },
+        {
+          "at": "2026-12-28T11:46:58.853Z",
+          "changes": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "completion": "reviewed",
+          "expectedRevision": "367a1dacffb9c507d1937d9cc48284863f06a4292c60e52434af3b62a2bdac81",
+          "operation": "update",
+          "review": {
+            "candidate": {
+              "docs/internal/product/contracts/distribution/dependency-snapshots.contract.md": "7f7c78184ede68329f8c0a098b34a4185dfc98c7168b6ad4b0a14a0f70eb6581",
+              "docs/internal/product/contracts/distribution/published-mdcomposer.verification.md": "2f8c09ad63aa5b6c94510f3ece5f2561d531e35eae22013c414088261071b6e6",
+              "package-lock.json": "39fab23dbdbadca0fe2aa59e39373067b1d4e99144786209175701a8af5e253a",
+              "package.json": "63434f3c76a33c8dfcf790f1a10676096e654a7f57b7690041b19cc38d04cb93",
+              "package.test.ts": "e866c549f988e37a2a407409158a05a9d169375132930ea68b3984c0dad6abe4",
+              "scripts/build.tool.mjs": "c1fc08c794501f4a7a9cdfa6dd814bc8602357f0eecd9448f210ad783c6c75d5",
+              "src/cli/docs-transport.cli.test.ts": "d7fba125a371808f123b9b98ba78bf4f4ce484609031df0e05bbeb061a77f695",
+              "src/cli/docs-transport.cli.ts": "7b2c65cccd0e5433d8be9f1b063f4d0a063ecc9e2e610e3d0c35474762e126e3",
+              "tools/vendor/README.md": "e136e4efe7b32e273cee3e59a61c4806953501d13199734858f2fa21080d409c"
+            },
+            "criteria": [
+              {
+                "id": "criterion-d4451bb6359f911f42c20783",
+                "observation": "Public npm metadata and archive verified twice. Exact 0.2.0 dev pin and lock match the qualified 399141 bytes, SHA-256 and SHA-512, MIT and all 52 files. No file or sibling override. Registry gitHead absent.",
+                "revision": "cabd794be63f87671feaf6a23e6130bb9309ea8d5d2b77c2aa86fb8cf1177b60"
+              },
+              {
+                "id": "criterion-f72900be683654c0a13a8407",
+                "observation": "Clean public install and build without vendor or sibling inputs passed. Format-1 composition, preservation, stale inputs, offsets, target maps, installed APIs and offline large-plan parity passed. Independent final source, installed and relocated checks refused 18 invalid operations.",
+                "revision": "4a0ec585077a312ccccb0bdf5769ed4b85ecbd1adc2ccc722eea533eaef1cee3"
+              },
+              {
+                "id": "criterion-57d3ffbd6eefa6d13ca6e777",
+                "observation": "Three archives retained with verified digests for original locks and recovery. Active builds and portable bundles do not consume them. Recovery steps documented.",
+                "revision": "4b9fb32ba77e6301e7d16e31b4a85e109cf83d0a1128af624e1f2242b05aee30"
+              }
+            ],
+            "philosophies": "Independent adoption REVIEW passed. Distribution reproducibility, attribution, bounded CLI behavior and explicit acquisition boundaries are preserved. No implicit acquisition or downstream action."
+          },
+          "source": "user:3082304c-5dad-4219-bf55-fee859825c21:independent-review"
         }
       ],
       "id": "task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246",
-      "implementationStatus": "not-started",
-      "mode": "TASK",
-      "nextAction": "Review the linked story and governing requirements, then inventory actual inputs before selecting a design or implementation.",
+      "implementationStatus": "complete",
+      "mode": "REVIEW",
+      "nextAction": "Use the independent review of published mdcomposer 0.2.0 and the integrated build. Preserve vendor recovery evidence. Publication and GitHub changes remain separate.",
       "outcome": "Replace temporary development dependency inputs with a verified published package when the approved registry version becomes available.",
-      "phase": "planning",
+      "phase": "closed",
       "record": "../../../tasks/task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246.recon.md",
-      "status": "planned",
+      "status": "completed",
       "story": "published-mdcomposer-adoption.story.md",
       "title": "Adopt the qualified published mdcomposer dependency",
       "workType": "task"
@@ -1530,5 +1592,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-12-19T23:01:18.653Z"
+  "updated": "2026-12-28T11:46:58.853Z"
 }
