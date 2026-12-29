@@ -33,9 +33,9 @@ export const commands: Array<[string, string, string[], string]> = [
   ],
   [
     'review',
-    'Assess a local candidate, check the PR offer or review an exact closure preview.',
+    'Review the full PR diff. Use --requested for a request and --input - to replay local findings.',
     ['status', 'pr', 'close'],
-    'stavel review status --base main --json',
+    'stavel review pr --base main --requested --json',
   ],
   [
     'capabilities',

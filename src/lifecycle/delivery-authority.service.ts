@@ -61,7 +61,15 @@ export const reviewHash = (value: unknown) => digest(jsonText(value));
 export function deliveryAuthority(root: string) {
   const host = protectedReviewAuthority(root);
   const policy = host?.policy.delivery as DeliveryPolicy | undefined;
-  if (!host || policy === undefined) return;
+  if (!host) return;
+  const grants = host.grants.filter(
+    (g) => plain(g) && deliveryRules.includes(g.rule as string),
+  ) as DeliveryGrant[];
+  if (policy === undefined) {
+    if (grants.length)
+      throw new Refused('Protected delivery policy missing for existing decisions');
+    return;
+  }
   if (
     !plain(policy) ||
     !['optional', 'required'].includes(policy.pr) ||
@@ -77,9 +85,6 @@ export function deliveryAuthority(root: string) {
     )
   )
     throw new Refused('Unsupported protected delivery policy');
-  const grants = host.grants.filter(
-    (g) => plain(g) && deliveryRules.includes(g.rule as string),
-  ) as DeliveryGrant[];
   // A review cannot sign itself. All independent upstream grants remain freshness inputs.
   const upstream = reviewHash(host.grants.filter((g) => !grants.includes(g)));
   const valid = (g: DeliveryGrant, stage: DeliveryGrant['stage']) => {
@@ -134,9 +139,10 @@ const substantive = (v: unknown) =>
   meaningful(v) && !/^\s*(?:tbd|todo|placeholder|\{\{.*\}\})\s*$/i.test(v);
 export function checkFindings(
   root: string,
-  grant: DeliveryGrant,
+  grant: Pick<DeliveryGrant, 'judgments' | 'findings' | 'impacts'>,
   rules: string[],
   paths: string[],
+  guardPaths: string[] = [],
 ) {
   const { findings, judgments, impacts } = grant;
   const problems: string[] = [];
@@ -153,6 +159,7 @@ export function checkFindings(
     if (
       selected.length !== 1 ||
       !['assessed', 'excluded'].includes(selected[0].disposition) ||
+      (guardPaths.includes(path) && selected[0].disposition !== 'assessed') ||
       !substantive(selected[0].reason)
     )
       problems.push('Reconcile actual impact or justify exclusion: ' + path);
@@ -169,7 +176,11 @@ export function checkFindings(
   for (const rule of rules)
     if (!findings.some((f) => f?.rule === rule && f.result !== 'inapplicable'))
       problems.push('Missing operative review: ' + rule);
+  const seen = new Set<string>();
   for (const f of findings) {
+    const fingerprint = reviewHash(f);
+    if (seen.has(fingerprint)) problems.push('Duplicate review finding');
+    seen.add(fingerprint);
     if (
       !plain(f) ||
       ![

@@ -1,8 +1,31 @@
+import { readFileSync } from 'node:fs';
 import { Refused, jsonText } from '../filesystem/filesystem.service.js';
 import { reviewDelivery, reviewPullRequest } from '../lifecycle/delivery-review.service.js';
 import { applyCheckedClose, previewCheckedClose } from '../work/checked-close.service.js';
 import type { WorkUpdateInput } from '../work/work.types.js';
 import type { CliCommandContext } from './cli.types.js';
+
+// Session input stays outside the candidate. Reject duplicate JSON members so
+// a second verdict cannot silently replace the first one during parsing.
+function assessment(file: string): NonNullable<Parameters<typeof reviewPullRequest>[0]['local']> {
+  try {
+    const raw = new TextDecoder('utf-8', { fatal: true }).decode(
+      readFileSync(file === '-' ? 0 : file),
+    );
+    const value = JSON.parse(raw);
+    const keys = (s: string) => s.replace(/"(?:[^"\\]|\\.)*"/g, '').split(':').length;
+    if (
+      value &&
+      typeof value === 'object' &&
+      !Array.isArray(value) &&
+      keys(raw) === keys(JSON.stringify(value))
+    )
+      return value;
+  } catch {
+    // Keep malformed or sensitive input out of diagnostics.
+  }
+  throw new Refused('Supply unambiguous review JSON via --input FILE or --input -');
+}
 
 export function runReview(context: CliCommandContext) {
   const {
@@ -23,9 +46,13 @@ export function runReview(context: CliCommandContext) {
     'scope',
     'intent-ref',
     'proposal-ref',
-    ...(close ? ['input', 'approve'] : []),
+    ...(close ? ['input', 'approve'] : subcommand === 'pr' ? ['input'] : []),
   ];
-  const switches = ['json', 'non-interactive', ...(close ? ['preview', 'apply'] : [])];
+  const switches = [
+    'json',
+    'non-interactive',
+    ...(close ? ['preview', 'apply'] : subcommand === 'pr' ? ['requested'] : []),
+  ];
   if (
     !subcommand ||
     !['status', 'pr', 'close'].includes(subcommand) ||
@@ -57,9 +84,17 @@ export function runReview(context: CliCommandContext) {
     return 0;
   }
   if (subcommand === 'pr') {
-    const status = reviewPullRequest(selection);
+    const status = reviewPullRequest({
+      ...selection,
+      requested: flags.has('requested'),
+      ...(values.input ? { local: assessment(values.input) } : {}),
+    });
     out(jsonText(status));
-    return status.canPrepare ? 0 : status.offer ? 2 : 1;
+    return status.canPrepare
+      ? 0
+      : status.offer || (status.state === 'missing' && !status.mandatory && !status.blockers.length)
+        ? 2
+        : 1;
   }
   const report = reviewDelivery(selection);
   out(jsonText(report));

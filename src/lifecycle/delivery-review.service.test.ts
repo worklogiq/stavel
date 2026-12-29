@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { deliveryFixture } from './delivery-review.fixture.js';
-import { reviewPullRequest } from './delivery-review.service.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fixture } from '../philosophies/concept.fixture.js';
+import { reviewPullRequest, type LocalReview } from './delivery-review.service.js';
 
 function syntheticWorker(checkAtUse: boolean, revoked: boolean, abort = false) {
   const held = new Set<number>();
@@ -122,3 +126,165 @@ test('optional offer on direct and resumed requests, scoped decline and base adv
   f.write('stavel.config.json', JSON.stringify({ schemaVersion: 1 }));
   assert.match(pr().blockers.join(), /policy maintenance/);
 });
+
+// No config, grant, reviewer identity or receipt. Inputs and reports can stay in the session.
+function solo(t: test.TestContext) {
+  const { root, write } = fixture(t);
+  const git = (...args: string[]) =>
+    execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', windowsHide: true }).trim();
+  git('init', '-q', '-b', 'main');
+  git('config', 'user.name', 'Test fixture');
+  git('config', 'user.email', 'test@example.invalid');
+  const { sha256: revision } = write('README.md', '# Rendering\nUse plain text.');
+  git('add', 'README.md');
+  git('commit', '-qm', 'base');
+  git('switch', '-qc', 'candidate');
+  write('src/render.js', 'export const render=()=> "ready";');
+  const { sha256: evidenceSha256 } = write(
+    'src/render.test.js',
+    'assert.equal(render(), "ready");',
+  );
+  write('notes.md', 'Correction to spelling');
+  git('add', '.');
+  git('commit', '-qm', 'render');
+  const review = (local?: LocalReview, requested = false) =>
+    reviewPullRequest({ root, base: 'main', local, requested });
+  const snapshot = () =>
+    ['.git/config', '.git/index', '.git/HEAD', '.git/refs/heads/candidate'].map((name) =>
+      fs.readFileSync(path.join(root, name)),
+    );
+  const inputs = snapshot();
+  const { subject, basis } = review();
+  const met = {
+    result: 'met' as const,
+    reason: 'Plain output matches the maintained rendering requirement',
+  };
+  const assessment = {
+    subject,
+    verdict: 'passed' as const,
+    impacts: [
+      {
+        prefixes: ['src/'],
+        disposition: 'assessed' as const,
+        reason: 'Renderer and exact output assertion checked together',
+      },
+      {
+        paths: ['notes.md'],
+        disposition: 'excluded' as const,
+        reason: 'Spelling only, no rendering contract change',
+      },
+    ],
+    judgments: { adherence: met, governing: met, rigor: met, burden: met, amendment: met },
+    findings: basis.rules.map((rule) => ({
+      rule,
+      source: 'README.md',
+      revision,
+      section: 'Rendering',
+      location: 'src/render.js',
+      observed: 'Renderer returns plain text',
+      evidence: 'src/render.test.js',
+      evidenceSha256,
+      impact: 'CLI output is usable',
+      severity: 'low',
+      remediation: 'Retain exact output assertion',
+      exception: 'None',
+      result: 'met' as const,
+    })),
+  };
+  const decline = { subject, verdict: 'declined' as const, source: 'user:skip-review' };
+  return { root, git, review, assessment, decline, snapshot, inputs, write };
+}
+
+test('solo PR review replays grouped impacts and exclusions without Git writes', (t) => {
+  const { review, assessment, decline, snapshot, inputs, git } = solo(t);
+  assert.equal(review().offer, true);
+  const requested = review(undefined, true);
+  assert.equal(requested.state, 'missing');
+  assert.equal(requested.offer, false);
+  assert.equal(requested.canPrepare, false);
+  const skipped = review(decline);
+  assert.equal(skipped.state, 'declined');
+  assert.equal(skipped.canPrepare, true);
+  assert.equal(skipped.authorized, false);
+  const first = review(assessment);
+  assert.equal(first.state, 'passed', JSON.stringify(first.blockers));
+  assert.equal(first.impacts?.length, 3);
+  assert.equal(first.impacts?.find((i) => i.path === 'notes.md')?.disposition, 'excluded');
+  const resumed = review(JSON.parse(JSON.stringify(first.handoff)));
+  assert.equal(resumed.canPrepare, true);
+  assert.equal(resumed.authorized, false);
+  assert.deepEqual(snapshot(), inputs);
+  assert.equal(git('status', '--porcelain', '--untracked-files=all'), '');
+});
+
+test('an optional decline cannot displace known failed, incomplete or stale observations', (t) => {
+  const { review, assessment, decline } = solo(t);
+  for (const verdict of ['failed', 'incomplete'] as const) {
+    const prior = {
+      ...assessment,
+      verdict,
+      findings: assessment.findings.map((f) => ({ ...f, result: 'unmet' as const })),
+    };
+    const report = review(prior);
+    assert.equal(report.state, verdict);
+    const resumed = review({ ...decline, prior: JSON.parse(JSON.stringify(report.handoff)) });
+    assert.equal(resumed.state, verdict);
+    assert.deepEqual(resumed.findings, prior.findings);
+    assert.equal(resumed.canPrepare, false);
+  }
+  assert.throws(() => review({ ...decline, prior: { ...assessment, subject: 'old' } }), /stale/);
+  assert.throws(() => review({ ...decline, source: '' }), /explicit/);
+  const omitted = review({ ...assessment, impacts: assessment.impacts.slice(0, 1) });
+  assert.equal(omitted.state, 'incomplete');
+  assert.match(omitted.blockers.join(), /notes.md/);
+  assert.equal(
+    review({ ...assessment, impacts: [...assessment.impacts, assessment.impacts[0]] }).canPrepare,
+    false,
+  );
+  assert.equal(
+    review({ ...assessment, findings: [...assessment.findings, assessment.findings[0]] })
+      .canPrepare,
+    false,
+  );
+  const obsolete = {
+    ...assessment,
+    findings: assessment.findings.map((f) => ({ ...f, evidenceSha256: '0'.repeat(64) })),
+  };
+  assert.match(review({ ...decline, prior: obsolete }).blockers.join(), /stale/);
+});
+
+test('local review rejects changed tree, index, evidence, HEAD and advanced base', (t) => {
+  const { review, assessment, write, git } = solo(t);
+  write('src/render.test.js', 'removed checks');
+  assert.throws(() => review(assessment), /stale/);
+  git('add', 'src/render.test.js');
+  assert.throws(() => review(assessment), /stale/);
+  git('commit', '-qm', 'test update');
+  assert.throws(() => review(assessment), /stale/);
+  const { subject } = review();
+  git('branch', '-f', 'main', 'HEAD~1');
+  assert.throws(() => review({ ...assessment, subject }), /stale/);
+});
+
+for (const policy of ['optional', 'required'] as const)
+  test(
+    'protected ' +
+      policy +
+      ' review never accepts local input or falls through unavailable authority',
+    (t) => {
+      const f = deliveryFixture(t, 'legacy-json', policy);
+      f.commit('candidate');
+      const { subject } = reviewPullRequest(f.selection);
+      const attempt = () =>
+        reviewPullRequest({
+          ...f.selection,
+          local: { subject, verdict: 'declined', source: 'user:decline' },
+        });
+      assert.throws(attempt, /protected/);
+      f.auth.policy.delivery = {};
+      f.save();
+      assert.throws(attempt, /policy/);
+      fs.unlinkSync(f.authority);
+      assert.throws(attempt, /authority/);
+    },
+  );

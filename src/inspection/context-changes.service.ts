@@ -13,9 +13,10 @@ import {
 import { inGit } from '../work/inventory-git.service.js';
 import { ContextSelectionError } from '../configuration/context-policy.service.js';
 import type { ContextChange } from './engineering-context.types.js';
+import { reviewGuardChanges } from './guard-changes.service.js';
 
 // No checkout, index refresh, external diff, text conversion or lazy object acquisition.
-export function git(root: string, ...args: string[]) {
+function gitBytes(root: string, ...args: string[]) {
   const run = spawnSync(
     'git',
     ['--no-optional-locks', '-c', 'core.fsmonitor=false', '-C', root, ...args],
@@ -33,8 +34,13 @@ export function git(root: string, ...args: string[]) {
   );
   if (run.error || run.status !== 0)
     throw new Refused('Incomplete local history or inventory for ' + args[0]);
+  return run.stdout;
+}
+
+export function git(root: string, ...args: string[]) {
+  const bytes = gitBytes(root, ...args);
   try {
-    return new TextDecoder('utf8', { fatal: true }).decode(run.stdout);
+    return new TextDecoder('utf8', { fatal: true }).decode(bytes);
   } catch {
     throw new Refused('Invalid local inventory encoding');
   }
@@ -71,6 +77,7 @@ export function contextChanges(
   root: string,
   changed: boolean,
   base?: string,
+  sourceRoot?: string,
 ): ContextChange | undefined {
   if (
     changed !== (base !== undefined) ||
@@ -122,8 +129,20 @@ export function contextChanges(
   const unstaged = diff();
   const untracked = names('ls-files', '--others', '--exclude-standard', '-z');
   const paths = [...new Set([...committed, ...staged, ...unstaged, ...untracked])].sort();
+  const guard = reviewGuardChanges(
+    root,
+    mergeBase,
+    head,
+    paths,
+    (...args) => gitBytes(root, ...args),
+    sourceRoot,
+  );
   const contents = paths.map((name) => {
-    if (!repositoryPathVisible(name) && !name.startsWith('.stavel-config/'))
+    if (
+      !repositoryPathVisible(name) &&
+      !name.startsWith('.stavel-config/') &&
+      !guard?.paths.includes(name)
+    )
       throw new Refused('Restricted changed path needs separate coverage');
     return [name, fileHash(root, name)];
   });
@@ -136,6 +155,7 @@ export function contextChanges(
     unstaged,
     untracked,
     paths,
-    candidate: digest(jsonText({ head, index: digest(index), contents })),
+    ...(guard ? { guard } : {}),
+    candidate: digest(jsonText({ head, index: digest(index), contents, guard })),
   };
 }

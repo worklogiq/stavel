@@ -1739,6 +1739,21 @@
       ]
     },
     {
+      "source": "docs/public/pr-review.contract.md",
+      "target": "docs/public/pr-review.contract.md",
+      "role": "documentation",
+      "id": "docs-public-pr-review.contract.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/public/pr-review.contract.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        }
+      ]
+    },
+    {
       "source": "docs/internal/dev/portable-public-guides.overview.md",
       "target": "docs/public/index.md",
       "role": "documentation",

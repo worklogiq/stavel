@@ -1,4 +1,4 @@
-import { reviewDelivery } from '../lifecycle/delivery-review.service.js';
+import { reviewVerdict } from '../lifecycle/delivery-review.service.js';
 import os from 'node:os';
 import path from 'node:path';
 import {
@@ -93,7 +93,7 @@ function evaluate(options: EngineeringContextOptions, principal: string) {
     }
   }
   const scope = options.scope ?? selection?.intent.scope ?? 'repository';
-  const changes = contextChanges(root, options.changed === true, options.base);
+  const changes = contextChanges(root, options.changed === true, options.base, options.sourceRoot);
   const inspection = legacy && scope === (options.scope ?? 'repository') ? legacy : inspect(scope);
   const nested = inspection.files
     .filter((f) => f.path.endsWith('/stavel.config.json'))
@@ -447,46 +447,36 @@ function present(
   };
 }
 
-/** Cross-check an entire joined observation once, not just files returned by the selected page. */
 export function resolveEngineeringContext(options: EngineeringContextOptions): EngineeringContext {
+  return checkedContext(options, false);
+}
+
+// Delivery needs every receipt and operative rule. Page one joined observation
+// in memory and recheck its inputs once, retaining the public page bounds.
+export function deliveryContext(options: EngineeringContextOptions): EngineeringContext {
+  return checkedContext(options, true);
+}
+
+function checkedContext(options: EngineeringContextOptions, all: boolean): EngineeringContext {
   validate(options);
   const user = os.userInfo();
   const principal = sha([user.uid, user.username, user.homedir]);
   const current = evaluate(options, principal);
-  const report = present(options, principal, current);
+  const page = (selection: EngineeringContextOptions) => {
+    const report = present(selection, principal, current);
+    if (Buffer.byteLength(jsonText(report)) > 1024 * 1024)
+      throw new Refused('Context metadata exceeds 1 MiB');
+    return report;
+  };
+  const report = page(options);
+  while (all && report.nextCursor) {
+    const next = page({ ...options, cursor: report.nextCursor });
+    report.rows.push(...next.rows);
+    report.nextCursor = next.nextCursor;
+  }
   if (evaluate(options, principal).inputsDigest !== current.inputsDigest)
     throw new Refused(
       'Context inventory changed during inspection; re-read against a stable candidate',
     );
-  if (Buffer.byteLength(jsonText(report)) > 1024 * 1024)
-    throw new Refused('Context metadata exceeds 1 MiB');
   return report;
-}
-
-function reviewVerdict(
-  options: EngineeringContextOptions,
-  scope: string,
-): EngineeringContext['verdict'] {
-  if (!options.changed || !options.base || options.intent)
-    return {
-      state: 'unverifiable',
-      blockers: ['Select a base and use a verified intent reference for review'],
-    };
-  try {
-    const { state, subject, blockers } = reviewDelivery({
-      root: options.root,
-      base: options.base,
-      scope,
-      sourceRoot: options.sourceRoot,
-      intentRef: options.intentRef,
-      proposalRef: options.proposalRef,
-      packetManifest: options.packetManifest,
-    });
-    return { state, subject, blockers };
-  } catch {
-    return {
-      state: 'unverifiable',
-      blockers: ['Review inputs or authority unavailable. Inspect review status.'],
-    };
-  }
 }

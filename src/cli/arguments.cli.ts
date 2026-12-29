@@ -102,6 +102,7 @@ export function parse(argv: string[]): Parsed {
         '--json',
         '--non-interactive',
         '--preview',
+        ...(command === 'review' && subcommand === 'pr' ? ['--requested'] : []),
         ...(command === 'changes' && subcommand === 'adopt' ? ['--all'] : []),
         '--apply',
         '--repair',

@@ -31,6 +31,10 @@ Report verification in the handoff. Keep reproducible checks and durable finding
 
 Keep engineering results distinct from local tracking status. An incomplete slice can belong to a TASK marked done by request. Continue to report actual failures or missing evidence. Use [REVIEW](review.prompt.md#native-task-completion) for user-requested TASK review or explicit completion. No agent may infer such direction merely from permission to finish implementation.
 
+## Pull request preparation
+
+A request for REVIEW already answers the optional offer. Run `review pr --base REF --requested` for the complete range. Check actual requirements and evidence, group related paths with specific reasons and include owned guard behavior. Use the [PR review contract](../../../public/pr-review.contract.md) for session JSON and protected selection. Carry findings on resume. Recheck before preparation and submission. Never treat an unresolved finding as a decline, or a verdict as authorization to submit.
+
 ## Response format
 
 In STRICT MODE, EXECUTE and VIBE, use this format whenever a reply covers code changes made during the work, including an unfinished iteration or handoff. Requirements-only discussion and read-only exploration can remain conversational. Use one status-first structure; keep each field concise for small changes rather than replacing it with a generic summary. Honor higher-priority user and host interaction requirements.

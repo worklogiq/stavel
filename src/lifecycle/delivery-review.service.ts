@@ -1,9 +1,14 @@
 import { activationGate } from '../configuration/activation.service.js';
 import { verifyInventory } from '../work/inventory-git.service.js';
 import { fileHash, Refused, targetRoot } from '../filesystem/filesystem.service.js';
-import { resolveEngineeringContext } from '../inspection/engineering-context.service.js';
+import { deliveryContext } from '../inspection/engineering-context.service.js';
 import { contextChanges, git } from '../inspection/context-changes.service.js';
-import type { ContextRow } from '../inspection/engineering-context.types.js';
+import type {
+  ContextChange,
+  ContextRow,
+  EngineeringContext,
+  EngineeringContextOptions,
+} from '../inspection/engineering-context.types.js';
 import type { WorkPlan } from '../work/work.types.js';
 import { currentProposal } from './confirmation-authority.service.js';
 import { resolvePlanConfirmation } from './plan-confirmation.service.js';
@@ -13,6 +18,7 @@ import {
   deliveryAuthority,
   reviewHash,
   type DeliveryAuthority,
+  type DeliveryGrant,
 } from './delivery-authority.service.js';
 import { meaningful, plain } from './execution-validation.service.js';
 
@@ -39,6 +45,7 @@ export interface ReviewBasis {
   owners: string[];
   paths: string[];
   rules: string[];
+  guard?: ContextChange['guard'];
   blockers: string[];
   closePlan?: string;
   work?: { itemId: string; capabilityId: string };
@@ -70,12 +77,12 @@ export function reviewSelection(o: DeliveryReviewOptions) {
 // In recovery the same identity is computable for a mix of before/after bytes.
 export function reviewTree(options: DeliveryReviewOptions, plan?: WorkPlan) {
   const { root, base } = options;
-  const changes = contextChanges(root, true, base)!;
+  const changes = contextChanges(root, true, base, options.sourceRoot)!;
   const projected = new Map(plan?.changes.map((c) => [c.path, c.afterHash]));
   const paths = [...new Set([...changes.paths, ...projected.keys()])].sort();
   const index = reviewHash(git(root, 'ls-files', '-v', '--stage', '-z'));
   const contents = paths.map((path) => [path, projected.get(path) ?? fileHash(root, path)]);
-  const candidate = reviewHash({ head: changes.head, index, contents });
+  const candidate = reviewHash({ head: changes.head, index, contents, guard: changes.guard });
   const dirty = Boolean(
     changes.staged.length || changes.unstaged.length || changes.untracked.length,
   );
@@ -94,7 +101,7 @@ function gather(
 ): ReviewBasis {
   const { root } = options;
   const request = { ...options, stage: 'review', changed: true };
-  const context = resolveEngineeringContext(request);
+  const context = deliveryContext(request);
   const { changes, paths, candidate } = reviewTree(options, plan);
   if (reviewHash(changes) !== reviewHash(context.changes))
     throw new Refused('Review diff changed during inspection');
@@ -139,6 +146,7 @@ function gather(
     'verification',
     'impact',
     'requirements',
+    ...(changes.guard ? ['guard-behavior'] : []),
     ...context.owners.map((id) => 'owner:' + id),
     ...(host?.policy.rules ?? []),
   ]);
@@ -151,13 +159,6 @@ function gather(
     }
   };
   context.rows.forEach(collect);
-  let cursor = context.nextCursor;
-  while (cursor) {
-    const page = resolveEngineeringContext({ ...request, cursor });
-    if (page.inputsDigest !== context.inputsDigest) throw new Refused('Review context changed');
-    page.rows.forEach(collect);
-    cursor = page.nextCursor;
-  }
   return {
     schemaVersion: 1,
     root,
@@ -172,6 +173,7 @@ function gather(
     owners: context.owners,
     paths,
     rules: [...rules].sort(),
+    ...(changes.guard ? { guard: changes.guard } : {}),
     blockers,
     ...(plan ? { closePlan: reviewHash({ id: plan.id, selection: options }) } : {}),
     ...(options.proposalRef ? { confirmation: reviewHash(context.confirmation) } : {}),
@@ -192,7 +194,9 @@ export function verdictFor(basis: ReviewBasis, host = deliveryAuthority(basis.ro
       )
     )
       blockers.push('Independent reviewer required');
-    blockers.push(...checkFindings(basis.root, verdict, basis.rules, basis.paths));
+    blockers.push(
+      ...checkFindings(basis.root, verdict, basis.rules, basis.paths, basis.guard?.paths),
+    );
     state =
       verdict.verdict === 'failed'
         ? 'failed'
@@ -222,26 +226,132 @@ export function reviewDelivery(options: DeliveryReviewOptions) {
   const selected = reviewSelection(options);
   return verdictFor(gather(selected, deliveryAuthority(selected.root)));
 }
-export function reviewPullRequest(options: DeliveryReviewOptions) {
+type Impact = NonNullable<DeliveryGrant['impacts']>[number];
+type ImpactGroup = {
+  paths?: string[];
+  prefixes?: string[];
+  disposition: 'assessed' | 'excluded';
+  reason: string;
+};
+
+type Assessment = Pick<DeliveryGrant, 'subject' | 'judgments' | 'findings'> & {
+  verdict: NonNullable<DeliveryGrant['verdict']>;
+  impacts?: Array<Impact | ImpactGroup>;
+};
+
+// A session carries the original observations across invocations. This is not an identity claim.
+export type LocalReview =
+  Assessment | { subject: string; verdict: 'declined'; source: string; prior?: Assessment };
+
+function expandImpacts(groups: Assessment['impacts'], paths: string[]) {
+  if (!Array.isArray(groups)) return;
+  const rows: Impact[] = [];
+  for (const group of groups) {
+    if (!plain(group)) throw new Refused('Expected a review impact');
+    if ('path' in group) {
+      if (Object.keys(group).some((k) => !['path', 'disposition', 'reason'].includes(k)))
+        throw new Refused('Ambiguous review impact');
+      rows.push(group);
+      continue;
+    }
+    const { paths: exact = [], prefixes = [], disposition, reason } = group;
+    if (
+      Object.keys(group).some((k) => !['paths', 'prefixes', 'disposition', 'reason'].includes(k)) ||
+      !Array.isArray(exact) ||
+      !exact.every((path) => paths.includes(path)) ||
+      !Array.isArray(prefixes) ||
+      (!exact.length && !prefixes.length) ||
+      !['assessed', 'excluded'].includes(disposition)
+    )
+      throw new Refused('Review groups require actual changed paths or directory prefixes');
+    const names = [...exact];
+    for (const prefix of prefixes) {
+      if (!meaningful(prefix) || !prefix.endsWith('/'))
+        throw new Refused('Use directory prefixes ending in /');
+      const matches = paths.filter((path) => path.startsWith(prefix));
+      if (!matches.length) throw new Refused('No changed paths for review prefix ' + prefix);
+      names.push(...matches);
+    }
+    for (const path of names) rows.push({ path, disposition, reason });
+  }
+  return rows;
+}
+
+function localVerdict(review: ReturnType<typeof verdictFor>, local: LocalReview) {
+  const { basis, subject } = review;
+  if (basis.policy !== null)
+    throw new Refused('Local review cannot replace protected delivery review');
+  if (!plain(local) || local.subject !== subject)
+    throw new Refused('Missing or stale local review subject');
+  let assessment: Assessment;
+  if (local.verdict === 'declined') {
+    if (
+      !meaningful(local.source) ||
+      Object.keys(local).some((key) => !['subject', 'verdict', 'source', 'prior'].includes(key))
+    )
+      throw new Refused('An explicit review decline requires its source and any prior assessment');
+    if (local.prior === undefined) return { ...review, state: 'declined' as const };
+    // Declining a new offer cannot remove a prior decision or unresolved findings.
+    assessment = local.prior;
+  } else assessment = local;
+  if (
+    !plain(assessment) ||
+    assessment.subject !== subject ||
+    !['failed', 'passed', 'incomplete'].includes(assessment.verdict) ||
+    Object.keys(assessment).some(
+      (key) => !['subject', 'verdict', 'judgments', 'findings', 'impacts'].includes(key),
+    )
+  )
+    throw new Refused('Invalid or stale local review assessment');
+  const { judgments, findings } = assessment;
+  const impacts = expandImpacts(assessment.impacts, basis.paths);
+  const blockers = [
+    ...review.blockers,
+    ...checkFindings(
+      basis.root,
+      { judgments, findings, impacts },
+      basis.rules,
+      basis.paths,
+      basis.guard?.paths,
+    ),
+  ];
+  const state: ReviewState =
+    assessment.verdict === 'failed'
+      ? 'failed'
+      : assessment.verdict === 'passed' && !blockers.length
+        ? 'passed'
+        : 'incomplete';
+  return { ...review, state, blockers, judgments, findings, impacts };
+}
+
+export function reviewPullRequest(
+  options: DeliveryReviewOptions & { requested?: boolean; local?: LocalReview },
+) {
   const selected = reviewSelection(options);
-  const review = reviewDelivery(selected);
+  const resolved = reviewDelivery(selected);
+  const review = options.local === undefined ? resolved : localVerdict(resolved, options.local);
   const tree = reviewTree(selected);
   const blockers = [...review.blockers];
   if (
     tree.candidate !== review.basis.candidate ||
     tree.changes.base !== review.basis.base ||
+    tree.changes.mergeBase !== review.basis.mergeBase ||
     tree.dirty
   )
     blockers.push('Review the exact committed PR candidate before preparation');
-  const offer = !review.mandatory && review.state === 'missing';
+  const offer = !options.requested && !review.mandatory && review.state === 'missing';
+  const canPrepare = !blockers.length && ['passed', 'declined'].includes(review.state);
   return {
     ...review,
+    handoff: options.local,
     blockers,
     offer,
-    canPrepare: !blockers.length && ['passed', 'declined'].includes(review.state),
+    canPrepare,
     nextAction: offer
       ? 'Would you like REVIEW of this diff before I prepare the PR?'
-      : 'Recheck before submission. Submission authority and host merge approval remain separate.',
+      : canPrepare
+        ? 'Recheck before submission. Submission authority and host merge approval remain separate.'
+        : 'Assess the current review rules and reconcile outstanding findings before PR preparation.',
   };
 }
 
@@ -254,4 +364,32 @@ export function closureReview(
   const host = deliveryAuthority(selected.root);
   if (!host) throw new Refused('Protected delivery authority required for checked CLOSE');
   return verdictFor({ ...gather(selected, host, plan), work });
+}
+
+export function reviewVerdict(
+  options: EngineeringContextOptions,
+  scope: string,
+): EngineeringContext['verdict'] {
+  if (!options.changed || !options.base || options.intent)
+    return {
+      state: 'unverifiable',
+      blockers: ['Select a base and use a verified intent reference for review'],
+    };
+  try {
+    const { state, subject, blockers } = reviewDelivery({
+      root: options.root,
+      base: options.base,
+      scope,
+      sourceRoot: options.sourceRoot,
+      intentRef: options.intentRef,
+      proposalRef: options.proposalRef,
+      packetManifest: options.packetManifest,
+    });
+    return { state, subject, blockers };
+  } catch {
+    return {
+      state: 'unverifiable',
+      blockers: ['Review inputs or authority unavailable. Inspect review status.'],
+    };
+  }
 }

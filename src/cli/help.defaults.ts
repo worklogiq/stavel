@@ -15,7 +15,8 @@ export const help =
   'tracking compare --input FILE    Compare authorized evidence without importing.\n  ' +
   'tracking import --input FILE     Preview local import. Apply with --apply --approve DIGEST.\n  ' +
   'migrate resume|rollback --journal FILE   Add --approve DIGEST for reviewed imports.\n  ' +
-  'review status|pr --base REF   Assess exact local changes and independent evidence.\n  ' +
+  'review status|pr --base REF   Inspect the exact local diff. PR review never submits.\n  ' +
+  'review pr --base REF [--requested] [--input FILE|-]   Carry local review JSON by file or stdin.\n  ' +
   'review close (protected non-TASK) --base REF --input FILE [--preview|--apply --approve DIGEST]\n  ' +
   'changes review --input FILE --preview|--apply    Record only approved dispositions.\n  ' +
   'changes history --id ID --journal FILE   Check the linked adoption effect.\n  ' +

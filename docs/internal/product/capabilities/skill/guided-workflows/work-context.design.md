@@ -309,7 +309,7 @@ Use the resolved merge base and actual candidate tree including relevant staged,
 untracked, renamed and deleted paths for local review. Identify hidden or unavailable inputs.
 At PR time verify the exact proposed committed diff. Bind the verdict to base, candidate,
 scope, selected design and confirmed plan, criteria, policy and guidance digests, verification
-inputs, exceptions, reviewer identity and independence. Store the verdict separately from
+inputs, exceptions and any required reviewer identity and independence. Store the verdict separately from
 its subject to avoid a self-referential hash. Keep declines and post-review closure
 receipts outside the evaluated tree or explicitly review the new candidate after any
 in-tree update. Do not exclude arbitrary evidence paths from the reviewed diff. An unchanged candidate with identical governing
@@ -342,7 +342,7 @@ a PR description or opening a PR. Repeat the freshness check immediately before 
 
 - If current sufficient review exists, show its scope and disposition. A current rejection
   is still a rejection. A design-only review cannot certify implementation.
-- For optional unperformed or stale review, ask “Would you like REVIEW of this diff before
+- For optional unperformed or stale review without a current request, ask “Would you like REVIEW of this diff before
   I prepare the PR?” Pause for the answer, record an explicit decline against that candidate,
   and re-offer on change. Never count a decline as a pass. Honor a prior scoped decline.
 - For enforced review require current passing evidence. Missing, declined, incomplete or
@@ -352,6 +352,48 @@ a PR description or opening a PR. Repeat the freshness check immediately before 
 Self-review may identify problems. An independent reviewer must satisfy the selected separation
 of duties. Only the host can enforce its branch rules. A local assistant cannot guarantee
 that another user or unobserved client made an offer.
+
+### Optional PR review and owned guard coverage
+
+Approved 2026-12-28 by the maintainer in d68deecb-e5ca-4570-9890-ad76738f28ef.
+See the [corrective plan](optional-pr-review.execution-plan.md) for the reviewed
+revision and [PR review contract](../../../../../public/pr-review.contract.md)
+for the CLI and handoff. This section governs optional local review where
+earlier wording assumes a protected reviewer.
+
+"Review this and open a PR" answers the offer and authorizes submission
+within the requested scope. Resolve the actual base and complete candidate,
+inspect evidence and report findings. The agent may correct authorized defects
+and repeat review against the result. A current passing review permits preparation
+when other blockers are clear. Missing, incomplete and failed remain distinct.
+Only offer when a choice remains. An explicit optional decline is a user
+decision for that subject. Preserve earlier findings, including failures.
+No review verdict grants external authority.
+
+For ordinary offline work carry the assessment in the current session or
+handoff. Reuse the review subject and operative findings. Recheck on resume,
+before preparing and immediately before submitting. Never put a new receipt
+in the tree just to qualify that tree. Local evidence cannot authenticate an
+identity. Honor requested independence through actual independent review.
+Explicit protected delivery selection, even optional, keeps its existing
+verifier and separation requirements. Never fall back to local approval on
+missing, invalid or unavailable configured authority. Host merge rules and
+protected CLOSE remain separate. Native TASK completion is unchanged.
+
+Reconcile every path. Group coherent paths with a specific impact and reason,
+expand groups against the observed inventory and justify any exclusion.
+Reject uncovered or ambiguous coverage. Review correctness, mechanisms,
+governing intent and applicable philosophies, verification, documentation,
+maintainability and unnecessary complexity. A count cannot establish quality.
+
+For an owned guard upgrade inspect tracked base and candidate independently.
+Bind the selected guard path, both sets of bytes, modes, ownership and effective
+protection to the same candidate used for context and freshness. Compare the
+new runner to the expected distribution build independently of the manifest.
+Assess guard behavior explicitly. Refuse foreign, linked, mismatched, unsafe
+or unexpectedly weakened assets. Keep every other hidden-path restriction.
+A registered Git worktree is a checkout. A linked asset is unsafe. Report
+inactive hooks in a clean clone without installing or activating them.
 
 ## CLOSE and handoff
 

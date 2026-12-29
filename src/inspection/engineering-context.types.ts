@@ -50,6 +50,7 @@ export interface ContextQuestion {
 }
 
 export interface ContextChange {
+  guard?: NonNullable<ReturnType<typeof import('./guard-changes.service.js').reviewGuardChanges>>;
   base: string;
   mergeBase: string;
   head: string;
