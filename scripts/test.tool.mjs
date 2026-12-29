@@ -55,10 +55,15 @@ for (const [index, source] of sources.entries()) {
     plugins: [markdownDependency],
     define: { 'import.meta.url': 'undefined' },
   });
-  // These end-to-end init cases share the checkout's large distribution with
+  // These end-to-end init and update cases share the checkout's large distribution with
   // other Git/packaging fixtures. Run their file without competing test files;
   // its individual assertions and subprocess deadlines stay unchanged.
-  if (source.replaceAll('\\', '/') === 'src/cli/stavel.cli.test.ts') isolatedOutputs.push(outfile);
+  if (
+    ['src/cli/stavel.cli.test.ts', 'src/managed-skills/update.cli.test.ts'].includes(
+      source.replaceAll('\\', '/'),
+    )
+  )
+    isolatedOutputs.push(outfile);
   else outputs.push(outfile);
 }
 // Real Git/Node fixtures and their journals share machine resources across files.

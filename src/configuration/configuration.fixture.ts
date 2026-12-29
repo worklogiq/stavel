@@ -28,7 +28,9 @@ export function copiedSource(directory: string, sourceRoot = process.cwd()): str
 }
 
 export const fixture = () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-config-'));
+  const directory = fs.mkdtempSync(
+    path.join(fs.realpathSync.native(os.tmpdir()), 'stavel-config-'),
+  );
   return { directory, root: path.join(directory, 'target') };
 };
 export const sha = (bytes: Buffer | string): string =>

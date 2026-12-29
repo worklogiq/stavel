@@ -30,7 +30,7 @@ const hash = (v: unknown) => digest(jsonText(v));
 export function exportFixture(t: TestContext, backend: 'legacy-json' | 'markdown' = 'legacy-json') {
   const f = discoveryFixture(t, backend);
   const { root, write, read } = f;
-  const staging = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'trusted-writer-'));
+  const staging = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'trusted-writer-'));
   t.after(() => fs.rmSync(staging, { recursive: true, force: true }));
   const executable = path.join(staging, 'inert-tool');
   fs.writeFileSync(executable, 'offline');

@@ -8,7 +8,7 @@ import { workOptionsForConfiguration } from './configuration.service.js';
 import { planWorkUpdate } from './update.service.js';
 
 export function discoveryFixture(t: TestContext, backend: 'legacy-json' | 'markdown') {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-discovery-'));
+  const root = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'stavel-discovery-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const write = (name: string, value: string) => {
     fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
