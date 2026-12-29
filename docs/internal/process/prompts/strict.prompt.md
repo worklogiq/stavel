@@ -33,7 +33,7 @@ Keep engineering results distinct from local tracking status. An incomplete slic
 
 ## Pull request preparation
 
-A request for REVIEW already answers the optional offer. Run `review pr --base REF --requested` for the complete range. Check actual requirements and evidence, group related paths with specific reasons and include owned guard behavior. Use the [PR review contract](../../../public/pr-review.contract.md) for session JSON and protected selection. Carry findings on resume. Recheck before preparation and submission. Never treat an unresolved finding as a decline, or a verdict as authorization to submit.
+A request for REVIEW already answers the optional offer. Run `review pr --base REF --requested` for the complete range when requested. Ask only for `offer=true`. For requested `state=missing` with `offer=false`, assess without asking again. Check actual requirements and evidence, group related paths with specific reasons and include owned guard behavior. Use the [PR review contract](../../../public/pr-review.contract.md) for session JSON and protected selection. Carry findings on resume. Recheck before preparation and submission. Never treat an unresolved finding as a decline, or a verdict as authorization to submit.
 
 ## Response format
 

@@ -80,9 +80,15 @@ test('offline PR review replays stdin and external JSON without touching the can
       ],
       { cwd: root, env, input, encoding: 'utf8', timeout: 30000 },
     );
+  const optional = run([]);
+  assert.equal(optional.status, 2, optional.stderr || optional.stdout);
+  const offered = JSON.parse(optional.stdout);
+  assert.equal(offered.state, 'missing');
+  assert.equal(offered.offer, true);
   const missing = run(['--requested']);
   assert.equal(missing.status, 2, missing.stderr || missing.stdout);
   const { subject, basis, offer, state } = JSON.parse(missing.stdout);
+  assert.deepEqual(subject, offered.subject);
   assert.equal(offer, false);
   assert.equal(state, 'missing');
   assert.deepEqual(basis.paths, ['src/label.txt']);

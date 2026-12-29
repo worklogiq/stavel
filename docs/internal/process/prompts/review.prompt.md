@@ -48,12 +48,7 @@ and why. Evaluate governing intent independently of individual rule
 compliance. Challenge insufficient verification and unnecessary cost.
 Return conflicts or proposed amendments to their owners.
 
-Use review pr on the exact committed change before preparation and again
-before submission. When optional review is absent ask whether the user
-wants REVIEW before preparing the PR. Pause for their answer. Keep an
-explicit decline bound to this subject. Repeat the offer on change.
-A rejected verdict stays rejected. Mandatory review needs a fresh pass.
-No submission, merge or release permission follows from review.
+Run `stavel review pr --base REF` on the exact committed change before PR preparation and again before submission, including on resume. An explicit REVIEW answers the optional offer. Add `--requested` and carry forward prior findings. Ask and pause only for `offer=true`. For requested `state=missing` with `offer=false`, perform the assessment without asking again. Failed or incomplete findings remain unresolved. A scoped decline is no pass. Mandatory review requires a current protected pass. Submission, merge and release need separate authorization. Follow the [PR review contract](../../../public/pr-review.contract.md).
 
 For protected non-TASK completion only, preserve the exact `review close`
 preview and verify required approvals and receipts before applying it.

@@ -342,9 +342,9 @@ a PR description or opening a PR. Repeat the freshness check immediately before 
 
 - If current sufficient review exists, show its scope and disposition. A current rejection
   is still a rejection. A design-only review cannot certify implementation.
-- For optional unperformed or stale review without a current request, ask “Would you like REVIEW of this diff before
-  I prepare the PR?” Pause for the answer, record an explicit decline against that candidate,
-  and re-offer on change. Never count a decline as a pass. Honor a prior scoped decline.
+- Ask and pause for optional review only when `offer=true`. For requested missing review
+  with `offer=false`, assess immediately. Recheck on change. Honor a scoped decline without
+  counting it as a pass.
 - For enforced review require current passing evidence. Missing, declined, incomplete or
   failed review blocks preparation. If host approval can occur only after opening, identify
   it separately as a merge prerequisite. The offer cannot grant permission to submit.

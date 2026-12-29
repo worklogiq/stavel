@@ -20,7 +20,7 @@ The request answers the optional offer. Start with the intended base and full co
 stavel review pr --base origin/main --requested --json
 ```
 
-Use the actual local comparison ref, such as `main` in an offline repository. Check the head, resolved base, merge base, rules, owners, blockers and every path under `basis`. Missing review stays missing until assessed. Without a request, offer a choice when `offer` is true. Do not repeat a choice already made. A selected protected authority supplies its own decisions, even for optional review. Missing or broken selected authority cannot be replaced by local input.
+Use the actual local comparison ref, such as `main` in an offline repository. Check the head, resolved base, merge base, rules, owners, blockers and every path under `basis`. Ask about optional review and pause only for `offer=true`. For `state=missing` with `offer=false` after `--requested`, perform the assessment without another question. Neither the request nor a suppressed offer counts as a pass. Repeat the check with the current request and evidence after a change or resume. A selected protected authority supplies its own decisions, even for optional review. Missing or broken selected authority cannot be replaced by local input.
 
 Check actual behavior, tests, applicable requirements and philosophies. Report specific defects and missing evidence. Correct authorized defects and inspect the resulting candidate again. Carry the JSON assessment through the session. Pipe it on standard input or supply an external file. Neither a tracked receipt nor a service is required.
 

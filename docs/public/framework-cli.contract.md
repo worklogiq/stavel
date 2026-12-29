@@ -298,10 +298,7 @@ candidate, merge base, owners, applicable rules and blockers. The subject
 includes local effects. A clean test run cannot resolve a missing rule,
 an unsupported design substitution or a stale authorization boundary.
 
-Run `stavel review pr --base REF` before preparing a pull request and repeat
-before submitting, including after resuming a request. Confirm the exact committed diff. If optional review is
-missing, make the offer and pause. A recorded decline applies only to the
-same subject. Required review must pass. Neither choice authorizes submission.
+Run `stavel review pr --base REF` on the exact committed change before PR preparation and again before submission, including on resume. An explicit REVIEW answers the optional offer. Add `--requested` and carry forward prior findings. Ask and pause only for `offer=true`. For requested `state=missing` with `offer=false`, perform the assessment without asking again. Failed or incomplete findings remain unresolved. A scoped decline is no pass. Mandatory review requires a current protected pass. Submission, merge and release need separate authorization. See the [PR review contract](pr-review.contract.md) for evidence and authority selection.
 
 For [native TASK completion](#native-task-completion), use work commands below.
 Only for protected **non-TASK** completion, keep the request and result outside the candidate.
