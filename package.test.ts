@@ -24,12 +24,79 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import {
+  applyChanges,
+  inspectImportRegions,
+  planCompose,
+  validateMetadata,
+} from '@worklogiq/mdcomposer';
+
+test('pinned composer preserves authored bytes and binds mapped links, sources and regions', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-composer-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const write = (name: string, body: string) => fs.writeFileSync(path.join(root, name), body);
+  const hash = (text: string) => createHash('sha256').update(text).digest('hex');
+  const prefix = '\uFEFF# User 🚀\r\n\r\n';
+  const directive = '<!-- @include(src.md) -->';
+  const suffix = '\r\n\r\n[Authored](a%20b.md#anchor)\r\n';
+  const original = prefix + directive + suffix;
+  const source = '# Source\r\n\r\n[Destination](a%20b.md#anchor)\r\n';
+  const target = '# Anchor\n';
+  write('doc.md', original);
+  write('src.md', source);
+  write('a b.md', target);
+  write('mapped.md', target);
+  const plan = () =>
+    planCompose({
+      root,
+      inputs: ['doc.md'],
+      targetMap: { 'a b.md': 'mapped.md' },
+      operations: ['include'],
+    });
+  const result = plan();
+  assert.equal(result.format, 1);
+  assert.deepEqual(result.diagnostics, []);
+  assert.equal(result.sources['src.md'], hash(source));
+  assert.equal(result.sources['mapped.md'], hash(target));
+  assert.equal(result.changes.length, 1);
+  const body = result.changes[0]!.content;
+  const region = inspectImportRegions(body).regions[0]!;
+  assert.deepEqual(region.directive, {
+    start: prefix.length,
+    end: prefix.length + directive.length,
+    target: 'src.md',
+  });
+  assert.equal(body.slice(0, region.start), prefix + directive + '\r\n');
+  assert.equal(body.slice(region.end), suffix);
+  assert.equal(hash(body.slice(region.start, region.end)), region.sha256);
+  assert.ok(body.includes('[Destination](./mapped.md#anchor)'));
+  assert.doesNotMatch(body, /(?<!\r)\n/);
+  assert.ok(validateMetadata(original, ['owner']).some((d) => d.severity === 'error'));
+  write('mapped.md', '# Different\n');
+  assert.throws(() => applyChanges(result));
+  assert.ok(plan().diagnostics.some((d) => d.severity === 'error'));
+  write('mapped.md', target);
+  write('src.md', '<!-- mdcomposer:meta\naudience: internal\n-->\n' + source);
+  assert.throws(() => applyChanges(result));
+  assert.equal(fs.readFileSync(path.join(root, 'doc.md'), 'utf8'), original);
+  write('doc.md', '<!-- mdcomposer:meta\naudience: public\n-->\n\n' + directive + '\n');
+  assert.ok(
+    plan().diagnostics.some((d) => d.severity === 'error' && /public|audience/i.test(d.message)),
+  );
+  write('src.md', source);
+  write('doc.md', original);
+  applyChanges(result);
+  assert.equal(fs.readFileSync(path.join(root, 'doc.md'), 'utf8'), body);
+  assert.deepEqual(plan().changes, []);
+});
 
 test('build refuses missing or empty bundled notice inputs before changing distribution output', () => {
   const actualBuild = fs.readFileSync('scripts/build.tool.mjs');
   const requireSource = createRequire(path.resolve('package.json'));
   const esbuildRoot = path.dirname(requireSource.resolve('esbuild/package.json'));
   const noticeFiles = [
+    'node_modules/@worklogiq/mdcomposer/LICENSE',
     'node_modules/@worklogiq/mdcomposer/dist/THIRD-PARTY-NOTICES.txt',
     'node_modules/typescript/LICENSE.txt',
     'node_modules/typescript/ThirdPartyNoticeText.txt',
@@ -232,8 +299,23 @@ test('packed package installs offline and exports its complete portable asset ca
     true,
   );
   assert.equal(fs.existsSync(path.join(output, 'scripts/stavel.cli.cjs')), true);
+  assert.deepEqual(
+    fs.readFileSync(path.join(output, 'scripts/stavel.runtime.cjs')),
+    fs.readFileSync(path.join(path.dirname(cli), 'stavel.runtime.cjs')),
+  );
   assert.equal(fs.existsSync(path.join(output, 'scripts/mdcomposer.cli.cjs')), true);
   assert.equal(fs.existsSync(path.join(output, 'scripts/THIRD-PARTY-NOTICES.txt')), true);
+  for (const dir of [path.dirname(cli), path.join(output, 'scripts')]) {
+    assert.deepEqual(
+      fs.readFileSync(path.join(dir, 'mdcomposer.cli.cjs')),
+      fs.readFileSync('node_modules/@worklogiq/mdcomposer/dist/mdcomposer.cli.cjs'),
+    );
+    const notices = fs.readFileSync(path.join(dir, 'THIRD-PARTY-NOTICES.txt'), 'utf8');
+    for (const file of ['LICENSE', 'dist/THIRD-PARTY-NOTICES.txt'])
+      assert.ok(
+        notices.includes(fs.readFileSync('node_modules/@worklogiq/mdcomposer/' + file, 'utf8')),
+      );
+  }
   assert.equal(
     JSON.parse(fs.readFileSync(path.join(output, 'assets/manifest.json'), 'utf8')).product,
     'stavel',
@@ -243,6 +325,26 @@ test('packed package installs offline and exports its complete portable asset ca
     stavel: 'dist/stavel.cli.cjs',
   });
   const library = requireConsumer('@worklogiq/stavel');
+  const selected = library.distributionIdentity();
+  assert.equal(selected.kind, 'package');
+  assert.equal(selected.fingerprint, library.distributionIdentity(process.cwd()).fingerprint);
+  assert.equal(selected.fingerprint, library.distributionIdentity(output).fingerprint);
+  for (const entry of [cli, path.join(output, 'scripts/stavel.cli.cjs')]) {
+    for (const flag of ['--version', '-v', '--v']) {
+      const version = spawnSync(process.execPath, [entry, flag], {
+        cwd: directory,
+        encoding: 'utf8',
+      });
+      assert.equal(version.status, 0, version.stderr);
+      assert.equal(version.stdout, selected.version + '\n');
+    }
+    const docs = spawnSync(process.execPath, [entry, 'docs', '--help'], {
+      cwd: directory,
+      encoding: 'utf8',
+    });
+    assert.equal(docs.status, 0, docs.stderr);
+    assert.ok(docs.stdout.trim());
+  }
   assert.equal(typeof library.createPlan, 'function');
   assert.equal(typeof library.checkPolicy, 'function');
 });

@@ -29,8 +29,7 @@ import { initializationReadiness } from './readiness.service.js';
 
 const alignment = {
   confirmed: true,
-  instruction:
-    'user:fixture:prepare and apply exactly the selected repository then selected isolated skill.',
+  instruction: 'user:fixture:apply selected repository then selected isolated skill.',
 };
 function write(root: string, name: string, value: string | object): void {
   const full = path.join(root, name);
@@ -105,6 +104,7 @@ function fixture(t: test.TestContext) {
     LICENSE: 'MIT fixture\n',
     'skills/stavel/SKILL.md': '# Fixture skill\n',
     'dist/stavel.cli.cjs': '// complete fixture CLI\n',
+    'dist/stavel.runtime.cjs': '// fixture runtime\n',
     'dist/mdcomposer.cli.cjs': '// complete fixture Markdown CLI\n',
     'dist/stavel.git-hook.cjs': '// complete fixture Git runtime\n',
     'dist/THIRD-PARTY-NOTICES.txt': 'Fixture runtime notices\n',

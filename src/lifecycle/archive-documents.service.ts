@@ -1,7 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { extractMarkdownLinks, parseMetadata } from '@worklogiq/mdcomposer';
+import { extractMarkdownLinks, headings } from '@worklogiq/mdcomposer';
+import {
+  resolveDocumentMetadata,
+  documentText,
+  requireAuthority,
+} from '../markdown/document-metadata.service.js';
+import { editDocumentMetadata } from '../markdown/metadata-edit.service.js';
 
 import {
   Refused,
@@ -33,22 +39,23 @@ export function packetFiles(root: string, home: string): string[] {
   return result;
 }
 
-export function archivedMetadata(text: string, outcome?: string): string {
-  const original = parseMetadata(text).data.state;
+export function archivedMetadata(
+  text: string,
+  outcome?: string,
+  docs?: FrameworkConfig['documentation'],
+): string {
+  const record = resolveDocumentMetadata(text, '', docs);
+  requireAuthority(record);
+  const original = record.data.state;
   if (typeof original !== 'string') return text;
   const state =
     outcome ?? (['complete', 'deprecated'].includes(original) ? original : 'deprecated');
-  const update = (body: string) =>
-    body.replace(/^([ \t]*state:[ \t]*).*$/m, (_line, prefix: string) => `${prefix}${state}`);
-  if (/<!--\s*mdcomposer:meta\b/.test(text))
-    return text.replace(
-      /(<!--\s*mdcomposer:meta\b)([\s\S]*?)(-->)/,
-      (_block, start: string, body: string, end: string) => start + update(body) + end,
-    );
-  return text.replace(
-    /^(\uFEFF?---\r?\n)([\s\S]*?)(\r?\n---)/,
-    (_block, start: string, body: string, end: string) => start + update(body) + end,
-  );
+  if (state === original) return text;
+  // A matching Status line is a second live claim. Keep its exact wording as history.
+  const offset = record.statusOffset;
+  const historical =
+    offset === undefined ? text : text.slice(0, offset) + 'Original ' + text.slice(offset);
+  return editDocumentMetadata(historical, { state }, docs);
 }
 
 function historicalLinks(
@@ -139,6 +146,7 @@ export function archiveReferenceChanges(
       const content = transformOutsideEvidence(text, (outside) =>
         outsideCaptureIdentity(outside, (body) => rewriteMarkdownLinks(body, name, name, mapping)),
       );
+      if (content !== original) documentText(bytes, name);
       if (content !== original)
         changes.push({
           path: name,
@@ -150,17 +158,19 @@ export function archiveReferenceChanges(
     const heading = String(
       config.documentation?.archive?.historicalHeading ?? 'Historical context (archived)',
     );
-    const marker = new RegExp(
-      `^## ${heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`,
-      'm',
-    ).exec(text);
-    const split = marker?.index ?? -1,
-      rest = split < 0 ? '' : text.slice(split + marker![0].length);
-    const nextHeading = /^## /m.exec(rest),
-      end =
-        split < 0 ? -1 : nextHeading ? split + marker![0].length + nextHeading.index : text.length;
-    const active = split < 0 ? text : text.slice(0, split) + text.slice(end),
-      oldHistory = split < 0 ? '' : text.slice(split, end);
+    const sections = headings(text).filter((h) => h.depth <= 2);
+    const matching = sections.filter(
+      (h) => text.slice(h.start, h.end).trimEnd() === '## ' + heading,
+    );
+    if (matching.length > 1) throw new Refused('Ambiguous historical sections: ' + name);
+    const split = matching[0]?.start ?? text.length;
+    const end = sections.find((h) => h.start > split)?.start ?? text.length;
+    const oldHistory = text.slice(split, end);
+    // Preserve reference definitions across the two active spans and replace
+    // the protected region in place after changing only managed destinations.
+    const token = '<!-- stavel:archive-region -->';
+    if (oldHistory && text.includes(token)) throw new Refused('Ambiguous history region: ' + name);
+    const active = oldHistory ? text.slice(0, split) + token + '\n' + text.slice(end) : text;
     let historical: string[] = [];
     const updated = transformOutsideEvidence(active, (outside) =>
       outsideCaptureIdentity(outside, (body) => {
@@ -177,11 +187,16 @@ export function archiveReferenceChanges(
         )
       : '';
     if (!historical.length && history === oldHistory && text === original) continue;
-    if (historical.length)
-      history = history
-        ? `${history.trimEnd()}\n\n${historical.join('\n')}\n`
-        : `## ${heading}\n\n${historical.join('\n')}\n`;
-    const content = updated.trimEnd() + (history ? '\n\n' + history : '\n');
+    if (historical.length) {
+      const nl = text.match(/\r?\n/)?.[0] ?? '\n';
+      const links = [...new Set(historical)].join(nl);
+      const ending = end < text.length ? nl + nl : (text.match(/\r?\n$/)?.[0] ?? '');
+      const prior = history || updated;
+      const gap = prior.endsWith(nl + nl) ? '' : prior.endsWith(nl) ? nl : nl + nl;
+      history += gap + (oldHistory ? '' : '## ' + heading + nl + nl) + links + ending;
+    }
+    const content = oldHistory ? updated.replace(token + '\n', () => history) : updated + history;
+    if (content !== original) documentText(bytes, name);
     if (content !== original)
       changes.push({
         path: name,

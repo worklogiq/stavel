@@ -1,3 +1,4 @@
+import { documentText } from '../markdown/document-metadata.service.js';
 import type { ArtifactTemplateSource } from './artifact.types.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
 import { assetDelivery, leanDelivery } from '../distribution/asset-delivery.service.js';
@@ -20,20 +21,7 @@ export function artifactTemplateSource(
   config: FrameworkConfig,
   artifact: ArtifactDefinition,
 ): ArtifactTemplateSource {
-  const selectedStory =
-    artifact.id === 'artifact.story' ? config.workflow?.stories?.template : undefined;
-  const selectedStoryBytes = selectedStory ? fileBytes(root, selectedStory) : null;
-  if (
-    selectedStory &&
-    !selectedStoryBytes &&
-    selectedStory !== 'docs/internal/templates/design/story.template.md'
-  )
-    throw new Refused(`Selected story template does not exist: ${selectedStory}`);
-  let repositoryPath = selectedStoryBytes
-    ? selectedStory
-    : artifact.templateSource === 'repository'
-      ? artifact.template
-      : undefined;
+  let repositoryPath = artifact.templateSource === 'repository' ? artifact.template : undefined;
   const templateInputs: Record<string, string | null> = {};
   const distribution = locateDistribution(distributionRoot);
   const registeredTemplate = distribution.catalog.assets.find(
@@ -67,7 +55,7 @@ export function artifactTemplateSource(
     !repositoryPath &&
     !leanDelivery(config) &&
     artifact.templateSource === undefined &&
-    ['artifact.idea', 'artifact.task'].includes(artifact.id)
+    ['artifact.idea', 'artifact.task', 'artifact.defect'].includes(artifact.id)
   ) {
     const asset = locateDistribution(distributionRoot).catalog.assets.find(
       (value) => value.source === artifact.template && value.role === 'repository-template',
@@ -106,7 +94,7 @@ export function artifactTemplateSource(
     throw new Refused(
       `artifact template is missing or empty: ${repositoryPath ?? artifact.template}`,
     );
-  const text = bytes.toString('utf8').replace(/^\uFEFF/, '');
+  const text = documentText(bytes, repositoryPath ?? artifact.template);
   if (!/^\s*kind:\s*["']?template["']?\s*$/m.test(text))
     throw new Refused(
       `artifact template must declare kind: template: ${repositoryPath ?? artifact.template}`,

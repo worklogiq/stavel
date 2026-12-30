@@ -5,6 +5,7 @@ import {
   jsonText,
   validateDestinations,
 } from '../filesystem/filesystem.service.js';
+import { archiveDiscoveryInputs } from './archive-discovery.service.js';
 import { settings } from './configuration.service.js';
 import { ownerReference } from './references.service.js';
 import type { WorkChange, WorkItem, WorkOptions, WorkPlan, WorkSource } from './work.types.js';
@@ -44,6 +45,7 @@ export function plan(
     if (!base.sources.some((source) => source.path === item.path))
       base.sources.push({ path: item.path, sha256: item.beforeHash });
   for (const entry of base.changes) {
+    if (entry.path.startsWith('.stavel-config/evidence/sha256/')) continue;
     const value = JSON.parse(entry.content) as Record<string, unknown>;
     if (Array.isArray(value.items))
       for (const item of value.items as WorkItem[])
@@ -54,5 +56,15 @@ export function plan(
               base.sources.push({ path: name, sha256: fileHash(base.target, name) });
           }
   }
+  const projected = base.sources
+    .filter(
+      (source) =>
+        source.sha256 === null && !source.path.startsWith('.stavel-config/evidence/sha256/'),
+    )
+    .map((source) => source.path);
+  for (const [path, sha256] of Object.entries(
+    archiveDiscoveryInputs(base.target, projected, 'work'),
+  ))
+    if (!base.sources.some((source) => source.path === path)) base.sources.push({ path, sha256 });
   return { ...base, id: digest(jsonText(base)) };
 }

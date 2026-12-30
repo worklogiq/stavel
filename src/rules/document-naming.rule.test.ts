@@ -31,7 +31,7 @@ const kinds = [
 ];
 
 test('neutral baseline leaves consumer document kinds and archive patterns configurable', () => {
-  assert.equal(defaultProfile.version, 3);
+  assert.equal(defaultProfile.version, 4);
   assert.equal(defaultProfile.documentation.naming.shape, 'plain');
   assert.ok(defaultProfile.documentation.kinds.includes('guide'));
   assert.equal(defaultProfile.documentation.kinds.includes('iam-access-matrix'), false);
@@ -185,6 +185,7 @@ test('schema and metadata preserve dotted types and reject malformed policy befo
     /relative|escape/,
   );
   const text = generateMetadata('# Integration\n', 'docs/payment.integration.contract.md', {
+    revisionDates: { 'docs/payment.integration.contract.md': '2026-01-01' },
     answers: {},
     alignment: { confirmed: true, instruction: 'test' },
   });

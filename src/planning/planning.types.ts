@@ -29,6 +29,7 @@ export interface PlanningContext {
   resolved: ResolvedRepositoryConfiguration;
   configurationHome: 'root' | 'directory';
   decisions: Record<string, unknown>;
+  bootstrap?: ReturnType<typeof import('./bootstrap-coverage.service.js').bootstrapCoverage>;
   projectOwner: string;
   persistedDecisions: Map<string, ConfigurationDecision>;
   config: FrameworkConfig;

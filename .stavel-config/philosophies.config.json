@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "philosophies": {
+    "packs": [],
+    "concepts": {
+      "schemaVersion": 1,
+      "project": "stavel",
+      "bindings": [
+        {
+          "id": "stavel.intent",
+          "role": "governing",
+          "scope": "repository",
+          "relation": "bind",
+          "disposition": "accepted",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/stavel-governing.philosophy.md",
+            "sha256": "287ebc8a79159a1e1f3109bcb3ddc6c059a1d04bed82d986afd0b230d01f645f"
+          },
+          "decision": {
+            "ref": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.decision.md",
+            "sha256": "43928bc222a628d7a7f6b9050d325d0f332b1955d27d138abb506da4c34e7e36"
+          }
+        },
+        {
+          "id": "stavel.cli",
+          "role": "subject",
+          "scope": "repository",
+          "relation": "bind",
+          "concept": "cli",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/cli-tools.philosophy.md"
+          }
+        },
+        {
+          "id": "stavel.testing",
+          "role": "subject",
+          "scope": "repository",
+          "relation": "bind",
+          "concept": "testing",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/stavel-testing.philosophy.md"
+          }
+        },
+        {
+          "id": "stavel.architecture",
+          "role": "subject",
+          "scope": "repository",
+          "relation": "bind",
+          "concept": "architecture",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/architecture.philosophy.md"
+          }
+        },
+        {
+          "id": "stavel.ownership",
+          "role": "subject",
+          "scope": "repository",
+          "relation": "bind",
+          "concept": "ownership",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/capability-ownership.philosophy.md"
+          }
+        },
+        {
+          "id": "stavel.verification",
+          "role": "subject",
+          "scope": "repository",
+          "relation": "bind",
+          "concept": "verification",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/verification.philosophy.md"
+          }
+        },
+        {
+          "id": "stavel.security",
+          "role": "subject",
+          "scope": "repository",
+          "relation": "bind",
+          "concept": "security",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/security-and-privacy.philosophy.md"
+          }
+        },
+        {
+          "id": "stavel.documentation",
+          "role": "subject",
+          "scope": "repository",
+          "relation": "bind",
+          "concept": "documentation",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/documentation.philosophy.md"
+          }
+        },
+        {
+          "id": "stavel.tooling",
+          "role": "subject",
+          "scope": "repository",
+          "relation": "bind",
+          "concept": "tooling",
+          "source": {
+            "kind": "local",
+            "ref": "docs/internal/philosophies/tooling.philosophy.md"
+          }
+        }
+      ]
+    }
+  }
+}

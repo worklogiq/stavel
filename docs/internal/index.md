@@ -26,7 +26,7 @@ Read the [constitution](process/development-constitution.policy.md), [default co
 
 ## Canonical homes
 
-Captured ideas use the configured shared internal ideas directory, normally docs/internal/ideas; capability status files still own their lifecycle. Use the adopted repository's configuration and work registry to locate its idea records.
+Use `stavel work list` and the selected repository configuration to locate captured ideas. Follow the actual owner and source path. Markdown work sections or legacy capability status files own lifecycle state according to the selected backend.
 
 [Philosophies](philosophies/index.md) own portable engineering principles. [Templates](templates/index.md) describe document roles and output names. The local project profile maps product, requirements, contracts, design, decisions, execution and history to one owner each. Adopt existing owner paths when retaining repository conventions; migrate only within the aligned scope.
 

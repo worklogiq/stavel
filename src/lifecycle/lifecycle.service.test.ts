@@ -246,7 +246,7 @@ function renderedConfiguration(root: string, customRoot = false): FrameworkConfi
       (item) => item.id === 'section.execution-slice.steps-and-verification',
     )!,
     macro = catalog.sections.find((item) => item.id === 'section.macro-execution.accepted-scope')!,
-    story = catalog.sections.find((item) => item.id === 'section.story.outcome-and-scope')!;
+    story = { id: 'section.story.outcome-and-scope', version: 1, title: 'Outcome and scope' };
   put(
     root,
     'custom/execution.template.md',
@@ -326,13 +326,10 @@ function renderingResolution(root: string) {
   });
 }
 
-test('PLAN asks unanswered story choice and creates a read-only preview with qualified dependency readiness', (t) => {
+test('PLAN ignores historical ask policy and creates a read-only preview with qualified dependency readiness', (t) => {
   const root = fixture(t);
   const before = snapshot(root);
-  assert.equal(
-    planExecutionPacket({ ...options(root), stories: undefined }).state,
-    'input-required',
-  );
+  assert.equal(planExecutionPacket({ ...options(root), stories: undefined }).state, 'preview');
   assert.deepEqual(snapshot(root), before);
   const plan = prepare(root);
   applyPlan(plan, { dryRun: true });
@@ -395,15 +392,16 @@ test('default direct design-to-PLAN records selection without accepted-review or
   );
 });
 
-test('explicit required substantial review policy refuses missing/fake selection but retains actual review and task exceptions', (t) => {
+test('required review rejects selections and unverified exceptions', (t) => {
   const root = fixture(t),
     required: FrameworkConfig = {
       ...config,
       workflow: { ...config.workflow, review: { design: 'required-for-substantial' } },
     };
   const before = snapshot(root);
+  const scoped = { ...options(root), config: required };
   assert.throws(
-    () => planExecutionPacket({ ...options(root), config: required, review: undefined }),
+    () => planExecutionPacket({ ...scoped, review: undefined }),
     /repository policy requires actual design review/,
   );
   assert.throws(
@@ -416,45 +414,41 @@ test('explicit required substantial review policy refuses missing/fake selection
         },
         review: undefined,
       }),
-    /unsupported design-review policy/,
+    /unsupported design review policy at explicit API configuration/,
   );
+  const selection = { kind: 'design-selection' as const, source: design };
   assert.throws(
-    () =>
-      planExecutionPacket({
-        ...options(root),
-        config: required,
-        review: { kind: 'design-selection', source: design },
-      }),
+    () => planExecutionPacket({ ...scoped, review: selection }),
     /requires actual design review/,
   );
   assert.deepEqual(snapshot(root), before);
-  assert.equal(
-    planExecutionPacket({ ...options(root), config: required }).manifest!.review.kind,
-    'accepted-design',
-  );
-  assert.equal(
-    planExecutionPacket({
-      ...options(root),
-      config: required,
-      review: { kind: 'task-exception', source: verification },
-    }).manifest!.review.kind,
-    'task-exception',
+  assert.equal(planExecutionPacket(scoped).manifest!.review.kind, 'accepted-design');
+  const exception = { kind: 'task-exception' as const, source: verification };
+  assert.throws(
+    () => planExecutionPacket({ ...scoped, review: exception }),
+    /task exception requires explicit permission/,
   );
 });
 
-test('small scope can go directly to PLAN under required-for-substantial and configurable none never forces review', (t) => {
+test('a caller flag cannot exempt multi-slice work and configurable none never forces review', (t) => {
   for (const policy of ['required-for-substantial', 'recommended-for-substantial', 'none']) {
     const root = fixture(t),
       selected: FrameworkConfig = {
         ...config,
         workflow: { ...config.workflow, review: { design: policy } },
       };
-    const result = planExecutionPacket({
-      ...options(root),
-      config: selected,
-      review: undefined,
-      substantial: policy === 'required-for-substantial' ? false : true,
-    });
+    const prepare = () =>
+      planExecutionPacket({
+        ...options(root),
+        config: selected,
+        review: undefined,
+        substantial: policy !== 'required-for-substantial',
+      });
+    if (policy === 'required-for-substantial') {
+      assert.throws(prepare, /requires actual design review/);
+      continue;
+    }
+    const result = prepare();
     assert.equal(result.state, 'preview');
     assert.equal(result.manifest!.review.kind, 'design-selection');
     applyPlan(result.plan!);
@@ -499,25 +493,33 @@ test('optional PLAN review does not turn explicit provisional migration mapping 
   assert.deepEqual(snapshot(root), before);
 });
 
-test('story rendering uses actual repository template bytes and rebases its source links', (t) => {
-  const root = fixture(t);
-  const template = fs.readFileSync(path.join(root, config.workflow!.stories!.template), 'utf8');
-  const result = planExecutionPacket({ ...options(root), stories: true });
-  applyPlan(result.plan!);
-  assert.equal(result.manifest!.stories.length, 2);
-  for (const file of result.manifest!.stories) {
-    const content = fs.readFileSync(path.join(root, file), 'utf8');
-    assert.match(content, /Custom team marker 🧪/);
-    assert.match(content, /kind: story/);
-    assert.doesNotMatch(content, /\{\{/);
-    assert.deepEqual(markdownLinks(root, file).diagnostics, []);
-    assert.ok(markdownLinks(root, file).targets.includes(design));
-  }
-  assert.equal(
-    fs.readFileSync(path.join(root, config.workflow!.stories!.template), 'utf8'),
-    template,
-  );
+test('retired generation preserves the original repository template and links', (t) => {
+  const root = fixture(t),
+    before = snapshot(root);
+  assert.throws(() => planExecutionPacket({ ...options(root), stories: true }), /retired/);
+  assert.deepEqual(snapshot(root), before);
+  const links = markdownLinks(root, config.workflow!.stories!.template);
+  assert.deepEqual(links.diagnostics, []);
+  assert(links.targets.includes(design));
 });
+
+// A historical member is supplied as fixture data, never generated by the planner.
+function previousMembership(root: string, file: string, names: string[]) {
+  const packet = readExecutionPacket(root, file);
+  const dir = path.posix.dirname(file);
+  const stories = names.map((n, i) => {
+    const target = dir + '/' + n;
+    put(
+      root,
+      target,
+      '# Existing member\n\n<!-- mdcomposer:meta\nkind: story\nstate: draft\naudience: internal\nowner: fixture\n-->\n\n[Slice](' +
+        path.posix.basename(packet.manifest.slices[i].path) +
+        ')\n',
+    );
+    return target;
+  });
+  put(root, file, { ...packet.manifest, stories });
+}
 
 test('plain camel/snake/kebab/Pascal/any names keep story, slice and tracker roles distinct even when IDs match', (t) => {
   const cases = [
@@ -537,10 +539,11 @@ test('plain camel/snake/kebab/Pascal/any names keep story, slice and tracker rol
       ...options(root),
       packetId: 'first',
       slices: [slices[0]!],
-      stories: true,
+      stories: false,
       config: selected,
     });
     applyPlan(result.plan!);
+    previousMembership(root, ownerPath + '/execution/first/packet.manifest.json', [storyName]);
     const packet = readExecutionPacket(root, `${ownerPath}/execution/first/packet.manifest.json`);
     assert.equal(path.posix.basename(packet.manifest.slices[0]!.path), sliceName);
     assert.equal(path.posix.basename(packet.manifest.stories[0]!), storyName);
@@ -779,8 +782,9 @@ test('archive refuses active packets and mirrors closed packets with canonical i
 
 test('archived metadata follows actual complete/cancelled outcomes and passes the packaged archive rule', async (t) => {
   const root = fixture(t);
-  const prepared = planExecutionPacket({ ...options(root), stories: true });
+  const prepared = planExecutionPacket(options(root));
   applyPlan(prepared.plan!);
+  previousMembership(root, manifestFile, ['first.story.md', 'second.story.md']);
   complete(root, 'first');
   applyPlan(
     planSliceTransition({
@@ -1296,6 +1300,7 @@ test('archive rebases authoritative work record/tracker pointers with factual hi
         owner: 'maintainer',
         item: {
           id: 'delivery',
+          workType: 'task',
           title: 'Delivery scope',
           status: 'active',
           phase: 'verification',
@@ -1435,7 +1440,7 @@ test('unsupported reference-history shapes refuse rather than coercing existing 
   assert.deepEqual(snapshot(root), invalid);
 });
 
-test('PLAN renders effective execution plan/slice/macro/story templates and retains amended guidance through transition/archive', (t) => {
+test('PLAN renders effective execution plan/slice/macro templates and retains amended guidance through transition/archive', (t) => {
   const root = fixture(t);
   renderedConfiguration(root, true);
   const resolution = renderingResolution(root),
@@ -1447,7 +1452,7 @@ test('PLAN renders effective execution plan/slice/macro/story templates and reta
     resolution,
     sourceRoot: process.cwd(),
     review: undefined,
-    stories: true,
+    stories: false,
   });
   assert.equal(result.manifest!.review.kind, 'design-selection');
   assert.equal(
@@ -1472,10 +1477,8 @@ test('PLAN renders effective execution plan/slice/macro/story templates and reta
   assert.match(planText, /second\.execution-slice\.md/);
   assert.doesNotMatch(planText, /\b(?:S01|R01)\b/);
   assert.match(planText, /SHA-256/);
-  assert.match(
-    fs.readFileSync(path.join(root, packet.manifest.stories[0]!), 'utf8'),
-    /TEAM STORY GUIDANCE/,
-  );
+  assert.deepEqual(packet.manifest.stories, []);
+  assert.equal(resolution.definitions.sections?.['section.story.outcome-and-scope'], undefined);
   complete(root, 'first', packetFile);
   assert.match(
     fs.readFileSync(path.join(root, packet.manifest.macro), 'utf8'),
@@ -1582,26 +1585,22 @@ test('PLAN refuses omitted mandatory roles with amendment provenance and effecti
   assert.deepEqual(snapshot(root), before);
 });
 
-test('aligned inline story content still passes through effective story-section and metadata rendering', (t) => {
+test('historical section amendments cannot reactivate supplied native story content', (t) => {
   const root = fixture(t);
   renderedConfiguration(root);
   const resolution = renderingResolution(root);
-  const result = planExecutionPacket({
-    ...options(root),
-    config: resolution.config,
-    resolution,
-    sourceRoot: process.cwd(),
-    stories: true,
-    storyContent:
-      '# Inline {{TITLE}}\n\nINLINE USER STORY CONTEXT\n\n## Outcome and scope\n\nOriginal inline guidance.\n',
-  });
-  applyPlan(result.plan!);
-  const story = fs.readFileSync(path.join(root, result.manifest!.stories[0]!), 'utf8');
-  assert.match(story, /INLINE USER STORY CONTEXT/);
-  assert.match(story, /TEAM STORY GUIDANCE/);
-  assert.doesNotMatch(story, /Original inline guidance/);
-  assert.equal(parseMetadata(story).data.kind, 'story');
-  assert.equal(parseMetadata(story).data.state, 'draft');
+  const before = snapshot(root);
+  assert.throws(
+    () =>
+      planExecutionPacket({
+        ...options(root),
+        resolution,
+        stories: false,
+        storyContent: 'Old content',
+      }),
+    /retired/,
+  );
+  assert.deepEqual(snapshot(root), before);
 });
 
 test('provisional migration can register an existing actual execution plan without replacing its body', (t) => {

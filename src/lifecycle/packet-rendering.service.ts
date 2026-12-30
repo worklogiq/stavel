@@ -1,3 +1,7 @@
+import {
+  requireAuthority,
+  resolveDocumentMetadata,
+} from '../markdown/document-metadata.service.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -23,7 +27,7 @@ export const executionBlock = (value: SliceExecution): string =>
   `<!-- stavel:execution\n${jsonText(value).trim()}\n-->`;
 
 export function document(title: string, kind: string, body: string, owner: string): string {
-  return (
+  const result =
     '# ' +
     title +
     '\n\n<!-- mdcomposer:meta\ntitle: ' +
@@ -36,8 +40,17 @@ export function document(title: string, kind: string, body: string, owner: strin
     new Date().toISOString().slice(0, 10) +
     '\n-->\n\n' +
     body +
-    '\n'
-  );
+    '\n';
+  const parsed = resolveDocumentMetadata(result, '');
+  requireAuthority(parsed);
+  if (
+    parsed.data.kind !== kind ||
+    parsed.data.title !== title ||
+    parsed.data.owner !== owner ||
+    parsed.data.state !== 'draft'
+  )
+    throw new Refused('Packet metadata did not round-trip');
+  return result;
 }
 
 export function trackerBlock(manifest: PacketManifest, states: SliceExecution[]): string {

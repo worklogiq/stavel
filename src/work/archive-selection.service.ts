@@ -1,5 +1,8 @@
 import path from 'node:path';
-import { parseMetadata } from '@worklogiq/mdcomposer';
+import {
+  resolveDocumentMetadata,
+  requireAuthority,
+} from '../markdown/document-metadata.service.js';
 import {
   Refused,
   fileBytes,
@@ -105,7 +108,7 @@ export function archiveMapping(
       name !== record &&
       (parseMarkdownWork(original.toString('utf8'), name) ||
         (name !== originalCapture?.path &&
-          /<!-- stavel:(?:idea|task)\b/.test(original.toString('utf8'))))
+          /<!-- stavel:(?:idea|task|defect)\b/.test(original.toString('utf8'))))
     )
       throw new Refused(
         `companion has its own work/capture identity; archive it separately: ${name}`,
@@ -133,9 +136,9 @@ export function archiveDocumentState(
   name: string,
 ): string | undefined {
   const config = options.resolution.config.documentation;
-  const parsed = parseMetadata(text);
-  if (parsed.issues.length)
-    throw new Refused(`${name}: invalid metadata: ${parsed.issues.join('; ')}`);
+  const parsed = resolveDocumentMetadata(text, name, config);
+  requireAuthority(parsed);
+
   const current = parsed.data.state;
   const policy = archivePolicy(options.resolution.config);
   const audience = parsed.data.audience ?? 'internal';

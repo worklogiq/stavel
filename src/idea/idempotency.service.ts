@@ -99,6 +99,8 @@ export function existingRequest(
     throw new Refused(
       'captured original idea identity changed; an idempotent retry cannot replace it',
     );
+  if (options.captureKind === 'defect' && jsonText(payload.details) !== jsonText(options.defect))
+    throw new Refused('defect request ID conflicts with original report');
   if (
     options.captureKind === 'task' &&
     (payload.outcome !== options.outcome ||

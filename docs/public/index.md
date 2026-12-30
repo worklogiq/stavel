@@ -19,6 +19,7 @@ Start with [installation and first use](installation.guide.md) for the published
 | Capture ideas, plan delivery and inspect work | [Daily workflow](workflows.guide.md) |
 | Understand and inspect selected repository policy | [Configuration](configuration.guide.md) |
 | Diagnose setup, scope, preservation and guard failures | [Troubleshooting](troubleshooting.guide.md) |
+| Review a branch and resume a local assessment | [PR review contract](pr-review.contract.md) |
 | Find exact interfaces, options and exit behavior | [CLI contract](framework-cli.contract.md) |
 | Develop the framework itself | [Contributing](../../CONTRIBUTING.md) |
 

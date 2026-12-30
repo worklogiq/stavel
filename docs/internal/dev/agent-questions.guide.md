@@ -32,9 +32,9 @@ A direct instruction from the current or earlier authorized task can answer a qu
 
 Before generating any target files, obtain alignment on the complete selected configuration, material choices, accepted mappings and explicit deferrals. Tools can return read-only structured questions and plan output; they must not write a draft answer file into the target first. Once aligned, execute routine authorized steps without ceremonial reapproval.
 
-## PLAN story question
+## Supplied stories
 
-Follow the [story guide](story-workflow.guide.md). New ask-when-relevant defaults offer stories when useful for substantial coordination; do not interrupt a small defect/minor VIBE iteration, duplicate an external story or reopen a settled selection. Explicit ask preserves the legacy unresolved per-PLAN output question; always and never retain their meaning. An external story does not itself satisfy planning/design requirements or request replacement stories. Use the selected editable repository template when available, otherwise the complete distribution's offline template; preserve local customization.
+Use [supplied stories](story-workflow.guide.md) as inputs. Ask about material gaps in scope or acceptance. Do not ask whether to generate stories or which template to use. Explain any legacy policy that needs owner review before planning a packet.
 
 ## Decision record and behavior
 

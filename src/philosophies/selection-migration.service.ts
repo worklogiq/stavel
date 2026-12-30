@@ -14,7 +14,7 @@ import {
   philosophyEnvelope,
   philosophyIncludeTarget,
 } from './philosophy-composition.service.js';
-import { assertPhilosophyPathCase } from './philosophy-lock.service.js';
+import { assertPhilosophyPathCase, pinFor } from './philosophy-lock.service.js';
 import type { PhilosophyPackManifest } from './philosophy-packs.types.js';
 import type {
   LockedPhilosophyPack,
@@ -42,7 +42,7 @@ export function acceptedPhilosophyTargets(
       const document = manifest!.documents.find((item) => item.id === selection.id)!;
       const includeTarget = philosophyIncludeTarget(
         selection.target,
-        `${previous!.cachePath}/${document.path}`,
+        pinFor(previous!, selection.id).cachePath + '/' + document.path,
       );
       const text = bytes.toString('utf8');
       const envelope = philosophyEnvelope(text, includeTarget);

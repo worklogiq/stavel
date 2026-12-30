@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: public
 owner: repository-maintainer
-updated: "2026-12-24"
+updated: 2026-12-28
 -->
 
 Stavel helps you and your coding agents work from the same engineering principles. Keep your team's guidance in the repository, use it to plan changes, and check that the results match what you agreed to build.
@@ -43,7 +43,7 @@ flowchart LR
     Execute --> Review["REVIEW / CLOSE"]
 ```
 
-TASK captures actionable outcomes and acceptance, or promotes an existing idea while preserving identity. REVIEW verifies results and closes work; CLOSE labels that outcome. Small changes can take a shorter [proportional path](docs/internal/process/development-lifecycle.policy.md).
+TASK captures actionable outcomes and acceptance, or promotes an existing idea while preserving identity. A passing requested REVIEW finishes the TASK unless read-only. To mark it done directly, run `stavel work complete --id TASK_ID`. [Outstanding checks stay visible](docs/public/workflows.guide.md#finish-a-native-task). Small changes can take a shorter [proportional path](docs/internal/process/development-lifecycle.policy.md).
 
 ## Guides and contributions
 

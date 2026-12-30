@@ -53,6 +53,7 @@ function fixture(t: test.TestContext) {
     'docs/example.guide.md': '# Portable reference\n',
     'skills/stavel/SKILL.md': '---\nname: stavel\ndescription: CLI fixture\n---\n# Stavel\n',
     'dist/stavel.cli.cjs': 'console.log("matching fixture runtime");\n',
+    'dist/stavel.runtime.cjs': '// bundled runtime fixture\n',
     'dist/mdcomposer.cli.cjs': 'console.log("matching fixture Markdown runtime");\n',
     'dist/THIRD-PARTY-NOTICES.txt': 'Fixture runtime license notices\n',
   }))
@@ -156,6 +157,14 @@ test('explicit install saves only selected policy when requested, repeated ensur
     json(f, ['inspect']).installations.map((item: any) => item.state),
     ['ready', 'ready'],
   );
+  const inspection = json(f, ['inspect']);
+  assert.equal(inspection.installations[0].active, 'unknown');
+  assert.equal(inspection.installations[0].integrity, 'intact');
+  assert.equal(inspection.installations[0].installedFingerprint, inspection.reference.fingerprint);
+  assert.equal(inspection.reference.provenance, 'unknown');
+  assert.match(inspection.executing.runtimeSha256, /^[0-9a-f]{64}$/);
+  assert.notEqual(inspection.executing.runtimeSha256, inspection.reference.runtimeSha256);
+  assert.match(invoke(f, ['inspect']).stdout, /loaded session unknown/);
   const before = snapshot(f.userHome);
   assert.equal(json(f, ['ensure']).state, 'unchanged');
   assert.deepEqual(snapshot(f.userHome), before);

@@ -64,6 +64,16 @@
     "metadata": {
       "acceptedRequires": "acceptance",
       "format": "comment",
+      "historicalPlanning": {
+        "docs/internal/_archive/product/capabilities/cli/initialization/execution/commit-safety-hooks/commit-safety-hooks.execution-plan.md": {
+          "sha256": "1b2f72f8af8ff6ff29b21d2bd5e47dfc00415bb29f450eaea95374ad9a624f53",
+          "source": "user:2026-12-27:retain-original-draft-planning-context"
+        },
+        "docs/internal/_archive/product/capabilities/skill/guided-workflows/execution/idea-capture/idea-capture.execution-plan.md": {
+          "sha256": "6929412067cdbf6a32d0720d2f2d138953f2ed1be570836b54afe093dcc4fdbd",
+          "source": "user:2026-12-27:retain-original-draft-planning-context"
+        }
+      },
       "requiredFields": [
         "title",
         "kind",

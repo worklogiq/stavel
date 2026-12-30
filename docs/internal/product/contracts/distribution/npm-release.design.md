@@ -6,10 +6,17 @@ kind: design
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-30
+updated: 2026-12-26
 -->
 
 This proposed distribution design serves [first-release requirements](../framework/first-npm-release.requirements.md) NPM-01 and NPM-08 through NPM-10. It prepares a concrete release procedure without authorizing publication. The skill-owned work record coordinates the initiative; this document does not own a second release-status register.
+
+## Subsequent release qualification
+
+Pending DESIGN amendment. For future candidates apply the
+[adopter impact and distribution checks](release-evolution.design.md#development-and-release-ownership)
+before candidate acceptance. Retain failed upgrade and recovery evidence alongside
+clean installation results. Historical first-release records retain their original scope.
 
 ## Current evidence and gap
 
@@ -27,7 +34,7 @@ Record release evidence against one reviewed commit and one candidate tarball di
 
 Review npm pack output from the candidate, including every shipped documentation/config/runtime/skill input and license. Use the package files allowlist as a starting point, then inspect the actual archive for unexpected internal/private/development content; an allowlist declaration is not enough. The npm artifact and catalog-derived standalone skill have distinct intended file sets.
 
-The [snapshot contract](dependency-snapshots.contract.md) currently pins mdcomposer as a repository-contained build dependency. Because executable dependencies are bundled, that file dependency does not automatically mean a consumer needs the source tarball at runtime. Select one explicit release arrangement: retain the reviewed reproducible build snapshot with provenance and bundled notices, or use an actual released dependency and reverify the lock/build. Do not invent upstream publication, silently rewrite the vendor archive or introduce a runtime dependency on a private checkout.
+The [dependency contract](dependency-snapshots.contract.md) selects the exact public mdcomposer development dependency. Verify the frozen registry install, build and bundled notices without vendor archives or sibling checkouts. Keep the package and relocated skill independent of runtime dependencies and registry access.
 
 Fresh extracted installs must work with development dependencies omitted and install scripts disabled. Verify global npm command links, local package API/CLI use and complete relocated skill export. User-host skill setup remains owned by [managed skill installation](../../capabilities/cli/skill-export/managed-skill-installation.design.md); npm package installation alone does not certify host discovery.
 

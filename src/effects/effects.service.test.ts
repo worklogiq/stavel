@@ -11,6 +11,21 @@ import { AI_EFFECT_WARNING, effectProvenance } from './provenance.service.js';
 
 const alignment = { confirmed: true, instruction: 'user:fixture:effect-scope' };
 
+test('mutation previews require the same explicit alignment as saved plan application', () => {
+  for (const invalid of [
+    { ...alignment, confirmed: 'false' },
+    { ...alignment, confirmed: 1 },
+    { ...alignment, instruction: 12 },
+    { ...alignment, instruction: '  ' },
+  ]) {
+    assert.throws(
+      () =>
+        mutationPlan({ root: process.cwd(), changes: [], alignment: invalid as typeof alignment }),
+      /requires actual alignment/,
+    );
+  }
+});
+
 test('mutation plans use the runtime distribution version and preserve explicit historical versions', (t) => {
   const packageRoot = process.cwd();
   const expected = fs.readFileSync(path.join(packageRoot, 'VERSION'), 'utf8').trim();

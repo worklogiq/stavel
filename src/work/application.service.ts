@@ -1,3 +1,14 @@
+import { interpretationScope } from '../planning/legacy-interpretations.service.js';
+import {
+  interpretationPlanAt,
+  verifyInterpretationResult,
+} from '../planning/legacy-interpretation.service.js';
+import type { WorkRecoveryOptions } from './work.types.js';
+import { guardUncheckedClosure, sealedTask } from './closure-guard.service.js';
+import { verifyCloseSeal } from './checked-close.service.js';
+import { associationPlanAt } from '../issue-tracking/associations.service.js';
+import { guardReviewEffects } from '../lifecycle/review-effects.service.js';
+import { guardOrdinaryMutation } from './selection-guards.service.js';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,13 +45,16 @@ function changeBytes(item: WorkPlan['changes'][number]): Buffer {
 function validatePlan(value: WorkPlan): void {
   if (
     !plain(value) ||
-    ![1, 2].includes(value.schemaVersion) ||
+    ![1, 2, 3, 4].includes(value.schemaVersion) ||
+    (value.schemaVersion === 4) !== !!value.interpretation ||
+    (value.interpretation && (!!value.checkedClose || value.changes.length > 1)) ||
+    (value.schemaVersion === 3) !== !!value.association ||
     value.kind !== 'stavel-work-plan' ||
     !Array.isArray(value.sources) ||
     !Array.isArray(value.changes)
   )
     throw new Refused('unsupported work plan');
-  if (value.schemaVersion === 2) {
+  if (value.schemaVersion === 2 || (value.schemaVersion >= 3 && value.backend === 'markdown')) {
     if (value.backend !== 'markdown' || !value.sourceInventories)
       throw new Refused('native work plan requires versioned backend and discovery inventory');
     validateSourceInventories(value.sourceInventories);
@@ -86,7 +100,12 @@ function validatePlan(value: WorkPlan): void {
   }
 }
 
-function preflight(value: WorkPlan, recovery = false): void {
+function preflight(
+  value: WorkPlan,
+  recovery = false,
+  composingAssociation = false,
+  composingInterpretation = false,
+): void {
   validatePlan(value);
   preflightSourceInventories(
     value.target,
@@ -123,14 +142,56 @@ function preflight(value: WorkPlan, recovery = false): void {
         `stale work source; refusing to overwrite intervening changes: ${source.path}`,
       );
   }
+  // Retire interrupted legacy TASK seals without writing a status or discarding evidence.
+  // The lock, journal, source inventory and every before/after hash were checked above.
+  if (value.checkedClose && sealedTask(value)) {
+    if (!recovery) throw new Refused('Obsolete TASK close plan. Reassess with work review.');
+    return;
+  }
+  if (value.checkedClose) verifyCloseSeal(value);
+  else guardUncheckedClosure(value.target, value.changes);
+  guardReviewEffects(value.target, value.changes);
+  if (
+    value.association &&
+    !(
+      recovery &&
+      value.changes.every((change) => fileHash(value.target, change.path) === change.afterHash)
+    )
+  ) {
+    const { input, now } = value.association;
+    if (input.root !== value.target || associationPlanAt(input, now).id !== value.id)
+      throw new Refused('association preview changed; inspect again');
+  }
+  if (value.interpretation) {
+    const { options, input, now } = value.interpretation;
+    const after =
+      recovery &&
+      value.changes.length === 1 &&
+      value.changes.every((c) => fileHash(value.target, c.path) === c.afterHash);
+    if (
+      options.root !== value.target ||
+      (!after && interpretationPlanAt(options, input, now).id !== value.id)
+    )
+      throw new Refused('historical interpretation preview changed; inspect again');
+    if (after) verifyInterpretationResult(value);
+  }
+  guardOrdinaryMutation(
+    value.target,
+    value.changes,
+    value.registryFile,
+    !!value.association || composingAssociation,
+    !!value.interpretation || composingInterpretation,
+  );
 }
 
 /** Bind policy/source inputs to the same immutable preview, refusing stale or conflicting read sets. */
 export function bindWorkPlanInputs(
   value: WorkPlan,
   inputs: Record<string, string | null>,
+  composingAssociation = false,
+  composingInterpretation = false,
 ): WorkPlan {
-  preflight(value);
+  preflight(value, false, composingAssociation, composingInterpretation);
   if (!plain(inputs)) throw new Refused('work input read set must be an object');
   const copy = structuredClone(value);
   for (const [name, hash] of Object.entries(inputs)) {
@@ -166,18 +227,50 @@ function runTransitions(value: WorkPlan, directory: string): number {
       value.target,
       `${directory}/write-${crypto.randomBytes(8).toString('hex')}.tmp`,
     );
+    const status = value.checkedClose && item === value.changes.at(-1);
+    const open = status ? fileBytes(value.target, item.path) : null;
     fs.writeFileSync(temporary, changeBytes(item), { flag: 'wx' });
     try {
       if (fileHash(value.target, item.path) !== item.beforeHash)
         throw new Refused(`work changed during apply: ${item.path}`);
+      if (status) {
+        verifyCloseSeal(value, 'before');
+        if (
+          !open ||
+          digest(open) !== item.beforeHash ||
+          fileHash(value.target, item.path) !== item.beforeHash
+        )
+          throw new Refused('Changed status before CLOSE');
+      }
       contained(value.target, item.path);
       fs.renameSync(temporary, destination);
+      if (status) verifyCloseSeal(value, 'after');
       changed++;
     } catch (error) {
       if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
+      else if (
+        status &&
+        open &&
+        digest(open) === item.beforeHash &&
+        fileHash(value.target, item.path) === item.afterHash
+      ) {
+        // Restore only our exact failed status. Never overwrite an intervening edit.
+        fs.writeFileSync(temporary, open, { flag: 'wx' });
+        try {
+          if (fileHash(value.target, item.path) === item.afterHash)
+            fs.renameSync(temporary, contained(value.target, item.path));
+        } finally {
+          if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
+        }
+      }
       throw error;
     }
   }
+  for (const item of value.changes)
+    if (fileHash(value.target, item.path) !== item.afterHash)
+      throw new Refused('work readback differs: ' + item.path);
+  if (value.checkedClose && !changed) verifyCloseSeal(value, 'after');
+  if (value.interpretation) verifyInterpretationResult(value);
   return changed;
 }
 
@@ -230,10 +323,10 @@ export function applyWorkPlan(value: WorkPlan, options: WorkApplyOptions = {}): 
   }
 }
 
-/** Resume only; recovery refuses tampered journals and any user edits outside recorded before/after states. */
+/** Resume retained transitions. Only a sealed single-record interpretation permits exact rollback. */
 export function recoverWork(
   options: WorkOptions,
-  controls: WorkApplyOptions = {},
+  controls: WorkRecoveryOptions = {},
 ): WorkApplyResult {
   const config = settings(options);
   const names = runtimeNames(config.runtimeDirectory);
@@ -276,12 +369,44 @@ export function recoverWork(
         );
     }
   }
+  const boundScope = value.interpretation?.options.scope ?? value.association?.input.scope;
+  if (
+    options.associationScope !== undefined &&
+    (value.interpretation || value.association) &&
+    interpretationScope(options.associationScope) !== interpretationScope(boundScope)
+  )
+    throw new Refused('work recovery conflicts with selected scope');
+  const request = controls.interpretation;
+  if (
+    value.interpretation
+      ? !request ||
+        request.instruction !== value.interpretation.input.instruction ||
+        request.planId !== value.id ||
+        !['resume', 'rollback'].includes(request.operation)
+      : request !== undefined
+  )
+    throw new Refused(
+      'recovery requires current interpretation instruction, plan ID and operation',
+    );
+  const rollback = request?.operation === 'rollback';
   preflight(value, true);
-  const changed = value.changes.filter(
-    (item) => fileHash(value.target, item.path) !== item.afterHash,
-  ).length;
+  const retired = value.checkedClose && sealedTask(value);
+  const disposition = retired ? { retiredTaskClose: true } : {};
+  const changed = retired
+    ? 0
+    : value.changes.filter(
+        (item) =>
+          fileHash(value.target, item.path) !== (rollback ? item.beforeHash : item.afterHash),
+      ).length;
   if (controls.dryRun)
-    return { ok: true, changed, dryRun: true, recovered: true, journal: names.journal };
+    return {
+      ok: true,
+      changed,
+      dryRun: true,
+      recovered: true,
+      ...disposition,
+      journal: names.journal,
+    };
   const recoveryLock = contained(config.target, '.stavel/runtime/work-recovery.lock');
   try {
     fs.writeFileSync(recoveryLock, jsonText({ pid: process.pid, planId: value.id }), {
@@ -299,7 +424,28 @@ export function recoverWork(
     )
       throw new Refused('work recovery inputs changed while acquiring recovery lock');
     preflight(value, true);
-    runTransitions(value, config.runtimeDirectory);
+    if (rollback) {
+      const bytes = Buffer.from(value.interpretation!.preimage ?? '', 'base64');
+      const item = value.changes[0];
+      if (!item || digest(bytes) !== item.beforeHash)
+        throw new Refused('invalid interpretation rollback preimage');
+      runTransitions(
+        {
+          ...value,
+          interpretation: undefined,
+          changes: [
+            {
+              ...item,
+              beforeHash: item.afterHash,
+              afterHash: item.beforeHash,
+              content: bytes.toString('base64'),
+              encoding: 'base64',
+            },
+          ],
+        },
+        config.runtimeDirectory,
+      );
+    } else if (!retired) runTransitions(value, config.runtimeDirectory);
     fs.unlinkSync(contained(config.target, names.journal));
     fs.unlinkSync(contained(config.target, names.lock));
   } catch (error) {
@@ -307,5 +453,5 @@ export function recoverWork(
   } finally {
     fs.unlinkSync(recoveryLock);
   }
-  return { ok: true, changed, dryRun: false, recovered: true };
+  return { ok: true, changed, dryRun: false, recovered: true, ...disposition };
 }

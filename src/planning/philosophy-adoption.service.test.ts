@@ -65,7 +65,8 @@ test('init repository plan composes pending policy and pack before one checked o
   assert.ok(paths.includes('.stavel-config/stavel.config.json'));
   assert.ok(paths.includes('.stavel-config/philosophies.lock.json'));
   assert.ok(paths.includes(fixture.target));
-  assert.equal(paths.includes('docs/internal/philosophies/architecture.philosophy.md'), false);
+  assert.ok(paths.includes('docs/internal/philosophies/architecture.philosophy.md'));
+  assert.ok(paths.includes('docs/internal/philosophies/cli-tools.philosophy.md'));
   assert.equal(plan.inputs['docs/internal/dev/project-profile.overview.md'], null);
   assert.ok(plan.sourceInventories?.length);
   applyPlan(plan, { dryRun: true });
@@ -312,7 +313,10 @@ test('init without a new pack request cannot restore any missing previously lock
     request.selections[0] = { id: 'design', target, template: philosophyTemplate };
     applyPlan(requiredPhilosophyPlan(planPhilosophyPack(request)));
     fs.unlinkSync(path.join(fixture.root, target));
-    assert.throws(() => createPlan({ ...selected, philosophyPack: undefined }), /pack-owned/i);
+    assert.throws(
+      () => createPlan({ ...selected, philosophyPack: undefined }),
+      /pack-owned|reserved initialization/i,
+    );
     assert.equal(fs.existsSync(path.join(fixture.root, target)), false);
     assert.equal(fs.existsSync(path.join(fixture.root, '.stavel.json')), false);
   }
@@ -340,7 +344,7 @@ test('product augmentation cannot recreate a missing locked canonical owner outs
   assert.equal(fs.existsSync(path.join(fixture.root, target)), false);
 });
 
-test('explicit retired or empty policy authority cannot seed competing generic philosophies', (t) => {
+test('retired or empty pack policy preserves authored guidance and independent bundled coverage', (t) => {
   for (const authority of ['retired-lock', 'empty-policy'] as const) {
     const fixture = philosophyPlanningFixture(t);
     const selected = options(fixture);
@@ -357,17 +361,32 @@ test('explicit retired or empty policy authority cannot seed competing generic p
       );
     else selected.answers.configuration!.philosophies = { packs: [] };
     const plan = createPlan({ ...selected, philosophyPack: undefined });
-    assert.equal(
-      plan.operations.some((operation) => operation.path.endsWith('.philosophy.md')),
-      false,
+    assert.ok(
+      plan.operations.some((operation) => operation.path.endsWith('/cli-tools.philosophy.md')),
     );
+    assert.ok(!plan.operations.some((operation) => operation.path === fixture.target));
     applyPlan(plan);
     assert.equal(fs.readFileSync(path.join(fixture.root, fixture.target), 'utf8'), local);
     const subjects = fs
       .readdirSync(path.join(fixture.root, 'docs/internal/philosophies'))
       .filter((name) => name.endsWith('.philosophy.md'));
-    assert.deepEqual(subjects, [path.basename(fixture.target)]);
+    assert.ok(subjects.includes(path.basename(fixture.target)));
+    assert.ok(subjects.includes('cli-tools.philosophy.md'));
     const manifest = JSON.parse(fs.readFileSync(path.join(fixture.root, '.stavel.json'), 'utf8'));
     assert.equal(fixture.target in manifest.files, false);
   }
+});
+
+test('compound init requires independent typed pack authorization and refuses downgrade injection', (t) => {
+  const f = philosophyPlanningFixture(t);
+  const selected = options(f);
+  const pack = selected.philosophyPack;
+  for (const extra of [
+    { alignment: { confirmed: 'false', instruction: 'fixture' } },
+    { allowDowngrade: true },
+  ]) {
+    const philosophyPack = { ...pack, ...extra } as typeof pack;
+    assert.throws(() => createPlan({ ...selected, philosophyPack }), /alignment|downgrade/);
+  }
+  assert.deepEqual(fs.readdirSync(f.root), []);
 });

@@ -1,7 +1,44 @@
 {
   "product": "stavel",
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
+  "invocationTemplates": [
+    {
+      "id": "invocation.agents",
+      "template": "docs/internal/templates/agents.template.md",
+      "route": "initialization instructions"
+    },
+    {
+      "id": "invocation.philosophy",
+      "template": "docs/internal/templates/design/philosophy.template.md",
+      "route": "PHILOSOPHY"
+    },
+    {
+      "id": "invocation.language-profile",
+      "template": "docs/internal/templates/profiles/language-profile.template.md",
+      "route": "language profile authoring"
+    },
+    {
+      "id": "invocation.project-profile",
+      "template": "docs/internal/templates/project-profile.template.md",
+      "route": "initialization profile"
+    },
+    {
+      "id": "invocation.idea-issue",
+      "template": "docs/internal/templates/execution/idea-issue.template.md",
+      "route": "tracking prepare IDEA"
+    },
+    {
+      "id": "invocation.task-issue",
+      "template": "docs/internal/templates/execution/task-issue.template.md",
+      "route": "tracking prepare TASK"
+    },
+    {
+      "id": "invocation.component-readme",
+      "template": "docs/internal/templates/design/component-readme.template.md",
+      "route": "component introduction"
+    }
+  ],
   "artifacts": [
     {
       "id": "artifact.product-overview",
@@ -143,6 +180,9 @@
       "family": "architecture",
       "title": "Architecture",
       "kind": "architecture-diagram",
+      "kindAliases": [
+        "architecture-diagrams"
+      ],
       "template": "docs/internal/templates/design/architecture-diagram.template.md",
       "surfaces": [
         "any"
@@ -462,28 +502,6 @@
       "version": 1
     },
     {
-      "id": "artifact.story",
-      "family": "story",
-      "title": "Story",
-      "kind": "story",
-      "template": "docs/internal/templates/design/story.template.md",
-      "surfaces": [
-        "any"
-      ],
-      "requiredFacts": [
-        "title",
-        "owner"
-      ],
-      "sections": [
-        "section.story.outcome-and-scope",
-        "section.story.canonical-requirements-and-design",
-        "section.story.acceptance",
-        "section.story.delivery-slices-and-dependencies",
-        "section.story.non-goals-open-decisions-and-status"
-      ],
-      "version": 1
-    },
-    {
       "id": "artifact.idea",
       "family": "execution",
       "title": "Captured idea",
@@ -505,6 +523,28 @@
       ],
       "version": 1,
       "identifierSuffix": "idea"
+    },
+    {
+      "id": "artifact.defect",
+      "family": "execution",
+      "title": "Reported defect",
+      "kind": "recon",
+      "template": "docs/internal/templates/execution/defect.template.md",
+      "surfaces": [
+        "any"
+      ],
+      "requiredFacts": [
+        "title",
+        "owner",
+        "originalText",
+        "source",
+        "capturedAt",
+        "observed",
+        "expected"
+      ],
+      "sections": [],
+      "version": 1,
+      "identifierSuffix": "defect"
     },
     {
       "id": "artifact.task",
@@ -660,8 +700,11 @@
     },
     {
       "id": "section.design.verification-and-slices",
-      "title": "Verification and slices",
-      "version": 1
+      "title": "Verification and open decisions",
+      "aliases": [
+        "Verification and slices"
+      ],
+      "version": 2
     },
     {
       "id": "section.backend.scope-and-ownership",
@@ -1004,31 +1047,6 @@
       "version": 1
     },
     {
-      "id": "section.story.outcome-and-scope",
-      "title": "Outcome and scope",
-      "version": 1
-    },
-    {
-      "id": "section.story.canonical-requirements-and-design",
-      "title": "Canonical requirements and design",
-      "version": 1
-    },
-    {
-      "id": "section.story.acceptance",
-      "title": "Acceptance",
-      "version": 1
-    },
-    {
-      "id": "section.story.delivery-slices-and-dependencies",
-      "title": "Delivery slices and dependencies",
-      "version": 1
-    },
-    {
-      "id": "section.story.non-goals-open-decisions-and-status",
-      "title": "Non-goals, open decisions and status",
-      "version": 1
-    },
-    {
       "id": "section.idea.original",
       "title": "Original idea",
       "version": 1
@@ -1110,8 +1128,7 @@
         "artifact.execution-slice",
         "artifact.macro-execution",
         "artifact.verification",
-        "artifact.experiment",
-        "artifact.story"
+        "artifact.experiment"
       ],
       "version": 1
     },
@@ -1140,8 +1157,7 @@
         "artifact.execution-slice",
         "artifact.macro-execution",
         "artifact.verification",
-        "artifact.experiment",
-        "artifact.story"
+        "artifact.experiment"
       ],
       "version": 1
     },

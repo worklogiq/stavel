@@ -22,6 +22,8 @@ stavel --help
 
 This makes Stavel available across repositories. Teams that want to pin a version can install it as a project dev dependency and invoke that project's installed runtime. Use [repository setup](#initialize-the-actual-repository) or [standalone skill setup](skill-installation.guide.md) to install the skill for your agent.
 
+For PowerShell command resolution, denied shims or a project pinned to older Node, [choose a separate tool runtime](skill-installation.guide.md#choose-a-tool-runtime-on-windows).
+
 ## Build the checkout
 
 In the Stavel checkout:
@@ -32,7 +34,7 @@ npm run build
 node dist/stavel.cli.cjs --help
 ~~~
 
-The published 0.4.0 CLI bundles Markdown processing. The checkout builds from the pinned @worklogiq/mdcomposer 0.1.1-platform.1 archive in tools/vendor. No sibling checkout or separate mdcomposer installation is required. If the archive is missing or fails integrity checks, restore the matching tracked file and lockfile from the same trusted revision. Switching to a registry dependency awaits [separate qualification](https://github.com/worklogiq/stavel/issues/13). Contributor tests and checks belong in [CONTRIBUTING](../../CONTRIBUTING.md).
+Stavel bundles Markdown processing. Building this checkout uses npm ci with the exact public development dependency `@worklogiq/mdcomposer@0.2.0`. No sibling checkout, vendor archive or separate runtime installation is needed. On an integrity failure, check the trusted lockfile and registry artifact before rebuilding. See [CONTRIBUTING](../../CONTRIBUTING.md) for source checks.
 
 Run the built command from another repository by using its full path:
 

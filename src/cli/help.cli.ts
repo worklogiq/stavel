@@ -52,7 +52,7 @@ export async function runHelpCommand(
   } else {
     const records = effectiveHelp({ sourceRoot: values['source-root'] });
     const start = help.indexOf('Agent workflows (');
-    const end = help.indexOf('Stories can enter');
+    const end = help.indexOf('External stories remain');
     const modes =
       'Agent workflows (through the skill; these are not CLI execution subcommands):\n' +
       records.modes

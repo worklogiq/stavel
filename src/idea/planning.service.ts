@@ -10,6 +10,7 @@ import {
   canonicalPath,
   contained,
   digest,
+  jsonText,
   fileBytes,
   fileHash,
   posix,
@@ -31,6 +32,7 @@ import type {
 } from './idea.types.js';
 import { existingRequest } from './idempotency.service.js';
 import { fingerprint, fold, inferredTitle, optionalText, slug } from './identity.service.js';
+import { validateReport } from '../work/defect.service.js';
 import { policy } from './policy.service.js';
 import { render } from './rendering.service.js';
 
@@ -39,6 +41,19 @@ import { render } from './rendering.service.js';
  * The capture request itself supplies the narrow write authority.
  */
 export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult {
+  return planNativeCapture(options);
+}
+
+/** Only used by the checked issue importer. A move or classification change cannot mint a second work ID. */
+export function planImportedCapture(
+  options: IdeaCaptureOptions,
+  identity: string,
+): IdeaCaptureResult {
+  if (!/^[a-f0-9]{64}$/.test(identity) || options.requestId !== 'import-' + identity)
+    throw new Refused('invalid import request identity');
+  return planNativeCapture(options, 'import-' + identity);
+}
+function planNativeCapture(options: IdeaCaptureOptions, importStem?: string): IdeaCaptureResult {
   const root = targetRoot(options.root),
     base = { root, questions: [] as IdeaQuestion[] };
   const distribution = locateDistribution(options.sourceRoot);
@@ -66,7 +81,9 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     if (fileHash(root, name) !== hash)
       throw new Refused(`idea configuration changed since resolution: ${name}`);
   const kind = options.captureKind ?? 'idea';
-  if (kind !== 'idea' && kind !== 'task') throw new Refused('unknown capture kind');
+  if (kind !== 'idea' && kind !== 'task' && kind !== 'defect')
+    throw new Refused('unknown capture kind');
+  if (kind === 'defect') validateReport(options.text, options.source, options.defect);
   if (
     kind === 'task' &&
     (!optionalText(options.outcome, 'task outcome') ||
@@ -226,10 +243,13 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     walkFiles(root, selectedPolicy.sharedRoot ?? selectedOwner.path).map(fold),
   );
   const existingIds = new Set(report.items.map((entry) => fold(entry.item.id)));
-  const suffix = requestId
-    ? digest(requestId).slice(0, 12)
-    : crypto.randomUUID().replace(/-/g, '').slice(0, 12);
-  const stem = `${kind}-${slug(title)}-${suffix}`;
+  const suffix = requestId ? digest(requestId).slice(0, 32) : crypto.randomUUID().replace(/-/g, '');
+  const budget =
+    255 - Buffer.byteLength(documentFilename(kind + '--' + suffix + '-10000', 'recon', naming));
+  if (budget < 1) throw new Refused('insufficient path budget for capture identity');
+  const stem =
+    importStem ??
+    `${kind}-${slug(title).slice(0, Math.min(28, budget)).replace(/-+$/, '')}-${suffix}`;
   let id = stem,
     recordPath = `${captureDirectory}/${documentFilename(id, 'recon', naming)}`;
   for (
@@ -239,6 +259,8 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     fileHash(root, recordPath) !== null;
     collision++
   ) {
+    if (importStem)
+      throw new Refused('stable import identity already in use; compare existing work');
     if (collision > 10000) throw new Refused('could not allocate a collision-free idea identity');
     id = `${stem}-${collision}`;
     recordPath = `${captureDirectory}/${documentFilename(id, 'recon', naming)}`;
@@ -266,11 +288,16 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     capabilityId: capability.id,
     ownerId: selectedOwner.id,
     ...(requestId ? { requestId } : {}),
-    ...(kind === 'task' ? { outcome: options.outcome, acceptance: options.acceptance } : {}),
+    ...(kind === 'defect'
+      ? { details: options.defect }
+      : kind === 'task'
+        ? { outcome: options.outcome, acceptance: options.acceptance }
+        : {}),
   };
   const capture: CaptureIdentity = {
     schemaVersion: 1,
     fingerprint: intent,
+    payloadSha256: digest(jsonText(payload)),
     ownerId: selectedOwner.id,
     source,
     capturedAt,
@@ -285,16 +312,20 @@ export function planIdeaCapture(options: IdeaCaptureOptions): IdeaCaptureResult 
     workType: kind,
     status: 'planned',
     phase: kind === 'task' ? 'planning' : 'exploration',
-    mode: kind.toUpperCase(),
+    mode: kind === 'defect' ? 'EXPLORE' : kind.toUpperCase(),
     implementationStatus: 'not-started',
     record: recordReference,
-    ...(kind === 'idea'
-      ? { sourceIdea: recordReference }
-      : { outcome: options.outcome, acceptance: options.acceptance }),
+    ...(kind === 'defect'
+      ? { details: options.defect }
+      : kind === 'idea'
+        ? { sourceIdea: recordReference }
+        : { outcome: options.outcome, acceptance: options.acceptance }),
     nextAction:
-      kind === 'task'
-        ? 'Review the outcome and acceptance, then select authorized execution.'
-        : 'Explore this idea when selected; no design or implementation is approved by capture.',
+      kind === 'defect'
+        ? 'Triage the reported mismatch. Investigation is not yet authorized.'
+        : kind === 'task'
+          ? 'Review the outcome and acceptance, then select authorized execution.'
+          : 'Explore this idea when selected; no design or implementation is approved by capture.',
     blockers: [],
     history: [],
     capture,

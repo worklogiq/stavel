@@ -79,13 +79,14 @@ test('explicit review pins are checked without mutating caller records; external
       }),
     /explicit task exception/,
   );
-  assert.equal(
-    preparePacketSources({
-      root: f.root,
-      designs: ['design.md'],
-      versioned: true,
-      review: { kind: 'task-exception', source: 'user:scoped-review-exception' },
-    }).review.sha256,
-    undefined,
+  assert.throws(
+    () =>
+      preparePacketSources({
+        root: f.root,
+        designs: ['design.md'],
+        versioned: true,
+        review: { kind: 'task-exception', source: 'user:scoped-review-exception' },
+      }),
+    /task exception requires explicit permission/,
   );
 });

@@ -56,6 +56,7 @@ function fixture(t: test.TestContext) {
     'skills/stavel/agents/openai.yaml': 'display_name: Original fixture\n',
     'docs/reference.guide.md': '# Original reference\n',
     'dist/stavel.cli.cjs': 'console.log("original matching runtime");\n',
+    'dist/stavel.runtime.cjs': '// bundled runtime fixture\n',
     'dist/mdcomposer.cli.cjs': 'console.log("original Markdown runtime");\n',
     'dist/THIRD-PARTY-NOTICES.txt': 'Fixture bundled notices\n',
   }))
@@ -177,6 +178,7 @@ test('saved hosts receive complete versioned bundles without repository changes'
     write(f.sourceRoot, 'skills/stavel/agents/openai.yaml', 'display_name: Updated fixture\n');
     write(f.sourceRoot, 'docs/reference.guide.md', '# Updated reference\n');
     write(f.sourceRoot, 'dist/stavel.cli.cjs', 'console.log("updated matching runtime");\n');
+    write(f.sourceRoot, 'dist/stavel.runtime.cjs', 'updated modern runtime');
     write(f.sourceRoot, 'dist/mdcomposer.cli.cjs', 'console.log("updated Markdown runtime");\n');
     const updated = json(f, ['update']);
     assert.equal(updated.state, 'complete');
@@ -194,6 +196,7 @@ test('saved hosts receive complete versioned bundles without repository changes'
       ['agents/openai.yaml', 'display_name: Updated fixture\n'],
       ['assets/framework/docs/reference.guide.md', '# Updated reference\n'],
       ['scripts/stavel.cli.cjs', 'console.log("updated matching runtime");\n'],
+      ['scripts/stavel.runtime.cjs', 'updated modern runtime'],
       ['scripts/mdcomposer.cli.cjs', 'console.log("updated Markdown runtime");\n'],
     ])
       assert.equal(fs.readFileSync(path.join(destination, name), 'utf8'), expected);

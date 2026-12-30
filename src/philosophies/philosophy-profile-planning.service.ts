@@ -29,7 +29,7 @@ export function preflightPhilosophyProfiles(options: PhilosophyProfilePreflightO
       if (
         prior &&
         comparePhilosophyVersions(profile.version, prior.version) < 0 &&
-        !options.allowDowngrade
+        options.allowDowngrade !== true
       )
         throw new Refused(
           'philosophy profile downgrade requires explicit allowDowngrade selection',

@@ -9,12 +9,16 @@ export interface Parsed {
 }
 
 export interface CliIo {
+  issueExportHost?: import('../issue-tracking/issue-export.types.js').IssueExportHost;
+  issueReadHost?: import('../issue-tracking/issue-exchange.types.js').IssueReadHost;
   out?: (text: string) => void;
   error?: (text: string) => void;
   ask?: (prompt: string) => Promise<string>;
 }
 
 export interface CliCommandContext {
+  issueExportHost?: CliIo['issueExportHost'];
+  issueReadHost?: CliIo['issueReadHost'];
   parsed: Parsed;
   values: Parsed['values'];
   flags: Parsed['flags'];

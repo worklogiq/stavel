@@ -2,7 +2,7 @@
   "product": "stavel",
   "schemaVersion": 2,
   "version": "0.4.0",
-  "defaultProfile": "default@3",
+  "defaultProfile": "default@4",
   "entrypoints": {
     "index": "docs/internal/index.md",
     "constitution": "docs/internal/process/development-constitution.policy.md",
@@ -33,6 +33,21 @@
           "ownership": "managed",
           "selection": "legacy",
           "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
+    },
+    {
+      "source": "config/changes.catalog.json",
+      "target": "config/changes.catalog.json",
+      "role": "configuration",
+      "id": "config-changes.catalog.json",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "config/changes.catalog.json",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
         }
       ]
     },
@@ -1460,28 +1475,6 @@
       ]
     },
     {
-      "source": "docs/internal/templates/design/story.template.md",
-      "target": "docs/internal/templates/design/story.template.md",
-      "role": "repository-template",
-      "id": "docs-internal-templates-design-story.template.md",
-      "deliveries": [
-        {
-          "destination": "skill",
-          "path": "docs/internal/templates/design/story.template.md",
-          "ownership": "distribution",
-          "selection": "core",
-          "purpose": "Complete offline Stavel guidance, templates and tooling."
-        },
-        {
-          "destination": "repository",
-          "path": "docs/internal/templates/design/story.template.md",
-          "ownership": "seed",
-          "selection": "on-demand",
-          "purpose": "Optional repository-customizable specialized template."
-        }
-      ]
-    },
-    {
       "source": "docs/internal/templates/design/test-plan.template.md",
       "target": "docs/internal/templates/design/test-plan.template.md",
       "role": "template",
@@ -1742,6 +1735,21 @@
           "ownership": "managed",
           "selection": "legacy",
           "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
+    },
+    {
+      "source": "docs/public/pr-review.contract.md",
+      "target": "docs/public/pr-review.contract.md",
+      "role": "documentation",
+      "id": "docs-public-pr-review.contract.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/public/pr-review.contract.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
         }
       ]
     },
@@ -2253,6 +2261,28 @@
       ]
     },
     {
+      "source": "docs/internal/templates/execution/defect.template.md",
+      "target": "docs/internal/templates/execution/defect.template.md",
+      "role": "repository-template",
+      "id": "docs-internal-templates-execution-defect.template.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/templates/execution/defect.template.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/templates/execution/defect.template.md",
+          "ownership": "seed",
+          "selection": "core",
+          "purpose": "Editable capture for a reported mismatch before investigation."
+        }
+      ]
+    },
+    {
       "source": "docs/internal/templates/execution/task.template.md",
       "target": "docs/internal/templates/execution/task.template.md",
       "role": "repository-template",
@@ -2290,6 +2320,28 @@
         {
           "destination": "repository",
           "path": "docs/internal/process/prompts/philosophy.prompt.md",
+          "ownership": "managed",
+          "selection": "legacy",
+          "purpose": "Compatibility footprint for explicitly selected legacy adopters."
+        }
+      ]
+    },
+    {
+      "source": "docs/internal/process/prompts/defect.prompt.md",
+      "target": "docs/internal/process/prompts/defect.prompt.md",
+      "role": "framework",
+      "id": "docs-internal-process-prompts-defect.prompt.md",
+      "deliveries": [
+        {
+          "destination": "skill",
+          "path": "docs/internal/process/prompts/defect.prompt.md",
+          "ownership": "distribution",
+          "selection": "core",
+          "purpose": "Complete offline Stavel guidance, templates and tooling."
+        },
+        {
+          "destination": "repository",
+          "path": "docs/internal/process/prompts/defect.prompt.md",
           "ownership": "managed",
           "selection": "legacy",
           "purpose": "Compatibility footprint for explicitly selected legacy adopters."

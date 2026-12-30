@@ -17,6 +17,8 @@ import {
 import type { Inspection } from '../framework.types.js';
 import { inspectTestLayout } from '../testing/testing.service.js';
 
+import type { DiscoveryCandidate } from '../artifact/capability.types.js';
+import { discoverCapabilities, capabilityCandidate } from './capability-discovery.service.js';
 import { loadManifest } from './manifest.service.js';
 import { discoverDefaultBranch } from './default-branch.service.js';
 
@@ -33,6 +35,7 @@ export function inspectRepository(options: InspectRepositoryOptions): Repository
   options.onProgress?.({ phase: 'inventory', files: 0 });
   const names = repositoryFiles(root);
   options.onProgress?.({ phase: 'inventory', files: names.length });
+  const candidates: DiscoveryCandidate[] = [];
   const files = names.map((name, index) => {
     if (index % 100 === 0) options.onProgress?.({ phase: 'hashing', files: index, path: name });
     const bytes = fileBytes(root, name);
@@ -40,7 +43,10 @@ export function inspectRepository(options: InspectRepositoryOptions): Repository
       throw new Refused(
         `scan input disappeared before reading: ${name}; retry inspection against a stable working tree`,
       );
-    return { path: name, hash: digest(bytes), size: bytes.length };
+    const file = { path: name, hash: digest(bytes), size: bytes.length };
+    const candidate = capabilityCandidate(file, bytes, configuration.config.documentation);
+    if (candidate) candidates.push(candidate);
+    return file;
   });
   options.onProgress?.({ phase: 'hashing', files: files.length });
   const languages = new Set<string>();
@@ -165,6 +171,7 @@ export function inspectRepository(options: InspectRepositoryOptions): Repository
     gitHistory,
     testLayout,
     configuration,
+    capabilities: discoverCapabilities(configuration, files, candidates, options.scope),
     notes: [
       'Observed code and history are evidence, not acceptance. ' +
         'No target code, Git mutations, or network operations were executed.',

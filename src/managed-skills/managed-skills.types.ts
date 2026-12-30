@@ -4,6 +4,20 @@ export type ManagedSkillHost = 'codex' | 'claude-code';
 
 export type ManagedSkillScope = 'user' | 'project';
 
+/** An embedding host supplies the observer through its trusted session API.
+ * Never deserialize this capability from a repository, argument or receipt. */
+export interface ManagedSkillSession {
+  id: string;
+  observe(host: ManagedSkillHost): {
+    sessionId: string;
+    host: ManagedSkillHost;
+    scope: ManagedSkillScope;
+    absoluteDestination: string;
+    entrypointSha256: string;
+    fingerprint: string;
+  } | null;
+}
+
 export interface ManagedSkillsOptions {
   sourceRoot?: string;
   userHome?: string;
@@ -50,6 +64,16 @@ export interface ManagedSkillInstallation {
   receipt: ManagedSkillReceipt | null;
   findings: string[];
   additions: string[];
+  installedFingerprint: string | null;
+  integrity: 'intact' | 'changed' | 'unknown';
+  freshness: 'current' | 'different-content' | 'unknown';
+  active: 'current' | 'stale' | 'unknown';
+  loaded: ReturnType<ManagedSkillSession['observe']>;
+  differences: {
+    missing: string[];
+    modified: string[];
+    additional: string[];
+  };
   discovery: 'unverified';
   invocation: 'unverified';
 }
@@ -62,6 +86,8 @@ export interface ManagedSkillsInspection {
   sourceFingerprint: string;
   hosts: ManagedSkillHost[];
   inputRequired: boolean;
+  executing: ReturnType<typeof import('../distribution/identity.service.js').executingRuntime>;
+  reference: ReturnType<typeof import('../distribution/identity.service.js').exportIdentity>;
   choicesPath: string;
   choices: ManagedSkillChoices | null;
   installations: ManagedSkillInstallation[];

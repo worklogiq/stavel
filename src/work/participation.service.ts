@@ -7,8 +7,9 @@ import { readWork } from './reader.service.js';
 export function nativeParticipation(root: string, config: FrameworkConfig): boolean {
   const work = config.workflow?.work as Record<string, unknown> | undefined;
   const selected = work?.participation;
+  if (selected === 'disabled') return false;
   if (selected !== undefined && !['native', 'on-demand'].includes(String(selected)))
-    throw new Refused('workflow.work.participation must be native or on-demand');
+    throw new Refused('workflow.work.participation must be native, on-demand or disabled');
   const options = workOptionsForConfiguration(root, config),
     route = options.registryFile!;
   // Existing stores remain selected, including malformed stores that must be diagnosed.

@@ -90,6 +90,7 @@ export function finalizePlan(context: PlanningContext, profileVersion: string): 
   }
 
   const plan: MigrationPlan = {
+    authoringVersion: 2,
     product: 'stavel',
     schemaVersion: context.philosophySourceInventories ? 3 : 2,
     id: '',
@@ -100,7 +101,7 @@ export function finalizePlan(context: PlanningContext, profileVersion: string): 
     track,
     projectName: options.name,
     alignment: options.answers.alignment,
-    decisions,
+    decisions: context.bootstrap ? { ...decisions, bootstrap: context.bootstrap } : decisions,
     inputs,
     ...(context.philosophySourceInventories
       ? { sourceInventories: context.philosophySourceInventories }

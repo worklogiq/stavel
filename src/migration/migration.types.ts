@@ -9,7 +9,12 @@ export type Journal = MigrationJournal & {
   snapshotSha256?: string;
 };
 
-export type MigrationRecoveryOptions = { root: string; journal: string };
+export type MigrationRecoveryOptions = {
+  root: string;
+  journal: string;
+  approvedIssueImport?: string;
+  approvedChangeReview?: string;
+};
 
 export type MigrationRecoveryContext = {
   plan: MigrationPlan;

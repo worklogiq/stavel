@@ -13,12 +13,16 @@ export function humanInspection(report: ManagedSkillsInspection): string {
     `Source: Stavel ${line(report.frameworkVersion)} at ${line(report.sourceRoot)}`,
     `Source fingerprint: ${report.sourceFingerprint}`,
   ];
+  output.push(`Source kind ${report.reference.kind}, provenance ${report.reference.provenance}`);
   if (report.inputRequired)
     output.push(
       'Host selection is required. Use --agent codex,claude-code to select one or both hosts.',
     );
   for (const item of report.installations) {
     output.push(`${item.host}: ${item.state} — ${line(item.absoluteDestination)}`);
+    output.push(
+      `  Disk ${item.integrity}, reference ${item.freshness}, loaded session ${item.active}`,
+    );
     if (item.receipt)
       output.push(
         `  Installed: Stavel ${line(item.receipt.frameworkVersion)}; ` +

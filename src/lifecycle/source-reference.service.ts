@@ -119,6 +119,17 @@ function git(root: string, args: string[]): Buffer | null {
   return result.status === 0 ? result.stdout : null;
 }
 
+export function sourceBlob(
+  root: string,
+  reference: Extract<SourceReference, { kind: 'git' }>,
+  read = git,
+): Buffer | null {
+  const blob = read(root, ['rev-parse', `${reference.commit}:${reference.path}`]);
+  return blob?.toString('utf8').trim() === reference.blob
+    ? read(root, ['cat-file', 'blob', reference.blob])
+    : null;
+}
+
 export function readSourceReference(
   root: string,
   reference: SourceReference,
@@ -137,11 +148,7 @@ export function readSourceReference(
     bytes = document ? evidenceSection(document, reference.section) : null;
   } else if (reference.kind === 'object') bytes = read(reference.object);
   else if (reference.kind === 'git') {
-    const blob = git(root, ['rev-parse', `${reference.commit}:${reference.path}`]);
-    bytes =
-      blob?.toString('utf8').trim() === reference.blob
-        ? git(root, ['cat-file', 'blob', reference.blob])
-        : null;
+    bytes = sourceBlob(root, reference);
     if (!bytes && reference.fallback) bytes = read(reference.fallback);
   } else bytes = read(reference.path);
   if (!bytes)

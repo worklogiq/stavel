@@ -13,7 +13,8 @@ export interface IdeaCaptureOptions {
   ownerId?: string;
   contextPath?: string;
   now?: string;
-  captureKind?: 'idea' | 'task';
+  captureKind?: 'idea' | 'task' | 'defect';
+  defect?: DefectDetails;
   outcome?: string;
   acceptance?: string[];
 }
@@ -44,7 +45,31 @@ export interface IdeaPolicy {
   statusFiles: Record<string, string>;
 }
 
+export type DefectDetails = {
+  version: 1;
+  observed: string | null;
+  expected: string | null;
+  reproduction?: string | null;
+  affectedVersions?: string[] | null;
+  impact?: string | null;
+  severity?: string | null;
+  component?: string | null;
+  workaround?: string | null;
+  evidence?: string[];
+};
+export type DefectCaptureOptions = Omit<
+  IdeaCaptureOptions,
+  'captureKind' | 'title' | 'text' | 'outcome' | 'acceptance' | 'defect'
+> & {
+  summary: string;
+  source: string;
+  observed: string | null;
+  expected: string | null;
+  details?: Omit<DefectDetails, 'version' | 'observed' | 'expected'>;
+};
+
 export interface IdeaPayload {
+  details?: DefectDetails;
   schemaVersion: 1;
   id: string;
   title: string;
@@ -61,6 +86,7 @@ export interface IdeaPayload {
 export interface CaptureIdentity {
   schemaVersion: 1;
   fingerprint: string;
+  payloadSha256?: string;
   ownerId: string;
   source: string;
   capturedAt: string;

@@ -1,3 +1,6 @@
+import { contextDecisions } from '../configuration/context-decisions.service.js';
+import { presetStatus } from '../configuration/preset.service.js';
+import { resolvePhilosophies } from '../philosophies/concept-resolution.service.js';
 import { suggestArtifactOwners } from '../artifact/artifact-ownership.service.js';
 import { checkRepository } from '../checking/checking.service.js';
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
@@ -37,6 +40,47 @@ export async function diagnoseRepository(
       guardBundlePath: options.guardBundlePath,
     });
     Object.assign(inputs, initialization.inputs);
+    const policy = resolved.config.workflow?.context;
+    const preset = presetStatus(root, policy, options.scope);
+    if (preset && !preset.effective)
+      findings.push({
+        id: 'pending-enforcement',
+        state: 'review-required',
+        severity: 'warning',
+        message: preset.activated
+          ? 'Activated preset degraded. Requalify before relying on enforcement.'
+          : 'Preset configured. Activation blocked pending independent qualification.',
+        evidence: preset.gaps.map((g) => g.control),
+      });
+    try {
+      const scope = options.scope ?? 'repository';
+      const selection = { root, scope, sourceRoot: options.sourceRoot };
+      const alignment = contextDecisions(
+        inspectRepository(selection),
+        scope,
+        resolvePhilosophies(selection).surfaces,
+        distribution.root,
+        policy?.use === 'checks-only',
+      );
+      const gaps = [...alignment.unresolved, ...alignment.unknown];
+      findings.push({
+        id: 'configuration-alignment',
+        state: gaps.length ? 'review-required' : 'passed',
+        severity: gaps.length ? 'warning' : 'info',
+        message: gaps.length
+          ? 'Review affected questions with config status'
+          : 'Applicable required answers supported',
+        evidence: gaps,
+      });
+    } catch {
+      findings.push({
+        id: 'configuration-alignment',
+        state: 'unavailable',
+        severity: 'warning',
+        message: 'Review configuration inputs before alignment',
+        evidence: [],
+      });
+    }
     const guards = initialization.guards;
     if (guards) {
       findings.push({

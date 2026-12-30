@@ -19,6 +19,7 @@ acceptance: "user:2026-11-25:framework-v02-implementation"
 - [experiment](experiment.template.md)
 - [recon](recon.template.md)
 - [idea capture](idea.template.md): a small recon record registered as planned work
+- [Defect capture](defect.template.md) records observed and expected behavior while preserving uncertainty.
 - [task capture](task.template.md): an actionable outcome and acceptance with registered identity
 - [IDEA issue](idea-issue.template.md) and [TASK issue](task-issue.template.md): editable optional external drafts
 - [verification](verification.template.md)

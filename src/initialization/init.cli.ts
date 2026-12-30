@@ -15,7 +15,7 @@ import type { InitCliRequest } from './init-cli.types.js';
 import { help } from './init-help.defaults.js';
 import { retainedPlan, selectedHosts, validateRetainedSelection } from './init-options.cli.js';
 import { finish } from './init-rendering.cli.js';
-import { planInitOrchestration } from './orchestration-planning.service.js';
+import { composeInitOrchestration } from './orchestration-planning.service.js';
 import { initializationReadiness } from './readiness.service.js';
 
 /** Command decisions only; the coordinator owns checked cross-domain effects. */
@@ -44,6 +44,7 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
         'skill-scope',
         'scope',
         'with',
+        'profile',
       ].includes(name)
     )
       throw new Refused(`init does not support --${name}`);
@@ -58,6 +59,7 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
         'reset-session',
         'upgrade-baseline',
         'save-selection',
+        'worklogiq-defaults',
       ].includes(flag)
     )
       throw new Refused(`init does not support --${flag}`);
@@ -77,6 +79,12 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
     validateRetainedSelection(plan, request);
     return finish(plan, request);
   }
+  if (
+    (values.profile || flags.has('worklogiq-defaults')) &&
+    !flags.has('preview') &&
+    !flags.has('dry-run')
+  )
+    throw new Refused('Preview the preset first, then use the retained init envelope');
   const scope = discoverScope({ target: values.target });
   let root = scope.root;
   if (scope.state === 'ambiguous') {
@@ -188,6 +196,8 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
     frameworkPath: values['framework-path'],
     configurationHome: values['configuration-home'] as 'root' | 'directory' | undefined,
     upgradeBaseline: flags.has('upgrade-baseline'),
+    profile: values.profile,
+    worklogiqDefaults: flags.has('worklogiq-defaults'),
     philosophyPack: values.with ? readPhilosophyRequest(values.with) : undefined,
     ...(values.instruction
       ? { alignment: { confirmed: true, instruction: values.instruction } }
@@ -218,7 +228,7 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
   }
   const repositoryPlan =
     prepared.plan && (request.reviewRepositoryPlan?.(prepared.plan) ?? prepared.plan);
-  const result = planInitOrchestration({
+  const result = composeInitOrchestration({
     root: root!,
     sourceRoot: values['source-root'],
     repositoryPlan,
@@ -236,7 +246,7 @@ export async function runInitCli(request: InitCliRequest): Promise<number> {
     out(jsonText(result));
     return result.state === 'input-required' ? 2 : 1;
   }
-  return finish(result.plan, request);
+  return finish(result.plan, request, prepared.preset);
 }
 
 export type { InitCliRequest } from './init-cli.types.js';

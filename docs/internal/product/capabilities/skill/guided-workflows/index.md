@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-30
+updated: 2026-12-26
 -->
 
 Guided workflows owns conversational setup/customization and agent lifecycle behavior within the skill capability. The sibling CLI capability owns its command features and service contracts; shared configuration and distribution topics live under contracts. The [capability status file](../skill.status.json), indexed by the pointer-only [work registry](../../../../work-index.json), owns current work state, phase and next action.
@@ -15,6 +15,11 @@ Guided workflows owns conversational setup/customization and agent lifecycle beh
 | --- | --- |
 | [Requirements](./guided-workflows.requirements.md) | Observable outcomes and accepted intent |
 | [Design](./guided-workflows.design.md) | Shared engine, state and representative flows |
+| [Work context](work-context.design.md) | [Original approval](engineering-foundation-approval.decision.md) and [consolidated approval](consolidated-foundation.decision.md) |
+| [Optional PR review and owned guard coverage](work-context.design.md#optional-pr-review-and-owned-guard-coverage) | [Corrective PLAN](optional-pr-review.execution-plan.md) and [CLI contract](../../../../../public/pr-review.contract.md) |
+| [TASK completion amendment](../../cli/work-management/task-completion.design.md) | [Corrective PLAN](task-completion.execution-plan.md) and [qualification](task-completion.verification.md) |
+| [Engineering foundation PLAN](execution/engineering-foundation/engineering-foundation.execution-plan.md) | [Slice tracker](execution/engineering-foundation/engineering-foundation.macro-execution.md) and original audit coverage preserved on hold |
+| [Consolidated PLAN](consolidated-foundation.execution-plan.md) | [Selection precursor](successor-selection.execution-plan.md), [selected execution tracker](execution/engineering-foundation-successor/engineering-foundation-successor.macro-execution.md), [first-adopter evidence](first-adopter.verification.md), [integrated qualification](integrated-qualification.verification.md) and [historical reconciliation](historical-reconciliation.verification.md) |
 | [Delivery workflows](./delivery-workflows.design.md) | EXPLORE, EXPERIMENT, DESIGN, PLAN, EXECUTE/STRICT, VIBE and REVIEW |
 | [Decision register](./guided-workflows.decision.md) | Selected behavior and amendment sources |
 | [Test plan](./guided-workflows.test-plan.md) | Behavioral, failure/recovery, packaging and agent acceptance |

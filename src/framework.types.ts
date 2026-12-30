@@ -33,6 +33,7 @@ export interface TestLayoutEvidence {
   separate: string[];
   unclassified: string[];
 }
+/** @deprecated Retained to read historical policy. */
 export interface StoryConfig {
   generation: 'ask-when-relevant' | 'ask' | 'always' | 'never';
   template: string;
@@ -55,7 +56,16 @@ export interface FrameworkConfig {
   testing?: TestingConfig;
   philosophies?: import('./philosophies/philosophy-packs.types.js').PhilosophyConfiguration;
   [key: string]: unknown;
-  workflow?: { stories?: StoryConfig; [key: string]: unknown };
+  workflow?: {
+    releaseHints?: boolean;
+    /** @deprecated Historical configuration only. */
+    /** @deprecated Historical selection only. */
+    stories?: StoryConfig;
+    context?: import('./configuration/context-policy.service.js').ContextPolicy;
+    issueTracking?: import('./configuration/issue-policy.types.js').IssuePolicy;
+    associations?: import('./issue-tracking/associations.types.js').AssociationPolicy;
+    [key: string]: unknown;
+  };
 }
 export interface Asset {
   id?: string;
@@ -112,6 +122,7 @@ export interface AnswersDocument {
   lifecycleMappings?: Record<string, string>;
   ownership?: Record<string, string>;
   acceptanceRecords?: Record<string, string>;
+  revisionDates?: Record<string, string>;
   history?: Array<{ topic: string; observation: string; sources: string[]; status?: string }>;
 }
 export interface RepositoryFile {
@@ -169,8 +180,11 @@ export interface SourceInventory {
   files: string[];
 }
 export interface MigrationPlan {
+  successorSelection?: import('./lifecycle/successor.types.js').SuccessorSelection;
   product: 'stavel';
-  schemaVersion: 2 | 3 | 4;
+  schemaVersion: 2 | 3 | 4 | 5 | 6;
+  /** Older saved previews are readable for journal recovery only when authoring documents. */
+  authoringVersion?: 2;
   id: string;
   root: string;
   frameworkVersion: string;
@@ -219,6 +233,8 @@ export interface CreatePlanOptions {
   philosophyPack?: import('./philosophies/philosophy-planning.types.js').PhilosophyAdoptionRequest;
 }
 export interface CheckResult {
+  context?: import('./inspection/engineering-context.types.js').EngineeringContext;
+  packet?: import('./lifecycle/packet-diagnostics.types.js').PacketDiagnostics;
   ok: boolean;
   diagnostics: Diagnostic[];
   notes: string[];

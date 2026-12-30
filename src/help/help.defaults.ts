@@ -13,6 +13,12 @@ export const commands: Array<[string, string, string[], string]> = [
     'stavel init --agent codex --preview',
   ],
   [
+    'defect',
+    'Preserve a reported mismatch without starting work. Use null for unknown observed or expected behavior.',
+    [],
+    'stavel defect --input defect.json --preview',
+  ],
+  [
     'task',
     'Capture actionable outcomes/acceptance or promote one existing ' +
       'idea without duplicating identity.',
@@ -20,10 +26,44 @@ export const commands: Array<[string, string, string[], string]> = [
     'stavel task --input task.json --preview',
   ],
   [
+    'changes',
+    'Discover changes, review selected decisions and preview adoption. Owner actions remain separate.',
+    ['explain', 'history', 'review', 'adopt'],
+    'stavel changes --view all --json',
+  ],
+  [
+    'review',
+    'Review the full PR diff. Use --requested for a request and --input - to replay local findings.',
+    ['status', 'pr', 'close'],
+    'stavel review pr --base main --requested --json',
+  ],
+  [
+    'capabilities',
+    'Inspect available capabilities and effective status.',
+    ['list', 'inspect'],
+    'stavel capabilities list --status',
+  ],
+  [
+    'context',
+    'Inspect engineering intent, governing guidance, roles, work, evidence and stage readiness without writes.',
+    [],
+    'stavel context --stage design --json',
+  ],
+  [
     'tracking',
-    'Prepare optional external issue drafts or hash-checked metadata ' +
-      'references; preparation never contacts a provider.',
-    ['prepare', 'references', 'reconcile'],
+    'Compare and import issues or review a designated writer operation through a qualified host.',
+    [
+      'discover',
+      'compare',
+      'import',
+      'export',
+      'reserve',
+      'prepare',
+      'apply',
+      'recover',
+      'references',
+      'reconcile',
+    ],
     'stavel tracking prepare --input issue.json',
   ],
   [
@@ -50,14 +90,14 @@ export const commands: Array<[string, string, string[], string]> = [
   [
     'config',
     'Explain effective repository configuration and provenance.',
-    ['explain'],
+    ['explain', 'status', 'edit'],
     'stavel config explain',
   ],
   [
     'philosophies',
-    'Inspect or preview explicit local pack adoption/update; --apply and recovery mutate through checked journals. ' +
+    'Resolve governing intent and applicable concepts or preview checked pack adoption. ' +
       'Status verifies local pinned integrity offline, without upstream queries.',
-    ['inspect', 'adopt', 'update', 'status', 'resume', 'rollback'],
+    ['resolve', 'list', 'inspect', 'adopt', 'update', 'status', 'resume', 'rollback'],
     'stavel philosophies inspect --source-root ./pack --json',
   ],
   [
@@ -69,26 +109,46 @@ export const commands: Array<[string, string, string[], string]> = [
   ],
   [
     'work',
-    'Read and manage the selected native work backend and canonical records.',
-    ['list', 'create', 'update', 'archive', 'migrate', 'apply', 'recover'],
+    'Read all records or filter work list with --input, --limit and --cursor. Manage the selected work backend.',
+    [
+      'list',
+      'review',
+      'legacy-inventory',
+      'legacy-preview',
+      'legacy-interpret',
+      'associations',
+      'associate',
+      'create',
+      'update',
+      'archive',
+      'migrate',
+      'apply',
+      'recover',
+    ],
     'stavel work list',
   ],
   [
     'artifacts',
-    'Inspect portable artifact definitions or preview aligned owner-aware documents.',
+    'List selectable artifacts and invocation templates. Preview owner requirements before rendering.',
     ['list', 'plan'],
     'stavel artifacts list',
   ],
   [
     'packet',
     'Prepare/read delivery packets, update records, verify closure and ' +
-      'archive or checkpoint them.',
-    ['plan', 'migrate', 'read', 'update', 'close', 'archive', 'vibe'],
+      'archive, checkpoint or supersede reviewed pending work.',
+    ['plan', 'migrate', 'read', 'update', 'close', 'archive', 'vibe', 'supersede'],
     'stavel packet plan --input packet-input.json',
   ],
   [
+    'navigation',
+    'Preview audience-aware indexes and rendered links. Use check --navigation for diagnostics.',
+    [],
+    'stavel navigation --target . --dry-run',
+  ],
+  [
     'inspect',
-    'Read repository evidence without running application code.',
+    'Read repository evidence, capability declarations and ownership gaps without running application code.',
     [],
     'stavel inspect --target .',
   ],
@@ -160,6 +220,12 @@ export const commands: Array<[string, string, string[], string]> = [
 
 export const modes: Array<[string, string, string, string[]]> = [
   [
+    'defect',
+    'DEFECT',
+    'Register reported defects and verify closure independently.',
+    ['A concrete mismatch and source. Preserve uncertainty and evidence.'],
+  ],
+  [
     'task',
     'TASK',
     'Capture actionable outcomes and acceptance with stable registered identity.',
@@ -204,11 +270,8 @@ export const modes: Array<[string, string, string, string[]]> = [
   [
     'plan',
     'PLAN',
-    'Turn a selected design into coherent execution slices and optional stories.',
-    [
-      'Selected design/review policy; ask about story outputs unless ' +
-        'already answered or configured.',
-    ],
+    'Turn a selected design into coherent execution slices.',
+    ['Use the selected design and review policy as configured.'],
   ],
   [
     'execute',

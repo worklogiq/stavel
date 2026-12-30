@@ -9,11 +9,16 @@ import {
   contained,
   fileBytes,
   fileHash,
+  jsonText,
+  walkFiles,
   relativeName,
   targetRoot,
 } from '../filesystem/filesystem.service.js';
 import { documentFilename } from '../naming/naming.service.js';
-import { composeWorkUpdate } from '../work/composition.service.js';
+import { planDigest } from '../planning/plan-digest.service.js';
+import { plain } from '../work/work.schema.js';
+import { archived, selectIdentity } from '../work/query.service.js';
+import { composeTransition } from '../work/composition.service.js';
 import { workOptionsForConfiguration } from '../work/configuration.service.js';
 import { readWork } from '../work/reader.service.js';
 import type { TaskPromotionOptions } from './task.types.js';
@@ -30,9 +35,12 @@ export function planTaskPromotion(options: TaskPromotionOptions) {
   ) {
     throw new Refused('task promotion requires outcome, acceptance criteria and actual source');
   }
+  if (fileBytes(root, '.stavel/runtime/writer.lock'))
+    throw new Refused('finish explicit journal recovery before retrying task promotion');
   const distribution = locateDistribution(options.sourceRoot);
   const resolution = resolveRepositoryConfiguration({
     root,
+    scope: options.scope,
     packagedBaseline: distribution.config,
     packagedDefinitions: packagedConfigurationDefinitions(distribution),
   });
@@ -40,12 +48,54 @@ export function planTaskPromotion(options: TaskPromotionOptions) {
   const report = readWork(work);
   if (report.state !== 'ready')
     throw new Refused(`task promotion needs valid work: ${report.issues.join('; ')}`);
-  const entry = report.items.find(
-    (value) => value.capabilityId === options.capabilityId && value.item.id === options.itemId,
-  );
+  const entry = selectIdentity(report, options.itemId, options.capabilityId);
+  const promotion = {
+    schemaVersion: 1,
+    outcome: options.outcome,
+    acceptance: options.acceptance,
+    source: options.source,
+  };
+  if (entry?.item.workType === 'task' && entry.item.sourceIdea) {
+    const events =
+      entry.item.history?.filter(
+        (event) =>
+          plain(event) &&
+          plain(event.changes) &&
+          event.changes.workType === 'task' &&
+          event.changes.promotion,
+      ) ?? [];
+    const event = events[0];
+    if (
+      events.length !== 1 ||
+      !plain(event) ||
+      !plain(event.changes) ||
+      jsonText(event.changes.promotion) !== jsonText(promotion)
+    )
+      throw new Refused('unproven or changed promotion intent; use explicit TASK update');
+    const retry = mutationPlan({
+      root,
+      alignment: { confirmed: true, instruction: options.source },
+      changes: [],
+      inputs: {
+        ...resolution.inputs,
+        ...Object.fromEntries(report.sources.map((s) => [s.path, s.sha256])),
+      },
+      sourceInventories: report.sourceInventories,
+      sourceReferences: report.sourceReferences,
+      version: distribution.version,
+    });
+    retry.decisions.existingId = entry.item.id;
+    retry.id = planDigest(retry);
+    return retry;
+  }
   if (
     !entry ||
     entry.item.workType !== 'idea' ||
+    !plain(entry.item.capture) ||
+    archived(work, entry) ||
+    entry.item.packetFile ||
+    entry.item.packetSelection ||
+    entry.item.tracker ||
     ['completed', 'cancelled'].includes(entry.item.status)
   )
     throw new Refused('select an open existing idea for promotion');
@@ -57,7 +107,7 @@ export function planTaskPromotion(options: TaskPromotionOptions) {
   const original = fileBytes(root, originalPath);
   if (!original) throw new Refused('original idea is unavailable');
   const maintainer =
-    report.capabilities.find((value) => value.record.capabilityId === options.capabilityId)?.record
+    report.capabilities.find((value) => value.record.capabilityId === entry.capabilityId)?.record
       .owner ?? 'repository-maintainer';
   const naming =
     resolution.config.documentation?.naming ?? distribution.config.documentation?.naming;
@@ -65,14 +115,20 @@ export function planTaskPromotion(options: TaskPromotionOptions) {
   const tasks = resolution.config.documentation?.ownershipRoots as
     Record<string, string> | undefined;
   const taskPolicy = resolution.config.workflow?.tasks as { directory?: string } | undefined;
-  const ownerId =
-    (entry.item.capture as { ownerId?: string } | undefined)?.ownerId ?? options.capabilityId;
+  const ownerId = entry.item.capture.ownerId;
   const owner = resolution.owners.find((value) => value.id === ownerId);
+  if (!owner && !report.capabilities.some((e) => e.record.capabilityId === ownerId))
+    throw new Refused('promotion requires a resolved owner');
   const home = taskPolicy?.directory
     ? `${owner?.path ?? path.posix.dirname(entry.sourceFile)}/${relativeName(taskPolicy.directory)}`
     : (tasks?.tasks ?? `${resolution.config.documentation?.roots?.[0] ?? 'docs/internal'}/tasks`);
   const destination = `${relativeName(home)}/${documentFilename(entry.item.id, 'recon', naming)}`;
-  if (fileHash(root, destination) !== null)
+  if (
+    fileHash(root, destination) !== null ||
+    walkFiles(root, relativeName(home)).some(
+      (file) => file.normalize('NFC').toLowerCase() === destination.normalize('NFC').toLowerCase(),
+    )
+  )
     throw new Refused(
       `task promotion destination already exists; preserve it and resolve its owner: ${destination}`,
     );
@@ -98,7 +154,7 @@ export function planTaskPromotion(options: TaskPromotionOptions) {
     facts: {
       title: literal(entry.item.title),
       owner: literal(maintainer),
-      originalText: literal(`Promoted from ${originalPath}; original bytes retained.`),
+      originalText: literal(`Promoted from ${originalPath}; original capture retained.`),
       outcome: literal(options.outcome),
       acceptance: options.acceptance.map((value) => `- ${literal(value)}`).join('\n'),
       source: literal(options.source),
@@ -106,13 +162,14 @@ export function planTaskPromotion(options: TaskPromotionOptions) {
     },
     alignment: { confirmed: true, instruction: options.source },
   });
-  const composition = composeWorkUpdate(
+  const composition = composeTransition(
     work,
     {
-      capabilityId: options.capabilityId,
-      itemId: options.itemId,
+      capabilityId: entry.capabilityId,
+      itemId: entry.item.id,
       changes: {
         workType: 'task',
+        promotion,
         mode: 'TASK',
         phase: 'planning',
         record: path.posix.relative(path.posix.dirname(entry.sourceFile), destination),
@@ -123,7 +180,11 @@ export function planTaskPromotion(options: TaskPromotionOptions) {
       },
     },
     { [destination]: rendered.content },
+    true,
   );
+  for (const source of report.sources)
+    if (composition.inputs[source.path] !== source.sha256)
+      throw new Refused('work authority changed during promotion: ' + source.path);
   return mutationPlan({
     root,
     alignment: { confirmed: true, instruction: options.source },

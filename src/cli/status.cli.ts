@@ -7,14 +7,15 @@ import { workOptionsForConfiguration } from '../work/configuration.service.js';
 import { readWork } from '../work/reader.service.js';
 import { summarizeWork } from '../work/summary.service.js';
 import type { CliCommandContext } from './cli.types.js';
+import { releaseHint } from '../distribution/release-hint.service.js';
 import { humanStatus } from './rendering.cli.js';
 
 export async function runStatusCommand(
-  context: Pick<CliCommandContext, 'values' | 'flags' | 'sourceRoot' | 'out'>,
+  context: Pick<CliCommandContext, 'values' | 'flags' | 'sourceRoot' | 'out' | 'error'>,
 ): Promise<number> {
   const { values, flags, sourceRoot, out } = context;
   for (const flag of flags)
-    if (!['json', 'non-interactive', 'preview', 'dry-run'].includes(flag))
+    if (!['quiet', 'json', 'non-interactive', 'preview', 'dry-run'].includes(flag))
       throw new Refused(`status is read-only; --${flag} is not supported`);
   for (const name of Object.keys(values))
     if (!['target', 'source-root', 'scope', 'registry'].includes(name))
@@ -66,5 +67,9 @@ export async function runStatusCommand(
         })
       : humanStatus(report, summary),
   );
+  if (summary && !flags.has('json')) {
+    const hint = releaseHint(scope.root!, { distribution, resolution, scope: values.scope, flags });
+    if (hint) context.error(hint);
+  }
   return summary ? 0 : 1;
 }

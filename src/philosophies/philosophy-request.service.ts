@@ -1,7 +1,34 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { assertNoLinks, Refused } from '../filesystem/filesystem.service.js';
-import type { PhilosophyAdoptionRequest } from './philosophy-planning.types.js';
+import type {
+  PhilosophyAdoptionRequest,
+  PhilosophyPackPlanningOptions,
+} from './philosophy-planning.types.js';
+
+/** Require explicit authorization at the shared JSON and programmatic planning boundaries. */
+export function requirePhilosophyAlignment(
+  options: Pick<PhilosophyPackPlanningOptions, 'alignment' | 'allowDowngrade' | 'profilesOnly'>,
+) {
+  const { alignment } = options;
+  if (
+    !alignment ||
+    typeof alignment !== 'object' ||
+    Array.isArray(alignment) ||
+    !Object.hasOwn(alignment, 'confirmed') ||
+    alignment.confirmed !== true ||
+    !Object.hasOwn(alignment, 'instruction') ||
+    typeof alignment.instruction !== 'string' ||
+    !alignment.instruction.trim()
+  )
+    throw new Refused('philosophy planning requires actual alignment');
+  for (const key of ['profilesOnly', 'allowDowngrade'] as const)
+    if (
+      options[key] !== undefined &&
+      (!Object.hasOwn(options, key) || typeof options[key] !== 'boolean')
+    )
+      throw new Refused(key + ' must be an explicit boolean');
+}
 
 /** One bounded request reader for standalone adoption and compound initialization. */
 export function readPhilosophyRequest(filename: string): PhilosophyAdoptionRequest {
@@ -25,6 +52,11 @@ export function readPhilosophyRequest(filename: string): PhilosophyAdoptionReque
     if (
       ![
         'packRoot',
+        'only',
+        'selectionProfile',
+        'omissions',
+        'renames',
+        'kindMappings',
         'source',
         'selections',
         'profiles',
@@ -35,5 +67,6 @@ export function readPhilosophyRequest(filename: string): PhilosophyAdoptionReque
       ].includes(key)
     )
       throw new Refused(`unsupported philosophy input field: ${key}`);
+  requirePhilosophyAlignment(input);
   return input;
 }

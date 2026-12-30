@@ -6,7 +6,7 @@ kind: story
 state: draft
 audience: internal
 owner: "cli"
-updated: 2026-12-09
+updated: 2026-12-28
 externalIssues: [{"provider":"github","id":"13","url":"https://github.com/worklogiq/stavel/issues/13","relationship":"tracks"}]
 -->
 
@@ -16,7 +16,7 @@ Replace temporary development dependency inputs with a verified published packag
 
 ## Existing context and governing requirements
 
-The package currently uses a vetted temporary development input. The actual published artifact must qualify before changing dependency acquisition.
+The capture used a temporary development input. Replacing it required independent verification of the actual public artifact.
 
 [Governing repository design or policy](../../contracts/distribution/dependency-snapshots.contract.md). [Native Stavel work task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246](../../../tasks/task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246.recon.md).
 
@@ -26,17 +26,19 @@ The package currently uses a vetted temporary development input. The actual publ
 - [ ] Verify fresh install, composition behavior, executable and portable skill parity; preserve the bundled runtime closure.
 - [ ] Retire obsolete archives only when replacement, retention needs and recovery are verified.
 
-## Dependencies and next action
+## Dependency disposition
 
-Blocked on actual qualified mdcomposer npm publication and coordinated with the active configuration cutover.
-
-Next action is to review the cited authority and inventory actual inputs before selecting a design or implementation.
+At capture, publication blocked adoption during the configuration cutover.
+On 2026-12-28 the maintainer authorized replacement. The [qualification record](../../contracts/distribution/published-mdcomposer.verification.md)
+ties the public registry artifact to the qualified bytes. The checkout now selects
+the exact development dependency `@worklogiq/mdcomposer@0.2.0`. Historical
+archives stay available for replay. The native TASK owns review and disposition.
 
 ## Non-goals and lifecycle
 
 No package publication, dependency changes, obsolete artifact removal or interruption of the active cutover during capture.
 
-This task is planned and unstarted. Open architecture choices remain subject to review.
+Local adoption leaves publishing, configuration activation and downstream changes outside scope.
 
 ## Related backlog owners
 

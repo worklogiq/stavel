@@ -1,4 +1,5 @@
-import { extractMarkdownLinks, parseMetadata, planCompose } from '@worklogiq/mdcomposer';
+import { resolveDocumentMetadata } from '../markdown/document-metadata.service.js';
+import { extractMarkdownLinks, planCompose } from '@worklogiq/mdcomposer';
 import fs from 'node:fs';
 import path from 'node:path';
 import { docFiles } from './document-context.service.js';
@@ -14,7 +15,11 @@ export const statesRule: RuleModule = {
   check(context, options) {
     const states = context.config.documentation?.states ?? defaultStates;
     return docFiles(context, options).flatMap((file) => {
-      const { data } = parseMetadata(fs.readFileSync(file, 'utf8'));
+      const { data } = resolveDocumentMetadata(
+        fs.readFileSync(file, 'utf8'),
+        posix(path.relative(context.root, file)),
+        context.config.documentation,
+      );
       if (data.state === undefined || (typeof data.state === 'string' && data.state.includes('{{')))
         return [];
       if (typeof data.state !== 'string')
@@ -47,7 +52,12 @@ export const audienceRule: RuleModule = {
   check(context, options) {
     const result: PolicyDiagnostic[] = [];
     const audienceFor = (file: string): string => {
-      const audience = parseMetadata(fs.readFileSync(file, 'utf8')).data.audience ?? 'internal';
+      const audience =
+        resolveDocumentMetadata(
+          fs.readFileSync(file, 'utf8'),
+          posix(path.relative(context.root, file)),
+          context.config.documentation,
+        ).data.audience ?? 'internal';
       return typeof audience === 'string' ? audience : 'invalid non-scalar audience';
     };
     for (const file of docFiles(context, options)) {
@@ -131,7 +141,11 @@ export const archiveRule: RuleModule = {
     for (const file of docFiles(context, options)) {
       const content = fs.readFileSync(file, 'utf8');
       const relative = posix(path.relative(context.root, file));
-      const metadata = parseMetadata(content).data;
+      const metadata = resolveDocumentMetadata(
+        content,
+        relative,
+        context.config.documentation,
+      ).data;
       const state = metadata.state;
       if (inside(archiveRoot, file)) {
         if (state && !allowed.includes(String(state)))
@@ -143,7 +157,7 @@ export const archiveRule: RuleModule = {
               options,
             ),
           );
-        const audience = String(parseMetadata(content).data.audience ?? 'internal');
+        const audience = String(metadata.audience ?? 'internal');
         if (!(archive?.allowedAudiences ?? ['internal']).includes(audience))
           result.push(
             diagnostic(

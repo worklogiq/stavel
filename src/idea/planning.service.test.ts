@@ -211,7 +211,9 @@ test('a work route cannot replace configuration authority, including case aliase
     const before = snapshot(root);
     assert.throws(
       () => captureIdea({ root, text: 'Configuration is not work authority.' }),
-      /configuration authority|destination already exists/,
+      statusFile.startsWith('.') && !fs.existsSync(path.join(root, '.STAVEL-CONFIG'))
+        ? /work destination is excluded from repository discovery: \.STAVEL-CONFIG\/TAXONOMY\.CONFIG\.JSON;/
+        : /configuration authority|destination already exists/,
     );
     assert.deepEqual(snapshot(root), before);
   }

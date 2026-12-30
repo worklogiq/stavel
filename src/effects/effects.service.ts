@@ -1,3 +1,5 @@
+import { writesExtendedDecisions } from '../migration/review-migration.service.js';
+
 import { locateDistribution } from '../distribution/distribution.service.js';
 import {
   Refused,
@@ -49,7 +51,11 @@ export function bindPlanInputs(
 
 export function mutationPlan(options: MutationPlanOptions): MigrationPlan {
   const root = targetRoot(options.root);
-  if (!options.alignment?.confirmed || !options.alignment.instruction?.trim())
+  if (
+    options.alignment?.confirmed !== true ||
+    typeof options.alignment.instruction !== 'string' ||
+    !options.alignment.instruction.trim()
+  )
     throw new Refused('mutation preview requires actual alignment');
   validateDestinations(options.changes.map((change) => change.path));
   preflightSourceInventories(root, options.sourceInventories);
@@ -75,8 +81,15 @@ export function mutationPlan(options: MutationPlanOptions): MigrationPlan {
     });
   }
   const plan: MigrationPlan = {
+    authoringVersion: 2,
     product: 'stavel',
-    schemaVersion: options.sourceReferences ? 4 : options.sourceInventories ? 3 : 2,
+    schemaVersion: operations.some(writesExtendedDecisions)
+      ? 6
+      : options.sourceReferences
+        ? 4
+        : options.sourceInventories
+          ? 3
+          : 2,
     id: '',
     root,
     frameworkVersion: options.version ?? locateDistribution().version,

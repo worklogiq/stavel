@@ -6,7 +6,7 @@ kind: guide
 state: active
 audience: public
 owner: repository-maintainer
-updated: 2026-12-02
+updated: 2026-12-28
 -->
 
 The [agent mode index](../internal/process/prompts/index.md) and [lifecycle](../internal/process/development-lifecycle.policy.md) define the workflow. Modes guide the agent; they are not feature-execution CLI subcommands. The CLI plan command prepares adoption/migration, whereas the agent PLAN workflow produces delivery slices.
@@ -30,7 +30,7 @@ Invoke the skill as `/stavel` in Claude Code, or `$stavel` / a selected `@stavel
 | DESIGN | Record intended behavior, boundaries, mechanisms and unresolved choices. |
 | PLAN | Create coherent slices, dependencies and checks from the selected design, with optional local stories. |
 | EXECUTE | Implement ready authorized slices using STRICT MODE, verify and record actual results. |
-| REVIEW | Assess evidence and reconcile closure/handoff. CLOSE describes that outcome. |
+| REVIEW | Assess actual work. A passing requested TASK review includes completion unless read-only. |
 
 TASK and PHILOSOPHY are available agent workflows, matched case-insensitively. TASK also has a deterministic CLI capture/promotion interface; PHILOSOPHY remains agent guidance. Small changes may combine activities in one short record; a mode label never grants implementation, Git, issue-tracker or publication authority. VIBE combines applicable activities while retaining contemporaneous decisions and evidence.
 
@@ -67,12 +67,20 @@ To promote an existing idea, use stavel task promote --input promotion.json to r
 
 Ask for PHILOSOPHY followed by the principle to change. The [PHILOSOPHY prompt](../internal/process/prompts/philosophy.prompt.md) guides amendments to existing owners, relevant indexes, application-specific profile choices and portable export membership. Review actual document changes and checks; the mode does not implicitly authorize code changes.
 
+## Finish a native TASK
+
+Ask “Review this TASK” to compare each acceptance criterion and applicable philosophy with actual results. A pass marks it done right away. If a check failed or an important requirement is unverified, the agent explains the gap and leaves the TASK open. Ask for a read-only review to leave the record unchanged either way.
+
+Ask “Mark this TASK done” or run `stavel work complete --id TASK_ID` to finish locally without another prompt. Failed, skipped and unknown checks remain visible. A dependent task still needs real prerequisites. Neither route closes a remote issue.
+
+For inspection use `stavel work review --id TASK_ID`. For scripts, previews and retries see [native TASK completion](framework-cli.contract.md#native-task-completion).
+
 ## Optional external tracking
 
 The agent asks about external tracking on the first IDEA/TASK use unless an existing policy answers it. Missing policy leaves that choice unresolved and causes no external effects; an explicit disabled policy settles it. Shell idea/task capture stays local and does not contact a provider. The separate [issue tracking workflow](../internal/dev/issue-tracking.guide.md) prepares a reviewable draft, uses editable templates, and requires explicit scoped creation authority through a host-provided transport. Provider credentials stay outside repository documents. External issue references use their own metadata field; the local work tracker retains its repository-path meaning.
 
 ## Plan and execute with evidence
 
-Ask the agent to use DESIGN/PLAN/EXECUTE for the selected scope. PLAN asks whether to generate local story documents unless an applicable answer or always/never policy already exists. A story output does not create an external tracker issue. The editable repository template and exact behavior are described in the [story guide](../internal/dev/story-workflow.guide.md).
+Ask the agent to use DESIGN/PLAN/EXECUTE for the selected scope. Reuse supplied stories and keep original historical evidence as described in the [story guide](../internal/dev/story-workflow.guide.md).
 
-Use supported packet/work operations for source state changes and actual checks/review to close work. A packet reader's local dependency eligibility is not proof of semantic readiness, selected product choices, integrated prerequisites or external authority. Preserve open decisions and contrary evidence; do not infer completion from file presence, inactivity or checkboxes.
+Use supported packet and work operations for source state changes. Verify actual acceptance before closing a packet. A packet reader's local dependency eligibility is not proof of semantic readiness, selected product choices, integrated prerequisites or external authority. Preserve open decisions and contrary evidence; do not infer completion from file presence, inactivity or checkboxes.

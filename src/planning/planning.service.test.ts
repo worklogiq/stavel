@@ -12,16 +12,17 @@ import { configurationForAnswers } from './configuration.mapper.js';
 import { createPlan } from './planning.service.js';
 
 const sourceRoot = process.cwd();
-const templateName = 'docs/internal/templates/design/story.template.md';
+const templateName = 'docs/internal/templates/design/design.template.md',
+  retired = 'docs/internal/templates/design/story.template.md';
 const fixture = () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-stories-'));
   const root = path.join(directory, 'target');
   const answers: AnswersDocument = {
     configuration: {
       schemaVersion: 1,
-      documentation: { selectedTemplates: [templateName] },
+      documentation: { selectedTemplates: [templateName, retired] },
       workflow: {
-        stories: { generation: 'ask', template: templateName },
+        stories: { generation: 'ask', template: retired },
         gitProtection: { enabled: false },
       },
     },
@@ -137,7 +138,7 @@ test('mapped taxonomy and selected optional tooling require their concrete confi
   assert.deepEqual(result.rules!['file-length'], { enabled: true, maxLines: 300 });
 });
 
-test('init dry-run creates no files; explicit selection seeds an editable story template and ask policy', () => {
+test('init dry-run creates no files; explicit selection seeds only an editable design template and preserves old policy', () => {
   const f = fixture();
   const input = path.join(f.directory, 'answers.json');
   const record = structuredClone(f.answers);
@@ -199,10 +200,12 @@ test('init dry-run creates no files; explicit selection seeds an editable story 
   invoke('preview');
   assert.equal(fs.existsSync(f.root), false);
   invoke('apply');
-  assert.ok(fs.readFileSync(path.join(f.root, templateName), 'utf8').includes('## Acceptance'));
+  assert.ok(
+    fs.readFileSync(path.join(f.root, templateName), 'utf8').includes('## Contract and context'),
+  );
   assert.deepEqual(
     JSON.parse(fs.readFileSync(path.join(f.root, 'stavel.config.json'), 'utf8')).workflow.stories,
-    { generation: 'ask', template: templateName },
+    { generation: 'ask', template: retired },
   );
   assert.equal(
     Object.hasOwn(
@@ -215,16 +218,22 @@ test('init dry-run creates no files; explicit selection seeds an editable story 
 });
 
 test('always and never suppress the PLAN question without suppressing template bootstrap', () => {
-  for (const generation of ['always', 'never']) {
+  for (const generation of ['always', 'never', 'ask', 'ask-when-relevant'] as const) {
     const f = fixture();
-    f.answers.answers['workflow.stories.generation'] = generation;
+    f.answers.configuration!.workflow!.stories!.generation = generation;
+    assert.equal(
+      getQuestions({ root: f.root, sourceRoot, answers: f.answers }).unresolved.includes(
+        'workflow.stories.generation',
+      ),
+      false,
+    );
     applyPlan(plan(f));
     assert.equal(
       JSON.parse(fs.readFileSync(path.join(f.root, 'stavel.config.json'), 'utf8')).workflow.stories
         .generation,
       generation,
     );
-    assert.equal(fs.existsSync(path.join(f.root, templateName)), true);
+    assert.equal(fs.existsSync(path.join(f.root, retired)), false);
   }
 });
 
@@ -254,14 +263,14 @@ test('repeated init retains template edits byte-for-byte and a stale template pl
   );
 });
 
-test('configured existing template overrides the default and validates outside the template directory', async () => {
+test('custom historical bytes remain untouched and missing historical template is never reseeded', async () => {
   const f = fixture();
   fs.mkdirSync(path.join(f.root, 'team'), { recursive: true });
   const custom =
     fs.readFileSync(path.join(sourceRoot, templateName), 'utf8') +
     '\n## Local story extension\nTeam-specific content.\n';
   fs.writeFileSync(path.join(f.root, 'team/story.template.md'), custom);
-  f.answers.answers['workflow.stories.template'] = 'team\\story.template.md';
+  f.answers.configuration!.workflow!.stories!.template = 'team/story.template.md';
   applyPlan(plan(f));
   assert.equal(
     JSON.parse(fs.readFileSync(path.join(f.root, 'stavel.config.json'), 'utf8')).workflow.stories
@@ -273,41 +282,42 @@ test('configured existing template overrides the default and validates outside t
   const result = await checkRepository({ root: f.root, sourceRoot });
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
   fs.unlinkSync(path.join(f.root, 'team/story.template.md'));
-  assert.ok(
-    (await checkRepository({ root: f.root, sourceRoot })).diagnostics.some(
-      (item) => item.ruleId === 'story-template',
+  const missing = await checkRepository({ root: f.root, sourceRoot });
+  assert.equal(missing.ok, true);
+  assert(
+    missing.diagnostics.some(
+      (d) =>
+        d.ruleId === 'historical-story-template' &&
+        d.path === 'team/story.template.md' &&
+        d.severity === 'warning',
     ),
   );
-  fs.writeFileSync(
-    path.join(f.root, 'team/story.template.md'),
-    custom.replace('kind: template', 'kind: story'),
-  );
-  assert.ok(
-    (await checkRepository({ root: f.root, sourceRoot })).diagnostics.some(
-      (item) => item.ruleId === 'story-template',
-    ),
-  );
+  applyPlan(plan(f));
+  assert.equal(fs.existsSync(path.join(f.root, 'team/story.template.md')), false);
 });
-
-test('default template reference follows mapped framework home and chosen document naming', () => {
+test('mapped framework home excludes story seed', () => {
   const f = fixture();
   f.answers.answers['documentation.naming.style'] = 'camelCase';
   applyPlan(plan(f, 'engineering/stavel'));
-  const settings = JSON.parse(fs.readFileSync(path.join(f.root, 'stavel.config.json'), 'utf8'))
-    .workflow.stories;
-  assert.equal(settings.template, 'engineering/stavel/templates/design/story.md');
-  assert.equal(fs.existsSync(path.join(f.root, settings.template)), true);
+  assert.equal(
+    fs.existsSync(path.join(f.root, 'engineering/stavel/templates/design/story.md')),
+    false,
+  );
+  assert.equal(
+    fs.existsSync(path.join(f.root, 'engineering/stavel/templates/design/design.md')),
+    true,
+  );
 });
 
-test('invalid policy, missing custom template and unsafe template paths refuse without target writes', () => {
-  for (const value of ['../escape.md', 'missing.template.md']) {
+test('invalid policy, malformed and unsafe template paths refuse without target writes', () => {
+  for (const value of ['../escape.md', 'wrong.txt']) {
     const f = fixture();
-    f.answers.answers['workflow.stories.template'] = value;
+    f.answers.configuration!.workflow!.stories!.template = value;
     assert.throws(() => plan(f));
     assert.equal(fs.existsSync(f.root), false);
   }
   const f = fixture();
-  f.answers.answers['workflow.stories.generation'] = 'invented';
+  Object.assign(f.answers.configuration!.workflow!.stories!, { generation: 'invented' });
   assert.throws(() => plan(f));
   assert.equal(fs.existsSync(f.root), false);
 });
@@ -328,6 +338,15 @@ test('accepted profile story settings survive default selections; init does not 
     getQuestions({ root: f.root, sourceRoot, answers: f.answers }).resolved[
       'workflow.stories.generation'
     ],
-    'profile-default',
+    undefined,
   );
+});
+
+test('retired answer IDs are diagnosed before adoption instead of silently losing intent', () => {
+  for (const id of ['workflow.stories.generation', 'workflow.stories.template']) {
+    const f = fixture();
+    f.answers.answers[id] = id.endsWith('template') ? 'team/story.md' : 'always';
+    assert.throws(() => plan(f), /retired/);
+    assert.equal(fs.existsSync(f.root), false);
+  }
 });

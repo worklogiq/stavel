@@ -6,12 +6,38 @@ kind: test-plan
 state: draft
 audience: internal
 owner: repository-maintainer
-updated: 2026-12-01
+updated: 2026-12-28
 -->
 
 ## Contract and evidence boundary
 
 The owner requires tests for every service. This matrix inventories all twelve current .service.ts modules and their identifiable existing evidence. It is an audit of obligations, not a measured coverage percentage or a claim that every planned case passed. Existing suites are src/index.test.ts, package.test.ts and src/rules/policy.service.test.ts.
+
+## Native TASK completion
+
+The [approved amendment](work-management/task-completion.design.md) replaces the
+[original foundation trials](../../contracts/framework/foundation-qualification.test-plan.md)
+for local TASK completion. Preserve earlier protected fixtures as historical observations.
+Keep non-TASK protection, PR, defect retest and activation checks independent.
+
+- Exercise the shared transition via CLI, public API, both stores and packet-backed work.
+  Compare no-write inspection with one-step completion. Require actual current evidence
+  for a reviewed pass and actual direction for a user-requested finish. Refuse ambiguous
+  ownership, bare status edits, contradictory review data and stale writes.
+- With A verified, exercise B with required failure rows, contradictory result/state,
+  mixed strings and aggregate passes hiding failures. Keep C blocked across review,
+  explicit completion and historical rereads. Reopen and retest B. Check required,
+  optional and excluded results, unsupported forms, packet coordination and VIBE.
+- With A unfinished and B depending on A, finish B by request. Verify unchanged A,
+  unresolved dependency and check results on B, and no false readiness for C depending
+  on B. Repeat from a new process. Compare list, summary, review and stored history.
+- Check old records with unknown basis, duplicate requests, interruption, rollback,
+  reopening and stale retries. Require no grants, network or manual proof documents for
+  either local route. Ensure recovery never converts obsolete approvals into direction.
+- Compare help, structured output and actual use from source, offline installed package
+  and relocated skill. Observe passing, failed and read-only REVIEW, direct user direction
+  and implementation autonomy under ordinary, WorkLogiq and resumed VIBE workflows.
+  No step may imply external permissions or manufacture a passing check.
 
 ## Service inventory
 

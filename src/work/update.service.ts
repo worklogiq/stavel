@@ -1,7 +1,17 @@
+import { legacyProof } from './legacy-proof.service.js';
+import { workEvent } from './transition.service.js';
+import { guardReviewEffects } from '../lifecycle/review-effects.service.js';
+import { guardAssociationInput, guardOrdinaryMutation } from './selection-guards.service.js';
 import { Refused, fileHash, jsonText } from '../filesystem/filesystem.service.js';
 import { change, plan, timestamp } from './plan-envelope.service.js';
+import {
+  guardIdentity,
+  requireNewType,
+  validateWorkDependencies,
+} from './markdown-dependencies.service.js';
 import { readable } from './reader.service.js';
-import { ownerReference, validateReferences } from './references.service.js';
+import { verifyProjectedEntry } from './inventory.service.js';
+import { ownerReference } from './references.service.js';
 import { capability, identity, plain, validateItem } from './work.schema.js';
 import type {
   ProjectedWorkFiles,
@@ -13,15 +23,21 @@ import type {
 import { updateMarkdownWork } from './markdown-mutation.service.js';
 
 export function planWorkUpdate(options: WorkOptions, input: WorkUpdateInput): WorkPlan {
-  return updateWorkPlan(options, input);
+  guardAssociationInput(options, input.changes);
+  const value = updateWorkPlan(options, input);
+  guardReviewEffects(value.target, value.changes);
+  guardOrdinaryMutation(value.target, value.changes, value.registryFile);
+  return value;
 }
 
 export function updateWorkPlan(
   options: WorkOptions,
   input: WorkUpdateInput,
   projected?: ProjectedWorkFiles,
+  promotion = false,
 ): WorkPlan {
-  if (options.backend === 'markdown') return updateMarkdownWork(options, input, projected);
+  if (options.backend === 'markdown')
+    return updateMarkdownWork(options, input, projected, promotion);
   const report = readable(options);
   identity(input.itemId, 'itemId');
   const cap = report.capabilities.find((entry) => entry.record.capabilityId === input.capabilityId);
@@ -42,15 +58,19 @@ export function updateWorkPlan(
     record.items.some((item) => item.id.toLowerCase() === input.itemId.toLowerCase())
   )
     throw new Refused(`duplicate case-insensitive work item identity: ${input.itemId}`);
+  if (!existing && (input.completion !== undefined || input.review !== undefined))
+    throw new Refused('completion requires existing TASK');
   if (!existing && !input.add) throw new Refused(`unknown work item: ${input.itemId}`);
   const next = {
     ...(existing ?? { id: input.itemId, history: [] }),
     ...structuredClone(input.changes),
   } as WorkItem;
+  const event = existing ? workEvent(existing, input, next, report, cap.sourceFile) : {};
   validateItem(next, cap.sourceFile, options, 2);
-  validateReferences(report.target, cap.sourceFile, next, projected);
+  if (existing) guardIdentity(existing, input.changes, promotion);
+  else requireNewType(next, report);
   if (jsonText(next) === jsonText(existing)) return plan(options, 'update', report.sources, []);
-  if (next.status === 'completed' && existing?.status !== 'completed') {
+  if (next.workType !== 'task' && next.status === 'completed' && existing?.status !== 'completed') {
     if (!input.closureEvidence?.length)
       throw new Refused(
         'work completion requires explicit verified closure evidence; setting status is not verification',
@@ -66,22 +86,47 @@ export function updateWorkPlan(
         report.sources.push({ path: name, sha256: fileHash(report.target, name) });
     }
   }
+  const retained = legacyProof(report, next);
   const at = timestamp(options);
   next.history = [
     ...(existing?.history ?? []),
     {
       at,
       operation: existing ? 'update' : 'create',
-      changes: structuredClone(input.changes),
+      ...(next.workType === 'defect' && next.closureReferences
+        ? { closureReferences: next.closureReferences }
+        : {}),
+      changes: {
+        ...structuredClone(input.changes),
+        ...(input.completion ? { phase: 'closed' } : {}),
+      },
+      ...event,
       ...(input.closureEvidence
         ? { closureEvidence: [...input.closureEvidence], semanticAcceptance: 'caller-reviewed' }
         : {}),
     },
   ];
+  validateWorkDependencies({
+    ...report,
+    items: [
+      ...report.items.filter(
+        (e) => e.capabilityId !== input.capabilityId || e.item.id !== input.itemId,
+      ),
+      { capabilityId: input.capabilityId, sourceFile: cap.sourceFile, item: { ...next } },
+    ],
+  });
+  verifyProjectedEntry(
+    report,
+    { capabilityId: input.capabilityId, sourceFile: cap.sourceFile, item: next },
+    projected,
+  );
   record.items = existing
     ? record.items.map((item) => (item.id === input.itemId ? next : item))
     : [...record.items, next];
   record.updated = at;
   capability(record, cap.sourceFile, input.capabilityId, options);
-  return plan(options, 'update', report.sources, [change(report.target, cap.sourceFile, record)]);
+  return plan(options, 'update', report.sources, [
+    ...retained,
+    change(report.target, cap.sourceFile, record),
+  ]);
 }

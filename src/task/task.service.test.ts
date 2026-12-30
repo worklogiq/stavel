@@ -91,18 +91,16 @@ test('promotion preserves the original idea bytes, ID and source while creating 
   assert(report.items[0].item.record.includes('/tasks/'));
   assert(fs.readFileSync(path.join(options.root, idea.recordPath!)).equals(original));
   assert.equal(captureIdea(options).state, 'existing');
-  assert.throws(
-    () =>
-      planTaskPromotion({
-        root: options.root,
-        capabilityId: 'cli',
-        itemId: idea.id!,
-        outcome: options.outcome,
-        acceptance: options.acceptance,
-        source: 'user:test:promote',
-      }),
-    /open existing idea/,
-  );
+  const retry = planTaskPromotion({
+    root: options.root,
+    capabilityId: 'cli',
+    itemId: idea.id!,
+    outcome: options.outcome,
+    acceptance: options.acceptance,
+    source: 'user:test:promote',
+  });
+  assert.equal(retry.decisions.existingId, idea.id);
+  assert.equal(retry.operations.length, 0);
 });
 
 test('actual adopters reuse edited default IDEA and TASK templates under a relocated framework home', (t) => {

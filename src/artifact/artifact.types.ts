@@ -5,6 +5,7 @@ export interface ArtifactSection {
   id: string;
   title: string;
   guidance?: string;
+  aliases?: string[];
   required?: boolean;
   version?: number;
   [key: string]: unknown;
@@ -15,6 +16,7 @@ export interface ArtifactDefinition {
   family: string;
   title: string;
   kind: string;
+  kindAliases?: string[];
   template: string;
   surfaces: string[];
   requiredFacts: string[];
@@ -41,6 +43,7 @@ export interface ArtifactQuestion extends ConfigurationDefinition {
 }
 
 export interface ArtifactCatalog {
+  invocationTemplates?: Array<{ id: string; template: string; route: string }>;
   product: 'stavel';
   schemaVersion: 1;
   version: number;
@@ -49,12 +52,35 @@ export interface ArtifactCatalog {
   questions?: ArtifactQuestion[];
 }
 
-export interface ArtifactOwner {
-  id: string;
-  role: 'product' | 'capability' | 'feature' | 'contract-topic' | 'grouping';
-  path: string;
-  parent?: string;
-  canonical?: Record<string, string>;
+export type ArtifactOwner = import('../configuration/configuration.types.js').ConfigurationOwner;
+export type ArtifactObligationOptions = Omit<ArtifactPreviewOptions, 'facts' | 'alignment'>;
+export interface ArtifactObligation {
+  role: string;
+  applicability: 'triggered' | 'inapplicable' | 'unresolved' | 'conflicting';
+  reasons: string[];
+  route?: string;
+  sections: Array<{ id: string; heading?: string; covered: boolean; waiver?: string }>;
+  observation: import('./capability.types.js').RoleObservation;
+  subject: string;
+  review?: string;
+  quality: 'placeholder' | 'contradictory' | 'unverifiable' | 'substantiated';
+  disposition: 'draft' | 'accepted' | 'unresolved';
+  freshness: 'unknown' | 'current' | 'stale';
+  findings: string[];
+}
+export interface ArtifactObligations {
+  intentRef?: string;
+  historyDigest?: string;
+  inputs: Record<string, string | null>;
+  owners: Array<{
+    id: string;
+    surfaces: string[];
+    roles: ArtifactObligation[];
+    gaps: string[];
+    guidance: string[];
+  }>;
+  findings: string[];
+  digest: string;
 }
 
 export interface ArtifactOmission {
@@ -72,6 +98,7 @@ export interface ArtifactQueryOptions {
 }
 
 export interface ArtifactSelection {
+  requirements: Array<{ role: string; sections: string[] }>;
   artifacts: ArtifactDefinition[];
   sections: ArtifactSection[];
   omitted: ArtifactOmission[];
@@ -86,6 +113,10 @@ export interface ArtifactResolution {
 }
 
 export interface ArtifactPreviewOptions extends ArtifactQueryOptions {
+  proposedSurfaces?: string[];
+  changedPaths?: string[];
+  editorial?: boolean;
+  intentRef?: string;
   discoveryOnly?: boolean;
   root: string;
   config?: FrameworkConfig;
@@ -100,6 +131,7 @@ export interface ArtifactPreviewOptions extends ArtifactQueryOptions {
 }
 
 export interface ArtifactPreview {
+  obligations: ArtifactObligations;
   ready: boolean;
   unresolved: string[];
   suggestions: Array<{ surface: string; evidence: string[]; message: string }>;
@@ -133,6 +165,7 @@ export type ArtifactBaselineDefinitions = ArtifactDefinitions & {
 
 export type ArtifactTemplateSource = {
   text: string;
+  inline?: boolean;
   repositoryPath?: string;
   inputs: Record<string, string | null>;
 };

@@ -111,13 +111,14 @@ function runtimeFixture(root: string): void {
     'skills/stavel/SKILL.md',
     '---\nname: stavel\ndescription: Source ownership fixture\n---\n# Stavel\n',
   );
-  write(
-    root,
-    'dist/mdcomposer.cli.cjs',
-    '// Controlled source-selection fixture, not a runtime invocation.\n',
-  );
   write(root, 'dist/THIRD-PARTY-NOTICES.txt', 'Fixture notices\n');
-  for (const name of ['stavel.cli.cjs', 'index.cjs', 'index.js'])
+  for (const name of [
+    'stavel.cli.cjs',
+    'stavel.runtime.cjs',
+    'mdcomposer.cli.cjs',
+    'index.cjs',
+    'index.js',
+  ])
     fs.copyFileSync(path.resolve('dist', name), path.join(root, 'dist', name));
 }
 function snapshot(root: string): unknown {

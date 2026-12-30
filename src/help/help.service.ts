@@ -20,8 +20,9 @@ export function effectiveHelp(options: HelpOptions = {}): EffectiveHelp {
     modes: [],
     artifacts: [],
     notes: [
-      'CLI plan prepares adoption/migration operations. Agent PLAN ' +
-        'prepares delivery slices and selected stories.',
+      'Use --version, -v or --v alone. If a PowerShell shim is blocked, inspect command precedence ' +
+        'and policy. Select a permitted absolute Node executable and complete CLI entry.',
+      'CLI plan prepares adoption/migration operations. Agent PLAN ' + 'prepares delivery slices.',
       'Agent workflows are guidance; they are not CLI ' +
         'execute/design/strict subcommands or a universal host invocation ' +
         'syntax.',
@@ -117,6 +118,7 @@ export function effectiveHelp(options: HelpOptions = {}): EffectiveHelp {
   if (
     !fileBytes(distribution.root, `${skillSource}/SKILL.md`)?.toString('utf8').trim() ||
     !fileBytes(distribution.root, 'dist/stavel.cli.cjs') ||
+    !fileBytes(distribution.root, 'dist/stavel.runtime.cjs') ||
     !fileBytes(distribution.root, 'dist/mdcomposer.cli.cjs')
   ) {
     exportCommand.availability = 'unavailable';
@@ -128,6 +130,7 @@ export function effectiveHelp(options: HelpOptions = {}): EffectiveHelp {
   result.commands
     .find((command) => command.id === 'command.packet')!
     .examples.push(
+      'stavel packet read --diagnose --input packet.manifest.json',
       'stavel packet close --input ' +
         'docs/internal/product/capabilities/example/execution/change/packe' +
         't.manifest.json',
@@ -246,15 +249,15 @@ export function effectiveHelp(options: HelpOptions = {}): EffectiveHelp {
       'Displayed conventions are packaged baseline defaults, not ' +
         'resolved target settings. Repositories can override accepted ' +
         'conventions; use contextual help to explain actual choices.',
-      'PLAN offers story outputs when relevant under new defaults; explicit ' +
-        'legacy ask/always/never policies retain their meaning. Repository-owned ' +
-        'templates preserve local customization; template availability does not request generation.',
+      'External stories remain valid inputs. PLAN produces delivery slices.',
     );
-  else
+  else if (configuration.workflow?.stories)
     result.notes.push(
-      'Effective story output policy: ' +
-        (configuration.workflow?.stories?.generation ?? 'ask') +
-        '; task-specific user instructions remain controlling.',
+      'Native story generation is retired. Historical selection ' +
+        configuration.workflow.stories.generation +
+        (configuration.workflow.stories.generation === 'always'
+          ? ' requires a reviewed policy amendment before planning.'
+          : ' is retained for reference.'),
     );
   return result;
 }

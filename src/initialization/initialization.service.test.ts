@@ -414,6 +414,9 @@ test('partial init previews exact missing owned assets and preserves amendments 
 test('missing editable owner documents and templates remain explicit reconstruction gaps', () => {
   const root = rootFixture(),
     document = answers();
+  document.configuration!.documentation!.selectedTemplates = [
+    'docs/internal/templates/design/design.template.md',
+  ];
   document.configuration = {
     ...document.configuration,
     schemaVersion: 1,
@@ -430,7 +433,7 @@ test('missing editable owner documents and templates remain explicit reconstruct
   });
   const config = plannedRepositoryConfiguration(base, locateDistribution(sourceRoot).config);
   applyPlan(augmentInitializationPlan(base, { config, answers: document, sourceRoot }));
-  const template = config.workflow!.stories!.template;
+  const template = 'docs/internal/templates/design/design.md';
   fs.unlinkSync(path.join(root, template));
   fs.unlinkSync(path.join(root, 'docs/internal/product/product.md'));
   const readiness = initializationReadiness({ root, sourceRoot });

@@ -1,8 +1,14 @@
+import {
+  documentAudience,
+  requireAuthority,
+  resolveDocumentMetadata,
+} from '../markdown/document-metadata.service.js';
+import { editDocumentMetadata } from '../markdown/metadata-edit.service.js';
 import type { ArtifactTemplateContentOptions } from './artifact.types.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { extractMarkdownLinks } from '@worklogiq/mdcomposer';
+import { extractMarkdownLinks, headings as markdownHeadings } from '@worklogiq/mdcomposer';
 
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
@@ -28,39 +34,77 @@ import type {
   RenderedArtifactTemplate,
 } from './artifact.types.js';
 
+import { assertCurrentArtifact } from '../configuration/retired-story.service.js';
+export function effectiveKind(artifact: ArtifactDefinition, config: FrameworkConfig) {
+  assertCurrentArtifact(artifact.id, artifact);
+  const docs = config.documentation;
+  if (!docs?.kinds) return artifact.kind;
+  return (
+    [artifact.kind, ...(artifact.kindAliases ?? [])].find((k) =>
+      matchesDocumentKind(k, docs.kinds!, docs.naming?.typePatterns),
+    ) ?? artifact.kind
+  );
+}
+export function guardPublicLink(name: string, config: FrameworkConfig) {
+  if (documentAudience(name, config.documentation) !== 'public')
+    throw new Refused('public artifact references internal path ' + name);
+}
+
 function sectionOverrides(
   text: string,
   artifact: ArtifactDefinition,
   sections: ArtifactSection[],
   baselineSections: ArtifactSection[],
+  strict: boolean,
 ): string {
-  const headings = [...text.matchAll(/^## (.+)\r?$/gm)];
+  const headings = markdownHeadings(text)
+    .filter((h) => h.depth === 2)
+    .map((h) => ({
+      ...h,
+      title: text
+        .slice(h.start, h.end)
+        .replace(/^##\s*/, '')
+        .trim(),
+    }));
+  const matches = (s: ArtifactSection | undefined, title: string) =>
+    s?.title === title || s?.aliases?.includes(title);
+  if (strict)
+    for (const section of baselineSections) {
+      if (headings.filter((h) => matches(section, h.title)).length !== 1)
+        throw new Refused(
+          'catalog and distributed template disagree on ' +
+            section.id +
+            '; restore a matched release',
+        );
+    }
   let output = text;
   for (let index = headings.length - 1; index >= 0; index--) {
     const heading = headings[index];
-    const baseline = baselineSections.find((item) => item.title === heading[1]);
+    const baseline = baselineSections.find((item) => matches(item, heading.title));
     const section = sections.find(
       (item) =>
         artifact.sections.includes(item.id) &&
-        (item.title === heading[1] || item.id === baseline?.id),
+        (matches(item, heading.title) || item.id === baseline?.id),
     );
-    const end = index + 1 < headings.length ? headings[index + 1].index : text.length;
+    const end = index + 1 < headings.length ? headings[index + 1].start : text.length;
     if (baseline && !artifact.sections.includes(baseline.id))
-      output = output.slice(0, heading.index) + output.slice(end);
-    else if (section?.guidance !== undefined || (section && section.title !== heading[1])) {
+      output = output.slice(0, heading.start) + output.slice(end);
+    else if (section?.guidance !== undefined || (section && section.title !== heading.title)) {
       const body =
         section.guidance !== undefined
           ? `${section.guidance.trim()}\n\n`
-          : text.slice(heading.index! + heading[0].length, end).replace(/^\r?\n/, '');
+          : text.slice(heading.end, end).replace(/^\r?\n/, '');
       output =
-        output.slice(0, heading.index) + `## ${section.title}\n\n${body}` + output.slice(end);
+        output.slice(0, heading.start) + `## ${section.title}\n\n${body}` + output.slice(end);
     }
   }
   for (const id of artifact.sections) {
     const section = sections.find((item) => item.id === id)!;
     const baseline = baselineSections.find((item) => item.id === id);
     if (
-      !headings.some((heading) => heading[1] === section.title || heading[1] === baseline?.title) &&
+      !headings.some(
+        (heading) => matches(section, heading.title) || matches(baseline, heading.title),
+      ) &&
       (!baseline || section.guidance !== undefined)
     )
       output += `\n## ${section.title}\n\n${section.guidance ?? 'Record applicable facts and evidence.'}\n`;
@@ -79,6 +123,11 @@ export function artifactTemplateContent(options: ArtifactTemplateContentOptions)
         .find((item) => item.id === artifact.id)
         ?.sections.includes(section.id),
     ),
+    !options.template.repositoryPath &&
+      !options.template.inline &&
+      options.catalog.artifacts.some(
+        (a) => a.id === artifact.id && a.template === artifact.template,
+      ),
   );
   if (options.template.repositoryPath)
     content = rewriteMarkdownLinks(
@@ -100,7 +149,6 @@ export function artifactTemplateContent(options: ArtifactTemplateContentOptions)
     CAPABILITIES:
       'Link actual capability and shared-contract owners when selected. This renderer does not infer owner mappings.',
     SLICE: documentId,
-    STORY_ID: documentId,
     DECISION_ID: documentId,
     PHASE: 'draft',
     RECORD: options.alignment.instruction,
@@ -121,6 +169,28 @@ export function artifactTemplateContent(options: ArtifactTemplateContentOptions)
         .replace(/[-\s]/g, '_')
     ] = value;
   }
+  const audience =
+    artifact.id === 'artifact.public-docs'
+      ? 'public'
+      : documentAudience(options.destination, options.config.documentation);
+  try {
+    content = editDocumentMetadata(
+      content,
+      {
+        title: facts.title + ': ' + artifact.title,
+        owner: facts.owner,
+        kind: artifact.kind,
+        state: 'draft',
+        audience,
+        updated: new Date().toISOString().slice(0, 10),
+      },
+      options.config.documentation,
+      'render',
+    );
+  } catch (error) {
+    const label = artifact.id.replace(/^artifact\./, '').toUpperCase();
+    throw new Refused(label + ' template metadata is invalid: ' + (error as Error).message);
+  }
   content = content.replace(
     /\{\{([A-Z_]+)\}\}/g,
     (token, key: string) => replacements[key] ?? token,
@@ -130,38 +200,18 @@ export function artifactTemplateContent(options: ArtifactTemplateContentOptions)
     throw new Refused(
       `${artifact.id} has unanswered template fields: ${unresolvedTokens.join(', ')}`,
     );
-  const audience =
-    artifact.id === 'artifact.public-docs'
-      ? 'public'
-      : String(options.config.documentation?.defaultAudience ?? 'internal');
-  const metadata = (body: string): string => {
-    let result = body;
-    for (const [key, value] of Object.entries({
-      title: JSON.stringify(`${facts.title}: ${artifact.title}`),
-      owner: JSON.stringify(facts.owner),
-      kind: artifact.kind,
-      state: 'draft',
-      audience,
-      updated: new Date().toISOString().slice(0, 10),
-    })) {
-      const field = new RegExp(`^([ \\t]*${key}:[ \\t]*).*$`, 'm');
-      result = field.test(result)
-        ? result.replace(field, (_line, prefix: string) => `${prefix}${value}`)
-        : `${result.trimEnd()}\n${key}: ${value}\n`;
-    }
-    return result;
-  };
-  if (/<!-- mdcomposer:meta/.test(content))
-    content = content.replace(
-      /<!-- mdcomposer:meta([\s\S]*?)-->/,
-      (_block, body: string) => `<!-- mdcomposer:meta${metadata(body)}-->`,
-    );
-  else if (/^---\r?\n/.test(content))
-    content = content.replace(
-      /^---\r?\n([\s\S]*?)\r?\n---/,
-      (_block, body: string) => `---\n${metadata(body).trim()}\n---`,
-    );
-  else content = `<!-- mdcomposer:meta\n${metadata('').trim()}\n-->\n\n${content}`;
+  const rendered = resolveDocumentMetadata(
+    content,
+    options.destination,
+    options.config.documentation,
+  );
+  requireAuthority(rendered);
+  if (
+    rendered.data.state !== 'draft' ||
+    rendered.data.audience !== audience ||
+    rendered.data.owner !== facts.owner
+  )
+    throw new Refused('Rendered metadata changed during template substitution.');
   return (
     content
       .replace(/<!--\s*(?:Template output:|Repository-owned template:)[\s\S]*?-->/g, '')
@@ -179,6 +229,7 @@ export function renderArtifactTemplate(
     !options.alignment.instruction.trim()
   )
     throw new Refused('artifact rendering requires actual aligned decisions');
+  assertCurrentArtifact(options.artifactId);
   if (!options.facts || typeof options.facts !== 'object' || Array.isArray(options.facts))
     throw new Refused('artifact rendering requires explicit textual facts');
   const root = targetRoot(options.root),
@@ -204,6 +255,7 @@ export function renderArtifactTemplate(
     throw new Refused(`artifact definitions unresolved: ${selection.unresolved.join('; ')}`);
   const artifact = selection.artifacts.find((item) => item.id === options.artifactId);
   if (!artifact) throw new Refused(`unknown or omitted artifact: ${options.artifactId}`);
+  artifact.kind = effectiveKind(artifact, config);
   const knownKinds = config.documentation?.kinds;
   if (
     knownKinds &&
@@ -219,7 +271,7 @@ export function renderArtifactTemplate(
   if (options.templateContent !== undefined) {
     if (typeof options.templateContent !== 'string' || !options.templateContent.trim())
       throw new Refused('inline artifact template content must be nonempty Markdown');
-    template = { ...template, text: options.templateContent };
+    template = { ...template, text: options.templateContent, inline: true };
   }
   const content = artifactTemplateContent({
     template,
@@ -253,6 +305,7 @@ export function renderArtifactTemplate(
       : decoded.startsWith('/')
         ? path.posix.normalize(decoded.slice(1))
         : path.posix.normalize(path.posix.join(path.posix.dirname(destination), decoded));
+    if (artifact.id === 'artifact.public-docs') guardPublicLink(target, config);
     const absolute = contained(root, target);
     if (target !== destination && (!fs.existsSync(absolute) || fs.statSync(absolute).isFile()))
       inputs[target] = fileHash(root, target);

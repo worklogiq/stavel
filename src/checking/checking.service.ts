@@ -1,9 +1,15 @@
-import { extractMarkdownLinks, parseMetadata } from '@worklogiq/mdcomposer';
+import { priorStoryTemplate } from '../configuration/retired-story.service.js';
+import { reviewWork } from '../work/review.service.js';
+import { resolveEngineeringContext } from '../inspection/engineering-context.service.js';
+import { workOptionsForConfiguration } from '../work/configuration.service.js';
+import { resolveDocumentMetadata } from '../markdown/document-metadata.service.js';
+import { extractMarkdownLinks } from '@worklogiq/mdcomposer';
 import path from 'node:path';
+import { diagnoseExecutionPacket } from '../lifecycle/packet-diagnostics.service.js';
+import { readExecutionPacket } from '../lifecycle/packet-reading.service.js';
 import { packagedConfigurationDefinitions } from '../configuration/configuration-definitions.service.js';
 import { resolveRepositoryConfiguration } from '../configuration/repository-configuration.service.js';
 import { locateDistribution } from '../distribution/distribution.service.js';
-import { leanDelivery } from '../distribution/asset-delivery.service.js';
 import { frameworkReferenceDiagnostics } from '../distribution/framework-references.service.js';
 import {
   Refused,
@@ -16,6 +22,7 @@ import type { CheckResult, Diagnostic } from '../framework.types.js';
 import { loadManifest } from '../inspection/manifest.service.js';
 import { lintRepository } from '../lint/lint.service.js';
 import { markdownLinks } from '../markdown/markdown.service.js';
+import { projectNavigation } from '../markdown/navigation.service.js';
 import { DEFAULT_ENTRYPOINTS } from '../planning/planning.defaults.js';
 import { resolveFrameworkEntrypoints } from '../initialization/framework-entrypoints.service.js';
 import type { CheckRepositoryOptions } from './checking.types.js';
@@ -40,12 +47,34 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
   const config = structuredClone(resolved.config);
   const diagnostics: Diagnostic[] = [];
   const notes: string[] = [];
-  const storyTemplate = config.workflow?.stories?.template;
+  const isTemplate = (bytes: Buffer, name: string) => {
+    const record = resolveDocumentMetadata(bytes.toString('utf8'), name, config.documentation);
+    return !record.issues.length && !record.acceptanceMissing && record.data.kind === 'template';
+  };
   const validArtifactTemplates = new Set<string>();
+  const historical = new Set(
+    Object.entries((manifest?.repository_templates ?? {}) as Record<string, { source: string }>)
+      .filter(([, entry]) => entry.source === priorStoryTemplate)
+      .map(([name]) => name),
+  );
+  if (config.workflow?.stories) historical.add(config.workflow.stories.template);
+  for (const name of historical) {
+    const bytes = fileBytes(root, name);
+    if (bytes && isTemplate(bytes, name)) validArtifactTemplates.add(name);
+    else
+      diagnostics.push({
+        ruleId: 'historical-story-template',
+        severity: 'warning',
+        path: name,
+        message: bytes
+          ? 'Historical template no longer declares template metadata. Preserve the original record.'
+          : 'Historical story template absent. No automatic restoration.',
+      });
+  }
   for (const artifact of Object.values(resolved.definitions.artifacts ?? {})) {
     if (artifact.templateSource !== 'repository' || typeof artifact.template !== 'string') continue;
     const bytes = fileBytes(root, artifact.template);
-    if (!bytes || parseMetadata(bytes.toString('utf8')).data.kind !== 'template')
+    if (!bytes || !isTemplate(bytes, artifact.template))
       diagnostics.push({
         ruleId: 'artifact-template',
         severity: 'error',
@@ -53,25 +82,6 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
         message: 'configured repository artifact template must exist and declare kind: template',
       });
     else validArtifactTemplates.add(artifact.template);
-  }
-  let validStoryTemplate: string | undefined;
-  if (
-    storyTemplate &&
-    !(
-      leanDelivery(config) &&
-      storyTemplate === 'docs/internal/templates/design/story.template.md' &&
-      !fileBytes(root, storyTemplate)
-    )
-  ) {
-    const bytes = fileBytes(root, storyTemplate);
-    if (!bytes || parseMetadata(bytes.toString('utf8')).data.kind !== 'template')
-      diagnostics.push({
-        ruleId: 'story-template',
-        severity: 'error',
-        path: storyTemplate,
-        message: 'configured story template must exist and declare kind: template',
-      });
-    else validStoryTemplate = storyTemplate;
   }
   const framework = Boolean(
     manifest || resolved.kind !== 'configured-directory' || resolved.layout?.baseline,
@@ -128,12 +138,7 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
     (name) => framework && name.endsWith('.md') && (!options.managedOnly || managed.has(name)),
   );
   for (const name of markdown) {
-    if (
-      name.includes('/templates/') ||
-      name === validStoryTemplate ||
-      validArtifactTemplates.has(name)
-    )
-      continue;
+    if (name.includes('/templates/') || validArtifactTemplates.has(name)) continue;
     const bytes = fileBytes(root, name);
     if (bytes === null)
       throw new Refused(
@@ -220,5 +225,95 @@ export async function checkRepository(options: CheckRepositoryOptions): Promise<
         'integrity are still checked. Run the full check to assess ' +
         'pre-existing repository documents.',
     );
-  return { ok: !diagnostics.some((item) => item.severity === 'error'), diagnostics, notes };
+  if (options.work !== undefined) {
+    const view = {
+      ...workOptionsForConfiguration(root, resolved.config),
+      sourceRoot: options.sourceRoot,
+      associationScope: options.scope,
+    };
+    const report = reviewWork(view, options.work);
+    for (const message of report.diagnostics)
+      diagnostics.push({ ruleId: 'work-review', severity: 'error', path: root, message });
+    notes.push('Selected work reconciliation: ' + report.state + ' (' + report.coverage + ').');
+  }
+  if (options.navigation) {
+    const projection = projectNavigation(resolved, distribution);
+    diagnostics.push(...projection.diagnostics);
+    notes.push(
+      'Checked the complete navigation projection across all selected documentation roots.',
+    );
+  }
+  const packet = options.packetManifest
+    ? diagnoseExecutionPacket(root, options.packetManifest)
+    : undefined;
+  if (packet?.ok && options.packetManifest) {
+    try {
+      const { designReview } = readExecutionPacket(root, options.packetManifest);
+      if (designReview.disposition === 'blocked')
+        diagnostics.push({
+          ruleId: 'design-review',
+          severity: 'error',
+          path: options.packetManifest,
+          message: designReview.blockers.join(', '),
+        });
+    } catch (error) {
+      if (!(error instanceof Refused)) throw error;
+      diagnostics.push({
+        ruleId: 'packet-evidence',
+        severity: 'error',
+        path: options.packetManifest,
+        message: error.message,
+      });
+    }
+  }
+  if (packet && !packet.ok)
+    diagnostics.push({
+      ruleId: 'packet-evidence',
+      severity: 'error',
+      path:
+        packet.findings.find((item) => item.role === 'manifest')?.locator ?? 'packet.manifest.json',
+      message: 'Packet evidence unresolved. Inspect packet diagnostics before proceeding.',
+    });
+  let context: CheckResult['context'];
+  if (options.context !== undefined) {
+    const selection = options.context;
+    if (
+      !selection ||
+      typeof selection !== 'object' ||
+      Array.isArray(selection) ||
+      options.managedOnly ||
+      options.config ||
+      options.taskAmendments ||
+      ['root', 'sourceRoot', 'scope', 'owner', 'concept', 'text', 'cursor', 'limit'].some((k) =>
+        Object.hasOwn(selection, k),
+      ) ||
+      (selection.packetManifest &&
+        options.packetManifest &&
+        selection.packetManifest !== options.packetManifest)
+    )
+      throw new Refused('Context check needs unfiltered current repository authority');
+    context = resolveEngineeringContext({
+      ...selection,
+      root,
+      sourceRoot: options.sourceRoot,
+      scope: options.scope,
+      packetManifest: options.packetManifest ?? selection.packetManifest,
+    });
+    if (context.gate.result === 'blocked' || context.inspectionCoverage === 'unavailable')
+      diagnostics.push({
+        ruleId: 'context-gate',
+        severity: 'error',
+        path: options.scope ?? '.',
+        message: context.nextAction,
+      });
+    else if (context.gate.result === 'warning')
+      notes.push('Context warning: ' + context.nextAction);
+  }
+  return {
+    ...(context ? { context } : {}),
+    ok: !diagnostics.some((item) => item.severity === 'error'),
+    diagnostics,
+    notes,
+    ...(packet ? { packet } : {}),
+  };
 }

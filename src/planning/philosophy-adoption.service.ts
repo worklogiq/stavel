@@ -1,3 +1,4 @@
+import { requirePhilosophyAlignment } from '../philosophies/philosophy-request.service.js';
 import { fileBytes, fileHash, digest, Refused } from '../filesystem/filesystem.service.js';
 import { philosophyOwnership } from '../philosophies/philosophy-ownership.service.js';
 import { preparePhilosophyPackInContext } from '../philosophies/philosophy-planning.service.js';
@@ -18,22 +19,34 @@ export function preparePhilosophyOwnership(context: PlanningContext): void {
   const request = context.options.philosophyPack;
   if (request !== undefined && (!request || typeof request !== 'object' || Array.isArray(request)))
     throw new Refused('init philosophy selection must be an explicit request object');
+  if (request) {
+    if (Object.hasOwn(request, 'allowDowngrade'))
+      throw new Refused('init philosophy request cannot authorize downgrades');
+    requirePhilosophyAlignment(request);
+  }
   if (request?.profiles !== undefined) {
     const captured = capturePhilosophySource(
       request.packRoot,
       request.source,
       request.selections.map((item) => item.id),
       request.profiles,
+      request.kindMappings,
     );
     const packId = captured.inspection.manifest.id;
     const previous = context.config.philosophies?.packs ?? [];
     const selected = {
       id: packId,
-      source: { repository: request.source.repository, ref: request.source.ref },
+      source: {
+        repository: request.source.repository,
+        ref: request.source.ref,
+        ...(request.source.directory ? { directory: request.source.directory } : {}),
+        ...(request.source.provider ? { provider: request.source.provider } : {}),
+      },
       selections: request.selections.map(({ id, target }) => ({ id, target })),
       profiles: [...request.profiles].sort(),
     };
     const policy = validatePhilosophyConfiguration({
+      ...context.config.philosophies,
       packs: [...previous.filter((item) => item.id !== packId), selected].sort((a, b) =>
         a.id.localeCompare(b.id, 'en'),
       ),

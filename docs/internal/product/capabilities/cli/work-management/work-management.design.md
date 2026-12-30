@@ -6,7 +6,7 @@ kind: design
 state: accepted
 audience: internal
 owner: repository-maintainer
-updated: 2026-11-30
+updated: 2026-12-28
 acceptance: "user:2026-11-26:eight-execution-contract-answers"
 -->
 
@@ -14,7 +14,7 @@ acceptance: "user:2026-11-26:eight-execution-contract-answers"
 
 For the legacy-json backend, the registry contains only schemaVersion and capability id/statusFile pointers. Capability records own actual work lifecycle, phase, mode, implementation status, canonical record/tracker references, next action, blockers and history. Queries produce transient summaries with source paths/hashes. They do not create another cached status authority. Existing installations retain this backend until an explicit authority migration.
 
-work list/create/update/migrate/apply/recover share effective registry routing and configured vocabularies. Creation can register a meaningful empty capability without inventing an initiative. Updates preserve identities, unrelated fields and actual history; identical updates are no-ops. Completion requires explicit closure evidence. Schema 1 is readable but requires an explicit preview/apply migration to supported schema 2 before writes. Unsupported schemas refuse.
+work list/create/update/complete/migrate/apply/recover share effective registry routing and configured vocabularies. Creation can register a meaningful empty capability without inventing an initiative. Updates preserve identities, unrelated fields and actual history; identical updates are no-ops. The [TASK completion amendment](task-completion.design.md) replaces mandatory TASK closure evidence. A passing requested review and an explicit user direction use the same checked update. Preserve observed gaps and keep engineering readiness separate from tracking status. A TASK marked done by request cannot satisfy a dependent solely by changing status. Schema 1 is readable but requires an explicit preview/apply migration to supported schema 2 before writes. Unsupported schemas refuse.
 
 ## Readable status
 

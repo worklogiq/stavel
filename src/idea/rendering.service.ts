@@ -1,4 +1,4 @@
-import { parseMetadata } from '@worklogiq/mdcomposer';
+import { resolveDocumentMetadata } from '../markdown/document-metadata.service.js';
 import { renderArtifactTemplate } from '../artifact/artifact-rendering.service.js';
 import type { ResolvedRepositoryConfiguration } from '../configuration/configuration.types.js';
 import { Refused } from '../filesystem/filesystem.service.js';
@@ -48,6 +48,12 @@ export function render(
       title: literal(payload.title),
       owner: literal(maintainer),
       originalText: literal(payload.originalText),
+      ...(payload.details
+        ? {
+            observed: literal(payload.details.observed ?? 'Unknown'),
+            expected: literal(payload.details.expected ?? 'Unknown'),
+          }
+        : {}),
       source: literal(payload.source),
       capturedAt: payload.capturedAt,
       outcome: literal(payload.outcome ?? ''),
@@ -55,7 +61,11 @@ export function render(
     },
     alignment: { confirmed: true, instruction: payload.source },
   });
-  const parsedMetadata = parseMetadata(rendered.content);
+  const parsedMetadata = resolveDocumentMetadata(
+    rendered.content,
+    recordPath,
+    resolution.config.documentation,
+  );
   if (parsedMetadata.issues.length)
     throw new Refused(`IDEA template metadata is invalid: ${parsedMetadata.issues.join('; ')}`);
   const metadata = parsedMetadata.data;
@@ -68,7 +78,7 @@ export function render(
     throw new Refused(
       'IDEA template must render draft internal recon metadata; capture does not approve or publish an idea',
     );
-  if (/<!--\s*\/?stavel:(?:idea|task)\b/.test(rendered.content))
+  if (/<!--\s*\/?stavel:(?:idea|task|defect)\b/.test(rendered.content))
     throw new Refused(
       'IDEA template must leave the literal original-text identity block to the capture operation',
     );

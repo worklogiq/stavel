@@ -7,6 +7,13 @@ import { prepareSourceReference } from './source-reference.service.js';
 
 /** Select historical inputs and their checked effects without changing repository bytes. */
 export function preparePacketSources(options: PacketSourceOptions): PreparedPacketSources {
+  if (options.review?.kind === 'task-exception')
+    throw new Refused('task exception requires explicit permission and full packet scope');
+  return pinPacketInputs(options);
+}
+
+/** Byte selection only. The planner validates the rendered subject before returning any effects. */
+export function pinPacketInputs(options: PacketSourceOptions): PreparedPacketSources {
   const { root, versioned } = options;
   const inputs: Record<string, string | null> = {};
   const changes: MutationChange[] = [];

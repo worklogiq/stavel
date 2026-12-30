@@ -38,6 +38,7 @@ export function validateManifest(
   )
     throw new Refused('unsupported or incomplete packet manifest');
   safeId(manifest.id);
+  if (manifest.proposalRef !== undefined) safeId(manifest.proposalRef);
   if (manifest.schemaVersion === 2 && !manifest.plan)
     throw new Refused('versioned packet requires its canonical execution plan');
   relativeName(manifest.ownerPath);
@@ -181,6 +182,10 @@ export function validateManifest(
     if (evidence.path.startsWith(`${home}/`))
       throw new Refused('external prerequisite points inside its dependent packet');
   }
+  validateDependencies(manifest, ids);
+}
+
+export function validateDependencies(manifest: PacketManifest, ids: Set<string>): void {
   const visiting = new Set<string>(),
     seen = new Set<string>();
   const visit = (id: string): void => {

@@ -1,3 +1,4 @@
+import { sealDesignReview } from './review-policy.service.js';
 import path from 'node:path';
 import type { ExecutionPacketOptions, ExecutionPacketResult } from './lifecycle.types.js';
 
@@ -27,7 +28,7 @@ import type {
 } from './lifecycle.types.js';
 import { validateManifest } from './manifest-validation.service.js';
 import { manifestContent, packetGraph } from './packet-graph.service.js';
-import { preparePacketSources } from './packet-sources.service.js';
+import { pinPacketInputs } from './packet-sources.service.js';
 import {
   executionBlock,
   packetFilename,
@@ -42,14 +43,27 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   const distribution = locateDistribution(options.sourceRoot);
   if (options.resolution && targetRoot(options.resolution.root) !== root)
     throw new Refused('packet configuration resolution belongs to another repository');
+  const policy = {
+    root,
+    packagedBaseline: distribution.config,
+    packagedDefinitions: packagedConfigurationDefinitions(distribution),
+  };
+  // A selected logical scope may impose additional constraints. It never erases the destination's policy.
+  const physical = resolveRepositoryConfiguration({ ...policy, scope: ownerPath });
+  const committed =
+    options.scope && options.scope !== ownerPath
+      ? resolveRepositoryConfiguration({ ...policy, scope: options.scope })
+      : physical;
   const resolution =
     options.resolution ??
-    resolveRepositoryConfiguration({
-      root,
-      packagedBaseline: distribution.config,
-      packagedDefinitions: packagedConfigurationDefinitions(distribution),
-      explicitConfig: options.config,
-    });
+    (options.config
+      ? resolveRepositoryConfiguration({
+          root,
+          packagedBaseline: distribution.config,
+          packagedDefinitions: packagedConfigurationDefinitions(distribution),
+          explicitConfig: options.config,
+        })
+      : committed);
   const config = resolution.config;
   const configuredPackets = config.workflow?.packets;
   if (configuredPackets !== undefined && !plain(configuredPackets))
@@ -63,23 +77,21 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   const versioned = referenceMode === 'versioned';
   if (options.retainSources !== undefined && typeof options.retainSources !== 'boolean')
     throw new Refused('retainSources must be an explicit boolean');
-  const storyPolicy = config.workflow?.stories?.generation ?? 'ask';
   if (
-    !['ask-when-relevant', 'ask', 'always', 'never'].includes(storyPolicy) ||
-    (options.stories !== undefined && typeof options.stories !== 'boolean')
+    (options.stories !== undefined && options.stories !== false) ||
+    options.storyContent !== undefined
   )
-    throw new Refused('invalid story-generation decision');
+    throw new Refused('Native story generation is retired. Supply existing stories as inputs.');
+  if (
+    config.workflow?.stories?.generation === 'always' ||
+    physical.config.workflow?.stories?.generation === 'always' ||
+    committed.config.workflow?.stories?.generation === 'always'
+  )
+    throw new Refused(
+      'Native story generation is retired. Review and amend the always policy before planning.',
+    );
   if (options.substantial !== undefined && typeof options.substantial !== 'boolean')
     throw new Refused('substantial scope must be an explicit boolean when supplied');
-  if (
-    options.stories === undefined &&
-    (storyPolicy === 'ask' || (storyPolicy === 'ask-when-relevant' && options.substantial === true))
-  )
-    return {
-      state: 'input-required',
-      questions: ['Generate local story documents for this PLAN scope?'],
-    };
-  const stories = options.stories ?? storyPolicy === 'always';
   if (
     !Array.isArray(options.designs) ||
     !options.designs.length ||
@@ -101,22 +113,17 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   )
     throw new Refused(`unsupported design-review policy: ${String(reviewPolicy)}`);
   if (
-    reviewPolicy === 'required-for-substantial' &&
-    options.substantial !== false &&
-    (!options.review || options.review.kind === 'design-selection')
-  )
-    throw new Refused(
-      'repository policy requires actual design review or an explicit ' +
-        'task exception for substantial work',
-    );
-  if (
     options.review &&
     (!meaningful(options.review.source) ||
       !['accepted-design', 'task-exception', 'design-selection'].includes(options.review.kind))
   )
     throw new Refused('invalid selected design review/selection source');
-  const inputs: Record<string, string | null> = { ...resolution.inputs };
-  const preparedSources = preparePacketSources({
+  const inputs: Record<string, string | null> = {
+    ...resolution.inputs,
+    ...physical.inputs,
+    ...committed.inputs,
+  };
+  const preparedSources = pinPacketInputs({
     root,
     designs: options.designs,
     review: options.review,
@@ -176,7 +183,6 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
     'artifact.execution-plan',
     'artifact.execution-slice',
     'artifact.macro-execution',
-    ...(stories ? ['artifact.story'] : []),
   ];
   const selected = queryArtifacts({
     sourceRoot: options.sourceRoot,
@@ -204,7 +210,7 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   }
   const role = (roleId: string): ArtifactDefinition => {
     const artifact = selected.artifacts.find((artifact) => artifact.id === roleId);
-    if (!artifact || (roleId !== 'artifact.story' && artifact.family !== 'execution'))
+    if (!artifact || artifact.family !== 'execution')
       throw new Refused(
         'PLAN needs compatible ' +
           roleId +
@@ -216,6 +222,7 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
   const macro = `${home}/${packetFilename(id, role('artifact.macro-execution').kind, naming)}`;
   const planFile = `${home}/${packetFilename(id, role('artifact.execution-plan').kind, naming)}`;
   const manifest: PacketManifest = {
+    ...(options.proposalRef !== undefined ? { proposalRef: safeId(options.proposalRef) } : {}),
     schemaVersion: versioned ? 2 : 1,
     id,
     ownerPath,
@@ -229,11 +236,7 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
     })),
     prerequisiteEvidence,
     macro,
-    stories: stories
-      ? options.slices.map(
-          (slice) => `${home}/${packetFilename(slice.id, role('artifact.story').kind, naming)}`,
-        )
-      : [],
+    stories: [],
   };
   const manifestPath = `${home}/packet.manifest.json`;
   validateManifest(root, manifestPath, manifest);
@@ -366,6 +369,7 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
     });
     const body =
       render('artifact.execution-slice', record.path, actualFacts) +
+      (manifest.proposalRef ? '<!-- stavel:proposal-ref ' + manifest.proposalRef + ' -->\n' : '') +
       ('\n' +
         executionBlock(state) +
         '\n\n## Planned slice contract\n\n' +
@@ -385,32 +389,6 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
       reason:
         'render effective execution-slice artifact/sections and append canonical planned state',
     });
-    if (stories) {
-      const name = manifest.stories[options.slices.indexOf(slice)]!;
-      let content = render(
-        'artifact.story',
-        name,
-        facts(name, {
-          title: slice.title,
-          story_id: slice.id,
-          requirement_id: 'See selected design requirements',
-          acceptance: slice.endpoint,
-          check_or_evidence: slice.checks.join('; '),
-        }),
-        options.storyContent,
-      );
-      content +=
-        '\n\n## Planned outcome\n\n' +
-        slice.objective +
-        '\n\n[Canonical execution slice](' +
-        path.posix.basename(record.path) +
-        ')\n';
-      changes.push({
-        path: name,
-        content,
-        reason: 'render effective story artifact/sections from the selected repository template',
-      });
-    }
   }
   const selection =
     review.kind === 'design-selection'
@@ -433,6 +411,9 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
       ),
     ) +
     ('\n## Canonical planning inputs\n\n' +
+      (manifest.proposalRef
+        ? '<!-- stavel:proposal-ref ' + manifest.proposalRef + ' -->\n\n'
+        : '') +
       selection +
       '\n\n' +
       sourceIndex(planFile) +
@@ -459,6 +440,12 @@ export function planExecutionPacket(options: ExecutionPacketOptions): ExecutionP
     content: macroBody,
     reason: 'render effective macro artifact/sections and initialize its owned derived tracker',
   });
+  sealDesignReview(
+    root,
+    manifest,
+    new Map(changes.map((c) => [c.path, c.content])),
+    configuredReview,
+  );
   changes.push({
     path: manifestPath,
     content: manifestContent(manifest),

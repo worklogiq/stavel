@@ -3,8 +3,11 @@ import { Refused, contained, relativeName } from '../filesystem/filesystem.servi
 import type { FrameworkConfig } from '../framework.types.js';
 import { resolveTestingConfig } from '../testing/testing.service.js';
 import { validateDocumentNaming } from '../naming/document-kinds.service.js';
+import { validateContextPolicy } from './context-policy.service.js';
+import { validateIssuePolicy } from './issue-policy.service.js';
 import { validatePhilosophyConfiguration } from './philosophy-configuration.service.js';
 
+import { validateCapabilityOwners } from '../artifact/capability-declaration.service.js';
 import type { ConfigurationCollection, ConfigurationOwner } from './configuration.types.js';
 
 export const CONFIGURATION_ENTRYPOINT = '.stavel-config/stavel.config.json';
@@ -88,6 +91,41 @@ export function ownConfigurationValue(value: unknown, path: string): Configurati
   return { present: true, value: selected };
 }
 
+function validateMetadata(value: unknown, source: string) {
+  const fields = object(value, source);
+  for (const key of ['acceptedRequires', 'activeRequires']) {
+    if (fields[key] !== undefined) ownConfigurationValue({}, text(fields[key], source + '.' + key));
+  }
+  function mapping(input: unknown, name: string) {
+    const map = object(input, source + '.' + name);
+    keys(map, Object.keys(map), source + '.' + name);
+    for (const [key, entry] of Object.entries(map)) {
+      text(key, source + '.' + name);
+      ownConfigurationValue({}, text(entry, source + '.' + name + '.' + key));
+    }
+  }
+  if (fields.historicalPlanning !== undefined) {
+    for (const [name, binding] of Object.entries(
+      object(fields.historicalPlanning, source + '.historicalPlanning'),
+    )) {
+      relativeName(name);
+      const record = object(binding, name);
+      keys(record, ['sha256', 'source'], name);
+      text(record.source, name + '.source');
+      if (!/^[a-f0-9]{64}$/.test(text(record.sha256, name + '.sha256')))
+        throw new Refused('Invalid historical planning digest: ' + name);
+    }
+  }
+  if (fields.kindAliases !== undefined) mapping(fields.kindAliases, 'kindAliases');
+  if (fields.statusMappings !== undefined) {
+    const legacy = object(fields.statusMappings, source + '.statusMappings');
+    keys(legacy, ['version', 'fields', 'states'], source + '.statusMappings');
+    if (legacy.version !== 1) throw new Refused('unsupported statusMappings version');
+    mapping(legacy.fields, 'statusMappings.fields');
+    if (legacy.states !== undefined) mapping(legacy.states, 'statusMappings.states');
+  }
+}
+
 export function validateProfile(
   value: FrameworkConfig,
   source: string,
@@ -132,8 +170,8 @@ export function validateProfile(
     );
   if (docs?.delivery !== undefined && !['lean', 'legacy'].includes(String(docs.delivery)))
     throw new Refused(`documentation.delivery must be lean or legacy at ${source}`);
-  if (docs?.metadata?.acceptedRequires !== undefined)
-    text(docs.metadata.acceptedRequires, `${source}.documentation.metadata.acceptedRequires`);
+  if (docs?.metadata !== undefined)
+    validateMetadata(docs.metadata, source + '.documentation.metadata');
   if (
     docs?.selectedTemplates !== undefined &&
     (!Array.isArray(docs.selectedTemplates) ||
@@ -191,6 +229,7 @@ export function validateProfile(
       value.workflow,
       [
         'stories',
+        'releaseHints',
         'commits',
         'review',
         'definitions',
@@ -204,14 +243,73 @@ export function validateProfile(
         'phases',
         'ideas',
         'tasks',
+        'defects',
+        'context',
         'issueTracking',
+        'associations',
         'gitProtection',
       ],
       `${source}.workflow`,
     );
-  for (const field of ['ideas', 'tasks', 'issueTracking', 'gitProtection'])
+  for (const field of ['ideas', 'tasks', 'defects', 'issueTracking', 'gitProtection'])
     if (value.workflow?.[field] !== undefined)
       object(value.workflow[field], `${source}.workflow.${field}`);
+  if (
+    value.workflow?.releaseHints !== undefined &&
+    typeof value.workflow.releaseHints !== 'boolean'
+  )
+    throw new Refused('releaseHints requires a boolean');
+  if (value.workflow?.context !== undefined) validateContextPolicy(value.workflow.context);
+  if (value.workflow?.issueTracking !== undefined)
+    validateIssuePolicy(value.workflow.issueTracking);
+  if (value.workflow?.associations !== undefined) {
+    const name = source + '.workflow.associations';
+    const policy = object(value.workflow.associations, name);
+    keys(policy, ['enabled', 'legacyFields'], name);
+    if (policy.enabled !== undefined && typeof policy.enabled !== 'boolean')
+      throw new Refused(name + '.enabled requires a boolean');
+    if (policy.legacyFields !== undefined) {
+      if (!Array.isArray(policy.legacyFields))
+        throw new Refused(name + '.legacyFields requires a list');
+      const used = new Set([
+        'title',
+        'kind',
+        'state',
+        'audience',
+        'owner',
+        'updated',
+        'acceptance',
+        'tracker',
+        'status',
+        'phase',
+        'mode',
+        'associations',
+        'associationreview',
+        'tombstones',
+        'history',
+        'capture',
+        'record',
+        'proof',
+        'criteria',
+        'implementationstatus',
+        'verification',
+        'prototype',
+        'constructor',
+        'externalissues',
+      ]);
+      for (const required of [docs?.metadata?.activeRequires, docs?.metadata?.acceptedRequires])
+        if (typeof required === 'string') used.add(required.split('.')[0].toLowerCase());
+      for (const field of policy.legacyFields) {
+        if (
+          typeof field !== 'string' ||
+          !/^[A-Za-z][A-Za-z0-9_]*$/.test(field) ||
+          used.has(field.toLowerCase())
+        )
+          throw new Refused(name + ' requires distinct custom metadata fields');
+        used.add(field.toLowerCase());
+      }
+    }
+  }
   if (value.workflow?.packets !== undefined) {
     const packets = object(value.workflow.packets, `${source}.workflow.packets`);
     if (
@@ -299,9 +397,10 @@ export function validateProfile(
     keys(review, ['design', 'allowTaskException'], `${source}.workflow.review`);
     if (
       review.design !== undefined &&
-      !['recommended-for-substantial', 'required-for-substantial', 'none'].includes(
-        String(review.design),
-      )
+      (typeof review.design !== 'string' ||
+        !['recommended-for-substantial', 'required-for-substantial', 'none'].includes(
+          review.design,
+        ))
     )
       throw new Refused(`unsupported design review policy at ${source}`);
     if (review.allowTaskException !== undefined && typeof review.allowTaskException !== 'boolean')
@@ -310,12 +409,20 @@ export function validateProfile(
   return structuredClone(value);
 }
 
-export function ownersFor(config: FrameworkConfig, root: string): ConfigurationOwner[] {
+export function ownersFor(
+  config: FrameworkConfig,
+  root: string,
+  inputs?: Record<string, string | null>,
+): ConfigurationOwner[] {
   const candidate = config.documentation?.owners ?? [];
   if (!Array.isArray(candidate)) throw new Refused('documentation.owners must be an array');
   const owners = candidate.map((item, index) => {
     const owner = object(item, `documentation.owners[${index}]`);
-    keys(owner, ['id', 'role', 'path', 'parent', 'canonical'], 'documentation.owners');
+    keys(
+      owner,
+      ['id', 'role', 'path', 'parent', 'canonical', 'declaration', 'manifest', 'alternateRoots'],
+      'documentation.owners',
+    );
     text(owner.id, 'owner.id');
     text(owner.path, 'owner.path');
     contained(root, owner.path as string);
@@ -345,5 +452,6 @@ export function ownersFor(config: FrameworkConfig, root: string): ConfigurationO
       parent = byId.get(parent)!.parent;
     }
   }
+  validateCapabilityOwners(root, owners, config, inputs);
   return owners;
 }

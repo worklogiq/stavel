@@ -151,6 +151,7 @@ export function fixture(): {
   for (const name of fs.readdirSync(path.join(projectRoot, 'dist')))
     if (
       name === 'mdcomposer.cli.cjs' ||
+      name === 'stavel.runtime.cjs' ||
       name.endsWith('.LEGAL.txt') ||
       name === 'THIRD-PARTY-NOTICES.txt'
     )

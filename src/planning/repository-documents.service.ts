@@ -1,5 +1,6 @@
+import { documentText } from '../markdown/document-metadata.service.js';
+import { editDocumentMetadata } from '../markdown/metadata-edit.service.js';
 import path from 'node:path';
-import { leanDelivery } from '../distribution/asset-delivery.service.js';
 import { Refused, fileBytes, relativeName } from '../filesystem/filesystem.service.js';
 import { documentFilename, fixedFilenames, renameDocument } from '../naming/naming.service.js';
 import {
@@ -91,10 +92,12 @@ export function planRepositoryDocuments(
       PROFILE_PATH: path.posix.basename(entrypoints.profile),
     };
     const profile = sourceProfile
-      ? fillTemplate(sourceProfile.toString('utf8'), profileValues)
-          .replace(/^(\s*kind:\s*)["']?template["']?\s*$/m, '$1overview')
-          .replace(/^(\s*audience:\s*).*$/m, '$1internal')
-          .replace(/<!--\s*Template output:[\s\S]*?-->/g, '')
+      ? editDocumentMetadata(
+          fillTemplate(documentText(sourceProfile, entrypoints.profile), profileValues),
+          { kind: 'overview', audience: 'internal' },
+          config.documentation,
+          'render',
+        ).replace(/<!--\s*Template output:[\s\S]*?-->/g, '')
       : `# ${options.name}: development profile\n\n` +
         `Status: draft local adoption. Owner: ${values.OWNER}.\n\n` +
         'Acceptance authority/record: pending review.\n\n' +
@@ -113,6 +116,8 @@ export function planRepositoryDocuments(
           normalizedAnswers,
           config.documentation?.states,
           projectOwner,
+          config.documentation,
+          new Date().toISOString().slice(0, 10),
         ),
       ),
     );
@@ -136,19 +141,6 @@ export function planRepositoryDocuments(
       contextName,
       'bounded historical context with observations distinguished from acceptance',
     );
-  }
-  if (config.workflow?.stories) {
-    const stories = config.workflow.stories;
-    stories.template = catalogMapping[stories.template] ?? stories.template;
-    if (
-      !desired.has(stories.template) &&
-      !fileBytes(root, stories.template) &&
-      !(
-        leanDelivery(config) &&
-        stories.template === 'docs/internal/templates/design/story.template.md'
-      )
-    )
-      throw new Refused(`configured story template is missing: ${stories.template}`);
   }
   return { entrypoints, values };
 }

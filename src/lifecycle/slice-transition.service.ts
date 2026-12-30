@@ -1,3 +1,6 @@
+import { requireDesignReview } from './review-policy.service.js';
+import { guardPacketConsent } from './packet-consent.service.js';
+import { guardOrdinaryMutation } from '../work/selection-guards.service.js';
 import { mutationPlan } from '../effects/effects.service.js';
 import { Refused, fileBytes } from '../filesystem/filesystem.service.js';
 import type { MigrationPlan } from '../framework.types.js';
@@ -15,7 +18,17 @@ export function planSliceTransition(options: SliceTransitionOptions): MigrationP
   const packet = readExecutionPacket(options.root, options.manifestFile),
     slice = packet.manifest.slices.find((item) => item.id === options.sliceId),
     before = packet.states.find((item) => item.sliceId === options.sliceId);
+  requireDesignReview(packet.designReview);
   if (!slice || !before) throw new Refused('unknown slice');
+  if (options.status === 'in-progress' || options.status === 'complete')
+    guardPacketConsent(
+      packet.root,
+      options.manifestFile,
+      packet.manifest,
+      undefined,
+      options.sourceRoot,
+    );
+  guardOrdinaryMutation(packet.root, [{ path: slice.path }]);
   if (
     before.status === 'planned' &&
     options.status === 'in-progress' &&

@@ -1,3 +1,4 @@
+import { documentText } from '../markdown/document-metadata.service.js';
 import { mutationPlan } from '../effects/effects.service.js';
 import { sourceInventory } from '../effects/source-inventory.service.js';
 import {
@@ -141,7 +142,7 @@ export function planWorkArchive(options: WorkArchiveOptions): MigrationPlan {
   }
   if (
     entry.item.packetFile ||
-    /<!-- stavel:execution\b/.test(fileBytes(root, record)!.toString('utf8'))
+    /<!-- stavel:execution\b/.test(documentText(fileBytes(root, record)!, record))
   )
     throw new Refused(
       'packet-backed work must use packet archive; standalone archival does not split delivery authority',
@@ -171,7 +172,7 @@ export function planWorkArchive(options: WorkArchiveOptions): MigrationPlan {
   for (const name of Object.keys(mapping)) {
     const bytes = fileBytes(root, name)!;
     inputs[name] = digest(bytes);
-    const original = bytes.toString('utf8');
+    const original = documentText(bytes, name);
     const state = archiveDocumentState(options, original, name);
     contents.set(
       name,
@@ -185,6 +186,7 @@ export function planWorkArchive(options: WorkArchiveOptions): MigrationPlan {
                 name,
               ),
               state,
+              options.resolution.config.documentation,
             ),
           ),
         ),
@@ -237,7 +239,7 @@ export function planWorkArchive(options: WorkArchiveOptions): MigrationPlan {
     note: 'Physical archive only; work lifecycle and implementation status are unchanged.',
   };
   if (report.backend === 'markdown') {
-    const text = contents.get(record)!.toString('utf8');
+    const text = documentText(contents.get(record)!, record);
     const parsed = parseMarkdownWork(text, record)!;
     parsed.value.archive = facts;
     parsed.value.history.push(event);
@@ -245,7 +247,7 @@ export function planWorkArchive(options: WorkArchiveOptions): MigrationPlan {
   } else {
     const bytes = contents.get(entry.sourceFile) ?? fileBytes(root, entry.sourceFile)!;
     const cap = JSON.parse(
-      bytes.toString('utf8'),
+      documentText(bytes, entry.sourceFile),
     ) as (typeof report.capabilities)[number]['record'];
     const item = cap.items.find((item) => item.id === entry.item.id)!;
     item.archive = facts;

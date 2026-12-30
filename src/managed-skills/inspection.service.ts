@@ -1,3 +1,4 @@
+import { executingRuntime, exportIdentity } from '../distribution/identity.service.js';
 import { assembleManagedSkillExport } from '../export/managed-export.service.js';
 import {
   Refused,
@@ -12,6 +13,7 @@ import { resolve } from './choices.service.js';
 import { choicesPath } from './managed-skills.defaults.js';
 import {
   assertExactCase,
+  hashPattern,
   inventory,
   object,
   parse,
@@ -23,18 +25,59 @@ import type {
   ManagedSkillReceipt,
   ManagedSkillsInspection,
   ManagedSkillsOptions,
+  ManagedSkillSession,
+  ManagedSkillHost,
+  ManagedSkillScope,
 } from './managed-skills.types.js';
 import { readManagedSkillsRecovery } from './recovery.service.js';
 
-/** Inspection proves bytes and ownership only. Host loading and invocation remain unverified. */
-export function inspectManagedSkills(options: ManagedSkillsOptions = {}): ManagedSkillsInspection {
+/** Unavailable, old-session and cross-scope reports do not attest this host. */
+function loadedSession(
+  session: ManagedSkillSession | undefined,
+  host: ManagedSkillHost,
+  scope: ManagedSkillScope,
+  absoluteDestination: string,
+): ManagedSkillInstallation['loaded'] {
+  if (!session?.id?.trim()) return null;
+  try {
+    const observed = session.observe(host);
+    if (
+      !observed ||
+      observed.sessionId !== session.id ||
+      observed.host !== host ||
+      observed.scope !== scope ||
+      observed.absoluteDestination !== absoluteDestination ||
+      !hashPattern.test(observed.entrypointSha256) ||
+      !hashPattern.test(observed.fingerprint)
+    )
+      return null;
+    return {
+      host,
+      scope,
+      absoluteDestination,
+      sessionId: session.id,
+      entrypointSha256: observed.entrypointSha256,
+      fingerprint: observed.fingerprint,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function inspectManagedSkills(
+  options: ManagedSkillsOptions = {},
+  session?: ManagedSkillSession,
+): ManagedSkillsInspection {
   const selected = resolve(options);
   const source = assembleManagedSkillExport(options);
+  const reference = exportIdentity(source);
+  const expected = new Map([...source.files].map(([name, bytes]) => [name, digest(bytes)]));
   const { root, scope, choices, chosen, names, inputRequired } = selected;
-  const installations = chosen.map((host) => {
+  const installations = chosen.map((host): ManagedSkillInstallation => {
     const name = names[host]!;
     const record = receiptPath(host);
     const findings: string[] = [];
+    const observed = new Map<string, string>();
     assertExactCase(root, record);
     let receipt: ManagedSkillReceipt | null = null;
     let state: ManagedSkillInstallation['state'];
@@ -68,8 +111,9 @@ export function inspectManagedSkills(options: ManagedSkillsOptions = {}): Manage
         state = 'conflict';
       } else {
         for (const [file, hash] of Object.entries(receipt.files)) {
-          if (fileHash(root, `${name}/${file}`) !== hash)
-            findings.push(`owned file modified or missing: ${file}`);
+          const actualHash = fileHash(root, `${name}/${file}`);
+          if (actualHash !== null) observed.set(file, actualHash);
+          if (actualHash !== hash) findings.push(`owned file modified or missing: ${file}`);
         }
         state = findings.length
           ? 'conflict'
@@ -87,10 +131,35 @@ export function inspectManagedSkills(options: ManagedSkillsOptions = {}): Manage
       state = 'missing';
     }
     const additions = actual.filter((file) => !receipt || !Object.hasOwn(receipt.files, file));
+    const absoluteDestination = contained(root, name);
+    const loaded = loadedSession(session, host, scope, absoluteDestination);
+    // Only the receipt establishes ownership. Preserve and report local
+    // additions without reading them or folding them into the product digest.
+    const installedFingerprint =
+      receipt && observed.size === Object.keys(receipt.files).length
+        ? digest(jsonText({ files: Object.fromEntries(observed) }))
+        : null;
     return {
+      installedFingerprint,
+      integrity: !receipt ? 'unknown' : state === 'conflict' ? 'changed' : 'intact',
+      freshness: !receipt ? 'unknown' : state === 'ready' ? 'current' : 'different-content',
+      loaded,
+      active: !loaded
+        ? 'unknown'
+        : loaded.entrypointSha256 === reference.entrypointSha256 &&
+            loaded.fingerprint === reference.fingerprint
+          ? 'current'
+          : 'stale',
+      differences: {
+        missing: receipt ? [...expected.keys()].filter((file) => !observed.has(file)).sort() : [],
+        modified: [...expected.keys()]
+          .filter((file) => observed.has(file) && observed.get(file) !== expected.get(file))
+          .sort(),
+        additional: [...observed.keys()].filter((file) => !expected.has(file)).sort(),
+      },
       host,
       destination: name,
-      absoluteDestination: contained(root, name),
+      absoluteDestination,
       receiptPath: record,
       state,
       receipt,
@@ -128,6 +197,8 @@ export function inspectManagedSkills(options: ManagedSkillsOptions = {}): Manage
   return {
     root,
     scope,
+    executing: executingRuntime(),
+    reference,
     sourceRoot: source.root,
     frameworkVersion: source.version,
     sourceFingerprint: source.fingerprint,
@@ -138,7 +209,8 @@ export function inspectManagedSkills(options: ManagedSkillsOptions = {}): Manage
     installations,
     recovery,
     notes: [
-      'File integrity does not prove host discovery or a successful skill invocation.',
+      'File integrity does not prove host discovery or a successful skill invocation.' +
+        ' Compare a fresh host session after reload. Local hashes do not authenticate a release.',
       'Other host-managed, enterprise or plugin installations and their effective ' +
         'precedence are not queried.',
     ],

@@ -38,6 +38,8 @@ export function humanSummary(
       plan.skills.root,
     `Order: ${plan.order.join(' then ')}`,
   ];
+  const setup = plan.repository.decisions.bootstrap;
+  if (setup) lines.push('Current setup choices (no shared review authorization)', jsonText(setup));
   if (children)
     for (const domain of ['repository', 'skills'] as const) {
       const child = children[domain];
@@ -85,20 +87,25 @@ export function humanSummary(
 export async function finish(
   plan: InitOrchestrationPlan,
   request: InitCliRequest,
+  preset?: import('../guided/guided.types.js').GuidedInitResult['preset'],
 ): Promise<number> {
   const { flags, values, out, error } = request;
   const human = Boolean(request.ask) && !flags.has('json') && !flags.has('non-interactive');
-  // This checks both independently owned boundaries before an apply offer, not just
-  // the first child. The coordinator repeats those checks at actual application.
-  const preflight = await applyInitOrchestration(plan, { dryRun: true });
+  // Never expose a draft or ask for approval until both children pass preflight.
+  // Direct application performs the same check internally, including on no-op plans.
   if (flags.has('preview') || flags.has('dry-run')) {
+    const preflight = await applyInitOrchestration(plan, { dryRun: true });
     out(
       human
-        ? humanSummary(plan, flags.has('dry-run') ? 'preflight passed; preview only' : 'preview')
-        : jsonText(previewDocument(plan, flags.has('dry-run') ? { preflight } : {})),
+        ? humanSummary(plan, flags.has('dry-run') ? 'preflight passed; preview only' : 'preview') +
+            (preset ? jsonText(preset) : '')
+        : jsonText(
+            previewDocument(plan, { preset, ...(flags.has('dry-run') ? { preflight } : {}) }),
+          ),
     );
     return 0;
   }
+  if (values.plan) await applyInitOrchestration(plan, { dryRun: true });
   const unchanged =
     plan.repository.operations.length === 0 &&
     !plan.repository.gitGuardActivation &&
@@ -125,6 +132,8 @@ export async function finish(
   }
   const ask = flags.has('json') || flags.has('non-interactive') ? undefined : request.ask;
   const automaticCompatibility = Boolean(values.name && request.answers);
+  if (!flags.has('apply') && !values.plan && !automaticCompatibility)
+    await applyInitOrchestration(plan, { dryRun: true });
   const shouldApply =
     flags.has('apply') ||
     Boolean(values.plan) ||

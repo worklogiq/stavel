@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { spawnSync } from 'node:child_process';
-import fs from 'node:fs';
+import { runReview } from './review.cli.js';
+import { runDocs } from './docs-transport.cli.js';
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { locateDistribution } from '../distribution/distribution.service.js';
@@ -15,6 +15,9 @@ import { listRules } from '../rules/registry.service.js';
 import { parse } from './arguments.cli.js';
 import { runCaptureCommand } from './capture.cli.js';
 import type { CliCommandContext, CliIo } from './cli.types.js';
+import { runChangesCommand } from './changes.cli.js';
+import { runContextCommand } from './context.cli.js';
+import { ContextSelectionError } from '../inspection/engineering-context.service.js';
 import { runDoctorCommand } from './doctor.cli.js';
 import { runHelpCommand } from './help.cli.js';
 import { runHooksCommand } from './hooks.cli.js';
@@ -26,43 +29,33 @@ import { runWorkspaceCommand } from './workspace.cli.js';
 import { runPhilosophiesCommand } from './philosophies.cli.js';
 import { PhilosophyReviewRequired } from '../philosophies/philosophy-review.service.js';
 
-export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
+export async function runCli(
+  argv: string[],
+  io: CliIo = {},
+  stalled: () => void = () => {},
+): Promise<number> {
   const out = io.out ?? ((text: string) => process.stdout.write(text));
   const error = io.error ?? ((text: string) => process.stderr.write(text));
   try {
-    if (argv.length === 1 && ['--version', '-v'].includes(argv[0])) {
+    if (['--version', '-v', '--v'].includes(argv[0])) {
+      if (argv.length !== 1) throw new Refused('version flags must be used alone');
       out(`${locateDistribution().version}\n`);
       return 0;
     }
-    if (argv[0] === 'docs') {
-      const candidates = [
-        path.resolve(
-          typeof __dirname === 'string' ? __dirname : path.dirname(process.argv[1] ?? '.'),
-          'mdcomposer.cli.cjs',
-        ),
-        path.resolve(process.cwd(), 'dist/mdcomposer.cli.cjs'),
-      ];
-      const executable = candidates.find((candidate) => fs.existsSync(candidate));
-      if (!executable)
-        throw new Refused(
-          'packaged mdcomposer CLI is missing; rebuild or reinstall the complete package',
-        );
-      const result = spawnSync(process.execPath, [executable, ...argv.slice(1)], {
-        encoding: 'utf8',
-        shell: false,
-      });
-      if (result.stdout) out(result.stdout);
-      if (result.stderr) error(result.stderr);
-      if (result.error)
-        throw new Refused(`cannot run packaged mdcomposer: ${result.error.message}`);
-      return result.status ?? 1;
-    }
+    if (argv[0] === 'docs') return await runDocs(argv.slice(1), io, stalled);
     if (argv[0] === 'rules' && argv[1] === 'list') {
       if (argv.length !== 2) throw new Refused('rules list takes no extra arguments');
       out(jsonText(listRules()));
       return 0;
     }
-    const parsed = parse(argv);
+    let parsed;
+    try {
+      parsed = parse(argv);
+    } catch (failure) {
+      if (['context', 'changes'].includes(argv[0]) && failure instanceof Refused)
+        throw new ContextSelectionError(failure.message);
+      throw failure;
+    }
     const { values, flags } = parsed;
     if (parsed.command === 'philosophies')
       return runPhilosophiesCommand({ parsed, values, flags, out, error });
@@ -98,6 +91,9 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
     }
     if (['help', '--help', '-h'].includes(parsed.command) || flags.has('help') || flags.has('h'))
       return await runHelpCommand({ values, flags, out });
+    if (parsed.command === 'changes') return runChangesCommand(parsed, out);
+    if (parsed.command === 'capabilities' || parsed.command === 'context')
+      return runContextCommand(parsed, out);
     const required = (name: string): string => {
       const value = values[name];
       if (!value) throw new Refused(`--${name} is required`);
@@ -110,7 +106,11 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
       !['root', 'directory'].includes(values['configuration-home'])
     )
       throw new Refused('--configuration-home must be root or directory');
-    if (values.mode && !['bootstrap', 'adopt', 'migrate'].includes(values.mode))
+    if (
+      parsed.command !== 'check' &&
+      values.mode &&
+      !['bootstrap', 'adopt', 'migrate'].includes(values.mode)
+    )
       throw new Refused('--mode must be bootstrap, adopt or migrate');
     if (flags.has('apply') && flags.has('preview'))
       throw new Refused('--apply conflicts with --preview');
@@ -118,7 +118,7 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
     if (!['greenfield', 'existing', 'research'].includes(track))
       throw new Refused(`invalid track: ${track}`);
     if (parsed.command === 'status')
-      return await runStatusCommand({ values, flags, sourceRoot, out });
+      return await runStatusCommand({ values, flags, sourceRoot, out, error });
     const answers = values.answers
       ? readJson<AnswersDocument>(path.resolve(values.answers))
       : undefined;
@@ -202,6 +202,8 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
       );
     };
     const context: CliCommandContext = {
+      issueReadHost: io.issueReadHost ?? io.issueExportHost,
+      issueExportHost: io.issueExportHost,
       parsed,
       values,
       flags,
@@ -222,10 +224,11 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
         configurationInputs = inputs;
       },
     };
+    if (parsed.command === 'review') return runReview(context);
     if (parsed.command === 'lint') return await runLintCommand(context);
     if (parsed.command === 'tracking') return await runTrackingCommand(context);
     if (parsed.command === 'hooks') return await runHooksCommand(context);
-    if (parsed.command === 'idea' || parsed.command === 'task')
+    if (['idea', 'task', 'defect'].includes(parsed.command))
       return await runCaptureCommand(context);
     if (values.scope && ['init', 'bootstrap', 'adopt', 'plan', 'migrate'].includes(parsed.command))
       throw new Refused(
@@ -242,10 +245,16 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
       return 2;
     }
     error(`Refused: ${(failure as Error).message}\n`);
-    return 1;
+    return failure instanceof ContextSelectionError ? 2 : 1;
   }
 }
 
-void runCli(process.argv.slice(2)).then((code) => {
+// Node keeps a paused stdio write alive even after destroy(). Only the executable
+// may terminate it, after child settlement, diagnostics and private spool cleanup.
+let stalledPipe = false;
+void runCli(process.argv.slice(2), {}, () => {
+  stalledPipe = true;
+}).then((code) => {
+  if (stalledPipe) process.exit(1);
   process.exitCode = code;
 });

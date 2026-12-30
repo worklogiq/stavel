@@ -52,6 +52,7 @@ export type {
   ManagedSkillInstallation,
   ManagedSkillReceipt,
   ManagedSkillScope,
+  ManagedSkillSession,
   ManagedSkillsInspection,
   ManagedSkillsOptions,
   ManagedSkillsPlan,

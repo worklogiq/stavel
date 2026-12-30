@@ -35,3 +35,7 @@
 
 # Owner acceptance is an immutable byte-bound completion source.
 /docs/internal/product/contracts/distribution/release-0-2-0-inputs.decision.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# Content-addressed evidence retains original bytes, including the release design EOF.
+/.stavel-config/evidence/sha256/*.bin -text
+/.stavel-config/evidence/sha256/c03f995451326022e9c881f30138624048e1155aa8050fb96aa8decd7d0d157f.bin whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof

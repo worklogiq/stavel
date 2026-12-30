@@ -33,6 +33,9 @@ export interface SliceExecution {
 }
 
 export interface PacketManifest {
+  proposalRef?: string;
+  selection?: { registryFile: string; itemId: string; capabilityId: string; statusFile: string };
+  predecessor?: string;
   schemaVersion: 1 | 2;
   id: string;
   ownerPath: string;
@@ -40,6 +43,7 @@ export interface PacketManifest {
   designs: Array<{ path: string; sha256: string; reference?: SourceReference }>;
   review: {
     kind: 'accepted-design' | 'task-exception' | 'design-selection';
+    receipt?: { grant: string; subject: string; sha256: string };
     source: string;
     sha256?: string;
     reference?: SourceReference;
@@ -90,6 +94,8 @@ export interface ProvisionalPacketMapping {
 }
 
 export type ExecutionPacketOptions = {
+  scope?: string;
+  proposalRef?: string;
   root: string;
   sourceRoot?: string;
   resolution?: ResolvedRepositoryConfiguration;
@@ -105,7 +111,9 @@ export type ExecutionPacketOptions = {
   config: FrameworkConfig;
   branch?: string;
   facts?: Record<string, string>;
+  /** @deprecated Only false is accepted. Existing stories remain inputs. */
   stories?: boolean;
+  /** @deprecated Refused for new packets. */
   storyContent?: string;
   referenceMode?: 'legacy' | 'versioned';
   retainSources?: boolean;
@@ -131,6 +139,7 @@ export type ExecutionPacketResult = {
 };
 
 export type ExecutionPacketReadResult = {
+  designReview: ReturnType<typeof import('./review-policy.service.js').evaluateDesignReview>;
   root: string;
   manifest: PacketManifest;
   states: SliceExecution[];
@@ -141,6 +150,7 @@ export type ExecutionPacketReadResult = {
 };
 
 export type PacketMigrationOptions = {
+  documentation?: FrameworkConfig['documentation'];
   root: string;
   alignment: Alignment;
   packets: ProvisionalPacketMapping[];
@@ -155,6 +165,7 @@ export type PacketArchiveOptions = {
 };
 
 export type SliceTransitionOptions = {
+  sourceRoot?: string;
   root: string;
   manifestFile: string;
   sliceId: string;
@@ -168,6 +179,8 @@ export type SliceTransitionOptions = {
 };
 
 export type VibeCheckpointOptions = {
+  proposal?: import('./plan-confirmation.types.js').ProposalRevision;
+  expectedDigest?: string;
   root: string;
   ownerPath: string;
   id: string;

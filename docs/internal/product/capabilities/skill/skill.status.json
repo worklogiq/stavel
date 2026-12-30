@@ -1723,10 +1723,1978 @@
       "status": "completed",
       "title": "Structured STRICT and VIBE execution responses",
       "workType": "initiative"
+    },
+    {
+      "acceptance": [
+        "Preserve identity, relationships, verification and reviewed exchange across both work backends for GitHub issues 23 through 27.",
+        "Retire native story output while retaining authored history and external inputs. Define capability-owned designs, applicable templates, philosophies and adoption checks.",
+        "Reconcile progress with evidence and outstanding obligations through supported operations. Distinguish design review from implementation and publication authority."
+      ],
+      "acceptanceRevision": 44,
+      "associationReview": {
+        "adopted": [
+          "991eb6f7ef881ba9c37d6736cfc990d541cf7fc190e9168e22b4d6fd1db562ee",
+          "908e76c876eff9877ee58b3cc62d40e215beb0e677d52660ca375b01b52af68b",
+          "14124b0ac30ab04701e62058d72c6c12a3a3a75f15e442aab87613a4b45b0992",
+          "a49c55c5c52f259141edce3c9393fdd3c95c8de764acba897a6aba61fe94036e",
+          "0b116e2669c9040faeccdc8e9ab0597472d6b99a18f1b4a9891264445933329a"
+        ],
+        "at": "7174f257acae1a71a8432c591adc85161ddbcb36305be07f19a03e7e04161fed",
+        "disclosure": {
+          "approved": true,
+          "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+        },
+        "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:27",
+        "legacyRows": [
+          {
+            "availability": "never-verified",
+            "fingerprint": "0b116e2669c9040faeccdc8e9ab0597472d6b99a18f1b4a9891264445933329a",
+            "id": "27",
+            "instance": "https://github.com",
+            "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:27",
+            "location": "docs/internal/tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+            "locator": "https://github.com/worklogiq/stavel/issues/27",
+            "objectType": "issue",
+            "origin": "legacy",
+            "owner": "skill",
+            "primary": false,
+            "project": "worklogiq/stavel",
+            "provider": "github",
+            "role": "unresolved",
+            "url": "https://github.com/worklogiq/stavel/issues/27",
+            "workId": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4"
+          }
+        ],
+        "operation": "link",
+        "reason": "Explicit maintainer approval of tracking for local delivery",
+        "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+      },
+      "associations": [
+        {
+          "aliases": [],
+          "id": "23",
+          "instance": "https://github.com",
+          "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:23",
+          "locator": "https://github.com/worklogiq/stavel/issues/23",
+          "objectType": "issue",
+          "primary": false,
+          "project": "worklogiq/stavel",
+          "provider": "github",
+          "retired": false,
+          "role": "tracking",
+          "schemaVersion": 1,
+          "url": "https://github.com/worklogiq/stavel/issues/23"
+        },
+        {
+          "aliases": [],
+          "id": "24",
+          "instance": "https://github.com",
+          "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:24",
+          "locator": "https://github.com/worklogiq/stavel/issues/24",
+          "objectType": "issue",
+          "primary": false,
+          "project": "worklogiq/stavel",
+          "provider": "github",
+          "retired": false,
+          "role": "tracking",
+          "schemaVersion": 1,
+          "url": "https://github.com/worklogiq/stavel/issues/24"
+        },
+        {
+          "aliases": [],
+          "id": "25",
+          "instance": "https://github.com",
+          "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:25",
+          "locator": "https://github.com/worklogiq/stavel/issues/25",
+          "objectType": "issue",
+          "primary": false,
+          "project": "worklogiq/stavel",
+          "provider": "github",
+          "retired": false,
+          "role": "tracking",
+          "schemaVersion": 1,
+          "url": "https://github.com/worklogiq/stavel/issues/25"
+        },
+        {
+          "aliases": [],
+          "id": "26",
+          "instance": "https://github.com",
+          "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:26",
+          "locator": "https://github.com/worklogiq/stavel/issues/26",
+          "objectType": "issue",
+          "primary": false,
+          "project": "worklogiq/stavel",
+          "provider": "github",
+          "retired": false,
+          "role": "tracking",
+          "schemaVersion": 1,
+          "url": "https://github.com/worklogiq/stavel/issues/26"
+        },
+        {
+          "aliases": [],
+          "id": "27",
+          "instance": "https://github.com",
+          "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:27",
+          "locator": "https://github.com/worklogiq/stavel/issues/27",
+          "objectType": "issue",
+          "primary": false,
+          "project": "worklogiq/stavel",
+          "provider": "github",
+          "retired": false,
+          "role": "tracking",
+          "schemaVersion": 1,
+          "url": "https://github.com/worklogiq/stavel/issues/27"
+        }
+      ],
+      "blockers": [],
+      "capture": {
+        "capturedAt": "2026-12-25T10:29:30.271Z",
+        "fingerprint": "63e6d0f717186ed399be1cf9796a3f4d796e3fca9cefe08a539ab2901b867e74",
+        "ownerId": "guided-workflows",
+        "requestId": "native-work-design-20261225",
+        "schemaVersion": 1,
+        "source": "user:2026-12-25:native-work-design-and-course-correction"
+      },
+      "designs": [
+        "../../contracts/framework/engineering-foundation.design.md",
+        "../cli/work-management/native-engineering-work.design.md",
+        "../cli/work-management/tracker-interoperability.design.md",
+        "../cli/planning/story-retirement.design.md",
+        "guided-workflows/work-context.design.md",
+        "../../contracts/framework/capability-declarations.design.md",
+        "../../contracts/configuration/engineering-context.design.md",
+        "../cli/philosophies/concept-resolution.design.md",
+        "../cli/markdown/document-integrity.design.md",
+        "../cli/work-management/evidence-continuity.design.md"
+      ],
+      "executionAuthorization": {
+        "approvedWorkingSet": "1797fe4345d3ce45b7e9ee64e54f04a626b4ca18b6bbf63cafd52a96a9c139d4",
+        "designDecision": "43928bc222a628d7a7f6b9050d325d0f332b1955d27d138abb506da4c34e7e36",
+        "plan": "ca568fe60caf1b375f7c2dfebee124df4190028d91ebaebb69a54b25d82adda8",
+        "precursor": "ee773617cb0b97e2e6207d127a524bd064250407bf10e646499150d8b431b748",
+        "scope": "Local P0, independent qualification, reviewed checked selection, all eligible successor slices, independent REVIEW and checked CLOSE. No external, administrative, publishing, signing, commit, push, downstream or live-provider operations.",
+        "source": "user:2026-12-26:execute-strict-consolidated-foundation"
+      },
+      "history": [
+        {
+          "at": "2026-12-25T10:29:30.271Z",
+          "changes": {
+            "acceptance": [
+              "Preserve identity, relationships, verification and reviewed exchange across both work backends for GitHub issues 23 through 27.",
+              "Retire native story output while retaining authored history and external inputs. Define capability-owned designs, applicable templates, philosophies and adoption checks.",
+              "Reconcile progress with evidence and outstanding obligations through supported operations. Distinguish design review from implementation and publication authority."
+            ],
+            "blockers": [],
+            "capture": {
+              "capturedAt": "2026-12-25T10:29:30.271Z",
+              "fingerprint": "63e6d0f717186ed399be1cf9796a3f4d796e3fca9cefe08a539ab2901b867e74",
+              "ownerId": "guided-workflows",
+              "requestId": "native-work-design-20261225",
+              "schemaVersion": 1,
+              "source": "user:2026-12-25:native-work-design-and-course-correction"
+            },
+            "id": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4",
+            "implementationStatus": "not-started",
+            "mode": "TASK",
+            "nextAction": "Review the outcome and acceptance, then select authorized execution.",
+            "outcome": "Keep IDEA, TASK and DEFECT authoritative throughout engineering with proportionate design, safe adoption and optional external tracking.",
+            "phase": "planning",
+            "record": "../../../tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+            "status": "planned",
+            "title": "Unify native engineering work and documentation ownership",
+            "workType": "task"
+          },
+          "operation": "create"
+        },
+        {
+          "at": "2026-12-25T10:29:42.430Z",
+          "changes": {
+            "mode": "DESIGN",
+            "nextAction": "Reconcile the existing design with register ownership, retirement of story output, adoption and evidence checks. No implementation selected.",
+            "phase": "design",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-25T10:36:09.965Z",
+          "changes": {
+            "designs": [
+              "../../contracts/framework/engineering-foundation.design.md",
+              "../cli/work-management/native-engineering-work.design.md",
+              "../cli/work-management/tracker-interoperability.design.md",
+              "../cli/planning/story-retirement.design.md",
+              "guided-workflows/work-context.design.md"
+            ],
+            "nextAction": "Maintainer review of the five linked DESIGN proposals. Confirm adoption defaults and compatibility choices before any separately authorized PLAN. Product implementation and tracker changes remain out of scope."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T00:44:06.186Z",
+          "changes": {
+            "nextAction": "Reassess the existing packet against F01 through F35 in DESIGN. Resolve capability declarations, concept selection, lifecycle controls and compatibility under the 2026-12-25 maintainer amendment. No execution authority."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T00:53:11.246Z",
+          "changes": {
+            "designs": [
+              "../../contracts/framework/engineering-foundation.design.md",
+              "../cli/work-management/native-engineering-work.design.md",
+              "../cli/work-management/tracker-interoperability.design.md",
+              "../cli/planning/story-retirement.design.md",
+              "guided-workflows/work-context.design.md",
+              "../../contracts/framework/capability-declarations.design.md",
+              "../../contracts/configuration/engineering-context.design.md",
+              "../cli/philosophies/concept-resolution.design.md",
+              "../cli/markdown/document-integrity.design.md",
+              "../cli/work-management/evidence-continuity.design.md"
+            ],
+            "nextAction": "Maintainer review of the amended engineering foundation and F01-F35 dispositions. Decide the proposed contracts before PLAN. Repository administration, release qualification and consumer adoption have independent owners and authorization.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T02:31:46.991Z",
+          "changes": {
+            "nextAction": "Independent DESIGN review of proposed surfaces before edits, VIBE consent across handoffs and tracked closure in both stores. Maintainer selected reproducible independent public pack exports, general warnings with explicit preset enforcement and eligibility-based PR protection. See Accepted design decisions in the engineering foundation. Hold in DESIGN pending review. Implementation and administration remain unauthorized."
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T19:52:43.063Z",
+          "changes": {
+            "mode": "PLAN",
+            "nextAction": "Maintainer approved the independently reviewed DESIGN on 2026-12-26 per engineering-foundation-approval.decision.md. Prepare the engineering foundation PLAN for independent review. No stories or execution.",
+            "phase": "planning",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T19:59:21.607Z",
+          "changes": {
+            "nextAction": "Independent PLAN review of the engineering foundation packet and F01-F35 acceptance map. Only eng-01 is dependency-ready. Hold all slices in PLAN for separate execution authority. Repository administration, publication and downstream adoption remain separate.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json"
+            ],
+            "tracker": "guided-workflows/execution/engineering-foundation/engineering-foundation.macro-execution.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T20:47:04.769Z",
+          "changes": {
+            "mode": "DESIGN",
+            "nextAction": "Return to DESIGN per maintainer after independent PLAN review. Amend external tool delegation, preset enforcement readiness and association coverage. Preserve the approved baseline and hold the existing PLAN pending amendment review and approval.",
+            "phase": "design"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T20:52:42.913Z",
+          "changes": {
+            "nextAction": "Independent DESIGN review and maintainer approval pending for delegated tools and marker recovery, verified preset activation and association coverage. The approved source snapshots and 23-slice packet are preserved. Hold execution and packet revision until amendment approval and a separately authorized return to PLAN.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T21:24:20.106Z",
+          "changes": {
+            "nextAction": "Independent DESIGN review and maintainer approval pending for the proposed Stavel governing philosophy, scoped resolution, proportionality and review cases, alongside delegated tools, verified activation and association coverage. Preserve approved evidence and hold the packet until a separately authorized PLAN revision. No implementation.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T22:48:23.054Z",
+          "changes": {
+            "nextAction": "Independent DESIGN review and explicit maintainer acceptance pending for release evolution, adoption continuity and configuration alignment alongside governing intent, delegated tools, verified activation and association coverage. Preserve historical approval and packet. Resolve successor bootstrap and dependencies only under separate PLAN authority. No implementation.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-26T23:16:53.222Z",
+          "changes": {
+            "mode": "PLAN",
+            "nextAction": "Consolidated DESIGN approved by maintainer on 2026-12-26 at SHA-256 e808a1c0d89943dca5463a8623f306fd88c09cc019bfdb7b646f83248574c811. Independent PLAN review pending for selection precursor and 26-boundary successor. Hold original packet. No execution or selection without explicit authorization.",
+            "phase": "planning",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T03:21:43.535Z",
+          "changes": {
+            "executionAuthorization": {
+              "approvedWorkingSet": "1797fe4345d3ce45b7e9ee64e54f04a626b4ca18b6bbf63cafd52a96a9c139d4",
+              "designDecision": "43928bc222a628d7a7f6b9050d325d0f332b1955d27d138abb506da4c34e7e36",
+              "plan": "ca568fe60caf1b375f7c2dfebee124df4190028d91ebaebb69a54b25d82adda8",
+              "precursor": "ee773617cb0b97e2e6207d127a524bd064250407bf10e646499150d8b431b748",
+              "scope": "Local P0, independent qualification, reviewed checked selection, all eligible successor slices, independent REVIEW and checked CLOSE. No external, administrative, publishing, signing, commit, push, downstream or live-provider operations.",
+              "source": "user:2026-12-26:execute-strict-consolidated-foundation"
+            },
+            "mode": "EXECUTE",
+            "nextAction": "Execute P0 under separate precursor authority. Hold predecessor. Require independent isolated P0 qualification and generated mapping review before checked successor selection. No inherited credit.",
+            "phase": "implementation"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T03:47:30.622Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "nextAction": "P0 independently qualified. Verify exact bound successor preview before publication. No main slice credit.",
+            "packetAuthorization": {
+              "digest": "e28f6f8f3fddbb6437a5aff398bc2857f890ae5955df079140b68fc862917b22",
+              "source": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.execution-plan.md"
+            },
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T03:47:43.926Z",
+          "changes": {
+            "nextAction": "Verify selected successor and all pending checks before authorized execution.",
+            "packetSelection": {
+              "dispositions": [
+                {
+                  "id": "eng-01",
+                  "replacement": "eng-01"
+                },
+                {
+                  "id": "eng-02",
+                  "replacement": "eng-02"
+                },
+                {
+                  "id": "eng-03",
+                  "replacement": "eng-03"
+                },
+                {
+                  "id": "eng-04",
+                  "replacement": "eng-04"
+                },
+                {
+                  "id": "eng-05",
+                  "replacement": "eng-05"
+                },
+                {
+                  "id": "eng-06",
+                  "replacement": "eng-06"
+                },
+                {
+                  "id": "eng-07",
+                  "replacement": "eng-07"
+                },
+                {
+                  "id": "eng-08",
+                  "replacement": "eng-08"
+                },
+                {
+                  "id": "eng-09",
+                  "replacement": "eng-09"
+                },
+                {
+                  "id": "eng-10",
+                  "replacement": "eng-10"
+                },
+                {
+                  "id": "eng-11",
+                  "replacement": "eng-11"
+                },
+                {
+                  "id": "eng-12",
+                  "replacement": "eng-12"
+                },
+                {
+                  "id": "eng-13",
+                  "replacement": "eng-13"
+                },
+                {
+                  "id": "eng-14",
+                  "replacement": "eng-14"
+                },
+                {
+                  "id": "eng-15",
+                  "replacement": "eng-15"
+                },
+                {
+                  "id": "eng-16",
+                  "replacement": "eng-16"
+                },
+                {
+                  "id": "eng-17",
+                  "replacement": "eng-17"
+                },
+                {
+                  "id": "eng-18",
+                  "replacement": "eng-18"
+                },
+                {
+                  "id": "eng-19",
+                  "replacement": "eng-19"
+                },
+                {
+                  "id": "eng-20",
+                  "replacement": "eng-20"
+                },
+                {
+                  "id": "eng-21",
+                  "replacement": "eng-21"
+                },
+                {
+                  "id": "eng-22",
+                  "replacement": "eng-22"
+                },
+                {
+                  "id": "eng-23",
+                  "replacement": "eng-23"
+                }
+              ],
+              "inputDigest": "88999772a673d4173b658fd1f97ad01411e89d3927d1f3e36d86aa9606815003",
+              "origin": "agent-assisted",
+              "predecessor": "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "priorPlan": "31c6579b7faad5112cd9cd470d547b34588ac11ecfe53a3d0168c806f0014cb9",
+              "request": "e28f6f8f3fddbb6437a5aff398bc2857f890ae5955df079140b68fc862917b22",
+              "source": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.execution-plan.md",
+              "successor": "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation-successor/packet.manifest.json"
+            },
+            "tracker": "guided-workflows/execution/engineering-foundation-successor/engineering-foundation-successor.macro-execution.md"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T03:59:37.135Z",
+          "changes": {
+            "blockers": [
+              "eng-01 check-2 failed after two correction cycles. Windows unread pipes prevent deadline enforcement. All 25 remaining slices depend on eng-01."
+            ],
+            "implementationStatus": "partial",
+            "nextAction": "Obtain maintainer authorization for bounded Windows output recovery under PLAN rules 6 and 7. Requalify eng-01 independently on Windows and Linux before releasing dependents.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md"
+            ],
+            "status": "blocked"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T07:40:19.967Z",
+          "changes": {
+            "blockers": [],
+            "nextAction": "User 2026-12-27 authorized two additional correction cycles from a03c964c4654c4c2cf631f5dc25c21a4b7d08a93bb79fb6f9d7cd0c58e8e8d91. Coordinator owns eng-01 docs transport, tests and Markdown guidance. Isolate Windows output from deadlines, independently verify all three checks on Windows and Linux before resuming eligible successors.",
+            "status": "active"
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T08:51:12.708Z",
+          "changes": {
+            "nextAction": "eng-01, 02, 05 and 22 passed. Integrate eng-03 recovery, eng-04 policy, eng-06 navigation and eng-07 capability discovery. Serialize shared lifecycle changes. Preserve archive decision, delivery distinctions and verified distribution.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T09:31:13.504Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT continues through eng-08, eng-09 and eng-11. Eight verified slices, 28 of 93 checks. Preserve broad navigation holds and separate live activation. Read successor before each transition.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T10:13:10.882Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT continues with eng-10, eng-12 and eng-13. Eleven verified slices, 39 of 93 checks. Keep legacy inventory read-only and serialize work-reader edits. Preserve prior holds and independent review.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T10:56:14.943Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT continues with eng-13 cross-host identity qualification. Thirteen verified slices, 46 of 93 checks. Hold eng-14 until inventory verification. Preserve historical sources and navigation hold.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T11:09:20.189Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT proceeds to eng-14 offline tracker associations. Fourteen verified slices, 49 of 93 checks. Preserve five real legacy findings, blocked navigation and independent review. No provider operations.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "../../../../../undefined"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T11:35:12.462Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT continues with eng-15 reviewed import and eng-17 unified context in parallel. Fifteen verified slices, 53 of 93 checks. Offline test fixtures only. Retain partial association coverage, legacy and navigation findings.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "../../../../../undefined",
+              "../../../../../undefined"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T12:02:47.865Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT. 16 slices passed, 57 of 93 checks. Qualify eng-17 portable catalog digest parity and proceed with eligible eng-16 controlled exchange recovery. No live effects. Retain inventory, associations and navigation findings.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "../../../../../undefined",
+              "../../../../../undefined",
+              "guided-workflows/reviewed-import.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T12:33:10.001Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT. 18 slices verified, 65 of 93 checks. Serialize guided configuration and story retirement. Qualify consent and release discovery in parallel with frozen contracts. Retain inventory, role, alignment, association and navigation findings. Local fixtures only.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "../../../../../undefined",
+              "../../../../../undefined",
+              "guided-workflows/reviewed-import.verification.md",
+              "guided-workflows/context-exchange.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T13:26:05.898Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT. 22 slices independently verified, 79 of 93 checks. Integrate checked verdicts and shared review persistence separately. Retain existing coverage holds and Linux guard-only environment limit. No live actions.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "../../../../../undefined",
+              "../../../../../undefined",
+              "guided-workflows/reviewed-import.verification.md",
+              "guided-workflows/context-exchange.verification.md",
+              "guided-workflows/setup-consent-discovery.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T21:22:02.986Z",
+          "changes": {
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "guided-workflows/legacy-inventory.verification.md",
+              "guided-workflows/offline-associations.verification.md",
+              "guided-workflows/reviewed-import.verification.md",
+              "guided-workflows/context-exchange.verification.md",
+              "guided-workflows/setup-consent-discovery.verification.md"
+            ]
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "reason": "Warning. AI-assisted nondeterministic repair of two undefined links from retained eng-13 and eng-14 evidence. Keep prior history and completion state unchanged.",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:2026-12-27:execute-strict-takeover; engineering-foundation-successor eng-13 and eng-14 review.source"
+        },
+        {
+          "at": "2026-12-27T22:20:22.637Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT. 23 slices independently verified, 83 of 93 checks. Verify activation and promoted-subject review persistence on the integrated candidate before eng-23. Retain unresolved legacy acceptance and host coverage holds. Local fixtures only.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "guided-workflows/legacy-inventory.verification.md",
+              "guided-workflows/offline-associations.verification.md",
+              "guided-workflows/reviewed-import.verification.md",
+              "guided-workflows/context-exchange.verification.md",
+              "guided-workflows/setup-consent-discovery.verification.md",
+              "guided-workflows/checked-closure.verification.md",
+              "guided-workflows/review-persistence.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-27T23:06:14.849Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT. 25 of 26 slices complete, 91 of 93 checks passed. eng-23 checks 1 and 3 need the remaining caller and release comparisons. Reconcile two historical story bases, three owner conflicts and roles for issues 23 through 27 before dependent REVIEW. No adoption, activation or external qualification implied.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "guided-workflows/legacy-inventory.verification.md",
+              "guided-workflows/offline-associations.verification.md",
+              "guided-workflows/reviewed-import.verification.md",
+              "guided-workflows/context-exchange.verification.md",
+              "guided-workflows/setup-consent-discovery.verification.md",
+              "guided-workflows/checked-closure.verification.md",
+              "guided-workflows/review-persistence.verification.md",
+              "guided-workflows/preset-activation.verification.md",
+              "guided-workflows/first-adopter.verification.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-28T01:09:34.471Z",
+          "changes": {
+            "nextAction": "EXECUTE STRICT. 25/26 slices, 91/93 checks. Maintainer decided both historical bases, three owners and tracking for issues 23-27 without primaries. Obtain DESIGN approval for the checked interpretation operation, then prove it in isolation before applying and rereading coverage. Keep eng-23 checks 1 and 3 open for remaining caller and release comparisons. No external authority.",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "guided-workflows/legacy-inventory.verification.md",
+              "guided-workflows/offline-associations.verification.md",
+              "guided-workflows/reviewed-import.verification.md",
+              "guided-workflows/context-exchange.verification.md",
+              "guided-workflows/setup-consent-discovery.verification.md",
+              "guided-workflows/checked-closure.verification.md",
+              "guided-workflows/review-persistence.verification.md",
+              "guided-workflows/preset-activation.verification.md",
+              "guided-workflows/first-adopter.verification.md",
+              "guided-workflows/integrated-qualification.verification.md",
+              "../cli/planning/historical-interpretations.design.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-28T04:03:30.058Z",
+          "changes": {
+            "legacyInterpretation": {
+              "authority": "user:2026-12-27:delegated-record-scoped-historical-interpretation",
+              "ref": "docs/internal/product/capabilities/cli/planning/historical-interpretations.decision.md#reviewed-interpretations",
+              "sha256": "dbd6c2a01abc1aa8d5111be0940c57c354a636a586fa4399d477cfacfc4b9deb"
+            }
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "reason": "Reviewed record-scoped historical interpretation",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:2026-12-27:delegated-record-scoped-historical-interpretation"
+        },
+        {
+          "at": "2026-12-28T04:06:51.179Z",
+          "changes": {
+            "associationReview": {
+              "adopted": [
+                "991eb6f7ef881ba9c37d6736cfc990d541cf7fc190e9168e22b4d6fd1db562ee"
+              ],
+              "at": "4d1e98b7c86b8dd2342d34a8f89aa85c19588a0d8a997e3d3719c8c666e270c7",
+              "disclosure": {
+                "approved": true,
+                "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+              },
+              "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:23",
+              "legacyRows": [
+                {
+                  "availability": "never-verified",
+                  "fingerprint": "991eb6f7ef881ba9c37d6736cfc990d541cf7fc190e9168e22b4d6fd1db562ee",
+                  "id": "23",
+                  "instance": "https://github.com",
+                  "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:23",
+                  "location": "docs/internal/tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+                  "locator": "https://github.com/worklogiq/stavel/issues/23",
+                  "objectType": "issue",
+                  "origin": "legacy",
+                  "owner": "skill",
+                  "primary": false,
+                  "project": "worklogiq/stavel",
+                  "provider": "github",
+                  "role": "unresolved",
+                  "url": "https://github.com/worklogiq/stavel/issues/23",
+                  "workId": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4"
+                }
+              ],
+              "operation": "link",
+              "reason": "Explicit maintainer approval of tracking for local delivery",
+              "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+            },
+            "associations": [
+              {
+                "aliases": [],
+                "id": "23",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:23",
+                "locator": "https://github.com/worklogiq/stavel/issues/23",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/23"
+              }
+            ]
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "reason": "Explicit maintainer approval of tracking for local delivery",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+        },
+        {
+          "at": "2026-12-28T04:07:24.772Z",
+          "changes": {
+            "associationReview": {
+              "adopted": [
+                "991eb6f7ef881ba9c37d6736cfc990d541cf7fc190e9168e22b4d6fd1db562ee",
+                "908e76c876eff9877ee58b3cc62d40e215beb0e677d52660ca375b01b52af68b"
+              ],
+              "at": "1cb8417da1b7c3003c3a9c6b55b93de9d261dbd433f25698dda0f75662b70440",
+              "disclosure": {
+                "approved": true,
+                "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+              },
+              "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:24",
+              "legacyRows": [
+                {
+                  "availability": "never-verified",
+                  "fingerprint": "908e76c876eff9877ee58b3cc62d40e215beb0e677d52660ca375b01b52af68b",
+                  "id": "24",
+                  "instance": "https://github.com",
+                  "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:24",
+                  "location": "docs/internal/tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+                  "locator": "https://github.com/worklogiq/stavel/issues/24",
+                  "objectType": "issue",
+                  "origin": "legacy",
+                  "owner": "skill",
+                  "primary": false,
+                  "project": "worklogiq/stavel",
+                  "provider": "github",
+                  "role": "unresolved",
+                  "url": "https://github.com/worklogiq/stavel/issues/24",
+                  "workId": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4"
+                }
+              ],
+              "operation": "link",
+              "reason": "Explicit maintainer approval of tracking for local delivery",
+              "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+            },
+            "associations": [
+              {
+                "aliases": [],
+                "id": "23",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:23",
+                "locator": "https://github.com/worklogiq/stavel/issues/23",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/23"
+              },
+              {
+                "aliases": [],
+                "id": "24",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:24",
+                "locator": "https://github.com/worklogiq/stavel/issues/24",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/24"
+              }
+            ]
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "reason": "Explicit maintainer approval of tracking for local delivery",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+        },
+        {
+          "at": "2026-12-28T04:07:58.535Z",
+          "changes": {
+            "associationReview": {
+              "adopted": [
+                "991eb6f7ef881ba9c37d6736cfc990d541cf7fc190e9168e22b4d6fd1db562ee",
+                "908e76c876eff9877ee58b3cc62d40e215beb0e677d52660ca375b01b52af68b",
+                "14124b0ac30ab04701e62058d72c6c12a3a3a75f15e442aab87613a4b45b0992"
+              ],
+              "at": "9dc056ca063540956c522948ad26a6886480e6862ba8869689a1cd3f2706537e",
+              "disclosure": {
+                "approved": true,
+                "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+              },
+              "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:25",
+              "legacyRows": [
+                {
+                  "availability": "never-verified",
+                  "fingerprint": "14124b0ac30ab04701e62058d72c6c12a3a3a75f15e442aab87613a4b45b0992",
+                  "id": "25",
+                  "instance": "https://github.com",
+                  "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:25",
+                  "location": "docs/internal/tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+                  "locator": "https://github.com/worklogiq/stavel/issues/25",
+                  "objectType": "issue",
+                  "origin": "legacy",
+                  "owner": "skill",
+                  "primary": false,
+                  "project": "worklogiq/stavel",
+                  "provider": "github",
+                  "role": "unresolved",
+                  "url": "https://github.com/worklogiq/stavel/issues/25",
+                  "workId": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4"
+                }
+              ],
+              "operation": "link",
+              "reason": "Explicit maintainer approval of tracking for local delivery",
+              "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+            },
+            "associations": [
+              {
+                "aliases": [],
+                "id": "23",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:23",
+                "locator": "https://github.com/worklogiq/stavel/issues/23",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/23"
+              },
+              {
+                "aliases": [],
+                "id": "24",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:24",
+                "locator": "https://github.com/worklogiq/stavel/issues/24",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/24"
+              },
+              {
+                "aliases": [],
+                "id": "25",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:25",
+                "locator": "https://github.com/worklogiq/stavel/issues/25",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/25"
+              }
+            ]
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "reason": "Explicit maintainer approval of tracking for local delivery",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+        },
+        {
+          "at": "2026-12-28T04:08:32.705Z",
+          "changes": {
+            "associationReview": {
+              "adopted": [
+                "991eb6f7ef881ba9c37d6736cfc990d541cf7fc190e9168e22b4d6fd1db562ee",
+                "908e76c876eff9877ee58b3cc62d40e215beb0e677d52660ca375b01b52af68b",
+                "14124b0ac30ab04701e62058d72c6c12a3a3a75f15e442aab87613a4b45b0992",
+                "a49c55c5c52f259141edce3c9393fdd3c95c8de764acba897a6aba61fe94036e"
+              ],
+              "at": "7196c3182ee1d545ebe61e9cfe53dc9d5b91c24451ce45503de18f5aff14d228",
+              "disclosure": {
+                "approved": true,
+                "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+              },
+              "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:26",
+              "legacyRows": [
+                {
+                  "availability": "never-verified",
+                  "fingerprint": "a49c55c5c52f259141edce3c9393fdd3c95c8de764acba897a6aba61fe94036e",
+                  "id": "26",
+                  "instance": "https://github.com",
+                  "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:26",
+                  "location": "docs/internal/tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+                  "locator": "https://github.com/worklogiq/stavel/issues/26",
+                  "objectType": "issue",
+                  "origin": "legacy",
+                  "owner": "skill",
+                  "primary": false,
+                  "project": "worklogiq/stavel",
+                  "provider": "github",
+                  "role": "unresolved",
+                  "url": "https://github.com/worklogiq/stavel/issues/26",
+                  "workId": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4"
+                }
+              ],
+              "operation": "link",
+              "reason": "Explicit maintainer approval of tracking for local delivery",
+              "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+            },
+            "associations": [
+              {
+                "aliases": [],
+                "id": "23",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:23",
+                "locator": "https://github.com/worklogiq/stavel/issues/23",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/23"
+              },
+              {
+                "aliases": [],
+                "id": "24",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:24",
+                "locator": "https://github.com/worklogiq/stavel/issues/24",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/24"
+              },
+              {
+                "aliases": [],
+                "id": "25",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:25",
+                "locator": "https://github.com/worklogiq/stavel/issues/25",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/25"
+              },
+              {
+                "aliases": [],
+                "id": "26",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:26",
+                "locator": "https://github.com/worklogiq/stavel/issues/26",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/26"
+              }
+            ]
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "reason": "Explicit maintainer approval of tracking for local delivery",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+        },
+        {
+          "at": "2026-12-28T04:09:02.268Z",
+          "changes": {
+            "associationReview": {
+              "adopted": [
+                "991eb6f7ef881ba9c37d6736cfc990d541cf7fc190e9168e22b4d6fd1db562ee",
+                "908e76c876eff9877ee58b3cc62d40e215beb0e677d52660ca375b01b52af68b",
+                "14124b0ac30ab04701e62058d72c6c12a3a3a75f15e442aab87613a4b45b0992",
+                "a49c55c5c52f259141edce3c9393fdd3c95c8de764acba897a6aba61fe94036e",
+                "0b116e2669c9040faeccdc8e9ab0597472d6b99a18f1b4a9891264445933329a"
+              ],
+              "at": "7174f257acae1a71a8432c591adc85161ddbcb36305be07f19a03e7e04161fed",
+              "disclosure": {
+                "approved": true,
+                "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+              },
+              "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:27",
+              "legacyRows": [
+                {
+                  "availability": "never-verified",
+                  "fingerprint": "0b116e2669c9040faeccdc8e9ab0597472d6b99a18f1b4a9891264445933329a",
+                  "id": "27",
+                  "instance": "https://github.com",
+                  "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:27",
+                  "location": "docs/internal/tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+                  "locator": "https://github.com/worklogiq/stavel/issues/27",
+                  "objectType": "issue",
+                  "origin": "legacy",
+                  "owner": "skill",
+                  "primary": false,
+                  "project": "worklogiq/stavel",
+                  "provider": "github",
+                  "role": "unresolved",
+                  "url": "https://github.com/worklogiq/stavel/issues/27",
+                  "workId": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4"
+                }
+              ],
+              "operation": "link",
+              "reason": "Explicit maintainer approval of tracking for local delivery",
+              "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+            },
+            "associations": [
+              {
+                "aliases": [],
+                "id": "23",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:23",
+                "locator": "https://github.com/worklogiq/stavel/issues/23",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/23"
+              },
+              {
+                "aliases": [],
+                "id": "24",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:24",
+                "locator": "https://github.com/worklogiq/stavel/issues/24",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/24"
+              },
+              {
+                "aliases": [],
+                "id": "25",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:25",
+                "locator": "https://github.com/worklogiq/stavel/issues/25",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/25"
+              },
+              {
+                "aliases": [],
+                "id": "26",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:26",
+                "locator": "https://github.com/worklogiq/stavel/issues/26",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/26"
+              },
+              {
+                "aliases": [],
+                "id": "27",
+                "instance": "https://github.com",
+                "key": "github:https%3A%2F%2Fgithub.com:worklogiq%2Fstavel:issue:27",
+                "locator": "https://github.com/worklogiq/stavel/issues/27",
+                "objectType": "issue",
+                "primary": false,
+                "project": "worklogiq/stavel",
+                "provider": "github",
+                "retired": false,
+                "role": "tracking",
+                "schemaVersion": 1,
+                "url": "https://github.com/worklogiq/stavel/issues/27"
+              }
+            ]
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "reason": "Explicit maintainer approval of tracking for local delivery",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:2026-12-27:9d52d0b9:historical-interpretations"
+        },
+        {
+          "at": "2026-12-28T04:21:01.124Z",
+          "changes": {
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "26/26 local slices, 93/93 packet checks. REVIEW pending. Five reviewed historical interpretations and five local non-primary tracking links verified. Obtain protected independent work-verification for all three original criteria and a fresh delivery REVIEW on the exact candidate before checked CLOSE. Retain default@3. No provider, activation or release authority.",
+            "phase": "verification",
+            "relatedDocuments": [
+              "../../contracts/distribution/operational-safeguards.design.md",
+              "../../contracts/framework/foundation-qualification.test-plan.md",
+              "guided-workflows/engineering-foundation-approval.decision.md",
+              "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+              "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+              "../cli/work-management/external-tools.design.md",
+              "../../../philosophies/tooling.philosophy.md",
+              "../../../philosophies/stavel-governing.philosophy.md",
+              "../../contracts/distribution/release-evolution.design.md",
+              "guided-workflows/consolidated-foundation.decision.md",
+              "guided-workflows/successor-selection.execution-plan.md",
+              "guided-workflows/consolidated-foundation.execution-plan.md",
+              "guided-workflows/successor-selection.verification.md",
+              "guided-workflows/markdown-transport.verification.md",
+              "guided-workflows/diagnostics-semantics-distribution.verification.md",
+              "guided-workflows/continuity-navigation-discovery.verification.md",
+              "guided-workflows/authoring-principles-identity.verification.md",
+              "guided-workflows/pack-defect.verification.md",
+              "guided-workflows/legacy-inventory.verification.md",
+              "guided-workflows/offline-associations.verification.md",
+              "guided-workflows/reviewed-import.verification.md",
+              "guided-workflows/context-exchange.verification.md",
+              "guided-workflows/setup-consent-discovery.verification.md",
+              "guided-workflows/checked-closure.verification.md",
+              "guided-workflows/review-persistence.verification.md",
+              "guided-workflows/preset-activation.verification.md",
+              "guided-workflows/first-adopter.verification.md",
+              "guided-workflows/integrated-qualification.verification.md",
+              "../cli/planning/historical-interpretations.design.md",
+              "guided-workflows/historical-reconciliation.verification.md",
+              "../cli/planning/historical-interpretations.decision.md"
+            ]
+          },
+          "operation": "update"
+        },
+        {
+          "at": "2026-12-28T11:36:19.837Z",
+          "changes": {
+            "nextAction": "Use the integrated correction and actual acceptance evidence in REVIEW. Preserve 26/26 historical slices, 93/93 checks and local non-primary links. Documentation ancestry and configuration adoption remain pending. No external effects."
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "reason": "Approved completion amendment supersedes the protected TASK closure instruction.",
+          "resulting": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "source": "user:2026-12-28:3082304c-5dad-4219-bf55-fee859825c21"
+        },
+        {
+          "at": "2026-12-28T11:47:06.211Z",
+          "changes": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "completion": "reviewed",
+          "expectedRevision": "c482a2daa20b73453e366a57c9c99c76eb509dfd57b5f278012d3ddb1c17823e",
+          "operation": "update",
+          "review": {
+            "candidate": {
+              "docs/internal/process/prompts/review.prompt.md": "4e229dd0f670d3f7d5844507fc459025cf66c7c1ee8cce5e313e60dabe60f4cd",
+              "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation-successor/packet.manifest.json": "e5a2d82911efb95ed83be56550e0a41a57dfed4ef6b7c269e22969fcb1897bb3",
+              "docs/internal/product/capabilities/skill/guided-workflows/historical-reconciliation.verification.md": "4a8edd45fd014763d437b7a1a2706a0abbdf6ec11b9d8190a0c941bb01f5c570",
+              "docs/internal/product/capabilities/skill/guided-workflows/task-completion.verification.md": "a14a600f5fc6112eb68a842a9db6d1bd0efa1a33d2d50d5f9f86121f6b271902",
+              "docs/public/framework-cli.contract.md": "62b78a0d461b44453df5f541ac5dd7ff3b0bc5191a3b8c5d0001a7dd1c40616a",
+              "skills/stavel/SKILL.md": "43deda2959eca40dda7d92e7f8fa4b63f1e991db8353cecea949a9a820b7ac86",
+              "src/artifact/artifact-catalog.service.ts": "5db498670ce47131eb9476897849dbc5eb47238c033a6e0b45053cd5f9f34c24",
+              "src/artifact/invocation-templates.service.ts": "8e85b982dbfa59ee6081971596ae4cf90cde42a31062f2c97c8d93260056a923",
+              "src/cli/rendering.cli.ts": "f3b13d364cc0759613b8c0f8c719b7f8c6f6e681098df2283195c6fa434f8d89",
+              "src/cli/work-mutation.cli.ts": "3d832233c5a67b93597823af47a4dd9ad8395c22bc9646b4f579a76d414c4d56",
+              "src/configuration/retired-story.service.ts": "6335232ea4e39234024b0726d621db7026fc66c9c25d06d9a91af859a88bf3ec",
+              "src/index.ts": "53211da1d31714a49ac08d09b3428fa6822c64ee75167ac50a1d3b74b3b60e8d",
+              "src/issue-tracking/associations.service.ts": "d2625fd9c3299e4baf72a783071b4ab98fd52f3203c6abe7edc0e9a258846992",
+              "src/issue-tracking/issue-exchange.service.ts": "16a88e94a09184f1a096832962d62b7eb1d91dad3e079f97891fcca0d96e1d80",
+              "src/issue-tracking/issue-import.service.ts": "e04b8db9f3590fd4da8931ca53821f9f072a4cccdd32395740703f12afe46f8c",
+              "src/lifecycle/review-effects.service.ts": "422c3e196cc8819866eedb6ea2efdcf563b6459a8afba1849b6b410e45520450",
+              "src/planning/legacy-interpretations.service.ts": "8b2a3a71fd6cd7185375c0c1faf76369d3533d7dda89bdcdf0f827da98b7a35c",
+              "src/work/application.service.ts": "6615cae15e599d59cfc73197f97b49716b4a266bccd768f9f4b51e1c88d32f0b",
+              "src/work/assessment.service.ts": "ae25255959e239a18d95497f7d2a8ccde82551bf0059d3ff57a047fecda9160b",
+              "src/work/completion.service.ts": "4429d6f0219a8aa5d22059cc8ed57389eaffb09d61cfd2a5907ce17b1751ee53",
+              "src/work/markdown-dependencies.service.ts": "86b283484136494cd271f09600c808f9fb8fcdfac01941cc7b70fae173a851c3",
+              "src/work/markdown-mutation.service.ts": "86e711ddf0abc6dcdb4af4d2fe7d9f011e69c968240438f29f404615c34164e3",
+              "src/work/markdown-reader.service.ts": "5c4dcc6f526510df91fb4b8f911e7152ef9828ba81dc6b9d69849cf1428e26cd",
+              "src/work/proof-guard.service.ts": "549abf2f143fb0f6a031e1ac84975d17c8925faaaf4b74778ea29a478e787687",
+              "src/work/proof.service.ts": "788aeb109c31ea1cec851204ced001671dbabe25c366d177c0e00fc5acdb852b",
+              "src/work/selection-guards.service.ts": "d700da26d190e2648b64d491ee3a21eb30d26fc6cf83a82026a2752e3a012e3f",
+              "src/work/summary.service.ts": "446f089a5abcb7f41983fb4e9c1e5d6caf7cac885455faeba82f1c43f2d93061",
+              "src/work/task-intent.service.ts": "ba42d05c13b289dbf49cbd629ab0f74b440caaad415772ce86dd239a4fd2cfe1",
+              "src/work/transition.service.ts": "9d94ba9d33dc73981d8ac8acacdb748818a1578c1a3b489e2a0ae5aa3680fd15",
+              "src/work/update.service.ts": "0ad89f791cf8bd1b16a8fc2f1581e4aafdc15f8947ac4fbf98e302e4471d5352"
+            },
+            "criteria": [
+              {
+                "id": "criterion-b2ce3e15481ca48cef7a0ac2",
+                "observation": "Historical reconciliation evidence and independent inspection confirm five local non-primary #23?27 links. Native ownership, original records and reviewed exchange remain intact across both stores. Remote freshness unknown.",
+                "revision": "f57dff0f63c48214683bb11b4c742dc5f0151a64dcb8357fa367abd35e2ec28f"
+              },
+              {
+                "id": "criterion-f0b5beb25ebc353426c2c33d",
+                "observation": "Story retirement, authored history, role ownership, template selection, philosophies and adoption checks were verified in the prior packet and reviewed against the combined distribution. Actual ancestry and adoption remain separate.",
+                "revision": "c73f7b0fcd905442bf8ba87ee93f2a4b4ef74368b7e460b904c80bc31535da04"
+              },
+              {
+                "id": "criterion-48d315226c5aa7324da015f4",
+                "observation": "All 26 original slices and 93 checks preserved. Independent mixed-result, dependency, replay, review and status trials passed for JSON and Markdown. Human status now identifies missing verification and dependency blockers. Completion grants no external authority.",
+                "revision": "a620710511f19b7fa4f0714665471ab6b28337f6949dae429f9ed0d45e81c229"
+              }
+            ],
+            "philosophies": "Independent engineering REVIEW passed after human status correction. The CLI and portable workflows reuse checked storage and require no protected TASK operator. Governing intent, owner boundaries, real verification, recovery, WorkLogiq and VIBE rigor remain in force. No authorization inferred from execution."
+          },
+          "source": "user:3082304c-5dad-4219-bf55-fee859825c21:independent-review"
+        },
+        {
+          "at": "2026-12-28T17:58:38.064Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Correct the reproduced verification false passes, qualify both stores and require fresh REVIEW before completion.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "reason": "Independent integration review reproduced concealed required failures, contradictory results and unsafe dependency readiness.",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:2026-12-28:d4525df2-4165-49d4-86ce-03ec9d2d5be5"
+        },
+        {
+          "at": "2026-12-28T18:18:16.178Z",
+          "changes": {
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Await integration approval. Preserve the reviewed packet and local tracking links. Documentation ancestry and configuration adoption remain pending. No external effects.",
+            "phase": "verification"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "resulting": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "source": "user:d4525df2-4165-49d4-86ce-03ec9d2d5be5:corrective-review"
+        },
+        {
+          "at": "2026-12-28T18:18:28.416Z",
+          "changes": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "completion": "reviewed",
+          "expectedRevision": "927b065b18395dea8132c075dad31e92645da846bba924bc7b784bcf1b3e9f86",
+          "operation": "update",
+          "review": {
+            "candidate": {
+              "docs/internal/process/prompts/review.prompt.md": "ef9b7b06f46bce200393c716196d939dffc66b31960a6de862565eb8273651db",
+              "docs/internal/product/capabilities/cli/service-verification.test-plan.md": "8ac7ff6f9cadaa0b260b7ac9e63f6f6cca9528a8bdf63c2c2117fff6eb9db765",
+              "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation-successor/packet.manifest.json": "e5a2d82911efb95ed83be56550e0a41a57dfed4ef6b7c269e22969fcb1897bb3",
+              "docs/internal/product/capabilities/skill/guided-workflows/historical-reconciliation.verification.md": "4a8edd45fd014763d437b7a1a2706a0abbdf6ec11b9d8190a0c941bb01f5c570",
+              "docs/internal/product/capabilities/skill/guided-workflows/task-completion.verification.md": "adf8bb9690b35f0b96923a9beb17302be79b2185a358949549ffcdef55543d10",
+              "docs/public/framework-cli.contract.md": "2209f2c0d4b64df931703a7a4def461df5a782f767fe514cc1f753223a7d852a",
+              "skills/stavel/SKILL.md": "43deda2959eca40dda7d92e7f8fa4b63f1e991db8353cecea949a9a820b7ac86",
+              "src/artifact/artifact-catalog.service.ts": "5db498670ce47131eb9476897849dbc5eb47238c033a6e0b45053cd5f9f34c24",
+              "src/artifact/invocation-templates.service.ts": "8e85b982dbfa59ee6081971596ae4cf90cde42a31062f2c97c8d93260056a923",
+              "src/cli/rendering.cli.ts": "e8bd3209dc92d009eb468d2f82b47691275d65cd74fbfb0fccd82b61159c46d2",
+              "src/cli/work-complete.cli.test.ts": "cb41680fe81bc05147900c154409aca62668ccc8e8854f280f1c6af055ef081e",
+              "src/cli/work-mutation.cli.ts": "48f0d260f4498ce27c7929f086ada9634542d79bb1771ff1348e5daf40898377",
+              "src/configuration/activation.service.test.ts": "010cdab6dd7231f184e35c18c27adf2b30de9b68b4942d363d8431821bbd00c7",
+              "src/configuration/retired-story.service.ts": "6335232ea4e39234024b0726d621db7026fc66c9c25d06d9a91af859a88bf3ec",
+              "src/index.ts": "53211da1d31714a49ac08d09b3428fa6822c64ee75167ac50a1d3b74b3b60e8d",
+              "src/issue-tracking/associations.service.ts": "d2625fd9c3299e4baf72a783071b4ab98fd52f3203c6abe7edc0e9a258846992",
+              "src/issue-tracking/issue-exchange.service.ts": "16a88e94a09184f1a096832962d62b7eb1d91dad3e079f97891fcca0d96e1d80",
+              "src/issue-tracking/issue-import.service.ts": "e04b8db9f3590fd4da8931ca53821f9f072a4cccdd32395740703f12afe46f8c",
+              "src/lifecycle/review-effects.service.ts": "422c3e196cc8819866eedb6ea2efdcf563b6459a8afba1849b6b410e45520450",
+              "src/planning/legacy-interpretations.service.ts": "8b2a3a71fd6cd7185375c0c1faf76369d3533d7dda89bdcdf0f827da98b7a35c",
+              "src/work/application.service.ts": "6615cae15e599d59cfc73197f97b49716b4a266bccd768f9f4b51e1c88d32f0b",
+              "src/work/assessment.service.ts": "9097d4667789d699847d77cf233f6db285a52f130e7bad9718e734b2c35bfaec",
+              "src/work/completion.service.test.ts": "f2e87b1be5eb3bb981f9a020fc25c5b67b66d89a82b0674a12a4ff72376769c9",
+              "src/work/completion.service.ts": "4429d6f0219a8aa5d22059cc8ed57389eaffb09d61cfd2a5907ce17b1751ee53",
+              "src/work/markdown-dependencies.service.ts": "86b283484136494cd271f09600c808f9fb8fcdfac01941cc7b70fae173a851c3",
+              "src/work/markdown-mutation.service.ts": "86e711ddf0abc6dcdb4af4d2fe7d9f011e69c968240438f29f404615c34164e3",
+              "src/work/markdown-packet.service.test.ts": "ba73c1eeedb761c61994ff5497646bf21f4a50ec2be9ad5212f3afb8072c5925",
+              "src/work/markdown-reader.service.ts": "5c4dcc6f526510df91fb4b8f911e7152ef9828ba81dc6b9d69849cf1428e26cd",
+              "src/work/proof-guard.service.ts": "549abf2f143fb0f6a031e1ac84975d17c8925faaaf4b74778ea29a478e787687",
+              "src/work/proof.service.ts": "788aeb109c31ea1cec851204ced001671dbabe25c366d177c0e00fc5acdb852b",
+              "src/work/selection-guards.service.ts": "d700da26d190e2648b64d491ee3a21eb30d26fc6cf83a82026a2752e3a012e3f",
+              "src/work/summary.service.ts": "eababa4ce57a9c6ab11a2e576fdab803a773ccd58ea1fbee256c9fb1dbd4cfd0",
+              "src/work/task-intent.service.ts": "ba42d05c13b289dbf49cbd629ab0f74b440caaad415772ce86dd239a4fd2cfe1",
+              "src/work/transition.service.ts": "a3441d04e3bb033856a2fcfeff6f93da397b58e09acb6fef1d2f9767354a1d1d",
+              "src/work/update.service.ts": "0ad89f791cf8bd1b16a8fc2f1581e4aafdc15f8947ac4fbf98e302e4471d5352",
+              "src/work/work.types.ts": "81c88254a836b9714ba4dead14367acb3a5f9b8ff60301a08b92a5b4bda7fb5b"
+            },
+            "criteria": [
+              {
+                "id": "criterion-b2ce3e15481ca48cef7a0ac2",
+                "observation": "Independent reread confirmed #23?27 remain five local non-primary tracking links. Both stores retain identity, relationships, prior completion events and raw outcomes. Reviewed exchange and preservation tests passed without provider operations.",
+                "revision": "ee52c79de0fd5f91ef9f5140efc12ad17d86dc02db52a75163f048e09ddbc089"
+              },
+              {
+                "id": "criterion-f0b5beb25ebc353426c2c33d",
+                "observation": "Independent review confirmed story retirement with authored history and external inputs preserved. Owner designs, templates, philosophies and adoption checks remain covered by the unchanged packet (26/26 slices, 93/93 checks). Documentation ancestry and configuration adoption remain pending.",
+                "revision": "bc0c19f0df453ec2cdeec2da3c5a1532205faf79e3989fa18e1b84ee8a8e7459"
+              },
+              {
+                "id": "criterion-48d315226c5aa7324da015f4",
+                "observation": "Corrective independent REVIEW passed. Required replay failure, conflicting result/state and mixed failed, skipped and unknown outcomes all refused reviewed completion. Explicit direction retained findings and kept dependents blocked in both stores. Historical rereads, packet checks, reopening and fresh verification passed. Source, installed and relocated CLI and installed TypeScript consumer confirmed behavior. Runtime SHA-256 38c87b209eef55405dbe15edbfa057ba3561a756f62f93df8bdc368bf603ed61. Frozen Windows suite 1204 passed, 0 failed, 1 permissions skip. npm run check passed with 40 existing debt findings. No external authority.",
+                "revision": "141767d15cd84f278a5b835797195b759ff4f9e5a8e9e419f9b0591d19d5d44c"
+              }
+            ],
+            "philosophies": "Independent corrective REVIEW passed. Actual outcomes govern readiness, with one shared assessment, checked local writes, historical recovery and explicit user authority. Ordinary, WorkLogiq and VIBE execution preserve engineering rigor without protected setup. No activation, publication or integration authority."
+          },
+          "source": "user:d4525df2-4165-49d4-86ce-03ec9d2d5be5:independent-review"
+        },
+        {
+          "at": "2026-12-29T04:49:58.178Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Align distributed PR review guidance and reverify the affected evidence.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "reason": "Explicit REVIEW can still trigger a redundant offer in the distributed instructions.",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:PR-28:distributed-review-guidance"
+        },
+        {
+          "at": "2026-12-29T04:54:30.360Z",
+          "changes": {
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Complete full-range PR review and hosted checks before merge approval. Preserve the reviewed packet and local tracking links. Documentation ancestry and configuration adoption remain pending. No external effects.",
+            "phase": "verification"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "resulting": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "source": "user:PR-28:distributed-review-guidance"
+        },
+        {
+          "at": "2026-12-29T04:55:49.108Z",
+          "changes": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "completion": "reviewed",
+          "expectedRevision": "eb49a188482adefddaae9beeeecc56ab0d5805b854d9bb372ff7765084fea0c0",
+          "operation": "update",
+          "review": {
+            "candidate": {
+              "docs/internal/process/prompts/review.prompt.md": "3b4f25477bd7ad1cd8c3665d9d76aa09476feb15f931f6eb3e4d415a5e823cf8",
+              "docs/internal/process/prompts/strict.prompt.md": "4b04f55c2b6907bc99b3239b6f4d3d4b001295f415a47698ac1f9b384466e1a3",
+              "docs/internal/product/capabilities/cli/service-verification.test-plan.md": "8ac7ff6f9cadaa0b260b7ac9e63f6f6cca9528a8bdf63c2c2117fff6eb9db765",
+              "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation-successor/packet.manifest.json": "e5a2d82911efb95ed83be56550e0a41a57dfed4ef6b7c269e22969fcb1897bb3",
+              "docs/internal/product/capabilities/skill/guided-workflows/historical-reconciliation.verification.md": "4a8edd45fd014763d437b7a1a2706a0abbdf6ec11b9d8190a0c941bb01f5c570",
+              "docs/internal/product/capabilities/skill/guided-workflows/task-completion.verification.md": "adf8bb9690b35f0b96923a9beb17302be79b2185a358949549ffcdef55543d10",
+              "docs/internal/product/capabilities/skill/guided-workflows/work-context.design.md": "fb13de4ba45f4af5fe3592629737e93244ae3491cb89281741c72ce6219de801",
+              "docs/internal/product/contracts/framework/foundation-qualification.test-plan.md": "6de8e5f8ae2dba5484e7640105c9acf50b902f4403b7f9f78ecfb4a210da0881",
+              "docs/public/framework-cli.contract.md": "479aa689ddc55e5209baa4d879e31f2fa475d936e8284d5ba9889e8872842fee",
+              "docs/public/pr-review.contract.md": "4ee015185369d8f4aba2b3a66e2128c6cbb941d20af486ff4999c0260cd38600",
+              "skills/stavel/SKILL.md": "d8bd3ebc8f9239cb554362ab5f3381ee61860f1558431c1d943e8f0c59f59d13",
+              "src/artifact/artifact-catalog.service.ts": "5db498670ce47131eb9476897849dbc5eb47238c033a6e0b45053cd5f9f34c24",
+              "src/artifact/invocation-templates.service.ts": "8e85b982dbfa59ee6081971596ae4cf90cde42a31062f2c97c8d93260056a923",
+              "src/cli/rendering.cli.ts": "e8bd3209dc92d009eb468d2f82b47691275d65cd74fbfb0fccd82b61159c46d2",
+              "src/cli/review.cli.test.ts": "982a171bb8c3a599dd2657c8d5db44be1e44fe9c2b3ab09b84351d7992314d98",
+              "src/cli/work-complete.cli.test.ts": "cb41680fe81bc05147900c154409aca62668ccc8e8854f280f1c6af055ef081e",
+              "src/cli/work-mutation.cli.ts": "48f0d260f4498ce27c7929f086ada9634542d79bb1771ff1348e5daf40898377",
+              "src/configuration/activation.service.test.ts": "010cdab6dd7231f184e35c18c27adf2b30de9b68b4942d363d8431821bbd00c7",
+              "src/configuration/retired-story.service.ts": "6335232ea4e39234024b0726d621db7026fc66c9c25d06d9a91af859a88bf3ec",
+              "src/index.ts": "53211da1d31714a49ac08d09b3428fa6822c64ee75167ac50a1d3b74b3b60e8d",
+              "src/issue-tracking/associations.service.ts": "d2625fd9c3299e4baf72a783071b4ab98fd52f3203c6abe7edc0e9a258846992",
+              "src/issue-tracking/issue-exchange.service.ts": "16a88e94a09184f1a096832962d62b7eb1d91dad3e079f97891fcca0d96e1d80",
+              "src/issue-tracking/issue-import.service.ts": "e04b8db9f3590fd4da8931ca53821f9f072a4cccdd32395740703f12afe46f8c",
+              "src/lifecycle/review-effects.service.ts": "422c3e196cc8819866eedb6ea2efdcf563b6459a8afba1849b6b410e45520450",
+              "src/planning/legacy-interpretations.service.ts": "8b2a3a71fd6cd7185375c0c1faf76369d3533d7dda89bdcdf0f827da98b7a35c",
+              "src/work/application.service.ts": "6615cae15e599d59cfc73197f97b49716b4a266bccd768f9f4b51e1c88d32f0b",
+              "src/work/assessment.service.ts": "9097d4667789d699847d77cf233f6db285a52f130e7bad9718e734b2c35bfaec",
+              "src/work/completion.service.test.ts": "f2e87b1be5eb3bb981f9a020fc25c5b67b66d89a82b0674a12a4ff72376769c9",
+              "src/work/completion.service.ts": "4429d6f0219a8aa5d22059cc8ed57389eaffb09d61cfd2a5907ce17b1751ee53",
+              "src/work/markdown-dependencies.service.ts": "86b283484136494cd271f09600c808f9fb8fcdfac01941cc7b70fae173a851c3",
+              "src/work/markdown-mutation.service.ts": "86e711ddf0abc6dcdb4af4d2fe7d9f011e69c968240438f29f404615c34164e3",
+              "src/work/markdown-packet.service.test.ts": "ba73c1eeedb761c61994ff5497646bf21f4a50ec2be9ad5212f3afb8072c5925",
+              "src/work/markdown-reader.service.ts": "5c4dcc6f526510df91fb4b8f911e7152ef9828ba81dc6b9d69849cf1428e26cd",
+              "src/work/proof-guard.service.ts": "549abf2f143fb0f6a031e1ac84975d17c8925faaaf4b74778ea29a478e787687",
+              "src/work/proof.service.ts": "788aeb109c31ea1cec851204ced001671dbabe25c366d177c0e00fc5acdb852b",
+              "src/work/selection-guards.service.ts": "d700da26d190e2648b64d491ee3a21eb30d26fc6cf83a82026a2752e3a012e3f",
+              "src/work/summary.service.ts": "eababa4ce57a9c6ab11a2e576fdab803a773ccd58ea1fbee256c9fb1dbd4cfd0",
+              "src/work/task-intent.service.ts": "ba42d05c13b289dbf49cbd629ab0f74b440caaad415772ce86dd239a4fd2cfe1",
+              "src/work/transition.service.ts": "a3441d04e3bb033856a2fcfeff6f93da397b58e09acb6fef1d2f9767354a1d1d",
+              "src/work/update.service.ts": "0ad89f791cf8bd1b16a8fc2f1581e4aafdc15f8947ac4fbf98e302e4471d5352",
+              "src/work/work.types.ts": "81c88254a836b9714ba4dead14367acb3a5f9b8ff60301a08b92a5b4bda7fb5b"
+            },
+            "criteria": [
+              {
+                "id": "criterion-b2ce3e15481ca48cef7a0ac2",
+                "observation": "Independent review confirmed five non-primary tracking links for #23 through #27 and unchanged identity, acceptance and prior history. The existing two-store preservation and reviewed exchange evidence stands. PR checks used only local fixtures.",
+                "revision": "f3725e9ee2c6632dcfea064650186c68b8bc02c5f5fd34cf2f488b2913dcf92f"
+              },
+              {
+                "id": "criterion-f0b5beb25ebc353426c2c33d",
+                "observation": "Story retirement, retained inputs and capability ownership remain covered by the approved packet. All 51 snapshots match. The updated F10 check distinguishes an unanswered offer from a requested assessment. Documentation ancestry and configuration adoption remain pending.",
+                "revision": "647d7e2c7b153f6f9701e9eb9bdc239edfa7940ec57c2f94d26baf924616a347"
+              },
+              {
+                "id": "criterion-48d315226c5aa7324da015f4",
+                "observation": "Checked reassessment preserves earlier completions. Source, installed and relocated CLIs returned missing with offer true, then false on the same requested subject. Their shipped guidance matched. CLI replay and mandatory refusals passed. Review does not authorize submission, merge or publication.",
+                "revision": "f139c1ec8d1ac2774e67054ec129726f688bff52925282260f61b55648e8608a"
+              }
+            ],
+            "philosophies": "Independent REVIEW confirmed CLI effect boundaries, colocated tests and portable evidence. Direct, resumed, STRICT and VIBE requests use the same contract. Preserve unresolved findings, scoped declines and mandatory protection without redundant confirmation. Ordinary, WorkLogiq and VIBE execution preserve engineering rigor without protected setup. No activation, publication or integration authority."
+          },
+          "source": "user:PR-28:independent-guidance-review"
+        }
+      ],
+      "id": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4",
+      "implementationStatus": "complete",
+      "legacyInterpretation": {
+        "authority": "user:2026-12-27:delegated-record-scoped-historical-interpretation",
+        "ref": "docs/internal/product/capabilities/cli/planning/historical-interpretations.decision.md#reviewed-interpretations",
+        "sha256": "dbd6c2a01abc1aa8d5111be0940c57c354a636a586fa4399d477cfacfc4b9deb"
+      },
+      "mode": "REVIEW",
+      "nextAction": "Complete full-range PR review and hosted checks before merge approval. Preserve the reviewed packet and local tracking links. Documentation ancestry and configuration adoption remain pending. No external effects.",
+      "outcome": "Keep IDEA, TASK and DEFECT authoritative throughout engineering with proportionate design, safe adoption and optional external tracking.",
+      "packetAuthorization": {
+        "digest": "e28f6f8f3fddbb6437a5aff398bc2857f890ae5955df079140b68fc862917b22",
+        "source": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.execution-plan.md"
+      },
+      "packetSelection": {
+        "dispositions": [
+          {
+            "id": "eng-01",
+            "replacement": "eng-01"
+          },
+          {
+            "id": "eng-02",
+            "replacement": "eng-02"
+          },
+          {
+            "id": "eng-03",
+            "replacement": "eng-03"
+          },
+          {
+            "id": "eng-04",
+            "replacement": "eng-04"
+          },
+          {
+            "id": "eng-05",
+            "replacement": "eng-05"
+          },
+          {
+            "id": "eng-06",
+            "replacement": "eng-06"
+          },
+          {
+            "id": "eng-07",
+            "replacement": "eng-07"
+          },
+          {
+            "id": "eng-08",
+            "replacement": "eng-08"
+          },
+          {
+            "id": "eng-09",
+            "replacement": "eng-09"
+          },
+          {
+            "id": "eng-10",
+            "replacement": "eng-10"
+          },
+          {
+            "id": "eng-11",
+            "replacement": "eng-11"
+          },
+          {
+            "id": "eng-12",
+            "replacement": "eng-12"
+          },
+          {
+            "id": "eng-13",
+            "replacement": "eng-13"
+          },
+          {
+            "id": "eng-14",
+            "replacement": "eng-14"
+          },
+          {
+            "id": "eng-15",
+            "replacement": "eng-15"
+          },
+          {
+            "id": "eng-16",
+            "replacement": "eng-16"
+          },
+          {
+            "id": "eng-17",
+            "replacement": "eng-17"
+          },
+          {
+            "id": "eng-18",
+            "replacement": "eng-18"
+          },
+          {
+            "id": "eng-19",
+            "replacement": "eng-19"
+          },
+          {
+            "id": "eng-20",
+            "replacement": "eng-20"
+          },
+          {
+            "id": "eng-21",
+            "replacement": "eng-21"
+          },
+          {
+            "id": "eng-22",
+            "replacement": "eng-22"
+          },
+          {
+            "id": "eng-23",
+            "replacement": "eng-23"
+          }
+        ],
+        "inputDigest": "88999772a673d4173b658fd1f97ad01411e89d3927d1f3e36d86aa9606815003",
+        "origin": "agent-assisted",
+        "predecessor": "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation/packet.manifest.json",
+        "priorPlan": "31c6579b7faad5112cd9cd470d547b34588ac11ecfe53a3d0168c806f0014cb9",
+        "request": "e28f6f8f3fddbb6437a5aff398bc2857f890ae5955df079140b68fc862917b22",
+        "source": "docs/internal/product/capabilities/skill/guided-workflows/consolidated-foundation.execution-plan.md",
+        "successor": "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation-successor/packet.manifest.json"
+      },
+      "phase": "closed",
+      "record": "../../../tasks/task-unify-native-engineering-work-and-documentation-90e9e26d94d4.recon.md",
+      "relatedDocuments": [
+        "../../contracts/distribution/operational-safeguards.design.md",
+        "../../contracts/framework/foundation-qualification.test-plan.md",
+        "guided-workflows/engineering-foundation-approval.decision.md",
+        "guided-workflows/execution/engineering-foundation/engineering-foundation.execution-plan.md",
+        "guided-workflows/execution/engineering-foundation/packet.manifest.json",
+        "../cli/work-management/external-tools.design.md",
+        "../../../philosophies/tooling.philosophy.md",
+        "../../../philosophies/stavel-governing.philosophy.md",
+        "../../contracts/distribution/release-evolution.design.md",
+        "guided-workflows/consolidated-foundation.decision.md",
+        "guided-workflows/successor-selection.execution-plan.md",
+        "guided-workflows/consolidated-foundation.execution-plan.md",
+        "guided-workflows/successor-selection.verification.md",
+        "guided-workflows/markdown-transport.verification.md",
+        "guided-workflows/diagnostics-semantics-distribution.verification.md",
+        "guided-workflows/continuity-navigation-discovery.verification.md",
+        "guided-workflows/authoring-principles-identity.verification.md",
+        "guided-workflows/pack-defect.verification.md",
+        "guided-workflows/legacy-inventory.verification.md",
+        "guided-workflows/offline-associations.verification.md",
+        "guided-workflows/reviewed-import.verification.md",
+        "guided-workflows/context-exchange.verification.md",
+        "guided-workflows/setup-consent-discovery.verification.md",
+        "guided-workflows/checked-closure.verification.md",
+        "guided-workflows/review-persistence.verification.md",
+        "guided-workflows/preset-activation.verification.md",
+        "guided-workflows/first-adopter.verification.md",
+        "guided-workflows/integrated-qualification.verification.md",
+        "../cli/planning/historical-interpretations.design.md",
+        "guided-workflows/historical-reconciliation.verification.md",
+        "../cli/planning/historical-interpretations.decision.md"
+      ],
+      "status": "completed",
+      "title": "Unify native engineering work and documentation ownership",
+      "tracker": "guided-workflows/execution/engineering-foundation-successor/engineering-foundation-successor.macro-execution.md",
+      "workType": "task"
     }
   ],
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-09T12:10:29.371Z"
+  "updated": "2026-12-29T04:55:49.108Z"
 }

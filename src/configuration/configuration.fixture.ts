@@ -1,3 +1,5 @@
+import type { AnswersDocument } from '../framework.types.js';
+import { createPlan } from '../planning/planning.service.js';
 import crypto from 'node:crypto';
 import os from 'node:os';
 import fs from 'node:fs';
@@ -26,7 +28,9 @@ export function copiedSource(directory: string, sourceRoot = process.cwd()): str
 }
 
 export const fixture = () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-config-'));
+  const directory = fs.mkdtempSync(
+    path.join(fs.realpathSync.native(os.tmpdir()), 'stavel-config-'),
+  );
   return { directory, root: path.join(directory, 'target') };
 };
 export const sha = (bytes: Buffer | string): string =>
@@ -55,3 +59,34 @@ export function snapshot(root: string): Record<string, string> {
   visit(root);
   return result;
 }
+
+export const answers = (): AnswersDocument => ({
+  configuration: {
+    schemaVersion: 1,
+    documentation: { selectedTemplates: ['docs/internal/templates/design/story.template.md'] },
+    workflow: { gitProtection: { enabled: false } },
+    rules: { 'doc-naming': true },
+  },
+  useDefaults: true,
+  alignment: {
+    confirmed: true,
+    instruction: 'Fixture owner aligns the concrete repository configuration and migration.',
+  },
+  answers: {
+    'documentation.naming.style': 'typed',
+    'configuration.workflow.gitProtection': { enabled: false },
+    'project.name': 'Config fixture',
+    'project.intent': 'Preserve accepted configuration through adoption and migration.',
+    'source.languages': ['typescript'],
+    'verification.commands': 'npm test',
+  },
+});
+export const plan = (root: string, extra: Partial<Parameters<typeof createPlan>[0]> = {}) =>
+  createPlan({
+    root,
+    name: 'Config fixture',
+    track: 'existing',
+    sourceRoot: process.cwd(),
+    answers: answers(),
+    ...extra,
+  });

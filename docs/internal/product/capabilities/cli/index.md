@@ -6,7 +6,7 @@ kind: overview
 state: active
 audience: internal
 owner: repository-maintainer
-updated: 2026-12-03
+updated: 2026-12-26
 -->
 
 The CLI is an implemented Stavel capability alongside the [skill](../skill/index.md). It exposes deterministic inspection, planning, aligned application, checks, Markdown tooling and skill export. Agent workflows consume the same operations where supported.
@@ -26,7 +26,7 @@ The [shared ideas-home amendment](../../../decisions/shared-ideas-home.decision.
 | [Plan application, verification and recovery](migration/migration.design.md) | apply; verify; migrate apply/resume/rollback |
 | [Repository checks and policy rules](checking/checking.design.md) | check; rules list |
 | [Markdown tools and link integration](markdown/markdown.design.md) | docs <mdcomposer args> |
-| [Philosophy packs](philosophies/index.md) | philosophies inspect; adoption/update lifecycle planned |
+| [Philosophy packs](philosophies/index.md) | philosophies inspect, adopt, update, status, resume and rollback. [Concept resolution and selective refresh](philosophies/concept-resolution.design.md) are proposed extensions. |
 | [Portable skill export](skill-export/skill-export.design.md) | export-skill |
 | [CLI help and capability discovery](help/help.design.md) | help; --help; -h |
 | [Diagnosis and reviewed repair](doctor/doctor.design.md) | doctor; bounded preview/repair |
@@ -36,7 +36,7 @@ The [shared ideas-home amendment](../../../decisions/shared-ideas-home.decision.
 
 ## Shared services and delivery
 
-The [readable-code and optional linting exploration](checking/readable-code-and-optional-linting.recon.md) owns the proposed `stavel lint` front door, override/baseline behavior and Stavel source-structure assessment. It is EXPLORE work; the feature table above continues to describe the existing check/rules interface.
+`stavel lint` runs enabled tools. `stavel lint baseline` previews debt capture or tightening. The [readable-code and optional linting exploration](checking/readable-code-and-optional-linting.recon.md) records the original rationale. The [unified engineering context](../../contracts/configuration/engineering-context.design.md) remains proposed.
 
 The selected release planning scope has owner-local managed-skill delivery (archived; see historical context) and init integration (archived; see historical context) packets. The [single coordination plan](../skill/guided-workflows/execution/first-npm-release/first-npm-release.execution-plan.md) describes future evidence gates; packet presence does not imply implementation readiness or closure.
 
@@ -68,6 +68,15 @@ The [linting design](checking/linting.design.md) owns optional aggregation and d
 - [configured work-path capture repair](../../../_archive/product/capabilities/cli/idea-capture/configured-work-paths.recon.md) records the Fortitune refusal, narrow destination exception, explicit shared-root amendment and actual creation/preservation tests.
 
 ## Planned work
+
+- [External tools](work-management/external-tools.design.md) proposes explicit capability selection and qualified delegation for issue exchange.
+- [Engineering context](../../contracts/configuration/engineering-context.design.md) proposes a shared read-only view for agents, people and automation.
+- [Document integrity](markdown/document-integrity.design.md) covers output handling, metadata and safe navigation.
+- [Evidence continuity](work-management/evidence-continuity.design.md) covers byte preservation, successor decisions and policy exceptions.
+
+- [Story retirement](planning/story-retirement.design.md) proposes removal of supplementary output with compatibility for existing repositories and external stories. The [historical interpretation proposal](planning/historical-interpretations.design.md) covers ambiguous references and owner labels. See [delegated approval and execution amendment](planning/historical-interpretations.decision.md).
+- [Native engineering work](work-management/native-engineering-work.design.md) and [tracker interoperability](work-management/tracker-interoperability.design.md) propose defect registration, promotion continuity and explicit exchange.
+- [TASK completion amendment](work-management/task-completion.design.md) covers one local update after passing REVIEW or explicit user direction. See the [approved revision and corrective PLAN](../skill/guided-workflows/task-completion.execution-plan.md).
 
 - [Starting a philosophy pack repository](philosophies/pack-authoring.recon.md) explores a guided producer workflow. Existing consumers can inspect and adopt an already authored pack.
 - [Workflow template selection and packet validation](planning/workflow-templates.recon.md) defines the questions for a proposed authoring and validation contract. Existing story selection remains available.

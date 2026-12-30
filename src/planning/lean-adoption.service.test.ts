@@ -147,7 +147,7 @@ test('offline package references preserve definitions, escaping and fragments', 
   );
 });
 
-test('lean init creates local authority and nine core templates without native tracking', async (t) => {
+test('lean init creates local authority and ten core templates without native tracking', async (t) => {
   const f = fixture(t);
   initialize(f);
   for (const name of [
@@ -160,7 +160,9 @@ test('lean init creates local authority and nine core templates without native t
     assert.equal(fs.existsSync(path.join(f.root, name)), false, name);
   const manifest = JSON.parse(fs.readFileSync(path.join(f.root, '.stavel.json'), 'utf8'));
   assert.equal(manifest.format, 3);
-  assert.equal(Object.keys(manifest.repository_templates).length, 9);
+  assert.equal(Object.keys(manifest.repository_templates).length, 10);
+  assert.ok(manifest.repository_templates['docs/internal/templates/execution/defect.md']);
+  assert.equal(fs.existsSync(path.join(f.root, 'docs/internal/dev/defects')), false);
   assert.equal(manifest.files['docs/internal/templates/design/design.md'], undefined);
   assert.equal(initializationReadiness({ root: f.root, sourceRoot }).state, 'ready');
   const checked = await checkRepository({ root: f.root, sourceRoot });

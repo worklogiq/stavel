@@ -175,7 +175,10 @@ export function preparePlanning(options: PlanningOptions): PlanningContext {
           inspection.files.map((file) => file.path),
           normalizedAnswers,
           naming,
-          config.documentation?.kinds ?? [],
+          [
+            ...(config.documentation?.kinds ?? []),
+            ...Object.keys(config.documentation?.metadata?.kindAliases ?? {}),
+          ],
           config.documentation?.archive?.root as string | undefined,
         )
       : {};

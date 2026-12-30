@@ -6,7 +6,7 @@ kind: "prompt"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-12-06"
+updated: 2026-12-28
 acceptance: "user:2026-12-06:implement-structured-execution-responses"
 -->
 
@@ -28,6 +28,12 @@ Finish with `COMPLETE`, `PARTIAL`, or `BLOCKED`; identify each important require
 STRICT MODE is a fidelity constraint, not proof of correctness and not additional authorization to commit, publish, merge, deploy, or contact anyone.
 
 Report verification in the handoff. Keep reproducible checks and durable findings with their owners. Preserve required workflow records. Follow the project retention policy for raw output. Default to ignored run storage, clean only owned disposable resources on success and identify any retained diagnostics. Avoid routine tracked completion reports.
+
+Keep engineering results distinct from local tracking status. An incomplete slice can belong to a TASK marked done by request. Continue to report actual failures or missing evidence. Use [REVIEW](review.prompt.md#native-task-completion) for user-requested TASK review or explicit completion. No agent may infer such direction merely from permission to finish implementation.
+
+## Pull request preparation
+
+A request for REVIEW already answers the optional offer. Run `review pr --base REF --requested` for the complete range when requested. Ask only for `offer=true`. For requested `state=missing` with `offer=false`, assess without asking again. Check actual requirements and evidence, group related paths with specific reasons and include owned guard behavior. Use the [PR review contract](../../../public/pr-review.contract.md) for session JSON and protected selection. Carry findings on resume. Recheck before preparation and submission. Never treat an unresolved finding as a decline, or a verdict as authorization to submit.
 
 ## Response format
 

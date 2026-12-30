@@ -1,5 +1,6 @@
 export const help =
   'Usage: stavel init [repository options] [skill options]\n\n  ' +
+  '--profile ID --with FILE   Select content. Add --worklogiq-defaults to prepare pending controls.\n  ' +
   '--target PATH               Select the actual repository.\n  ' +
   '--agent codex,claude-code    Select hosts for this invocation; ' +
   'reuse saved choices otherwise.\n  --skill-scope user|project  User ' +

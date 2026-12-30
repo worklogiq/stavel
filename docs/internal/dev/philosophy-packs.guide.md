@@ -38,6 +38,24 @@ The service fetches one shallow ref with blob filtering, then materializes only 
 
 Direct adoption can omit a request file: supply `--source-root`, `--repository`, `--ref`, `--revision`, `--instruction`, and `--select ID=TARGET` with an authored `--template FILE`. Multiple pairs and profile IDs use comma-separated `--select` / `--profiles`; unusual path spellings and review receipts retain the structured request route. Explicit acquisition flags can replace local source/revision. Profile-only adoption needs `--profiles` and no document template. Update can reuse existing canonical targets.
 
+## Select a sibling pack or refresh a subject
+
+Inspect a nested manifest with `--source-root CHECKOUT --pack-dir RELATIVE_DIRECTORY`.
+Keep the directory and provider in the structured request's source together
+with the repository, ref and immutable revision. An identical revision at a
+different directory does not establish the same origin.
+
+Preview `philosophies update --target PATH --input FILE --only SUBJECT`
+before applying. Review affected links, governing guidance, local supplements
+and retained profile choices. Incompatible dependencies require a broader
+review. Keep the lock, cached sources and managed documents together when
+recovering. A mixed lock requires a reader that understands per-subject pins.
+
+Use `philosophies status --target PATH --upstream --input FILE` with just
+`packRoot` and `source` to compare an explicit local checkout. Missing or
+unverified upstream evidence leaves freshness unknown even for intact local
+bytes. A comparison never grants enforcement or activation authority.
+
 ## Prepare adoption or an explicit update
 
 Supply an input JSON file with these actual command fields:

@@ -20,25 +20,45 @@ export function validatePlan(plan: MigrationPlan): void {
     );
   if (
     !plan ||
-    ![2, 3, 4].includes(plan.schemaVersion) ||
+    ![2, 3, 4, 5, 6].includes(plan.schemaVersion) ||
     !Array.isArray(plan.operations) ||
     !plan.inputs ||
     typeof plan.inputs !== 'object'
   )
-    throw new Refused('unsupported migration plan; expected schemaVersion 2, 3 or 4');
+    throw new Refused('unsupported migration plan; expected schemaVersion 2 through 6');
+  // Older applicators must reject the selection instead of sorting the tracker first.
+  if (plan.schemaVersion === 5) {
+    const tracker = plan.successorSelection?.trackerPath;
+    if (
+      typeof tracker !== 'string' ||
+      !tracker ||
+      plan.gitGuardActivation !== undefined ||
+      plan.operations.length < 2 ||
+      plan.operations.filter((op) => op.path === tracker).length !== 1 ||
+      plan.operations.some((op) =>
+        op.path === tracker
+          ? op.kind !== 'update' || !op.beforeHash || op.beforeHash === op.afterHash
+          : op.kind !== 'create' || op.beforeHash !== null,
+      )
+    )
+      throw new Refused('invalid successor selection operations');
+  } else if (plan.successorSelection !== undefined)
+    throw new Refused('successor selection requires migration plan schemaVersion 5');
   if (plan.sourceInventories !== undefined) {
-    if (![3, 4].includes(plan.schemaVersion))
+    if (![3, 4, 5, 6].includes(plan.schemaVersion))
       throw new Refused('source inventories require migration plan schemaVersion 3');
     validateSourceInventories(plan.sourceInventories);
   } else if (plan.schemaVersion === 3) {
     throw new Refused('migration plan schemaVersion 3 requires source inventories');
   }
   if (plan.sourceReferences !== undefined) {
-    if (plan.schemaVersion !== 4)
+    if (plan.schemaVersion < 4)
       throw new Refused('historical source preconditions require plan schemaVersion 4');
     validateSourcePreconditions(plan.sourceReferences);
-  } else if (plan.schemaVersion === 4)
-    throw new Refused('plan schemaVersion 4 requires historical source preconditions');
+  } else if (plan.schemaVersion === 4 || plan.schemaVersion === 5)
+    throw new Refused(
+      `plan schemaVersion ${plan.schemaVersion} requires historical source preconditions`,
+    );
   if (plan.id !== planDigest(plan))
     throw new Refused(
       'plan checksum does not match; regenerate the plan rather than ' +

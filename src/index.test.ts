@@ -387,6 +387,7 @@ test('partial migration resumes and rollback preserves the complete original con
   );
   write(f.root, 'README.md', '# Existing\n\n[design](docs/OldName.design.md)\n');
   const before = snapshot(f.root);
+  f.answers.revisionDates = { 'docs/old-name.design.md': '2020-01-03' };
   f.answers.acceptanceRecords = {
     'docs/old-name.design.md': 'User accepted the fixture design in fixture-task-1.',
   };
@@ -472,6 +473,7 @@ test('case-only moves and rename cycles apply and roll back without losing conte
 
 test('legacy approval claims require their actual record before conversion', () => {
   const f = fixture();
+  f.answers.revisionDates = { 'docs/legacy.design.md': '2020-01-03' };
   write(f.root, 'docs/Legacy.design.md', '# Legacy\n\nStatus: accepted.\n');
   assert.throws(() => planFor(f, { mode: 'migrate' }), /actual acceptance record/);
   const plan = planFor(f, {
@@ -721,6 +723,8 @@ test('migration ownership links follow renamed canonical documents and preserve 
       'docs/internal/project/pinned-policy.requirements.md',
       metadata('Pinned policy', 'requirements', 'Existing owner remains authoritative.\n'),
     );
+    const normalized = 'docs/internal/project/normalizeInputs.requirements.md';
+    f.answers.revisionDates = { [normalized]: '2020-01-03' };
     f.answers.answers['documentation.naming.identifierCase'] = 'camel';
     f.answers.ownership = {
       requirements: 'docs/internal/project/normalize-inputs.requirements.md',
@@ -731,24 +735,14 @@ test('migration ownership links follow renamed canonical documents and preserve 
     const manifest = JSON.parse(fs.readFileSync(path.join(f.root, '.stavel.json'), 'utf8'));
     const profile = fs.readFileSync(path.join(f.root, manifest.entrypoints.profile), 'utf8');
     const owned = markdownLinks(f.root, manifest.entrypoints.profile, profile);
-    assert.ok(owned.targets.includes('docs/internal/project/normalizeInputs.requirements.md'));
+    assert.ok(owned.targets.includes(normalized));
     assert.deepEqual(owned.diagnostics, []);
+    const fields = (name: string) =>
+      parseMetadata(fs.readFileSync(path.join(f.root, name), 'utf8')).data;
+    assert.equal(fields(normalized).owner, expectedOwner);
+    assert.equal(fields(normalized).updated, '2020-01-03');
     assert.equal(
-      parseMetadata(
-        fs.readFileSync(
-          path.join(f.root, 'docs/internal/project/normalizeInputs.requirements.md'),
-          'utf8',
-        ),
-      ).data.owner,
-      expectedOwner,
-    );
-    assert.equal(
-      parseMetadata(
-        fs.readFileSync(
-          path.join(f.root, 'docs/internal/project/pinnedPolicy.requirements.md'),
-          'utf8',
-        ),
-      ).data.owner,
+      fields('docs/internal/project/pinnedPolicy.requirements.md').owner,
       'test-maintainer',
     );
     fs.appendFileSync(
@@ -992,6 +986,7 @@ test('mapped lifecycle states are explicit and generic label conversions retain 
     },
   };
   f.answers.lifecycleMappings = { approved: 'accepted' };
+  f.answers.revisionDates = { 'docs/approval.design.md': '2020-01-03' };
   write(f.root, 'docs/Approval.design.md', '# Approval\n\nStatus: approved.\n');
   assert.throws(() => planFor(f, { mode: 'migrate' }), /actual acceptance record/);
   f.answers.acceptanceRecords = {

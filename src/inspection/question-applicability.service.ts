@@ -7,12 +7,19 @@ export function applicability(
   inspection: Inspection,
   answers: Record<string, unknown>,
   track: Track = 'existing',
+  extraCapabilities: string[] = [],
 ): boolean {
   const condition = question.applicability;
   if (!condition || condition === 'always' || condition === 'all') return true;
   if (Array.isArray(condition))
     return condition.some((item) =>
-      applicability({ ...question, applicability: item }, inspection, answers, track),
+      applicability(
+        { ...question, applicability: item },
+        inspection,
+        answers,
+        track,
+        extraCapabilities,
+      ),
     );
   if (typeof condition === 'object') {
     const rule = condition as Record<string, unknown>;
@@ -26,6 +33,7 @@ export function applicability(
       );
     if (rule.requires) return Boolean(answerValue(answers[String(rule.requires)]));
     if (typeof rule.capability === 'string') {
+      if (extraCapabilities.includes(rule.capability)) return true;
       const patterns: Record<string, RegExp> = {
         api: /(?:^|\/)(?:apis?|routes?|controllers?|openapi)(?:\/|\.)/i,
         persistence: /(?:migration|schema\.prisma|database|postgres|sqlite)/i,

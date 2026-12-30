@@ -1,4 +1,40 @@
+export interface WorkQuery {
+  workType?: 'idea' | 'task' | 'defect' | 'legacy';
+  itemId?: string;
+  capabilityId?: string;
+  status?: string;
+  archive?: 'all' | 'current' | 'archived';
+  limit?: number;
+  cursor?: string;
+  orientation?: {
+    source: string;
+    ids: string[];
+    claims?: Array<{
+      id: string;
+      field: 'phase' | 'status' | 'implementationStatus';
+      value: string;
+      excerpt: string;
+    }>;
+  };
+}
+
+export interface LegacyLink {
+  source: string;
+  sha256: string;
+  provider?: string;
+  id?: string;
+  url?: string;
+  state: 'unverified' | 'unresolved';
+}
+
 export interface WorkOptions {
+  associationFields?: string[];
+  associationScope?: string;
+  sourceRoot?: string;
+  projectId?: string;
+  authorityId?: string;
+  archiveRoot?: string;
+  disabled?: boolean;
   target: string;
   backend?: 'legacy-json' | 'markdown';
   roots?: string[];
@@ -53,12 +89,13 @@ export interface WorkReport {
   registryFile: string;
   registry?: WorkRegistry;
   capabilities: Array<{ sourceFile: string; record: WorkCapability }>;
-  items: Array<{ capabilityId: string; sourceFile: string; item: WorkItem }>;
+  items: Array<{ capabilityId: string; sourceFile: string; item: WorkItem; links?: LegacyLink[] }>;
   sources: WorkSource[];
   issues: string[];
 }
 
 export interface WorkSummaryItem {
+  checks?: { unresolved: string[]; notes: string[] };
   dependencies?: unknown[];
   blockedBy?: unknown[];
   completedSlices?: number;
@@ -83,12 +120,20 @@ export interface WorkSummary {
     open: number;
     initiatives: number;
     ideas: number;
+    defects?: number;
     completed: number;
     cancelled: number;
   };
+  completedTasks?: (WorkSummaryItem & {
+    completion: string;
+    findings: string[];
+    residual: string[];
+    verification?: unknown;
+  })[];
   byStatus: Record<string, number>;
   initiatives: WorkSummaryItem[];
   ideas: WorkSummaryItem[];
+  defects?: WorkSummaryItem[];
 }
 
 export interface WorkChange {
@@ -100,8 +145,14 @@ export interface WorkChange {
 }
 
 export interface WorkPlan {
+  interpretation?: import('../planning/legacy-inventory.types.js').InterpretationSeal;
+  checkedClose?: import('./checked-close.service.js').CloseSeal;
+  association?: {
+    input: import('../issue-tracking/associations.types.js').AssociationEdit;
+    now: string;
+  };
   sourceReferences?: import('../lifecycle/lifecycle.types.js').SourceReference[];
-  schemaVersion: 1 | 2;
+  schemaVersion: 1 | 2 | 3 | 4;
   backend?: 'markdown';
   sourceInventories?: import('../framework.types.js').SourceInventory[];
   kind: 'stavel-work-plan';
@@ -121,6 +172,7 @@ export interface WorkApplyResult {
   changed: number;
   dryRun: boolean;
   recovered?: boolean;
+  retiredTaskClose?: boolean;
   journal?: string;
 }
 
@@ -133,12 +185,23 @@ export interface WorkCreateInput {
   item?: WorkItem;
 }
 
+export interface TaskReview {
+  criteria: { id: string; revision: string; observation: string; result?: 'passed' }[];
+  philosophies: string;
+  candidate: Record<string, string>;
+}
+
 export interface WorkUpdateInput {
+  completion?: 'reviewed' | 'user-directed';
+  expectedRevision?: string;
+  review?: TaskReview;
   capabilityId: string;
   itemId: string;
   changes: Record<string, unknown>;
   add?: boolean;
   closureEvidence?: string[];
+  source?: string;
+  reason?: string;
 }
 
 export interface WorkComposition {
@@ -151,3 +214,6 @@ export interface WorkComposition {
 export type ProjectedWorkFiles = Record<string, string | Buffer>;
 
 export type WorkApplyOptions = { dryRun?: boolean };
+export type WorkRecoveryOptions = WorkApplyOptions & {
+  interpretation?: { instruction: string; planId: string; operation: 'resume' | 'rollback' };
+};

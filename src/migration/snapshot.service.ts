@@ -14,7 +14,7 @@ export const filesystemKey = (name: string): string =>
   process.platform === 'win32' ? name.normalize('NFC').toLowerCase() : name;
 
 export function plannedAfter(
-  plan: MigrationPlan,
+  plan: Pick<MigrationPlan, 'operations' | 'successorSelection'>,
 ): Array<{ path: string; content: string | null; beforePath?: string }> {
   const after = new Map<string, { path: string; content: string | null; beforePath?: string }>();
   for (const operation of plan.operations)
@@ -31,7 +31,16 @@ export function plannedAfter(
       ...(caseOnly ? { beforePath: operation.from } : {}),
     });
   }
-  return [...after.values()].sort((a, b) => a.path.localeCompare(b.path, 'en'));
+  const tracker = plan.successorSelection?.trackerPath;
+  // Publish a pack lock only after the exact content it identifies. Keep the
+  // successor tracker last. Recovery replays the original journal's file order.
+  const priority = (item: { path: string; content: string | null }) => {
+    if (item.path === tracker) return 2;
+    return item.path === '.stavel-config/philosophies.lock.json' && item.content !== null ? 1 : 0;
+  };
+  return [...after.values()].sort(
+    (a, b) => priority(a) - priority(b) || a.path.localeCompare(b.path, 'en'),
+  );
 }
 
 export function transitionsFor(plan: MigrationPlan): FileTransition[] {

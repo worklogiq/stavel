@@ -1,9 +1,10 @@
 import { ownConfigurationValue } from '../configuration/configuration-schema.service.js';
 import {
   directoryConfigurationFiles,
+  extendedDecision,
   rootConfigurationFile,
 } from '../configuration/configuration-serialization.service.js';
-import { jsonText } from '../filesystem/filesystem.service.js';
+import { Refused, jsonText } from '../filesystem/filesystem.service.js';
 import { styleCases } from './configuration.mapper.js';
 import type { PlanningContext } from './planning.types.js';
 
@@ -56,6 +57,17 @@ export function planConfigurationFiles(context: PlanningContext): void {
         ? ownConfigurationValue(normalizedAnswers.configuration, id.slice('configuration.'.length))
         : { present: false };
       const explicit = Object.hasOwn(options.answers.answers, id) || property.present;
+      // This v1 writer cannot re-issue evidence attached by a newer decision owner.
+      if (prior && extendedDecision(prior)) {
+        if (
+          explicit ||
+          prior.status !== 'accepted' ||
+          jsonText(prior.value) !== jsonText(value) ||
+          (options.upgradeBaseline && prior.origin === 'profile-default')
+        )
+          throw new Refused('Use a compatible writer to revise decision metadata for ' + id);
+        return prior;
+      }
       return {
         id,
         value,

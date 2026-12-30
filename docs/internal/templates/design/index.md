@@ -10,6 +10,15 @@ updated: "2026-11-25"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
+- [product overview](product-overview.template.md)
+- [backend design](backend-design.template.md)
+- [architecture diagram](architecture-diagram.template.md)
+- [authorization matrix](authorization-matrix.template.md)
+- [observability plan](observability-plan.template.md)
+- [accessibility plan](accessibility-plan.template.md)
+- [documentation plan](documentation-plan.template.md)
+- [help documentation](help-documentation.template.md)
+- [public documentation](public-documentation.template.md)
 - [decision](decision.template.md)
 - [design](design.template.md)
 - [interface](interface.template.md)

@@ -6,7 +6,7 @@ kind: "template"
 state: "draft"
 audience: "public"
 owner: "{{OWNER}}"
-updated: "2026-11-25"
+updated: "2026-12-26"
 -->
 
 <!-- Template output: save as identifier.execution-plan.md, replace placeholders, then record real acceptance. -->
@@ -28,6 +28,8 @@ For each selected slice identify one reviewable outcome, prerequisites, preserve
 ## Cross-cutting changes
 
 List relevant contract/schema/migration, security, observability, help, deployment, and recovery implications. Name any external action separately from local implementation.
+
+When existing users are affected, link the change guidance or declaration and its owner. Cover affected commands, skills and documents, supported upgrades, downgrade limits and evidence of actual behavior.
 
 ## Closure and handoff
 
