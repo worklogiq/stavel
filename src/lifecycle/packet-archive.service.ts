@@ -1,3 +1,4 @@
+import { planDigest } from '../planning/plan-digest.service.js';
 import { guardOrdinaryMutation } from '../work/selection-guards.service.js';
 import path from 'node:path';
 import { documentText } from '../markdown/document-metadata.service.js';
@@ -133,13 +134,20 @@ export function planPacketArchive(options: PacketArchiveOptions): MigrationPlan 
           'mechanically rebase supported historical references/proof pins; ' +
           'original references retained without new acceptance',
       });
-  return mutationPlan({
+  const plan = mutationPlan({
     root: packet.root,
     alignment: options.alignment,
     inputs: packet.inputs,
     ...(sourceReferences.length ? { sourceReferences } : {}),
     changes,
   });
+  // A saved preview must replay the selected scope or API policy, even outside the CLI.
+  const metadata = options.config.documentation?.metadata;
+  if (packet.manifest.stories.length && metadata) {
+    plan.decisions.archiveStoryMetadata = structuredClone(metadata);
+    plan.id = planDigest(plan);
+  }
+  return plan;
 }
 
 export function archivedPacketDocument(

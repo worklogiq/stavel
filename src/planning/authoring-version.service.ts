@@ -1,3 +1,4 @@
+import { validateProfile } from '../configuration/configuration-schema.service.js';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { readExecutionPacket } from '../lifecycle/packet-reading.service.js';
@@ -6,7 +7,7 @@ import { packetFiles } from '../lifecycle/archive-documents.service.js';
 import { digest } from '../filesystem/filesystem.service.js';
 import { parseMetadata } from '@worklogiq/mdcomposer';
 import { fileBytes, Refused } from '../filesystem/filesystem.service.js';
-import type { MigrationPlan, PlanOperation } from '../framework.types.js';
+import type { FrameworkConfig, MigrationPlan, PlanOperation } from '../framework.types.js';
 import { retiredStory } from '../configuration/retired-story.service.js';
 
 const manifest = /(?:^|\/)packet\.manifest\.json$/i;
@@ -56,6 +57,14 @@ function archivedMembers(plan: MigrationPlan) {
       )
     )
       throw new Refused(retiredStory);
+    const metadata = plan.decisions.archiveStoryMetadata as NonNullable<
+      FrameworkConfig['documentation']
+    >['metadata'];
+    const docs = validateProfile(
+      { schemaVersion: 1, documentation: { metadata } },
+      'archive story policy',
+      true,
+    ).documentation;
     for (const name of packet.manifest.stories) {
       const bytes = fileBytes(plan.root, name)!;
       if (
@@ -67,7 +76,7 @@ function archivedMembers(plan: MigrationPlan) {
         throw new Refused(retiredStory);
       expected.set(
         mapping[name],
-        Buffer.from(archivedPacketDocument(packet, name, bytes, mapping)),
+        Buffer.from(archivedPacketDocument(packet, name, bytes, mapping, docs)),
       );
     }
   }
