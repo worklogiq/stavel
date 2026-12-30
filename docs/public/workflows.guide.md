@@ -25,10 +25,11 @@ Invoke the skill as `/stavel` in Claude Code, or `$stavel` / a selected `@stavel
 | --- | --- |
 | IDEA | Preserve a thought and source in the configured ideas home, registered for later work. |
 | TASK | Capture actionable outcomes and acceptance, or promote one existing idea while preserving its identity. |
+| DEFECT | Record a reported mismatch and its source without starting investigation or filing a ticket. |
 | PHILOSOPHY | Amend the relevant philosophy and indexes with its source, scope and enforcement limits. |
 | EXPLORE or EXPERIMENT | Clarify requirements/code evidence, or test a bounded hypothesis/POC. |
 | DESIGN | Record intended behavior, boundaries, mechanisms and unresolved choices. |
-| PLAN | Create coherent slices, dependencies and checks from the selected design, with optional local stories. |
+| PLAN | Create coherent slices, dependencies and checks from the selected design, using supplied stories when helpful. Native story output is retired. |
 | EXECUTE | Implement ready authorized slices using STRICT MODE, verify and record actual results. |
 | REVIEW | Assess actual work. A passing requested TASK review includes completion unless read-only. |
 
@@ -44,7 +45,7 @@ stavel work list --target /path/to/project
 
 Human status groups open initiatives and ideas, showing declared state, next action, blockers and source paths. JSON includes the full records and source/configuration hashes. Completed/cancelled items remain counted and available in structured records. Following the linked evidence is still necessary to assess actual readiness.
 
-The configured registry contains capability/status-file pointers only; it is not a second editable backlog. Capability records own lifecycle state, while execution slices own their actual results/checks. Status creates no persisted summary, changes no lifecycle state and never prompts. Missing/invalid sources fail distinctly from a valid empty registry.
+For Markdown work, records live under the selected owner. For capability-backed work, the configured registry contains capability/status-file pointers only; it is not a second editable backlog. Capability records own lifecycle state, while execution slices own their actual results/checks. Status creates no persisted summary, changes no lifecycle state and never prompts. Missing/invalid sources fail distinctly from a valid empty registry.
 
 ## Capture a thought
 
@@ -57,7 +58,7 @@ stavel idea "Remember this improvement" --capability CAPABILITY_ID --request-id 
 
 Replace CAPABILITY_ID with an existing configured owner. An agent can resolve the proper owner from current context; ambiguity is reported rather than inventing a product feature. The preview writes nothing. A stable request ID makes a matching retry preserve the original capture; conflicting retry input refuses.
 
-IDEA does not accept a design, generate stories or start implementation. Capture requires adopted configuration and a valid work registry; it does not silently bootstrap a missing setup.
+IDEA does not accept a design, generate stories or start implementation. Capture uses the selected work store and an unambiguous owner. A capability-backed store requires a valid registry. It does not silently bootstrap a missing setup.
 
 ## Capture actionable work or amend a principle
 

@@ -1352,6 +1352,7 @@
         "Verify fresh install, composition behavior, executable and portable skill parity; preserve the bundled runtime closure.",
         "Retire obsolete archives only when replacement, retention needs and recovery are verified."
       ],
+      "acceptanceRevision": 5,
       "blockers": [],
       "capture": {
         "capturedAt": "2026-12-09T10:40:46.383Z",
@@ -1466,12 +1467,94 @@
             "philosophies": "Independent adoption REVIEW passed. Distribution reproducibility, attribution, bounded CLI behavior and explicit acquisition boundaries are preserved. No implicit acquisition or downstream action."
           },
           "source": "user:3082304c-5dad-4219-bf55-fee859825c21:independent-review"
+        },
+        {
+          "at": "2026-12-30T09:22:56.292Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Requalify unchanged acceptance against release metadata and consumer documentation for 0.5.0.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "reason": "Release preparation changes bound source files. Preserve prior reviewed events and reassess the same criteria.",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:release-review:b3441fa8-c313-40df-8a6c-9eee88d65944"
+        },
+        {
+          "at": "2026-12-30T09:39:10.144Z",
+          "changes": {
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Retain reviewed integration evidence. Publication, documentation ancestry and configuration adoption remain separate.",
+            "phase": "verification"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "resulting": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "source": "user:release-review:b3441fa8-c313-40df-8a6c-9eee88d65944"
+        },
+        {
+          "at": "2026-12-30T09:41:13.308Z",
+          "changes": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "completion": "reviewed",
+          "expectedRevision": "1e994b1d0b0a18d4e83df321b4ad78830076b1c3a9e3d05cc1fda2afce55091d",
+          "operation": "update",
+          "review": {
+            "candidate": {
+              "docs/internal/product/contracts/distribution/dependency-snapshots.contract.md": "7f7c78184ede68329f8c0a098b34a4185dfc98c7168b6ad4b0a14a0f70eb6581",
+              "docs/internal/product/contracts/distribution/published-mdcomposer.verification.md": "2f8c09ad63aa5b6c94510f3ece5f2561d531e35eae22013c414088261071b6e6",
+              "package-lock.json": "9e1dba3c7dc662a1acbae701877c338b9e75bce11f00273e6757c29d6dbd7517",
+              "package.json": "6d491ee48a6523368d7917bac1b95dfdc8090dcde78aa79c2bf7ae145292e721",
+              "package.test.ts": "e866c549f988e37a2a407409158a05a9d169375132930ea68b3984c0dad6abe4",
+              "scripts/build.tool.mjs": "c1fc08c794501f4a7a9cdfa6dd814bc8602357f0eecd9448f210ad783c6c75d5",
+              "src/cli/docs-transport.cli.test.ts": "d7fba125a371808f123b9b98ba78bf4f4ce484609031df0e05bbeb061a77f695",
+              "src/cli/docs-transport.cli.ts": "7b2c65cccd0e5433d8be9f1b063f4d0a063ecc9e2e610e3d0c35474762e126e3",
+              "tools/vendor/README.md": "e136e4efe7b32e273cee3e59a61c4806953501d13199734858f2fa21080d409c"
+            },
+            "criteria": [
+              {
+                "id": "criterion-d4451bb6359f911f42c20783",
+                "observation": "Only package versions changed in package.json and package-lock.json. Public registry and lockfile integrity agree for @worklogiq/mdcomposer 0.2.0. Clean npm ci and bundled notices verified.",
+                "revision": "b629728a9e5f6b9d2e4054e611844c2a529cbdd6983b8d4e645885bff4d84ae9"
+              },
+              {
+                "id": "criterion-f72900be683654c0a13a8407",
+                "observation": "Clean local and global 0.5.0 installations on Linux and Windows, offline relocated exports, bundled helper checks and TypeScript consumers passed. The two managed hosts inspected ready after upgrading from published 0.4.0.",
+                "revision": "77fa489be3f6844371b1c9c6050cc698fc430cf37decbe8dd4f3362a5415a40c"
+              },
+              {
+                "id": "criterion-57d3ffbd6eefa6d13ca6e777",
+                "observation": "The original retention and recovery decisions stand. All 51 historical objects still match. No vendor or sibling checkout was added to package inputs or delivery. Interrupted managed installation resumed or rolled back in isolation.",
+                "revision": "62e34e68cd37c8a0b4617db669ee313be74313a7ab3d908d89ee877ce202d910"
+              }
+            ],
+            "philosophies": "Existing acceptance retained. Independent source review and artifact checks preserve CLI effect boundaries, evidence, recovery and local configuration ownership. No release or policy authorization inferred."
+          },
+          "source": "user:release-review:b3441fa8-c313-40df-8a6c-9eee88d65944"
         }
       ],
       "id": "task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246",
       "implementationStatus": "complete",
       "mode": "REVIEW",
-      "nextAction": "Use the independent review of published mdcomposer 0.2.0 and the integrated build. Preserve vendor recovery evidence. Publication and GitHub changes remain separate.",
+      "nextAction": "Retain reviewed integration evidence. Publication, documentation ancestry and configuration adoption remain separate.",
       "outcome": "Replace temporary development dependency inputs with a verified published package when the approved registry version becomes available.",
       "phase": "closed",
       "record": "../../../tasks/task-adopt-the-qualified-published-mdcomposer-depende-b87f88e38246.recon.md",
@@ -1592,5 +1675,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2026-12-28T11:46:58.853Z"
+  "updated": "2026-12-30T09:41:13.308Z"
 }

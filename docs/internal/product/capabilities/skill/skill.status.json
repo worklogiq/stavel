@@ -1730,7 +1730,7 @@
         "Retire native story output while retaining authored history and external inputs. Define capability-owned designs, applicable templates, philosophies and adoption checks.",
         "Reconcile progress with evidence and outstanding obligations through supported operations. Distinguish design review from implementation and publication authority."
       ],
-      "acceptanceRevision": 44,
+      "acceptanceRevision": 47,
       "associationReview": {
         "adopted": [
           "991eb6f7ef881ba9c37d6736cfc990d541cf7fc190e9168e22b4d6fd1db562ee",
@@ -3533,6 +3533,120 @@
             "philosophies": "Independent REVIEW confirmed CLI effect boundaries, colocated tests and portable evidence. Direct, resumed, STRICT and VIBE requests use the same contract. Preserve unresolved findings, scoped declines and mandatory protection without redundant confirmation. Ordinary, WorkLogiq and VIBE execution preserve engineering rigor without protected setup. No activation, publication or integration authority."
           },
           "source": "user:PR-28:independent-guidance-review"
+        },
+        {
+          "at": "2026-12-30T09:22:57.721Z",
+          "changes": {
+            "implementationStatus": "partial",
+            "mode": "EXECUTE",
+            "nextAction": "Requalify unchanged acceptance against release metadata and consumer documentation for 0.5.0.",
+            "phase": "implementation",
+            "status": "active"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "reason": "Release preparation changes bound source files. Preserve prior reviewed events and reassess the same criteria.",
+          "resulting": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "source": "user:release-review:b3441fa8-c313-40df-8a6c-9eee88d65944"
+        },
+        {
+          "at": "2026-12-30T09:39:15.372Z",
+          "changes": {
+            "implementationStatus": "complete",
+            "mode": "REVIEW",
+            "nextAction": "Retain reviewed integration evidence. Publication, documentation ancestry and configuration adoption remain separate.",
+            "phase": "verification"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "implementation",
+            "status": "active"
+          },
+          "resulting": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "source": "user:release-review:b3441fa8-c313-40df-8a6c-9eee88d65944"
+        },
+        {
+          "at": "2026-12-30T09:41:28.932Z",
+          "changes": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "completion": "reviewed",
+          "expectedRevision": "dfde1aea9e2d2b87fd994c7a91db5459ae062ccf47c23d1c0260b582309bc6f5",
+          "operation": "update",
+          "review": {
+            "candidate": {
+              "docs/internal/process/prompts/review.prompt.md": "3b4f25477bd7ad1cd8c3665d9d76aa09476feb15f931f6eb3e4d415a5e823cf8",
+              "docs/internal/process/prompts/strict.prompt.md": "4b04f55c2b6907bc99b3239b6f4d3d4b001295f415a47698ac1f9b384466e1a3",
+              "docs/internal/product/capabilities/cli/service-verification.test-plan.md": "8ac7ff6f9cadaa0b260b7ac9e63f6f6cca9528a8bdf63c2c2117fff6eb9db765",
+              "docs/internal/product/capabilities/skill/guided-workflows/execution/engineering-foundation-successor/packet.manifest.json": "e5a2d82911efb95ed83be56550e0a41a57dfed4ef6b7c269e22969fcb1897bb3",
+              "docs/internal/product/capabilities/skill/guided-workflows/historical-reconciliation.verification.md": "4a8edd45fd014763d437b7a1a2706a0abbdf6ec11b9d8190a0c941bb01f5c570",
+              "docs/internal/product/capabilities/skill/guided-workflows/task-completion.verification.md": "adf8bb9690b35f0b96923a9beb17302be79b2185a358949549ffcdef55543d10",
+              "docs/internal/product/capabilities/skill/guided-workflows/work-context.design.md": "fb13de4ba45f4af5fe3592629737e93244ae3491cb89281741c72ce6219de801",
+              "docs/internal/product/contracts/framework/foundation-qualification.test-plan.md": "6de8e5f8ae2dba5484e7640105c9acf50b902f4403b7f9f78ecfb4a210da0881",
+              "docs/public/framework-cli.contract.md": "767da905a4fa72ce46f91b394616d5bac8333e56cef3cf403baf9dfc03e42894",
+              "docs/public/pr-review.contract.md": "4ee015185369d8f4aba2b3a66e2128c6cbb941d20af486ff4999c0260cd38600",
+              "skills/stavel/SKILL.md": "d8bd3ebc8f9239cb554362ab5f3381ee61860f1558431c1d943e8f0c59f59d13",
+              "src/artifact/artifact-catalog.service.ts": "5db498670ce47131eb9476897849dbc5eb47238c033a6e0b45053cd5f9f34c24",
+              "src/artifact/invocation-templates.service.ts": "8e85b982dbfa59ee6081971596ae4cf90cde42a31062f2c97c8d93260056a923",
+              "src/cli/rendering.cli.ts": "e8bd3209dc92d009eb468d2f82b47691275d65cd74fbfb0fccd82b61159c46d2",
+              "src/cli/review.cli.test.ts": "982a171bb8c3a599dd2657c8d5db44be1e44fe9c2b3ab09b84351d7992314d98",
+              "src/cli/work-complete.cli.test.ts": "cb41680fe81bc05147900c154409aca62668ccc8e8854f280f1c6af055ef081e",
+              "src/cli/work-mutation.cli.ts": "48f0d260f4498ce27c7929f086ada9634542d79bb1771ff1348e5daf40898377",
+              "src/configuration/activation.service.test.ts": "010cdab6dd7231f184e35c18c27adf2b30de9b68b4942d363d8431821bbd00c7",
+              "src/configuration/retired-story.service.ts": "6335232ea4e39234024b0726d621db7026fc66c9c25d06d9a91af859a88bf3ec",
+              "src/index.ts": "53211da1d31714a49ac08d09b3428fa6822c64ee75167ac50a1d3b74b3b60e8d",
+              "src/issue-tracking/associations.service.ts": "d2625fd9c3299e4baf72a783071b4ab98fd52f3203c6abe7edc0e9a258846992",
+              "src/issue-tracking/issue-exchange.service.ts": "16a88e94a09184f1a096832962d62b7eb1d91dad3e079f97891fcca0d96e1d80",
+              "src/issue-tracking/issue-import.service.ts": "e04b8db9f3590fd4da8931ca53821f9f072a4cccdd32395740703f12afe46f8c",
+              "src/lifecycle/review-effects.service.ts": "422c3e196cc8819866eedb6ea2efdcf563b6459a8afba1849b6b410e45520450",
+              "src/planning/legacy-interpretations.service.ts": "8b2a3a71fd6cd7185375c0c1faf76369d3533d7dda89bdcdf0f827da98b7a35c",
+              "src/work/application.service.ts": "6615cae15e599d59cfc73197f97b49716b4a266bccd768f9f4b51e1c88d32f0b",
+              "src/work/assessment.service.ts": "9097d4667789d699847d77cf233f6db285a52f130e7bad9718e734b2c35bfaec",
+              "src/work/completion.service.test.ts": "f2e87b1be5eb3bb981f9a020fc25c5b67b66d89a82b0674a12a4ff72376769c9",
+              "src/work/completion.service.ts": "4429d6f0219a8aa5d22059cc8ed57389eaffb09d61cfd2a5907ce17b1751ee53",
+              "src/work/markdown-dependencies.service.ts": "86b283484136494cd271f09600c808f9fb8fcdfac01941cc7b70fae173a851c3",
+              "src/work/markdown-mutation.service.ts": "86e711ddf0abc6dcdb4af4d2fe7d9f011e69c968240438f29f404615c34164e3",
+              "src/work/markdown-packet.service.test.ts": "ba73c1eeedb761c61994ff5497646bf21f4a50ec2be9ad5212f3afb8072c5925",
+              "src/work/markdown-reader.service.ts": "5c4dcc6f526510df91fb4b8f911e7152ef9828ba81dc6b9d69849cf1428e26cd",
+              "src/work/proof-guard.service.ts": "549abf2f143fb0f6a031e1ac84975d17c8925faaaf4b74778ea29a478e787687",
+              "src/work/proof.service.ts": "788aeb109c31ea1cec851204ced001671dbabe25c366d177c0e00fc5acdb852b",
+              "src/work/selection-guards.service.ts": "d700da26d190e2648b64d491ee3a21eb30d26fc6cf83a82026a2752e3a012e3f",
+              "src/work/summary.service.ts": "eababa4ce57a9c6ab11a2e576fdab803a773ccd58ea1fbee256c9fb1dbd4cfd0",
+              "src/work/task-intent.service.ts": "ba42d05c13b289dbf49cbd629ab0f74b440caaad415772ce86dd239a4fd2cfe1",
+              "src/work/transition.service.ts": "a3441d04e3bb033856a2fcfeff6f93da397b58e09acb6fef1d2f9767354a1d1d",
+              "src/work/update.service.ts": "0ad89f791cf8bd1b16a8fc2f1581e4aafdc15f8947ac4fbf98e302e4471d5352",
+              "src/work/work.types.ts": "81c88254a836b9714ba4dead14367acb3a5f9b8ff60301a08b92a5b4bda7fb5b"
+            },
+            "criteria": [
+              {
+                "id": "criterion-b2ce3e15481ca48cef7a0ac2",
+                "observation": "Both store suites passed identity, interruption, tracker and exchange checks. The same five non-primary references and prior history remain. An isolated installed CLI preserved an IDEA ID through promotion and retained open criteria on user-directed completion.",
+                "revision": "bafbbef72d291b50c6efbf7a62c9c0a5e9af45d44e71549328d6aea48f3e7ba5"
+              },
+              {
+                "id": "criterion-f0b5beb25ebc353426c2c33d",
+                "observation": "Retired generation, external inputs, owner templates and defect capture remain covered. The 26-slice packet has 93 passed checks. Corrected the public CLI guidance without changing application semantics or activating policy.",
+                "revision": "abd8918badbc50c93c664696ecbea1ca69a2042be3af1d8cd735a2c38d0b892a"
+              },
+              {
+                "id": "criterion-48d315226c5aa7324da015f4",
+                "observation": "Checked reassessment preserves original completion and residual scope. Installed and moved 0.5.0 commands agreed on requested versus optional review. The release requires separate approval. Documentation ancestry and configuration adoption remain pending.",
+                "revision": "8b23533068dc1fb36587239da3b0cba1b1ce1cd01250b08098430af72980996e"
+              }
+            ],
+            "philosophies": "Existing acceptance retained. Independent source review and artifact checks preserve CLI effect boundaries, evidence, recovery and local configuration ownership. No release or policy authorization inferred."
+          },
+          "source": "user:release-review:b3441fa8-c313-40df-8a6c-9eee88d65944"
         }
       ],
       "id": "task-unify-native-engineering-work-and-documentation-90e9e26d94d4",
@@ -3543,7 +3657,7 @@
         "sha256": "dbd6c2a01abc1aa8d5111be0940c57c354a636a586fa4399d477cfacfc4b9deb"
       },
       "mode": "REVIEW",
-      "nextAction": "Complete full-range PR review and hosted checks before merge approval. Preserve the reviewed packet and local tracking links. Documentation ancestry and configuration adoption remain pending. No external effects.",
+      "nextAction": "Retain reviewed integration evidence. Publication, documentation ancestry and configuration adoption remain separate.",
       "outcome": "Keep IDEA, TASK and DEFECT authoritative throughout engineering with proportionate design, safe adoption and optional external tracking.",
       "packetAuthorization": {
         "digest": "e28f6f8f3fddbb6437a5aff398bc2857f890ae5955df079140b68fc862917b22",
@@ -3696,5 +3810,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "Skill",
-  "updated": "2026-12-29T04:55:49.108Z"
+  "updated": "2026-12-30T09:41:28.932Z"
 }

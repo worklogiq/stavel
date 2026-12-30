@@ -10,14 +10,14 @@ updated: 2026-12-28
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
-The executable is stavel. From a built checkout use node dist/stavel.cli.cjs; an exported skill uses node scripts/stavel.cli.cjs. The package identity is @worklogiq/stavel; install version 0.3.0 from npm or use a built checkout or local package artifact for testing. The Markdown framework needs no runtime. Use Node satisfying the package's declared range for the tools and each command's --help for the current options.
+The executable is stavel. From a built checkout use node dist/stavel.cli.cjs; an exported skill uses node scripts/stavel.cli.cjs. The package identity is @worklogiq/stavel; install a published version from npm or use a built checkout or local package artifact for testing. The Markdown framework needs no runtime. Use Node satisfying the package's declared range for the tools and each command's --help for the current options.
 
 The selected runtime uses its own complete package or standalone skill assets. An incomplete installation refuses; it does not borrow framework data/version from the caller's checkout or working directory. An explicit --source-root selects a deliberate complete source where the command supports that option. Running the global command does not implicitly switch to a project's dependency.
 
 ## Applicable engineering guidance
 
-Use `stavel philosophies list` for the catalog and scoped bindings. Run
-`stavel philosophies resolve --scope repository --stage design` to inspect
+Use `stavel philosophies list --target .` for the catalog and scoped bindings. Run
+`stavel philosophies resolve --target . --scope repository --stage design` to inspect
 the current obligations, governing chain, source revisions, omitted subjects,
 conflicts and next action. `--concept ID` filters the view after resolution.
 Request a specific passage with `--text ID --at DIGEST` against the current

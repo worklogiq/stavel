@@ -11,6 +11,14 @@ updated: "2026-12-24"
 
 Stavel requires Node.js 20.19 or newer. Install from npm for everyday use, or use a local package when testing checkout changes. Stavel is still pre-release and breaking changes may occur. If an installation has trouble after an upgrade, use `stavel doctor` to diagnose it and preview any supported repair. [Troubleshooting guide](troubleshooting.guide.md)
 
+## Windows launchers
+
+Use Node.js 20.19.0 or newer. Check `node --version` and `Get-Command stavel -All` in PowerShell. If policy blocks the npm-generated unsigned PowerShell shim, use `stavel.cmd --help` and `npm.cmd` where permitted. For a local install use `node ./node_modules/@worklogiq/stavel/dist/stavel.cli.cjs --help`. Keep execution policy intact. Node 16 is unsupported and can fail before diagnostics. See [Windows troubleshooting](troubleshooting.guide.md) for sandbox-specific startup failures.
+
+## Linked Git worktrees
+
+Guard inspection of linked worktrees needs `git worktree list --porcelain -z`. Git 2.34.1 lacks this option and refuses the check. Git 2.39.5 passed the linked-worktree tests. Use a compatible Git before initializing or upgrading a linked worktree. Leave hooks and their ownership records intact.
+
 ## Install from npm
 
 With npm's global executable directory on your PATH, run:
