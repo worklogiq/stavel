@@ -45,8 +45,8 @@ Keep source ownership distinct from installed-byte readiness and host discovery.
 | --- | --- |
 | Documentation homes, owners and naming | Map current owners and choose documentation naming independently from source naming. [Taxonomy](../internal/process/documentation-taxonomy.policy.md), [naming](../internal/process/naming-conventions.policy.md) |
 | Source and test layout | Preserve actual language/repository conventions. A selected policy does not move files or install a toolchain. [Test placement](../internal/dev/test-placement.guide.md) |
-| Story output and editable templates | ask, always or never controls PLAN's local story outputs; existing input stories remain valid independently. [Story workflow](../internal/dev/story-workflow.guide.md) |
-| Work discovery | workflow.work.registryFile points to the work registry; capability-owned records hold status, mode, blockers and next action. [Status and workflow](workflows.guide.md) |
+| Historical stories | PLAN accepts supplied stories and preserves historical records. Native story generation is retired. Legacy ask and never settings do not prompt. An always requirement blocks planning until a reviewed amendment. [Story workflow](../internal/dev/story-workflow.guide.md) |
+| Work discovery | Markdown records live under their selected owners. For capability-backed work, workflow.work.registryFile points to the registry and capability records hold status, mode, blockers and next action. [Status and workflow](workflows.guide.md) |
 | Commit convention and guards | Commit-message preferences and selected branch/push protection are distinct. [Commit conventions](../internal/dev/commit-conventions.guide.md), [Git guards](../internal/dev/git-guards.guide.md) |
 
 Objects have defined merge rules and arrays replace their earlier values. Explicit scopes and task amendments have defined provenance; do not guess precedence from the last file edited. The contract specifies stable add/omit/replace amendments and refusal conditions.
