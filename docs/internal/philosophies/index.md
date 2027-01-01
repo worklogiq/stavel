@@ -6,9 +6,11 @@ kind: "overview"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-12-03"
+updated: "2026-12-31"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
+
+[Home](../index.md) / [Up](../index.md)
 
 Read only the applicable subjects. Each policy states the behavior it protects and how to evaluate it. Product-specific rules belong in the project profile or owning capability, not in this portable core.
 
