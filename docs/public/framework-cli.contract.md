@@ -73,7 +73,7 @@ Ordinary preview stdout is the raw `MigrationPlan`, suitable for saving outside 
 
 The optional `philosophies` configuration topic expresses desired source/ref and canonical selections without acquiring or accepting them. `stavel init --with FILE` uses the same bounded request reader and adopter, composing checked pack effects into its repository child under projected configuration before existing all-child preflight. It retains bundled guidance outside explicitly displaced targets, preserves prior accepted policy, refuses reserved instruction/framework targets, and excludes pack-owned envelopes/cache/lock from framework full-file ownership. Concrete reconciliation proposals exit 2 before either repository or skill writes. Retained compound previews remain offline-capable and use existing repository/skill recovery. Init does not update an already adopted source implicitly.
 
-Explicit `--acquire --repository OWNER/REPO --ref REF --cache-root PATH` contacts Git with existing authentication and writes an external source cache; optional `--remote` selects a credential-free HTTPS, SSH or local Git transport. This flag is available on philosophy inspect/adopt/update, refuses `--dry-run`, and never implicitly runs during ordinary inspection/status. It fetches one shallow ref, validates the manifest and materializes only bounded declared Markdown from immutable blobs, without checkout, source scripts or dependency installation. Git servers lacking blob filtering can transport additional objects; the materialized closure limit is not an object-stream bound. Acquisition rejects unsafe refs, credentials in URLs, source symlinks/submodules and cache junctions. Returned local cache/source identities reuse the existing planner and work offline afterward.
+Explicit `--acquire --repository OWNER/REPO --ref REF --cache-root PATH` contacts Git with existing authentication and writes an external source cache; optional `--remote` selects a credential-free HTTPS, SSH or local Git transport. This flag is available on philosophy inspect/adopt/update, refuses `--preview` and `--dry-run` before Git or cache access, and never implicitly runs during ordinary inspection/status. It fetches one shallow ref, validates the manifest and materializes only bounded declared Markdown from immutable blobs, without checkout, source scripts or dependency installation. Git servers lacking blob filtering can transport additional objects; the materialized closure limit is not an object-stream bound. Acquisition rejects unsafe refs, credentials in URLs, source symlinks/submodules and cache junctions. Returned local cache/source identities reuse the existing planner and work offline afterward.
 
 Without `--input`, adoption/update accept `--source-root`, `--repository`, `--ref`, `--revision`, `--instruction`, optional comma-separated `--select ID=TARGET` with an explicit authored `--template FILE`, and `--profiles ID,ID`. Acquisition flags can replace local source/revision. Update may reuse accepted document targets; profile-only first adoption requires no authored document. Structured input remains available for full selections, preservation migrations and exact semantic-review receipts. Input and direct selection/source flags conflict. Configuration pins and skill refresh retain their independent meanings; release-archive acquisition is outside this interface.
 
@@ -162,9 +162,27 @@ Answers contain an answers object and alignment with confirmed true and an actua
 
 ## Planning and application
 
-plan --target PATH --name NAME --track greenfield|existing|research --mode bootstrap|adopt|migrate --answers FILE [--framework-path REL] emits a complete JSON plan to stdout. Keep planning/answer files outside the target until application. apply --plan FILE [--target PATH] [--dry-run] preflights containment, source hashes and conflicts; it never blindly overwrites differing content. verify --plan FILE verifies the planned result.
+plan --target PATH --name NAME --track greenfield|existing|research --mode bootstrap|adopt|migrate --answers FILE [--framework-path REL] emits a complete JSON plan to stdout. Keep planning/answer files outside the target until application. apply --plan FILE [--target PATH] [--preview|--dry-run] preflights containment, source hashes and conflicts; it never blindly overwrites differing content. verify --plan FILE verifies the planned result.
 
 Bootstrap creates a selected default setup. Adoption preserves accepted local conventions and owners. Migration transforms selected conventions through concrete mappings. Existing root instructions are preserved, with typed companion routing pending real root links.
+
+## Read-only requests
+
+For `apply`, `migrate apply`, `export-skill`, `hooks resume` and `hooks rollback`, either
+`--preview` or `--dry-run` selects the existing preflight. Both together also preflight.
+Other commands retain their own distinction between displaying a plan and validating it.
+For philosophy sources, acquire explicitly first and preview the verified local source offline.
+
+Migration recovery has no read-only mode. `migrate resume` and `migrate rollback` refuse
+either flag before reading the journal, even with approval. Retain the journal and inspect
+the target. The same refusal covers the bare recovery verbs. The dispatcher also protects
+the prefixed export spelling. These compatibility forms do not add new public commands.
+
+A read-only mode rejected by dispatch exits 1 with empty stdout and an explanation on
+stderr. With `--json` the dispatch error has `code` equal to `unsupported-read-only-mode`,
+`command`, `flags` and `message`. Command-specific conflicts retain their own diagnostics.
+On published 0.5.0 use only `--dry-run` for plan application, guard recovery and export.
+Neither flag protects migration recovery in that version.
 
 ## Migration recovery
 
@@ -174,7 +192,7 @@ migrate plan and migrate apply expose the corresponding migration operations. mi
 
 check --target PATH [--framework-path REL] checks documents, actual routing, selected naming/metadata/audience/archive policies and applicable configured rules. Report notes, skipped or unavailable checks and known failures separately. Structural success does not accept a document, prove behavior or certify an agent's reasoning.
 
-export-skill --output PATH [--dry-run] creates SKILL.md, host UI metadata, the runnable script, canonical portable assets, version/license/provenance and recorded hashes. Export scope comes from the asset catalog; this package's filled profile, requirements, design and implementation history are excluded. The artifact must work after relocation without this checkout or an implicit npm download.
+export-skill --output PATH [--preview|--dry-run] creates SKILL.md, host UI metadata, the runnable script, canonical portable assets, version/license/provenance and recorded hashes. Export scope comes from the asset catalog; this package's filled profile, requirements, design and implementation history are excluded. The artifact must work after relocation without this checkout or an implicit npm download.
 
 ## Managed local skills
 
@@ -868,7 +886,7 @@ Fresh aligned policy can select workflow.gitProtection: enabled, exact protected
 
 pre-commit rejects protected-branch/detached-HEAD commits. pre-push checks every destination ref, including deletion and task-branch-to-main pushes. The installed standalone runtime requires Node but no global Stavel installation or network service. It fails closed for missing/invalid selected policy or owned assets; local bypass remains technically possible and is forbidden by the skill guidance.
 
-hooks inspect reports actual policy/integrity/activation; hooks resume|rollback recover the private Git journal, with --dry-run for read-only preflight and --plan FILE for exact saved activation selection. Saved migration apply/resume/rollback/verify also account for activation. See the [guard guide](../internal/dev/git-guards.guide.md) for scope and limitations. Healthy bare init now returns already-initialized with zero questions/writes before consulting a transient session; concrete partial setup stays distinct from a missing installation.
+hooks inspect reports actual policy/integrity/activation; hooks resume|rollback recover the private Git journal, with --preview or --dry-run for read-only preflight and --plan FILE for exact saved activation selection. Saved migration apply/resume/rollback/verify also account for activation. See the [guard guide](../internal/dev/git-guards.guide.md) for scope and limitations. Healthy bare init now returns already-initialized with zero questions/writes before consulting a transient session; concrete partial setup stays distinct from a missing installation.
 
 Explicit controls amend the default refusals: hooks enable|disable requires exactly one of --local (private Git boolean) and --repo (committed policy through a checked plan). It applies by default; --preview/--dry-run preserves all target bytes. Neither removes hook files nor changes core.hooksPath or global configuration. Enabling committed policy does not clear a personal disable; inspection exposes both and effective enablement.
 

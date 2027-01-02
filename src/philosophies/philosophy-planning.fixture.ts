@@ -23,6 +23,13 @@ export const philosophyTemplate =
   'owner: fixture\nupdated: "2026-12-07"\n-->\n\n' +
   '<!-- stavel:philosophy-source -->\n\n## Local additions\n\n## Scoped exceptions\n';
 
+export const philosophyGitEnv = () => ({
+  ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key))),
+  GIT_CONFIG_NOSYSTEM: '1',
+  GIT_CONFIG_GLOBAL: '/dev/null',
+  GIT_ALLOW_PROTOCOL: 'file',
+});
+
 export function philosophyPlanningFixture(t: TestContext) {
   const parent = fs.realpathSync.native(os.tmpdir());
   const directory = fs.realpathSync.native(
@@ -40,6 +47,7 @@ export function philosophyPlanningFixture(t: TestContext) {
   fs.mkdirSync(packRoot);
   const git = (...args: string[]) =>
     execFileSync('git', ['-C', packRoot, ...args], {
+      env: philosophyGitEnv(),
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     }).trim();

@@ -7,6 +7,7 @@ import { recoverGitGuardInstallation } from '../git-guard/recovery.service.js';
 import { applyPlan } from '../migration/migration.service.js';
 import { validatePlan } from '../planning/plan-validation.service.js';
 import type { CliCommandContext } from './cli.types.js';
+import { readOnlyRequested } from './arguments.cli.js';
 
 export async function runHooksCommand(context: CliCommandContext): Promise<number> {
   const { parsed, values, flags, sourceRoot, out, selectedScope, reportProvenance } = context;
@@ -21,7 +22,7 @@ export async function runHooksCommand(context: CliCommandContext): Promise<numbe
     out(jsonText(inspectGitGuards({ root: selected, sourceRoot })));
     return 0;
   }
-  const dryRun = flags.has('dry-run') || flags.has('preview');
+  const dryRun = readOnlyRequested(flags);
   if (['enable', 'disable'].includes(parsed.subcommand)) {
     if (flags.has('local') === flags.has('repo'))
       throw new Refused(
@@ -72,7 +73,7 @@ export async function runHooksCommand(context: CliCommandContext): Promise<numbe
       recoverGitGuardInstallation({
         root: selected,
         mode: parsed.subcommand as 'resume' | 'rollback',
-        dryRun: flags.has('dry-run'),
+        dryRun,
         ...(selectedPlan?.gitGuardActivation
           ? { activation: selectedPlan.gitGuardActivation }
           : {}),

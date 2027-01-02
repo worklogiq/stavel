@@ -12,7 +12,7 @@ import { runInitCli } from '../initialization/init.cli.js';
 import { runManagedSkillsCli } from '../managed-skills/managed-skills.cli.js';
 import { applyPlan } from '../migration/migration.service.js';
 import { listRules } from '../rules/registry.service.js';
-import { parse } from './arguments.cli.js';
+import { parse, readOnlyRefusal } from './arguments.cli.js';
 import { runCaptureCommand } from './capture.cli.js';
 import type { CliCommandContext, CliIo } from './cli.types.js';
 import { runChangesCommand } from './changes.cli.js';
@@ -57,6 +57,17 @@ export async function runCli(
       throw failure;
     }
     const { values, flags } = parsed;
+    if (
+      !flags.has('help') &&
+      !flags.has('h') &&
+      !['help', '--help', '-h'].includes(parsed.command)
+    ) {
+      const refusal = readOnlyRefusal(parsed);
+      if (refusal) {
+        error(flags.has('json') ? jsonText(refusal) : 'Refused: ' + refusal.message + '\n');
+        return 1;
+      }
+    }
     if (parsed.command === 'philosophies')
       return runPhilosophiesCommand({ parsed, values, flags, out, error });
     if (parsed.command === 'init' && (flags.has('help') || flags.has('h')))

@@ -1,11 +1,51 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import path from 'node:path';
+import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { snapshot } from '../configuration/configuration.fixture.js';
 import { exportFixture } from '../issue-tracking/issue-export.fixture.js';
 import { parse } from './arguments.cli.js';
 import { runIssueExport } from './issue-export.cli.js';
+import { discoverScope } from '../guided/scope.service.js';
+import { dispatcher } from './dispatcher.fixture.js';
+
+test('unsupported read-only modes never ask for scope in a nested project', async (t) => {
+  const { root, write } = exportFixture(t);
+  const runCli = dispatcher();
+  write('package.json', '{}');
+  write('nested/package.json', '{}');
+  const cwd = process.cwd();
+  try {
+    process.chdir(path.join(root, 'nested'));
+    assert.equal(discoverScope().state, 'ambiguous');
+    let questions = 0;
+    for (const args of [
+      ['tracking', 'prepare', '--operation', 'op', '--preview'],
+      ['tracking', 'prepare', '--operation', 'op', '--dry-run'],
+      ['work', 'complete', '--apply', '--dry-run'],
+      ['config', 'edit', '--dry-run'],
+    ]) {
+      let error = '';
+      assert.equal(
+        await runCli(args, {
+          ask: async () => {
+            questions++;
+            return '1';
+          },
+          error: (text) => {
+            error += text;
+          },
+        }),
+        1,
+      );
+      assert.match(error, /refuses/);
+    }
+    assert.equal(questions, 0);
+  } finally {
+    process.chdir(cwd);
+  }
+});
 
 test('tracking requires an independent writer and separate approvals for reservation, send and recovery', async (t) => {
   const { root, input, write, host, calls, ledger, denied } = exportFixture(t);
@@ -60,6 +100,27 @@ test('tracking requires an independent writer and separate approvals for reserva
   assert.equal(calls().sends, 0);
   denied.add('link');
   const send = ['apply', '--apply', '--approve', prepared.digest];
+  const runCli = dispatcher();
+  write('batch.json', JSON.stringify(batch));
+  const preparedState = ledger();
+  const preparedFiles = snapshot(root);
+  for (const flag of ['--preview', '--dry-run']) {
+    let error = '';
+    const status = await runCli(
+      ['tracking', ...send, '--target', root, '--input', path.join(root, 'batch.json'), flag],
+      {
+        issueExportHost: host,
+        error: (text) => {
+          error += text;
+        },
+      },
+    );
+    assert.equal(status, 1, error);
+    assert.match(error, /refuses/);
+    assert.deepEqual(ledger(), preparedState);
+    assert.deepEqual(snapshot(root), preparedFiles);
+    assert.equal(calls().sends, 0);
+  }
   await run(batch, 1, ...send);
   assert.equal(ledger().operations[0].state, 'confirmed');
   denied.clear();

@@ -1,6 +1,136 @@
 import { Refused } from '../filesystem/filesystem.service.js';
 import type { Parsed } from './cli.types.js';
 
+export function readOnlyRequested(flags: ReadonlySet<string>): boolean {
+  return flags.has('preview') || flags.has('dry-run');
+}
+
+// Admission to an adapter is explicit. Its narrower option checks and the
+// distinction between displaying a plan and preflighting it still apply.
+const readOnlyRoutes = new Set([
+  'context',
+  // Keep query-specific validation and selection errors (exit 2).
+  'capabilities list',
+  'capabilities inspect',
+  'changes',
+  'changes history',
+  'changes explain',
+  'changes review',
+  'changes adopt',
+  'philosophies list',
+  'philosophies resolve',
+  'init',
+  'plan',
+  'adopt',
+  'bootstrap',
+  'navigation',
+  'apply',
+  'export-skill',
+  'inspect',
+  'questions',
+  'verify',
+  'check',
+  'status',
+  'doctor',
+  'lint',
+  'lint baseline',
+  'migrate',
+  'migrate plan',
+  'migrate adopt',
+  'migrate bootstrap',
+  'migrate navigation',
+  'migrate apply',
+  'migrate export-skill',
+  'migrate inspect',
+  'migrate questions',
+  'migrate verify',
+  'migrate check',
+  'hooks',
+  'hooks inspect',
+  'hooks enable',
+  'hooks disable',
+  'hooks resume',
+  'hooks rollback',
+  'skills',
+  'skills inspect',
+  'skills install',
+  'skills ensure',
+  'skills update',
+  'update',
+  'skills remove',
+  'skills resume',
+  'skills rollback',
+  'philosophies adopt',
+  'philosophies update',
+  'config activate',
+  'config explain',
+  'idea',
+  'task',
+  'task promote',
+  'defect',
+  'work',
+  'work list',
+  'work review',
+  'work archive',
+  'work associate',
+  'work associations',
+  'work create',
+  'work update',
+  'work migrate',
+  'work apply',
+  'work recover',
+  'work complete',
+  'work legacy-inventory',
+  'work legacy-preview',
+  'artifacts',
+  'artifacts list',
+  'artifacts plan',
+  'packet plan',
+  'packet update',
+  'packet archive',
+  'packet vibe',
+  'packet migrate',
+  'packet supersede',
+  'packet read',
+  'packet close',
+  'tracking',
+  'tracking prepare',
+  'tracking references',
+  'tracking reconcile',
+]);
+const previewOnlyRoutes = new Set([
+  'config edit',
+  'work legacy-interpret',
+  'tracking import',
+  'tracking export',
+  'tracking recover',
+  'review close',
+]);
+
+export function readOnlyRefusal({ command, subcommand, flags, values }: Parsed) {
+  if (!readOnlyRequested(flags)) return;
+  const route = subcommand === undefined ? command : command + ' ' + subcommand;
+  const recovery = ['resume', 'rollback', 'migrate resume', 'migrate rollback'].includes(route);
+  const prepareExport = route === 'tracking prepare' && (values.operation || flags.has('apply'));
+  const directCompletion = route === 'work complete' && flags.has('apply');
+  if (
+    !directCompletion &&
+    !prepareExport &&
+    (readOnlyRoutes.has(route) || (!flags.has('dry-run') && previewOnlyRoutes.has(route)))
+  )
+    return;
+  const options = ['preview', 'dry-run'].filter((f) => flags.has(f)).map((f) => '--' + f);
+  const reason = recovery
+    ? 'migration recovery has no read-only mode. Inspect the target and retain the journal.'
+    : 'this operation does not support the requested mode. Check stavel help for supported options.';
+  return {
+    code: 'unsupported-read-only-mode',
+    command: route,
+    flags: options,
+    message: route + ' refuses ' + options.join(' ') + ': ' + reason,
+  };
+}
+
 export function parse(argv: string[]): Parsed {
   const tokens = [...argv];
   const command = tokens.shift() ?? 'help';

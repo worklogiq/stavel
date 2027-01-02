@@ -27,6 +27,7 @@ import {
 } from '../migration/migration.service.js';
 import { createPlan } from '../planning/planning.service.js';
 import type { CliCommandContext } from './cli.types.js';
+import { readOnlyRequested } from './arguments.cli.js';
 
 export async function runRepositoryCommand(context: CliCommandContext): Promise<number> {
   const {
@@ -142,7 +143,7 @@ export async function runRepositoryCommand(context: CliCommandContext): Promise<
           'journals are bound to their original folder. Recreate the plan ' +
           'for the desired target.',
       );
-    out(jsonText(applyPlan(reportProvenance(plan), { dryRun: flags.has('dry-run') })));
+    out(jsonText(applyPlan(reportProvenance(plan), { dryRun: readOnlyRequested(flags) })));
   } else if (command === 'resume' || command === 'rollback') {
     const journal = required('journal');
     const approval =
@@ -178,7 +179,7 @@ export async function runRepositoryCommand(context: CliCommandContext): Promise<
   } else if (command === 'export-skill')
     out(
       jsonText(
-        exportSkill({ output: required('output'), sourceRoot, dryRun: flags.has('dry-run') }),
+        exportSkill({ output: required('output'), sourceRoot, dryRun: readOnlyRequested(flags) }),
       ),
     );
   else throw new Refused(`unknown command: ${command}`);

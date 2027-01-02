@@ -38,6 +38,8 @@ for (const backend of ['legacy-json', 'markdown'] as const) {
       assert.equal(discovery.available, false);
       assert.equal(discovery.dispatch, false);
       assert.deepEqual(result('config', 'explain').issueRoutes.task, discovery);
+      for (const flag of ['--preview', '--dry-run'])
+        assert.deepEqual(result('config', 'explain', flag).issueRoutes.task, discovery);
       const request = {
         workflow: 'task',
         destination: 'public',
@@ -124,6 +126,12 @@ for (const backend of ['legacy-json', 'markdown'] as const) {
       assert.equal(result(...compare).rows[0].state, 'associated');
       const rollback = ['migrate', 'rollback', '--journal', applied.journal];
       const imported = snapshot(root);
+      for (const flag of ['--preview', '--dry-run']) {
+        const refused = run(...rollback, '--approve', preview.digest, flag);
+        assert.equal(refused.status, 1);
+        assert.equal(JSON.parse(refused.stderr).code, 'unsupported-read-only-mode');
+        assert.deepEqual(snapshot(root), imported);
+      }
       assert.notEqual(run(...rollback).status, 0);
       assert.notEqual(run(...rollback, '--approve', '0'.repeat(64)).status, 0);
       assert.deepEqual(snapshot(root), imported);
