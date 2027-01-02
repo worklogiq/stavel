@@ -6,7 +6,7 @@ kind: "overview"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-11-25"
+updated: "2026-12-31"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -23,6 +23,8 @@ Read the [constitution](process/development-constitution.policy.md), [default co
 | Daily delivery | [Lifecycle](process/development-lifecycle.policy.md) and [modes](process/prompts/index.md) | Proportional recon, implementation and evidence |
 | Change a rule | [Extension process](process/framework-extension.policy.md) | Scoped amendment with acceptance and enforcement |
 | Restart a session | [Handoff](process/session-handoff.guide.md) | Durable state, sources and next action |
+
+See the [development process](process/index.md) for decisions, policies and handoff guidance.
 
 ## Canonical homes
 

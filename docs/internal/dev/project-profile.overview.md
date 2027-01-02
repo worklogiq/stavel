@@ -6,23 +6,59 @@ kind: "overview"
 state: "accepted"
 audience: "internal"
 owner: "repository-maintainer"
-updated: "2026-12-26"
+updated: "2026-12-31"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
-## Governing intent under review
+## Governing intent and authority
 
-The [Stavel governing philosophy](../philosophies/stavel-governing.philosophy.md)
-is proposed for this repository only. The maintainer requested this addition on
-2026-12-26. Earlier profile acceptance does not approve the proposal or activate
-a resolver binding. Keep the existing constitution, local policies and approvals
-in force pending independent review.
+The effective repository binding `stavel.intent` selects the
+[Stavel governing philosophy](../philosophies/stavel-governing.philosophy.md).
+The [consolidated approval](../product/capabilities/skill/guided-workflows/consolidated-foundation.decision.md)
+accepted that text for the identified work. Preserve the source's earlier draft language and the
+approval's scope. The maintainer reaffirmed the principle for first-party adoption and authorized
+this profile update on 31 December 2026. The constitution and accepted safeguards still apply.
+No adopter inherits this binding. Preserve the mechanism that protects the intended outcome and
+show how to detect its failure. Reject both inadequate evidence and needless operational burden.
+
+### Finding applicable guidance
+
+Run `stavel philosophies resolve --stage STAGE --json` at repository scope and again with the
+actual `--scope PATH`. Compare the governing revision, subjects, triggers and coverage. Use the
+matching digest for text retrieval. A scoped inventory can miss root evidence. A concept filter
+can return no subject even when the repository has a binding. In either case read the relevant
+local passages directly. Cite the source and revision and show how the principle affects a
+decision or review finding. Report gaps instead of inventing surfaces or enabling unrelated rules.
+
+| Change | Additional sources to consult |
+| --- | --- |
+| CLI behavior | [CLI interfaces](../philosophies/cli-tools.philosophy.md), [testing](../philosophies/stavel-testing.philosophy.md) and [service verification](../product/capabilities/cli/service-verification.test-plan.md) |
+| Shared behavior or ownership | [Architecture](../philosophies/architecture.philosophy.md) and [capability ownership](../philosophies/capability-ownership.philosophy.md) |
+| Guided interaction | [AI collaboration](../philosophies/ai-collaboration.philosophy.md), [question handling](agent-questions.guide.md) and [guided requirements](../product/capabilities/skill/guided-workflows/guided-workflows.requirements.md) |
+| Authoring and checks | [Documentation](../philosophies/documentation.philosophy.md) and [tooling](../philosophies/tooling.philosophy.md) |
+| Trust, diagnostics or external effects | [Security and privacy](../philosophies/security-and-privacy.philosophy.md) and the product rule below |
+| Recovery and evidence | [Verification](../philosophies/verification.philosophy.md) and [data and persistence](../philosophies/data-and-persistence.philosophy.md) |
+| Packaging or installation | [Delivery](../philosophies/delivery-and-infrastructure.philosophy.md), [distribution contracts](../product/contracts/distribution/index.md) and the asset catalog |
+| Terminal, text or prompt changes | [Interfaces and accessibility](../philosophies/interfaces-and-accessibility.philosophy.md) and the CLI contract for cancellation and automation |
+
+### Stavel product privacy
+
+Stavel must never collect or transmit publisher-directed usage analytics, session replay,
+behavioral telemetry or automatic diagnostic submissions. This includes third-party integrations
+and local queues intended for later reporting. A crash, cancellation or retry grants no exception.
+Keep operational evidence, diagnostics under user control and recovery journals local, scoped
+and free of secrets. An explicitly authorized external operation may send only its intended
+payload to the selected destination. Review new dependencies and verify attempted connections
+and persisted data on success and failure.
+
+This constraint governs Stavel itself. Keep generic [observability guidance](../philosophies/observability.philosophy.md)
+neutral. Adopting products own their decisions about legitimate first-party analytics.
 
 ## Purpose and ownership
 
 The [product overview](../product/product.overview.md) owns the product-level explanation, audience and scope. This profile maps local authority, conventions and commands.
 
-Project: Stavel. Maintainer and acceptance authority: repository owner. Goal: preserve accepted intent across AI-assisted sessions with useful reusable tooling. Package: @worklogiq/stavel, version 0.4.0 (published December 9, 2026), under the [scoped package decision](../product/contracts/distribution/scoped-package-name.decision.md). The [0.4.0 release](../../public/release-0-4-0.overview.md) records the public artifact identity; the [execution owner](../product/capabilities/cli/philosophies/philosophy-packs.execution-plan.md#december-9-authorized-publication) records publication and runtime verification. This checkout deliberately pins default@3 with explicit repository-owned typed documentation, source roles and enforcement selections; neutral public defaults do not replace local conventions. Historical publication evidence remains in the [0.3.0 release record](../product/contracts/distribution/release-0-3-0.recon.md) and [0.2.0 verification](../product/contracts/distribution/release-0-2-0-scoped-publication.verification.md).
+Project: Stavel. Maintainer and acceptance authority: repository owner. Goal: preserve accepted intent across AI-assisted sessions with useful reusable tooling. The current package is [@worklogiq/stavel 0.5.0](../../public/release-0-5-0.overview.md), under the [scoped package decision](../product/contracts/distribution/scoped-package-name.decision.md). For December 9 history, the [0.4.0 release](../../public/release-0-4-0.overview.md) records the public artifact identity; the [execution owner](../product/capabilities/cli/philosophies/philosophy-packs.execution-plan.md#december-9-authorized-publication) records publication and runtime verification. This checkout deliberately pins default@3 with explicit repository-owned typed documentation, source roles and enforcement selections; neutral public defaults do not replace local conventions. Historical publication evidence remains in the [0.3.0 release record](../product/contracts/distribution/release-0-3-0.recon.md) and [0.2.0 verification](../product/contracts/distribution/release-0-2-0-scoped-publication.verification.md).
 
 The owner's 2026-11-26 instruction selected a clean Stavel 0.1.0 restart on main. It retains the MenuLogiq-derived documentation taxonomy, independent documentation/source naming, Node tooling, question-led aligned adoption, generic migration, historical context, tool extraction and subagent delivery. It removes predecessor aliases and automatic legacy imports. See the [restart decision](../decisions/stavel-restart.decision.md).
 

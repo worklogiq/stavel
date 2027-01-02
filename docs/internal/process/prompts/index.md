@@ -6,9 +6,11 @@ kind: "overview"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: 2026-12-28
+updated: "2026-12-31"
 acceptance: "user:2026-12-05:refine-stavel-architecture"
 -->
+
+[Home](../../index.md) / [Up](../index.md)
 
 Use these short instructions with any coding assistant. They inherit the [constitution](../development-constitution.policy.md) and the task's actual scope and authorization. They do not grant tools, external access, or permission to make changes.
 

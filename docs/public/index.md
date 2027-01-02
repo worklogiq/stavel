@@ -6,7 +6,7 @@ kind: "overview"
 state: "accepted"
 audience: "public"
 owner: "repository-maintainer"
-updated: "2026-12-24"
+updated: "2026-12-31"
 acceptance: "user:2026-11-25:framework-v02-implementation"
 -->
 
@@ -28,4 +28,8 @@ The [framework index](../internal/index.md) routes portable engineering guidance
 The [optional linting guide](linting.guide.md) explains limits, exclusions, ordered overrides and explicit debt ratchets.
 
 - [0.5.0 release notes and upgrade checklist](release-0-5-0.overview.md)
+## Prior releases
+
 - [0.4.0 release notes](release-0-4-0.overview.md)
+- [0.3.0 release notes](release-0-3-0.overview.md)
+- [0.2.0 release notes](release-0-2-0.overview.md)
