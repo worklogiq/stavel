@@ -36,7 +36,7 @@ export const help =
   'actionable outcome and acceptance criteria.\n  idea "short ' +
   'thought"     Capture an idea; --owner selects its actual owner ' +
   '(--capability remains supported).\n  hooks inspect|resume|rollback  Inspect local guard ' +
-  'setup or recover its activation.\n  hooks enable|disable ' +
+  'setup or recover its activation. Resume and rollback accept --preview or --dry-run.\n  hooks enable|disable ' +
   '--local|--repo  Select checkout-only or committed protection.\n  ' +
   'git -c stavel.allow=true commit|push ...  Explicit exception for ' +
   'that invocation.\n  doctor                   Report findings, then ' +
@@ -88,14 +88,15 @@ export const help =
   '--track TRACK --mode bootstrap|adopt|migrate --answers FILE\n  ' +
   'check --target PATH [--framework-path RELATIVE] [--managed-only]\n ' +
   ' verify --plan FILE\n\nApplying an aligned plan:\n  apply --plan ' +
-  'FILE [--target PATH] [--dry-run]\n    Plans are bound to their ' +
+  'FILE [--target PATH] [--preview|--dry-run]\n    Plans are bound to their ' +
   'original repository folder. --target must match;\n    it validates ' +
   'the destination and does not retarget a plan or its recovery ' +
   'journal.\n  init --target PATH --name NAME --track TRACK --answers ' +
   'FILE [--dry-run]\n  migrate plan <plan options>\n  migrate apply ' +
-  '--plan FILE [--dry-run]\n  migrate resume --target PATH --journal ' +
-  'FILE\n  migrate rollback --target PATH --journal FILE\n\nPackaging:\n ' +
-  ' export-skill --output PATH [--dry-run]\n  skills ' +
+  '--plan FILE [--preview|--dry-run]\n  migrate resume --target PATH --journal ' +
+  'FILE\n  migrate rollback --target PATH --journal FILE\n    ' +
+  'Migration recovery refuses --preview and --dry-run. Retain the journal.\n\nPackaging:\n ' +
+  ' export-skill --output PATH [--preview|--dry-run]\n  skills ' +
   'inspect|install|ensure|update|remove|resume|rollback\n    --agent ' +
   'codex,claude-code [--scope user|project] [--user-home PATH]\n    ' +
   '[--target PATH] [--save-selection] [--preview|--dry-run] ' +

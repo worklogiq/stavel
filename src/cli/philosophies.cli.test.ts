@@ -5,19 +5,22 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
+  philosophyGitEnv,
   philosophyPlanningFixture,
   writePhilosophyFile,
 } from '../philosophies/philosophy-planning.fixture.js';
 
-const run = (args: string[]) =>
+const run = (args: string[], observer?: string) =>
   spawnSync(
     process.execPath,
     [
+      ...(observer ? ['--require', observer] : []),
       process.env.STAVEL_CLI_TEST_RUNTIME ?? path.resolve('dist/stavel.cli.cjs'),
       'philosophies',
       ...args,
     ],
     {
+      env: philosophyGitEnv(),
       encoding: 'utf8',
       timeout: 30000,
     },
@@ -130,7 +133,7 @@ test('actual direct profile adoption previews and applies without a manually aut
 
 test('actual acquisition is explicit, returns an immutable local cache and keeps offline inspection read-only', (t) => {
   const f = philosophyPlanningFixture(t);
-  const cache = path.join(path.dirname(f.root), 'cli-source-cache');
+  const cache = path.join(path.dirname(f.root), 'cache');
   const result = run([
     'inspect',
     '--acquire',
@@ -152,29 +155,118 @@ test('actual acquisition is explicit, returns an immutable local cache and keeps
   const offline = run(['inspect', '--source-root', acquired.packRoot]);
   assert.equal(offline.status, 0, offline.stderr);
   assert.equal(offline.stderr, '');
-  const refusedCache = path.join(path.dirname(f.root), 'dryrun-cache');
-  const refused = run([
+  const template = path.join(path.dirname(f.root), 'template.md');
+  fs.writeFileSync(template, f.options().selections[0].template!);
+  const preview = run([
     'adopt',
     '--target',
     f.root,
-    '--acquire',
+    '--source-root',
+    acquired.packRoot,
     '--repository',
     'fixture/pack',
     '--ref',
-    'HEAD',
-    '--remote',
-    acquired.packRoot,
-    '--cache-root',
-    refusedCache,
+    acquired.source.ref,
+    '--revision',
+    acquired.source.revision,
+    '--select',
+    'design=' + f.target,
+    '--template',
+    template,
     '--instruction',
     'fixture:preview',
-    '--apply',
-    '--dry-run',
+    '--preview',
   ]);
-  assert.equal(refused.status, 1);
-  assert.match(refused.stderr, /conflicts with --dry-run/);
-  assert.equal(fs.existsSync(refusedCache), false);
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.ok(JSON.parse(preview.stdout).operations.length > 0);
+  assert.deepEqual(fs.readdirSync(f.root), []);
 });
+
+for (const command of ['adopt', 'update']) {
+  test(`${command} refuses read-only acquisition before cache writes or Git`, (t) => {
+    const f = philosophyPlanningFixture(t);
+    const parent = path.dirname(f.root);
+    const observer = path.join(parent, 'observe.cjs');
+    fs.writeFileSync(
+      observer,
+      `
+      const fs = require('node:fs');
+      const child = require('node:child_process');
+      for (const port of [fs, child]) {
+        for (const key of ['mkdirSync', 'mkdtempSync', 'writeFileSync', 'renameSync',
+          'rmSync', 'spawnSync', 'execFileSync']) {
+          if (!port[key]) continue;
+          const original = port[key];
+          port[key] = (...args) => {
+            process.stderr.write('attempt ' + key + ' ' + args[0] + '\\n');
+            return original(...args);
+          };
+        }
+      }
+      require('node:module').syncBuiltinESMExports();
+    `,
+    );
+    const template = path.join(parent, 'template.md');
+    fs.writeFileSync(template, f.options().selections[0].template!);
+    const source = ['--repository', 'fixture/pack', '--ref', 'test/pack-fixture'];
+    const target = ['--target', f.root, '--instruction', 'fixture:preview'];
+    const select = ['--select', 'design=' + f.target, '--template', template];
+    if (command === 'update') {
+      const adopt = run([
+        'adopt',
+        ...source,
+        ...target,
+        ...select,
+        '--source-root',
+        f.packRoot,
+        '--revision',
+        f.options().source.revision,
+        '--apply',
+      ]);
+      assert.equal(adopt.status, 0, adopt.stderr);
+      f.advance('1.1.0');
+    }
+    const args = [
+      command,
+      ...source,
+      ...target,
+      ...(command === 'adopt' ? select : []),
+      '--remote',
+      f.packRoot,
+    ];
+    const cache = path.join(parent, 'refused-cache');
+    const before = fs.readdirSync(f.root, { recursive: true, encoding: 'utf8' });
+    const lock = path.join(f.root, '.stavel-config/philosophies.lock.json');
+    const pinned = command === 'update' ? fs.readFileSync(lock) : undefined;
+    for (const flags of [
+      ['--acquire', '--preview'],
+      ['--preview', '--acquire', '--json'],
+      ['--acquire', '--apply', '--dry-run'],
+      ['--dry-run', '--preview', '--acquire'],
+    ]) {
+      const refused = run([...args, '--cache-root', cache, ...flags], observer);
+      assert.equal(refused.status, 1, refused.stderr);
+      assert.equal(refused.stdout, '');
+      const conflict = flags.includes('--preview') ? '--preview' : '--dry-run';
+      assert.equal(
+        refused.stderr,
+        `Refused: --acquire conflicts with ${conflict}; ` +
+          'acquire explicitly first, then preview the verified local source\n',
+      );
+      assert.equal(fs.existsSync(cache), false);
+      assert.deepEqual(fs.readdirSync(f.root, { recursive: true, encoding: 'utf8' }), before);
+      if (pinned) assert.deepEqual(fs.readFileSync(lock), pinned);
+    }
+    const control = run(
+      [...args, '--cache-root', path.join(parent, 'control-cache'), '--acquire'],
+      observer,
+    );
+    assert.equal(control.status, 0, control.stderr);
+    assert.ok(JSON.parse(control.stdout).operations.length > 0);
+    assert.match(control.stderr, /attempt mkdirSync .*control-cache/);
+    assert.match(control.stderr, /attempt spawnSync git/);
+  });
+}
 
 test('philosophies CLI inspects an explicit local pack without target effects', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stavel-pack-cli-'));
@@ -214,6 +306,7 @@ test('philosophies CLI explains local planning and refuses ambiguous mutations',
   const help = run(['--help']);
   assert.equal(help.status, 0, help.stderr);
   assert.match(help.stdout, /offline with no writes/);
+  assert.match(help.stdout, /--acquire conflicts with --preview and --dry-run/);
   assert.match(help.stdout, /intact is not upstream freshness/);
   assert.match(help.stdout, /Review-required output exits 2/);
   for (const args of [['adopt'], ['inspect'], ['inspect', '--source-root', '.', '--apply']]) {

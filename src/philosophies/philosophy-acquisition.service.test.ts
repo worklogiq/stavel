@@ -169,7 +169,8 @@ test('acquisition isolates ambient hooks and preserves source and consumer guard
       target: f.root,
     });
     assert.equal(fs.existsSync(marker), false);
-    assert.equal(f.git('config', '--global', 'core.hooksPath'), hooks);
+    assert.equal(process.env.GIT_CONFIG_GLOBAL, configuration);
+    assert.equal(f.git('config', '--file', configuration, 'core.hooksPath'), hooks);
     assert.deepEqual(fs.readdirSync(f.root), []);
   } finally {
     if (previous === undefined) delete process.env.GIT_CONFIG_GLOBAL;

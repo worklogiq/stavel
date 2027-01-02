@@ -13,6 +13,8 @@ Start with read-only evidence. From a checkout, replace stavel below with node /
 
 | Symptom | Diagnosis and preserving next step |
 | --- | --- |
+| Running 0.5.0 or unsure whether preview is safe | Check the actual launcher's version. On published 0.5.0 use only `--dry-run` for plan application, guard recovery and skill export. Neither flag protects migration resume or rollback. Keep the journal and inspect the target without invoking recovery. Acquire philosophy sources separately from offline previews. |
+| Migration recovery refuses read-only flags | There is no recovery preflight. Preserve the journal and review the target before deciding whether to authorize actual recovery. See [read-only requests](framework-cli.contract.md#read-only-requests). |
 | stavel or Node is unavailable | Check the executable/runtime path and package Node requirement. A source checkout needs npm ci and npm run build; a global local-artifact install needs npm's executable directory on PATH. Quote paths containing spaces. See [installation](installation.guide.md). |
 | The CLI selects an ambiguous project | Pass --target /path/to/project explicitly. Human status never prompts; an ambiguous automatic scope exits 2 and identifies candidates. |
 | Work looks empty or status fails | Read stavel status --json and stavel work list for findings and sources. A valid empty registry differs from missing/invalid records. Resolve the configured registry/owner path or unsupported schema; do not create a replacement summary or silently initialize the project. |

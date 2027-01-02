@@ -51,7 +51,8 @@ const help =
   '  Alternatively --acquire --repository OWNER/REPO --ref REF --cache-root PATH [--remote ...].\n' +
   '  Default stdout is a checked MigrationPlan; retain it for apply --plan FILE.\n' +
   '  Review-required output exits 2 without an apply-ready plan; use structured receipts for review.\n' +
-  '  Acquisition is never implicit and conflicts with --dry-run. Offline use needs no --acquire.\n' +
+  '  --acquire conflicts with --preview and --dry-run. Use inspect --acquire separately,\n' +
+  '  then preview offline with --source-root and --revision from the acquired source.\n' +
   'stavel philosophies status --target PATH [--upstream --input FILE] [--json]\n' +
   '  Compare with an explicit local upstream {packRoot,source}. Offline intact is not upstream freshness.\n' +
   '  Modified or invalid local pins and unavailable requested comparisons exit 1.\n' +
@@ -113,6 +114,13 @@ export function runPhilosophiesCommand(context: {
       'philosophies requires resolve, list, inspect, adopt, update, status, resume or rollback',
     );
   const planning = command === 'adopt' || command === 'update';
+  if (planning && flags.has('apply') && flags.has('preview'))
+    throw new Refused('--apply conflicts with --preview');
+  if (planning && flags.has('acquire') && (flags.has('preview') || flags.has('dry-run')))
+    throw new Refused(
+      `--acquire conflicts with ${flags.has('preview') ? '--preview' : '--dry-run'}; ` +
+        'acquire explicitly first, then preview the verified local source',
+    );
   const sourceValues = [
     'provider',
     'pack-dir',
@@ -169,10 +177,6 @@ export function runPhilosophiesCommand(context: {
   )
     throw new Refused('remote/cache source options require explicit --acquire');
   const acquired = () => {
-    if (flags.has('dry-run'))
-      throw new Refused(
-        '--acquire conflicts with --dry-run; acquire explicitly first, then preview the verified local source',
-      );
     if (values['source-root'] || values.revision)
       throw new Refused('--acquire conflicts with --source-root/--revision');
     error(
@@ -232,8 +236,6 @@ export function runPhilosophiesCommand(context: {
       : 0;
   }
   if (planning) {
-    if (flags.has('apply') && flags.has('preview'))
-      throw new Refused('--apply conflicts with --preview');
     if (flags.has('dry-run') && !flags.has('apply'))
       throw new Refused('--dry-run requires --apply; omit both for a no-write preview');
     let input: PhilosophyAdoptionRequest;

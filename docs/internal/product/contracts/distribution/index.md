@@ -9,6 +9,10 @@ owner: repository-maintainer
 updated: 2026-12-26
 -->
 
+For the [preview safety patch](../../capabilities/cli/preview-safety.design.md), qualify the
+CLI, installed package and relocated skill together. Older runtimes remain exposed until
+separately refreshed. See [the acceptance matrix](../../capabilities/cli/preview-safety.execution-plan.md#acceptance-matrix).
+
 The proposed [release evolution contract](release-evolution.design.md) connects
 packaged changes, repository decisions and adoption checks through release qualification.
 

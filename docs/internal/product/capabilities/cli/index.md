@@ -71,6 +71,7 @@ The [linting design](checking/linting.design.md) owns optional aggregation and d
 
 - [External tools](work-management/external-tools.design.md) proposes explicit capability selection and qualified delegation for issue exchange.
 - [Engineering context](../../contracts/configuration/engineering-context.design.md) proposes a shared read-only view for agents, people and automation.
+- [Preview safety](preview-safety.design.md) covers read-only requests and links to the [proposed patch plan](preview-safety.execution-plan.md).
 - [Document integrity](markdown/document-integrity.design.md) covers output handling, metadata and safe navigation.
 - [Evidence continuity](work-management/evidence-continuity.design.md) covers byte preservation, successor decisions and policy exceptions.
 
