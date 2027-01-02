@@ -97,3 +97,10 @@ observed mutation attempts. The unflagged control changed Git state. Two concurr
 Windows trials encountered live-writer refusals after the setup process exited. The
 same fixtures passed serially without changing deadlines or lock checks. PID reuse is
 a possible explanation. A live-writer refusal does not count as a successful preflight.
+
+After another Windows conflict during setup, the regression fixture installs active
+guards directly. For interrupted cases it runs the real installer and launcher in
+separate sequential Node workers. Each worker exits before the next begins, while
+the process identity remains stable. No lock, receipt, PID or production check is
+overridden. All three scenarios passed again on Windows and Linux. The separate
+process trials above remain evidence for recovery across process boundaries.

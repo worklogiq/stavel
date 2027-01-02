@@ -32,13 +32,13 @@ export const philosophyGitEnv = () => ({
 
 export function philosophyPlanningFixture(t: TestContext) {
   const parent = fs.realpathSync.native(os.tmpdir());
-  const directory = fs.realpathSync.native(
-    fs.mkdtempSync(path.join(parent, 'stavel-philosophy-plan-')),
-  );
+  // Leave room for the digest, revision and Git pack filename on Windows.
+  const prefix = 'stavel-p-';
+  const directory = fs.realpathSync.native(fs.mkdtempSync(path.join(parent, prefix)));
   assert.equal(path.dirname(directory), parent);
   t.after(() => {
     assert.equal(path.dirname(directory), parent);
-    assert.ok(path.basename(directory).startsWith('stavel-philosophy-plan-'));
+    assert.ok(path.basename(directory).startsWith(prefix));
     fs.rmSync(directory, { recursive: true, force: true });
   });
   const root = path.join(directory, 'consumer');

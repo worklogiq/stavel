@@ -5,28 +5,57 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { Worker } from 'node:worker_threads';
 
 const cli = path.resolve('dist/stavel.cli.cjs');
 
-// Exit the installer so recovery observes a stopped writer and an authentic receipt.
-const interrupt = `
+// Let the installer finish before attempting recovery. Separate workers share
+// the test process identity, avoiding stale child PID reuse on busy hosts.
+const install = `
   const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
-  const sdk = require(process.argv[1]);
-  const root = process.cwd();
+  const {root, sdkPath, bundlePath, state} = require('node:worker_threads').workerData;
+  const sdk = require(sdkPath);
   const selected = sdk.planGitGuardInstallation({
-    root, bundlePath: process.argv[2],
+    root, bundlePath,
     alignment: { confirmed: true, instruction: 'fixture:isolated activation trial' },
   });
-  const rename = fs.renameSync;
-  fs.renameSync = (from, to) => {
-    if (to === path.join(root, '.git/config')) throw Error('fixture: interrupted config rename');
-    return rename(from, to);
-  };
-  assert.throws(() => sdk.applyPlan(selected.assets), /activation incomplete/);
-  assert(fs.existsSync('.git/config.lock'));
-  assert(fs.existsSync('.stavel/runtime/writer.lock'));
-  assert(fs.existsSync('.stavel-hooks/pre-commit'));
+  if (state === 'active') {
+    sdk.applyPlan(selected.assets);
+  } else {
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      if (to === path.join(root, '.git/config')) throw Error('fixture: interrupted config rename');
+      return rename(from, to);
+    };
+    assert.throws(() => sdk.applyPlan(selected.assets), /activation incomplete/);
+    assert(fs.existsSync(path.join(root, '.git/config.lock')));
+    assert(fs.existsSync(path.join(root, '.stavel/runtime/writer.lock')));
+  }
+  assert(fs.existsSync(path.join(root, '.stavel-hooks/pre-commit')));
 `;
+
+async function collect(worker: Worker, expected = 0) {
+  let stdout = '',
+    stderr = '';
+  worker.stdout.on('data', (chunk) => {
+    stdout += chunk;
+  });
+  worker.stderr.on('data', (chunk) => {
+    stderr += chunk;
+  });
+  const status = await new Promise<number>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error('guard fixture timed out'));
+      void worker.terminate();
+    }, 90000);
+    worker.once('exit', () => clearTimeout(timer));
+    worker.once('error', reject);
+    worker.once('exit', resolve);
+  });
+  assert.equal(status, expected, stderr);
+  if (!expected) assert.equal(stderr, '');
+  return { stdout, stderr };
+}
 
 // Record attempts before delegating. Temporary locks can disappear before a snapshot.
 const observer = `
@@ -77,7 +106,7 @@ for (const [mode, state] of [
   ['rollback', 'interrupted'],
   ['rollback', 'active'],
 ] as const) {
-  test(`hooks ${mode} previews ${state} activation without writes`, (t) => {
+  test(`hooks ${mode} previews ${state} activation without writes`, async (t) => {
     const dir = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'hooks-preview-')));
     t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
     const target = path.join(dir, 'subject');
@@ -99,20 +128,15 @@ for (const [mode, state] of [
       GIT_CONFIG_GLOBAL: path.join(home, 'global'),
       GUARD_TRACE: trace,
     };
-    const exec = (file: string, args: string[], status = 0) => {
-      const r = spawnSync(file, args, {
-        cwd: root,
-        env,
-        input: '',
-        windowsHide: true,
-        encoding: 'utf8',
-        timeout: 90000,
-      });
-      assert.equal(r.status, status, r.error?.message ?? r.stderr);
-      if (!status) assert.equal(r.stderr, '');
-      return r;
-    };
-    exec('git', ['init', '-q', '--initial-branch=main']);
+    const git = spawnSync('git', ['init', '-q', '--initial-branch=main'], {
+      cwd: root,
+      env,
+      input: '',
+      windowsHide: true,
+      encoding: 'utf8',
+      timeout: 90000,
+    });
+    assert.equal(git.status, 0, git.error?.message ?? git.stderr);
     const config = path.join(root, '.git/config');
     const original = fs.readFileSync(config);
     const hook = path.join(root, '.stavel-hooks/pre-commit');
@@ -127,21 +151,30 @@ for (const [mode, state] of [
     );
     const canary = path.join(root, 'unrelated.txt');
     fs.writeFileSync(canary, 'preserve', { mode: 0o640 });
-    exec(process.execPath, [
-      '-e',
-      interrupt,
-      path.resolve('dist/index.cjs'),
-      path.resolve('dist/stavel.git-hook.cjs'),
-    ]);
+    const options = { env, stdout: true, stderr: true };
+    await collect(
+      new Worker(install, {
+        ...options,
+        eval: true,
+        workerData: {
+          root,
+          state,
+          sdkPath: path.resolve('dist/index.cjs'),
+          bundlePath: path.resolve('dist/stavel.git-hook.cjs'),
+        },
+      }),
+    );
     function invoke(command: string, flags: string[], status = 0) {
-      return exec(
-        process.execPath,
-        ['-r', preload, cli, 'hooks', command, '--target', root, ...flags],
+      return collect(
+        new Worker(cli, {
+          ...options,
+          execArgv: ['--require', preload],
+          argv: ['hooks', command, '--target', root, ...flags],
+        }),
         status,
       );
     }
     if (state === 'active') {
-      assert.equal(JSON.parse(invoke('resume', []).stdout).state, 'active');
       assert.notDeepEqual(fs.readFileSync(config), original);
     }
     const before = inventory(target);
@@ -152,7 +185,7 @@ for (const [mode, state] of [
       ['--dry-run', '--preview'],
       ['--apply', '--dry-run', '--json'],
     ]) {
-      const result = JSON.parse(invoke(mode, flags).stdout);
+      const result = JSON.parse((await invoke(mode, flags)).stdout);
       assert.equal(fs.readFileSync(trace, 'utf8'), '', flags.join(' '));
       assert.deepEqual(inventory(target), before);
       assert.equal(result.dryRun, true);
@@ -163,7 +196,7 @@ for (const [mode, state] of [
     const current = fs.readFileSync(config);
     fs.appendFileSync(config, '\n# user edit\n');
     const edited = inventory(target);
-    const refusal = invoke(mode, ['--preview'], 1);
+    const refusal = await invoke(mode, ['--preview'], 1);
     assert.match(refusal.stderr, /config edits|no unique current\/pending/);
     assert.equal(fs.readFileSync(trace, 'utf8'), '');
     assert.deepEqual(inventory(target), edited);
@@ -171,11 +204,11 @@ for (const [mode, state] of [
     const foreign = path.join(root, '.stavel-hooks/foreign');
     fs.writeFileSync(foreign, 'preserve');
     const occupied = inventory(target);
-    assert.match(invoke(mode, ['--dry-run'], 1).stderr, /foreign files/);
+    assert.match((await invoke(mode, ['--dry-run'], 1)).stderr, /foreign files/);
     assert.equal(fs.readFileSync(trace, 'utf8'), '');
     assert.deepEqual(inventory(target), occupied);
     fs.unlinkSync(foreign);
-    const result = JSON.parse(invoke(mode, []).stdout);
+    const result = JSON.parse((await invoke(mode, [])).stdout);
     const removesLock = mode === 'rollback' && state === 'interrupted';
     assert.match(
       fs.readFileSync(trace, 'utf8'),

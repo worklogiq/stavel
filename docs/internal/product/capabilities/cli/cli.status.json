@@ -1678,6 +1678,7 @@
         "Use valid disposable positive controls and compare file, permission, journal and Git state across checkout, packed package, installed CLI and relocated skill.",
         "Preserve documented distinctions and ordinary execution. Obtain independent review before release."
       ],
+      "acceptanceRevision": 7,
       "blockers": [],
       "capture": {
         "capturedAt": "2027-01-01T05:43:10.568Z",
@@ -1814,6 +1815,154 @@
             "philosophies": "CLI adapters interpret explicit intent before dispatch and existing services own checks and effects. Colocated tests use real plans, stopped writers, isolated Git configuration and recording providers. Observers distinguish attempted effects from restored bytes. No policy, authority or release changes."
           },
           "source": "user:2027-01-02:rebaseline-stavel-adoption-execute-strict"
+        },
+        {
+          "at": "2027-01-02T08:15:57.711Z",
+          "changes": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "reason": "Guard fixture changed after a Windows live-writer refusal. Reassess against the new test bytes and unchanged safety criteria.",
+          "resulting": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "source": "user:2027-01-02:rebaseline-stavel-adoption-execute-strict"
+        },
+        {
+          "at": "2027-01-02T08:16:12.692Z",
+          "changes": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "completion": "reviewed",
+          "expectedRevision": "7e31a250ca3cd59516b8f2ebc80bdbc80593fe54032ea1959c2c006b8373f2ba",
+          "operation": "update",
+          "reason": "Reverified guard fixture changes after Windows reported a live writer during setup. Sequential worker trials passed on both systems. Prior separate process trials retain cross-process coverage. Delivery approval, publication and first-party adoption remain separate.",
+          "review": {
+            "candidate": {
+              "docs/public/framework-cli.contract.md": "d9307371bb65033fd09a4c8eda251894abd4eacef9f3a8601fb16a3752d56943",
+              "docs/public/troubleshooting.guide.md": "d231b285fbeb9ecb9e9268ca6b147c81dcf5a8f68fc675b097a60e9dba245c9c",
+              "src/cli/arguments.cli.test.ts": "ac1fddc84542ca0930ee2597784de18d84e00c5ecfa866630601f04ca25fdd14",
+              "src/cli/arguments.cli.ts": "3349c24c46ace76801f7a7d7588c7fd204ce8c5e311587c5308dd39416249f75",
+              "src/cli/dispatcher.fixture.ts": "9498a8801b6da485fd9ef82e0c7d9ef0730e9ebf2270cf853b289f2564875d89",
+              "src/cli/help.defaults.ts": "882479f49f26e468aebe7bcfbe1fa63f056374f2060f09fdef1b5b6242fd88d4",
+              "src/cli/hooks-preview.cli.test.ts": "0e661baa75fc437317346bc56152f73fc7f8063bf8ba49742f205c932c076688",
+              "src/cli/hooks.cli.ts": "e0033f5de13d9d273b1cd26b6879be7dbbe7bd752214f4054cda620ced226435",
+              "src/cli/issue-export.cli.test.ts": "8403f54dc47572b2769f74136ebacf887afb60ded7781a9a3cadc62edae64727",
+              "src/cli/philosophies.cli.test.ts": "0f2bca5693660cf862f67885e3b6e16b17c82cf94955f0e1061dca1c8dc56ea5",
+              "src/cli/philosophies.cli.ts": "d57ca62e00dbf7dd84cae3e93fdfde61f567d8e8d8e45771a5bcfaaa4be2de81",
+              "src/cli/repository-preview.cli.test.ts": "00f5dad1c25b6e57f4e0a50e00fadb7431983d04d76a26aa663425609ff82caf",
+              "src/cli/repository.cli.ts": "ca38013bda563ff558669de6c1049e57696ca852e56772933255680af49a280e",
+              "src/cli/stavel.cli.ts": "b456d5b5a839cc140a6b3540e8c82f3fb863a2eb73ccf4624a8609fe0313d7bf",
+              "src/cli/tracking.cli.test.ts": "8e02e7186c218b7c461010732225d2386d57c75fc90b6016127674138570eb93",
+              "src/philosophies/philosophy-acquisition.service.test.ts": "02d3b18b34eea8fee95c1db8e38cad9e83514e2797e55817bfd51c781fa7b645",
+              "src/philosophies/philosophy-planning.fixture.ts": "659c46f7bee98d3290d7832c8c4d7442a026696b09c025031a36b9194185272e"
+            },
+            "criteria": [
+              {
+                "id": "criterion-cda1972a2cad2d9edc340c1c",
+                "observation": "Traced parser, nested tracking and migration aliases through final effects in preview-inventory.recon.md. The admission list requires explicit classification for a new route. Independent re-review confirmed the restored config explain and selection error behavior.",
+                "revision": "21e89e81660fe2e3760280d7a51106c72d4eaefc21920156cee4429f88593fbb"
+              },
+              {
+                "id": "criterion-277298e39390a3edeee452f5",
+                "observation": "Exercised all fourteen affected single-flag cases plus conflict and approval controls. Writer observers and snapshots detected real control effects and none in successful read-only trials. Prompt spy and prepared provider tests verified no scope interaction or submission. Acquisition refused before Git or cache selection.",
+                "revision": "cbf2eebd5eff9aab6f737403b3868832882eed95cfbe370bc89a29bc061d681a"
+              },
+              {
+                "id": "criterion-bd346f1a167fff4a498eb528",
+                "observation": "Windows and Linux ran real guard activation, migration, recovery and export fixtures on built, packed, installed and relocated launchers. Compared file inventories, Git state, permissions and journals. Relocated export used a complete explicit source. Live-writer conflicts were excluded and serial controls passed.",
+                "revision": "5a4f0eb53c6d4bdb1a4a0745a1f1f288982edb70e5aa60a8146131f8e2ab9c67"
+              },
+              {
+                "id": "criterion-8e4819e0eaef237ca7b91060",
+                "observation": "Checked preflight versus plan behavior and valid ordinary writes. Approval, offline source and protected effect controls passed. Independent review findings on selection exits, query compatibility, prompts, provider coverage and isolated Git environments were corrected. Linux suite passed with two platform-dependent skips and changed Windows tests passed on focused reruns.",
+                "revision": "7d711a19492d2220c910ebf3219d83cfd0fc84cff9aa5395069f00f436b3bac4"
+              }
+            ],
+            "philosophies": "CLI adapters interpret explicit intent before dispatch and existing services own checks and effects. Colocated tests use real plans, stopped writers, isolated Git configuration and recording providers. Observers distinguish attempted effects from restored bytes. No policy, authority or release changes."
+          },
+          "source": "user:2027-01-02:rebaseline-stavel-adoption-execute-strict"
+        },
+        {
+          "at": "2027-01-02T08:19:51.260Z",
+          "changes": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "operation": "update",
+          "prior": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "reason": "Recheck offline preview after reproducing the hosted Windows failure with a longer temporary root. Shorten the disposable fixture prefix while preserving immutable identity checks.",
+          "resulting": {
+            "phase": "verification",
+            "status": "active"
+          },
+          "source": "user:2027-01-02:rebaseline-stavel-adoption-execute-strict"
+        },
+        {
+          "at": "2027-01-02T08:21:02.538Z",
+          "changes": {
+            "phase": "closed",
+            "status": "completed"
+          },
+          "completion": "reviewed",
+          "expectedRevision": "9115fb1eba2e4fb4cbfd1b55112a271a07f7a460535d81cd2d64eb8adc82fb7b",
+          "operation": "update",
+          "reason": "Reverified guard fixture changes after Windows reported a live writer during setup. Sequential worker trials passed on both systems. Prior separate process trials retain cross-process coverage. Delivery approval, publication and first-party adoption remain separate.",
+          "review": {
+            "candidate": {
+              "docs/public/framework-cli.contract.md": "d9307371bb65033fd09a4c8eda251894abd4eacef9f3a8601fb16a3752d56943",
+              "docs/public/troubleshooting.guide.md": "d231b285fbeb9ecb9e9268ca6b147c81dcf5a8f68fc675b097a60e9dba245c9c",
+              "src/cli/arguments.cli.test.ts": "ac1fddc84542ca0930ee2597784de18d84e00c5ecfa866630601f04ca25fdd14",
+              "src/cli/arguments.cli.ts": "3349c24c46ace76801f7a7d7588c7fd204ce8c5e311587c5308dd39416249f75",
+              "src/cli/dispatcher.fixture.ts": "9498a8801b6da485fd9ef82e0c7d9ef0730e9ebf2270cf853b289f2564875d89",
+              "src/cli/help.defaults.ts": "882479f49f26e468aebe7bcfbe1fa63f056374f2060f09fdef1b5b6242fd88d4",
+              "src/cli/hooks-preview.cli.test.ts": "0e661baa75fc437317346bc56152f73fc7f8063bf8ba49742f205c932c076688",
+              "src/cli/hooks.cli.ts": "e0033f5de13d9d273b1cd26b6879be7dbbe7bd752214f4054cda620ced226435",
+              "src/cli/issue-export.cli.test.ts": "8403f54dc47572b2769f74136ebacf887afb60ded7781a9a3cadc62edae64727",
+              "src/cli/philosophies.cli.test.ts": "fdacf3d520f661612533e398e5b9f3b9eb95b261f60cc07a4cb346c236a885ff",
+              "src/cli/philosophies.cli.ts": "d57ca62e00dbf7dd84cae3e93fdfde61f567d8e8d8e45771a5bcfaaa4be2de81",
+              "src/cli/repository-preview.cli.test.ts": "00f5dad1c25b6e57f4e0a50e00fadb7431983d04d76a26aa663425609ff82caf",
+              "src/cli/repository.cli.ts": "ca38013bda563ff558669de6c1049e57696ca852e56772933255680af49a280e",
+              "src/cli/stavel.cli.ts": "b456d5b5a839cc140a6b3540e8c82f3fb863a2eb73ccf4624a8609fe0313d7bf",
+              "src/cli/tracking.cli.test.ts": "8e02e7186c218b7c461010732225d2386d57c75fc90b6016127674138570eb93",
+              "src/philosophies/philosophy-acquisition.service.test.ts": "02d3b18b34eea8fee95c1db8e38cad9e83514e2797e55817bfd51c781fa7b645",
+              "src/philosophies/philosophy-planning.fixture.ts": "1087eccd5c0e08e540005f098744e89b0882ec5550061ae556aa9d9b1182ef17"
+            },
+            "criteria": [
+              {
+                "id": "criterion-cda1972a2cad2d9edc340c1c",
+                "observation": "Traced parser, nested tracking and migration aliases through final effects in preview-inventory.recon.md. The admission list requires explicit classification for a new route. Independent re-review confirmed the restored config explain and selection error behavior.",
+                "revision": "269cf77216596778e364115d91529d6a02d58b1ffab1efb8f62a3019764a73d6"
+              },
+              {
+                "id": "criterion-277298e39390a3edeee452f5",
+                "observation": "Exercised all fourteen affected single-flag cases plus conflict and approval controls. Writer observers and snapshots detected real control effects and none in successful read-only trials. Prompt spy and prepared provider tests verified no scope interaction or submission. Acquisition refused before Git or cache selection.",
+                "revision": "a613e267e0103ee3341e2df803260944041ce4488d8da7e256689a76c16fc35b"
+              },
+              {
+                "id": "criterion-bd346f1a167fff4a498eb528",
+                "observation": "Windows and Linux ran real guard activation, migration, recovery and export fixtures on built, packed, installed and relocated launchers. Compared file inventories, Git state, permissions and journals. Relocated export used a complete explicit source. Live-writer conflicts were excluded and serial controls passed.",
+                "revision": "d46812db41cfba9dabad71726649d6e35dbab92c3cadf55e978e21353ef3266a"
+              },
+              {
+                "id": "criterion-8e4819e0eaef237ca7b91060",
+                "observation": "Checked preflight versus plan behavior and valid ordinary writes. Approval, offline source and protected effect controls passed. Independent review findings on selection exits, query compatibility, prompts, provider coverage and isolated Git environments were corrected. Linux suite passed with two platform-dependent skips and changed Windows tests passed on focused reruns.",
+                "revision": "ec83f815c19a181fb1bfa6151421c237eda4cfa14740a54d921d1834cf5d6a79"
+              }
+            ],
+            "philosophies": "CLI adapters interpret explicit intent before dispatch and existing services own checks and effects. Colocated tests use real plans, stopped writers, isolated Git configuration and recording providers. Observers distinguish attempted effects from restored bytes. No policy, authority or release changes."
+          },
+          "source": "user:2027-01-02:rebaseline-stavel-adoption-execute-strict"
         }
       ],
       "id": "task-prevent-mutations-under-expl-68fe5cc14fd76f1c9a15557f4462bdfb",
@@ -1831,5 +1980,5 @@
   "owner": "repository-maintainer",
   "schemaVersion": 2,
   "title": "CLI",
-  "updated": "2027-01-02T07:41:17.243Z"
+  "updated": "2027-01-02T08:21:02.538Z"
 }

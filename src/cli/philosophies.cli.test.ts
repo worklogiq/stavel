@@ -133,7 +133,7 @@ test('actual direct profile adoption previews and applies without a manually aut
 
 test('actual acquisition is explicit, returns an immutable local cache and keeps offline inspection read-only', (t) => {
   const f = philosophyPlanningFixture(t);
-  const cache = path.join(path.dirname(f.root), 'cli-source-cache');
+  const cache = path.join(path.dirname(f.root), 'cache');
   const result = run([
     'inspect',
     '--acquire',
